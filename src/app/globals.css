@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --background: #f6f5f1;
+  --foreground: #192e33;
+  --card: #ffffff;
+  --card-foreground: #192e33;
+  --popover: #ffffff;
+  --popover-foreground: #192e33;
+  --primary: #256e66;
+  --primary-foreground: #ffffff;
+  --secondary: #ebece7;
+  --secondary-foreground: #263b3f;
+  --muted: #eeefeb;
+  --muted-foreground: #52656a;
+  --accent: #dcece7;
+  --accent-foreground: #174c47;
+  --destructive: #a53e37;
+  --destructive-foreground: #ffffff;
+  --border: #dce2de;
+  --input: #c5d0cb;
+  --ring: #32877d;
+  --success: #236b4a;
+  --warning: #85500c;
+  --highlight: #c46b59;
+  --highlight-soft: #f6e8e2;
+  --sidebar: #172e34;
+  --sidebar-foreground: #e6eeeb;
+  --sidebar-accent: #24464a;
+  --sidebar-accent-foreground: #f1f8f5;
+  --radius: 0.75rem;
+  --font-family-sans:
+    Inter, "Segoe UI", ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, sans-serif;
+  --font-family-heading:
+    Inter, "Segoe UI", ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, sans-serif;
+  --font-family-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-highlight: var(--highlight);
+  --color-highlight-soft: var(--highlight-soft);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --font-sans: var(--font-family-sans);
+  --font-heading: var(--font-family-heading);
+  --font-mono: var(--font-family-mono);
+  --text-display: clamp(2.75rem, 5vw, 4rem);
+  --text-display--line-height: 1.04;
+  --text-display--letter-spacing: -0.05em;
+  --text-page-title: 2.5rem;
+  --text-page-title--line-height: 1.15;
+  --text-page-title--letter-spacing: -0.04em;
+  --text-section-title: 1.375rem;
+  --text-section-title--line-height: 1.4;
+  --text-section-title--letter-spacing: -0.02em;
+  --text-sm: 0.9375rem;
+  --text-xs: 0.8125rem;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+* {
+  border-color: var(--border);
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-family-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-family-heading);
+}
+
+code,
+kbd,
+samp {
+  font-family: var(--font-family-mono);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
