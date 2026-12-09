@@ -6,7 +6,7 @@ import { http, HttpResponse } from "msw";
 import { UI_LABEL } from "@/constants/uiLabels";
 import AppProvider from "@/providers/app-provider";
 import SignInForm from "@/components/auth/sign-in-form";
-import { PORTAL_ROLE_LABEL_KEY, PORTAL_ROLES } from "@/lib/portal-role";
+import { PORTAL_ROLE_LABEL_KEY } from "@/lib/portal-role";
 import { getStaticUiLabel } from "@/lib/ui-label-static";
 import { resolveUiLabel } from "@/lib/ui-label-resolve";
 import { server } from "@/test/msw/server";
@@ -23,64 +23,57 @@ const roleName = {
 } as const;
 
 describe("TC-FND-003-06 typed placeholders", () => {
-  it("TC-FND-003-06 requires the role value at compile time and interpolates it", () => {
-    // @ts-expect-error `role` is required for AUTH_SIGN_IN_SUBTITLE
-    getStaticUiLabel("AUTH_SIGN_IN_SUBTITLE");
+  it("TC-FND-003-06 requires values at compile time when a label has placeholders", () => {
+    // @ts-expect-error `count` is required for AUTH_INVALID_CREDENTIALS
+    getStaticUiLabel("AUTH_INVALID_CREDENTIALS");
     expect(
-      getStaticUiLabel("AUTH_SIGN_IN_SUBTITLE", {
-        role: getStaticUiLabel("COMMON_ROLE_DIETITIAN"),
-      }),
-    ).toBe("Signing in to the Dietitian portal");
+      getStaticUiLabel("AUTH_INVALID_CREDENTIALS", { count: 3 }),
+    ).toContain("3 attempts left");
   });
 });
 
-describe("TC-FND-003-07 role-aware sign-in labels", () => {
-  it.each(PORTAL_ROLES)(
-    "TC-FND-003-07 %s portal shows its own role in the wrong-role message",
-    async (role) => {
-      server.use(
-        http.post("http://localhost:3000/api/auth/sign-in", () =>
-          HttpResponse.json(
-            { success: false, error: { code: "role_forbidden", message: "x" } },
-            { status: 403 },
-          ),
+describe("TC-FND-003-07 role-neutral sign-in labels (single build for all portals)", () => {
+  it("TC-FND-003-07 the sign-in page names no role and the wrong-role message is neutral", async () => {
+    server.use(
+      http.post("http://localhost:3000/api/auth/sign-in", () =>
+        HttpResponse.json(
+          { success: false, error: { code: "role_forbidden", message: "x" } },
+          { status: 403 },
         ),
-      );
-      render(
-        <AppProvider
-          portalRoleLabelKey={PORTAL_ROLE_LABEL_KEY[role]}
-          uiLabels={labels}
-        >
-          <SignInForm />
-        </AppProvider>,
-      );
-      const user = userEvent.setup();
-      await user.type(
-        screen.getByLabelText(UI_LABEL.AUTH_WORK_EMAIL_LABEL),
-        "staff@fixobese.test",
-      );
-      await user.type(
-        screen.getByLabelText(UI_LABEL.AUTH_PASSWORD_LABEL),
-        "abcdef12",
-      );
-      await user.click(
-        screen.getByRole("button", { name: UI_LABEL.AUTH_SIGN_IN_BUTTON }),
-      );
-      await waitFor(() =>
-        expect(screen.getByRole("alert")).toHaveTextContent(
-          `This account doesn't have ${roleName[role]} access.`,
-        ),
-      );
-      expect(
-        getStaticUiLabel("AUTH_SIGN_IN_SUBTITLE", {
-          role: roleName[role],
-        }),
-      ).toBe(`Signing in to the ${roleName[role]} portal`);
-      expect(
-        getStaticUiLabel("META_LOGIN_DESCRIPTION", { role: roleName[role] }),
-      ).toBe(`Sign in to the FIXOBESE ${roleName[role]} portal.`);
-    },
-  );
+      ),
+    );
+    render(
+      <AppProvider uiLabels={labels}>
+        <SignInForm />
+      </AppProvider>,
+    );
+    const user = userEvent.setup();
+    await user.type(
+      screen.getByLabelText(UI_LABEL.AUTH_WORK_EMAIL_LABEL),
+      "staff@fixobese.test",
+    );
+    await user.type(
+      screen.getByLabelText(UI_LABEL.AUTH_PASSWORD_LABEL),
+      "abcdef12",
+    );
+    await user.click(
+      screen.getByRole("button", { name: UI_LABEL.AUTH_SIGN_IN_BUTTON }),
+    );
+    await waitFor(() =>
+      expect(screen.getByRole("alert")).toHaveTextContent(
+        UI_LABEL.AUTH_ROLE_FORBIDDEN,
+      ),
+    );
+    for (const key of [
+      "AUTH_SIGN_IN_SUBTITLE",
+      "AUTH_ROLE_FORBIDDEN",
+      "META_LOGIN_DESCRIPTION",
+    ] as const) {
+      for (const role of Object.values(roleName)) {
+        expect(UI_LABEL[key]).not.toContain(role);
+      }
+    }
+  });
 });
 
 describe("TC-FND-003-08 role synonyms", () => {

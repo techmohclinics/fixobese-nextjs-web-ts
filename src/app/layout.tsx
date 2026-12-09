@@ -3,7 +3,6 @@ import type { ReactNode } from "react";
 import env from "@/env";
 import Providers from "@/providers";
 import { getUiLabels } from "@/lib/services/ui-labels";
-import { PORTAL_ROLE_LABEL_KEY } from "@/lib/portal-role";
 import { getUiLabelValue } from "@/lib/ui-label-messages";
 import "./globals.css";
 
@@ -15,12 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
       default: getUiLabelValue(labels, "META_LOGIN_TITLE"),
       template: `%s | ${labels.COMMON_APP_NAME.value}`,
     },
-    description: getUiLabelValue(labels, "META_LOGIN_DESCRIPTION", {
-      role: getUiLabelValue(
-        labels,
-        PORTAL_ROLE_LABEL_KEY[env.NEXT_PUBLIC_PORTAL_ROLE],
-      ),
-    }),
+    description: getUiLabelValue(labels, "META_LOGIN_DESCRIPTION"),
     applicationName: labels.COMMON_APP_NAME.value,
   };
 }
@@ -35,14 +29,7 @@ export default async function RootLayout({
   return (
     <html lang="en">
       <body>
-        <Providers
-          portalRoleLabelKey={
-            PORTAL_ROLE_LABEL_KEY[env.NEXT_PUBLIC_PORTAL_ROLE]
-          }
-          uiLabels={uiLabels}
-        >
-          {children}
-        </Providers>
+        <Providers uiLabels={uiLabels}>{children}</Providers>
       </body>
     </html>
   );

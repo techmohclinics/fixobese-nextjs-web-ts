@@ -107,7 +107,7 @@
   "AUTH_SIGN_IN_TITLE": { "type": "STRING", "value": "Login to FIXOBESE" },
   "AUTH_SIGN_IN_SUBTITLE": {
     "type": "STRING",
-    "value": "Signing in to the {role} portal"
+    "value": "Sign in to the FIXOBESE staff portal"
   },
   "AUTH_WORK_EMAIL_LABEL": { "type": "STRING", "value": "Work Email" },
   "AUTH_WORK_EMAIL_PLACEHOLDER": {
@@ -153,7 +153,7 @@
   },
   "AUTH_ROLE_FORBIDDEN": {
     "type": "STRING",
-    "value": "This account doesn't have {role} access."
+    "value": "This account doesn't have access to the staff portal."
   },
   "AUTH_GENERIC_ERROR": {
     "type": "STRING",
@@ -167,7 +167,7 @@
   "META_LOGIN_TITLE": { "type": "STRING", "value": "Login to FIXOBESE" },
   "META_LOGIN_DESCRIPTION": {
     "type": "STRING",
-    "value": "Sign in to the FIXOBESE {role} portal."
+    "value": "Sign in to the FIXOBESE staff portal."
   },
   "META_COMPONENTS_TITLE": {
     "type": "STRING",

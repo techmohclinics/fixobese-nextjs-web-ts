@@ -55,3 +55,7 @@
 | TC-FND-018-07 | Manual | P0 | Contract workshop | Review the 8 questions with ERPNext owner | Each has recorded answer/assumption | AC-5 |
 | TC-FND-018-08 | API | P1 | Audit sink | Failed sign-in through adapter | One audit event by the agreed owner | AC-6 |
 | TC-FND-018-LBL | Unit | P3 | n/a | Confirm task adds no user-visible strings | No new keys | All |
+
+## Implementation notes
+
+Deferred by product decision: staff identity work is skipped for now. Status stays WAITING EXTERNAL (OD-1, OD-2, OD-7 unanswered). Related: FND-002 actor propagation exists but is not to be built upon.

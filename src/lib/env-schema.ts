@@ -1,5 +1,4 @@
 import { z } from "zod";
-import { PORTAL_ROLES } from "@/lib/portal-role";
 
 /** Pure (no server-only) so it can be unit tested. `src/env.ts` is the only consumer. */
 
@@ -32,7 +31,6 @@ const environmentSchema = z.object({
   TRUSTED_MEETING_HOSTS: z.string().default(""),
   NEXT_PUBLIC_APP_URL: z.string().url().default("http://localhost:3000"),
   NEXT_PUBLIC_ENV: z.enum(APP_ENVIRONMENTS).default("development"),
-  NEXT_PUBLIC_PORTAL_ROLE: z.enum(PORTAL_ROLES).default("endocrinologist"),
   NEXT_PUBLIC_UI_LABEL_URL_EN: optionalUrl,
 });
 
@@ -94,7 +92,6 @@ export function parseEnvironment(raw: Record<string, string | undefined>) {
       .filter(Boolean),
     NEXT_PUBLIC_APP_URL: values.NEXT_PUBLIC_APP_URL.replace(/\/+$/, ""),
     NEXT_PUBLIC_ENV: values.NEXT_PUBLIC_ENV,
-    NEXT_PUBLIC_PORTAL_ROLE: values.NEXT_PUBLIC_PORTAL_ROLE,
     NEXT_PUBLIC_UI_LABEL_URL_EN: values.NEXT_PUBLIC_UI_LABEL_URL_EN,
   } as const;
 }

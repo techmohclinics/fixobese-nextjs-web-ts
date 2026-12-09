@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import BrandMark from "@/components/brand/brand-mark";
 import SignInForm from "@/components/auth/sign-in-form";
-import env from "@/env";
-import { PORTAL_ROLE_LABEL_KEY } from "@/lib/portal-role";
 import { getUiLabels } from "@/lib/services/ui-labels";
 import { getUiLabelValue } from "@/lib/ui-label-messages";
 
@@ -10,12 +8,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const labels = await getUiLabels();
   return {
     title: getUiLabelValue(labels, "META_LOGIN_TITLE"),
-    description: getUiLabelValue(labels, "META_LOGIN_DESCRIPTION", {
-      role: getUiLabelValue(
-        labels,
-        PORTAL_ROLE_LABEL_KEY[env.NEXT_PUBLIC_PORTAL_ROLE],
-      ),
-    }),
+    description: getUiLabelValue(labels, "META_LOGIN_DESCRIPTION"),
   };
 }
 
@@ -30,12 +23,7 @@ export default async function SignInPage() {
           {getUiLabelValue(labels, "AUTH_SIGN_IN_TITLE")}
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          {getUiLabelValue(labels, "AUTH_SIGN_IN_SUBTITLE", {
-            role: getUiLabelValue(
-              labels,
-              PORTAL_ROLE_LABEL_KEY[env.NEXT_PUBLIC_PORTAL_ROLE],
-            ),
-          })}
+          {getUiLabelValue(labels, "AUTH_SIGN_IN_SUBTITLE")}
         </p>
         <SignInForm />
       </section>

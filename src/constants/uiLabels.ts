@@ -37,7 +37,7 @@ export const UI_LABEL = {
   COMMON_FIELD_PASSWORD_LABEL: "Password",
   COMMON_FIELD_PASSWORD_PLACEHOLDER: "Enter your password",
   AUTH_SIGN_IN_TITLE: "Login to FIXOBESE",
-  AUTH_SIGN_IN_SUBTITLE: "Signing in to the {role} portal",
+  AUTH_SIGN_IN_SUBTITLE: "Sign in to the FIXOBESE staff portal",
   AUTH_WORK_EMAIL_LABEL: "Work Email",
   AUTH_WORK_EMAIL_PLACEHOLDER: "name@fixobese.in",
   AUTH_PASSWORD_LABEL: "Password",
@@ -56,12 +56,12 @@ export const UI_LABEL = {
     "Too many attempts — this account is locked for 15 minutes. Reset your password to unlock it now.",
   AUTH_ACCOUNT_DEACTIVATED:
     "This account has been deactivated. Contact your super-admin.",
-  AUTH_ROLE_FORBIDDEN: "This account doesn't have {role} access.",
+  AUTH_ROLE_FORBIDDEN: "This account doesn't have access to the staff portal.",
   AUTH_GENERIC_ERROR: "We could not sign you in. Please try again.",
   AUTH_VERIFICATION_REQUIRED: "Sign-in successful. Continue to verification.",
   AUTH_BACK_TO_SIGN_IN: "Back to sign in",
   META_LOGIN_TITLE: "Login to FIXOBESE",
-  META_LOGIN_DESCRIPTION: "Sign in to the FIXOBESE {role} portal.",
+  META_LOGIN_DESCRIPTION: "Sign in to the FIXOBESE staff portal.",
   META_COMPONENTS_TITLE: "UI components and theme",
   META_COMPONENTS_DESCRIPTION:
     "Preview the FIXOBESE clinic portal design system.",

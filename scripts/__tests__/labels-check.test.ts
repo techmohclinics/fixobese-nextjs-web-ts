@@ -29,14 +29,14 @@ describe("TC-FND-003-01..03 labels:check catalogue rules", () => {
     const j = json();
     j["lower_case"] = { type: "STRING", value: "x" };
     j["FOO_BAR"] = { type: "STRING", value: "x" };
-    j["AUTH_SIGN_IN_SUBTITLE"].value = "Signing in to the portal";
+    j["AUTH_INVALID_CREDENTIALS"].value = "Email or password is incorrect.";
     const problems = checkCatalogue(
       { ...UI_LABEL, lower_case: "x", FOO_BAR: "x" },
       j,
     ).join("\n");
     expect(problems).toMatch(/lower_case: invalid key style/);
     expect(problems).toMatch(/FOO_BAR: invalid AREA prefix/);
-    expect(problems).toMatch(/AUTH_SIGN_IN_SUBTITLE: placeholders differ/);
+    expect(problems).toMatch(/AUTH_INVALID_CREDENTIALS: placeholders differ/);
   });
 });
 
