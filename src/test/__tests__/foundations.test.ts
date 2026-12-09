@@ -18,10 +18,7 @@ import { ERPNEXT_TEST_BASE_URL, erpMethodHandler } from "@/test/msw/handlers";
 import type { ErpScenario } from "@/test/msw/handlers";
 import { server } from "@/test/msw/server";
 
-const t = (
-  key: keyof typeof UI_LABEL,
-  values?: Record<string, string | number>,
-) => getStaticUiLabel(key, values);
+const t = getStaticUiLabel;
 
 describe("TC-FND-019-02 runner, alias and server-only stub", () => {
   it("TC-FND-019-02 validates the sign-in schema via the @/ alias", () => {

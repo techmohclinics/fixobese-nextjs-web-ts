@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import env from "@/env";
 import { getUiLabels } from "@/lib/services/ui-labels";
 import { getUiLabelValue } from "@/lib/ui-label-messages";
-import type { UiLabelKey } from "@/types";
+import type { PlainUiLabelKey } from "@/types";
 
 type UiLabelMetadataKeys = {
-  title: UiLabelKey;
-  description: UiLabelKey;
-  keywords?: UiLabelKey;
+  title: PlainUiLabelKey;
+  description: PlainUiLabelKey;
+  keywords?: PlainUiLabelKey;
   canonical?: string;
 };
 

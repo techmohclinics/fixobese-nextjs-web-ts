@@ -6,7 +6,7 @@
 | Portal | All |
 | Type | Task |
 | Priority | P0 |
-| Initial status | TO DO |
+| Initial status | READY FOR REVIEW |
 | Blocked by | none |
 | Depends on | none |
 | FRD reference | DEVELOPMENT_PLAN.md section 3.5; README "UI labels rule" |
@@ -57,3 +57,16 @@
 | TC-FND-003-09 | Unit | P1 | Catalogue | Search `src/` for old keys from rename table | 0 hits | AC-5 |
 | TC-FND-003-10 | Unit | P1 | Test mode, JSON served without `ERR_NETWORK` | Call `getUiLabel("ERR_NETWORK")` | Production mode: constant fallback text; test mode: throws | AC-6 |
 | TC-FND-003-LBL | Unit | P1 | Catalogue | All role keys above exist in both files; sign-in rendered with keys shows no literal | Pass | All |
+
+## Implementation notes
+
+Status: READY FOR REVIEW (branch `feature/platform-foundation`).
+
+- `npm run labels:check` (`scripts/check-ui-labels.mjs`, helpers in `scripts/lib/`): TS/JSON key sync, key style + AREA prefix, placeholder parity, JSON type/value, duplicate keys, plus an AST scan (TypeScript compiler API) for hard-coded JSX text, `placeholder/title/alt/label/aria-*` props and `metadata` title/description. Added to the GitLab quality job. This is a script rather than an ESLint rule; it names file and line.
+- Typed placeholders: `LabelArgs<K>` makes `values` required exactly when the label contains `{placeholders}` (`getUiLabel`, `getUiLabelValue`, `getStaticUiLabel`, `LabelText`). `PlainUiLabelKey` restricts dynamic-key props (`LabelButton`, `TextField`, metadata helper) to placeholder-free labels.
+- One resolver `resolveUiLabel` (fetched catalogue, then `UI_LABEL` constant; throws in test mode when the fetched catalogue lacks a key).
+- Role labels: `COMMON_ROLE_DIETITIAN/ENDOCRINOLOGIST/PERSONAL_TRAINER`; sign-in subtitle, wrong-role message and login meta description now take `{role}`.
+- **New config (not in the task):** the portal needs to know which role it serves, so I added `NEXT_PUBLIC_PORTAL_ROLE` (`dietitian | endocrinologist | personal_trainer`, default `endocrinologist` to keep current behaviour) in `src/env.ts`, passed via `AppProvider` (`useUiLabels().portalRole`). FND-002 / deployment config should confirm this approach (one build per portal vs. one shared build).
+- Rename migration applied across `src/` and `public/ui-labels-en.json` (see the rename table). Additions: `COMMON_APP_NAME/DESCRIPTION` (APP_* had no allowed AREA) and `ERR_NETWORK` (referenced by TC-10). Old keys are gone, so any stale reference is a compile error (AC-5).
+- Tests: `src/lib/__tests__/ui-labels.test.tsx`, `scripts/__tests__/labels-check.test.ts` (TC-FND-003-01..10, LBL). TC-07 renders the real sign-in form for all three roles against an MSW 403 `role_forbidden` response.
+- Verified locally: typecheck, lint (0 errors), build, `labels:check`, 31 tests pass.

@@ -20,7 +20,8 @@
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "test:e2e": "playwright test",
-    "test:names": "node scripts/check-test-names.mjs"
+    "test:names": "node scripts/check-test-names.mjs",
+    "labels:check": "node scripts/check-ui-labels.mjs"
   },
   "dependencies": {
     "clsx": "2.1.1",

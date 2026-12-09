@@ -1,19 +1,26 @@
 "use client";
 
-import type { UiLabelKey } from "@/types";
+import type {
+  LabelArgs,
+  LabelPlaceholders,
+  LabelValues,
+  UiLabelKey,
+} from "@/types";
 import useUiLabels from "@/hooks/use-ui-label";
 
-type LabelTextProps = {
-  id: UiLabelKey;
-  values?: Record<string, string | number>;
+type LabelTextProps<K extends UiLabelKey> = {
+  id: K;
   as?: "span" | "p" | "strong";
-};
+} & ([LabelPlaceholders<K>] extends [never]
+  ? { values?: undefined }
+  : { values: LabelValues<K> });
 
-export default function LabelText({
+export default function LabelText<K extends UiLabelKey>({
   id,
   values,
   as: Element = "span",
-}: LabelTextProps) {
+}: LabelTextProps<K>) {
   const { getUiLabel } = useUiLabels();
-  return <Element>{getUiLabel(id, values)}</Element>;
+  const args = [values] as unknown as LabelArgs<K>;
+  return <Element>{getUiLabel(id, ...args)}</Element>;
 }

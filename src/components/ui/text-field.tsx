@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, type InputHTMLAttributes } from "react";
-import type { UiLabelKey } from "@/types";
+import type { PlainUiLabelKey } from "@/types";
 import useUiLabels from "@/hooks/use-ui-label";
 import { cn } from "@/lib/utils";
 import Input from "@/components/ui/input";
@@ -10,9 +10,9 @@ type TextFieldProps = Omit<
   InputHTMLAttributes<HTMLInputElement>,
   "placeholder"
 > & {
-  labelKey: UiLabelKey;
-  placeholderKey?: UiLabelKey;
-  errorKey?: UiLabelKey;
+  labelKey: PlainUiLabelKey;
+  placeholderKey?: PlainUiLabelKey;
+  errorKey?: PlainUiLabelKey;
   errorMessage?: string;
 };
 

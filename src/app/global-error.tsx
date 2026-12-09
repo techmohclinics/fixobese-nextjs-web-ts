@@ -15,17 +15,17 @@ export default function GlobalError({
       <body>
         <main className="flex min-h-screen flex-col items-center justify-center px-6 text-center">
           <h1 className="text-3xl font-semibold">
-            {getStaticUiLabel("ERROR_GLOBAL_TITLE")}
+            {getStaticUiLabel("ERR_GLOBAL_TITLE")}
           </h1>
           <p className="mt-3 max-w-md text-muted-foreground">
-            {getStaticUiLabel("ERROR_GLOBAL_DESCRIPTION")}
+            {getStaticUiLabel("ERR_GLOBAL_DESCRIPTION")}
           </p>
           <button
             className="mt-6 rounded-lg bg-primary px-4 py-2 font-medium text-primary-foreground"
             onClick={reset}
             type="button"
           >
-            {getStaticUiLabel("BUTTON_TRY_AGAIN")}
+            {getStaticUiLabel("COMMON_BUTTON_TRY_AGAIN")}
           </button>
         </main>
       </body>

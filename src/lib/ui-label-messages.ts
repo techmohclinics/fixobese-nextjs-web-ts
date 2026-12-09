@@ -1,12 +1,10 @@
-import type { UiLabelKey, UiLabels } from "@/types";
+import { resolveUiLabel } from "@/lib/ui-label-resolve";
+import type { LabelArgs, UiLabelKey, UiLabels } from "@/types";
 
-export function getUiLabelValue(
+export function getUiLabelValue<K extends UiLabelKey>(
   labels: UiLabels,
-  key: UiLabelKey,
-  values?: Record<string, string | number>,
+  key: K,
+  ...args: LabelArgs<K>
 ): string {
-  return Object.entries(values ?? {}).reduce(
-    (text, [name, value]) => text.replaceAll(`{${name}}`, String(value)),
-    labels[key].value,
-  );
+  return resolveUiLabel(labels, key, ...args);
 }

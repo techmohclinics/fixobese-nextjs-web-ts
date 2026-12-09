@@ -1,12 +1,10 @@
-import { UI_LABEL } from "@/constants/uiLabels";
-import type { UiLabelKey } from "@/types";
+import { resolveUiLabel } from "@/lib/ui-label-resolve";
+import type { LabelArgs, UiLabelKey } from "@/types";
 
-export function getStaticUiLabel(
-  key: UiLabelKey,
-  values?: Record<string, string | number>,
+/** Bundled-constant lookup for places that cannot read the fetched catalogue. */
+export function getStaticUiLabel<K extends UiLabelKey>(
+  key: K,
+  ...args: LabelArgs<K>
 ): string {
-  return Object.entries(values ?? {}).reduce<string>(
-    (text, [name, value]) => text.replaceAll(`{${name}}`, String(value)),
-    UI_LABEL[key],
-  );
+  return resolveUiLabel(undefined, key, ...args);
 }

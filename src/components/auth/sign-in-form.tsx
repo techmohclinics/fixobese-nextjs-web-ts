@@ -12,7 +12,7 @@ import { ApiClientError } from "@/lib/api/client";
 
 export default function SignInForm() {
   const router = useRouter();
-  const { getUiLabel } = useUiLabels();
+  const { getUiLabel, portalRole } = useUiLabels();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [keepSignedIn, setKeepSignedIn] = useState(false);
@@ -81,7 +81,7 @@ export default function SignInForm() {
           setError(getUiLabel("AUTH_ACCOUNT_DEACTIVATED"));
           break;
         case "role_forbidden":
-          setError(getUiLabel("AUTH_ROLE_FORBIDDEN"));
+          setError(getUiLabel("AUTH_ROLE_FORBIDDEN", { role: portalRole }));
           break;
         default:
           setError(getUiLabel("AUTH_GENERIC_ERROR"));

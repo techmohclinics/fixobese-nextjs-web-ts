@@ -1,7 +1,7 @@
 "use client";
 
 import type { ButtonHTMLAttributes } from "react";
-import type { UiLabelKey } from "@/types";
+import type { PlainUiLabelKey } from "@/types";
 import useUiLabels from "@/hooks/use-ui-label";
 import Button from "@/components/ui/button";
 import type { ButtonSize, ButtonVariant } from "@/components/ui/button";
@@ -10,7 +10,7 @@ type LabelButtonProps = Omit<
   ButtonHTMLAttributes<HTMLButtonElement>,
   "children" | "size"
 > & {
-  labelKey: UiLabelKey;
+  labelKey: PlainUiLabelKey;
   size?: ButtonSize;
   variant?: ButtonVariant;
   isLoading?: boolean;

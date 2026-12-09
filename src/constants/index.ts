@@ -1,7 +1,7 @@
 export const SITE_CONFIG = {
   version: "0.1.0",
-  nameLabel: "APP_NAME",
-  descriptionLabel: "APP_DESCRIPTION",
+  nameLabel: "COMMON_APP_NAME",
+  descriptionLabel: "COMMON_APP_DESCRIPTION",
 } as const;
 
 export const ROUTES = {

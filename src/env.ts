@@ -1,6 +1,7 @@
 import "server-only";
 
 import { z } from "zod";
+import { PORTAL_ROLES } from "@/lib/portal-role";
 
 const optionalUrl = z.preprocess(
   (value) =>
@@ -18,16 +19,19 @@ const environmentSchema = z.object({
     .enum(["development", "staging", "uat", "production"])
     .default("development"),
   NEXT_PUBLIC_UI_LABEL_URL_EN: optionalUrl,
+  NEXT_PUBLIC_PORTAL_ROLE: z.enum(PORTAL_ROLES).default("endocrinologist"),
 });
 
 const parsedEnvironment = environmentSchema.safeParse({
   ERPNEXT_BASE_URL: process.env.ERPNEXT_BASE_URL,
   ERPNEXT_API_KEY: process.env.ERPNEXT_API_KEY,
   ERPNEXT_API_SECRET: process.env.ERPNEXT_API_SECRET,
-  ERPNEXT_AUTH_SIGN_IN_METHOD: process.env.ERPNEXT_AUTH_SIGN_IN_METHOD || undefined,
+  ERPNEXT_AUTH_SIGN_IN_METHOD:
+    process.env.ERPNEXT_AUTH_SIGN_IN_METHOD || undefined,
   NEXT_PUBLIC_APP_URL: process.env.NEXT_PUBLIC_APP_URL || undefined,
   NEXT_PUBLIC_ENV: process.env.NEXT_PUBLIC_ENV || undefined,
   NEXT_PUBLIC_UI_LABEL_URL_EN: process.env.NEXT_PUBLIC_UI_LABEL_URL_EN,
+  NEXT_PUBLIC_PORTAL_ROLE: process.env.NEXT_PUBLIC_PORTAL_ROLE || undefined,
 });
 
 if (!parsedEnvironment.success) {
@@ -46,6 +50,7 @@ const env = {
   NEXT_PUBLIC_APP_URL: values.NEXT_PUBLIC_APP_URL.replace(/\/+$/, ""),
   NEXT_PUBLIC_ENV: values.NEXT_PUBLIC_ENV,
   NEXT_PUBLIC_UI_LABEL_URL_EN: values.NEXT_PUBLIC_UI_LABEL_URL_EN,
+  NEXT_PUBLIC_PORTAL_ROLE: values.NEXT_PUBLIC_PORTAL_ROLE,
 } as const;
 
 export default env;

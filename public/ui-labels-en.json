@@ -1,6 +1,9 @@
 {
-  "APP_NAME": { "type": "STRING", "value": "Fixobese" },
-  "APP_DESCRIPTION": { "type": "STRING", "value": "Fixobese web application" },
+  "COMMON_APP_NAME": { "type": "STRING", "value": "Fixobese" },
+  "COMMON_APP_DESCRIPTION": {
+    "type": "STRING",
+    "value": "Fixobese web application"
+  },
   "META_DEFAULT_TITLE": {
     "type": "STRING",
     "value": "{appName} | Your health journey"
@@ -9,46 +12,62 @@
     "type": "STRING",
     "value": "Tools and support for your health journey."
   },
-  "HOME_TITLE": { "type": "STRING", "value": "Your app is ready to build." },
-  "HOME_DESCRIPTION": {
+  "COMMON_HOME_TITLE": {
+    "type": "STRING",
+    "value": "Your app is ready to build."
+  },
+  "COMMON_HOME_DESCRIPTION": {
     "type": "STRING",
     "value": "The application foundation is in place."
   },
-  "HOME_ERP_SETUP": {
+  "COMMON_HOME_ERP_SETUP": {
     "type": "STRING",
     "value": "Connect your ERPNext site to begin."
   },
-  "HOME_ERP_CONNECTED": {
+  "COMMON_HOME_ERP_CONNECTED": {
     "type": "STRING",
     "value": "ERPNext connection settings are configured."
   },
-  "HOME_ERP_NOT_CONFIGURED": {
+  "COMMON_HOME_ERP_NOT_CONFIGURED": {
     "type": "STRING",
     "value": "ERPNext connection settings are not configured yet."
   },
-  "HOME_CONFIGURATION_HINT": {
+  "COMMON_HOME_CONFIGURATION_HINT": {
     "type": "STRING",
     "value": "Add your ERPNext credentials to the local environment file."
   },
-  "BUTTON_CONTINUE": { "type": "STRING", "value": "Continue" },
-  "BUTTON_SUBMIT": { "type": "STRING", "value": "Submit" },
-  "BUTTON_SAVE": { "type": "STRING", "value": "Save" },
-  "BUTTON_CANCEL": { "type": "STRING", "value": "Cancel" },
-  "BUTTON_TRY_AGAIN": { "type": "STRING", "value": "Try again" },
-  "FIELD_EMAIL_LABEL": { "type": "STRING", "value": "Email address" },
-  "FIELD_EMAIL_PLACEHOLDER": {
+  "COMMON_ROLE_DIETITIAN": { "type": "STRING", "value": "Dietitian" },
+  "COMMON_ROLE_ENDOCRINOLOGIST": {
+    "type": "STRING",
+    "value": "Endocrinologist"
+  },
+  "COMMON_ROLE_PERSONAL_TRAINER": {
+    "type": "STRING",
+    "value": "Personal trainer"
+  },
+  "ERR_NETWORK": {
+    "type": "STRING",
+    "value": "We could not reach the server. Check your connection and try again."
+  },
+  "COMMON_BUTTON_CONTINUE": { "type": "STRING", "value": "Continue" },
+  "COMMON_BUTTON_SUBMIT": { "type": "STRING", "value": "Submit" },
+  "COMMON_BUTTON_SAVE": { "type": "STRING", "value": "Save" },
+  "COMMON_BUTTON_CANCEL": { "type": "STRING", "value": "Cancel" },
+  "COMMON_BUTTON_TRY_AGAIN": { "type": "STRING", "value": "Try again" },
+  "COMMON_FIELD_EMAIL_LABEL": { "type": "STRING", "value": "Email address" },
+  "COMMON_FIELD_EMAIL_PLACEHOLDER": {
     "type": "STRING",
     "value": "Enter your email address"
   },
-  "FIELD_PASSWORD_LABEL": { "type": "STRING", "value": "Password" },
-  "FIELD_PASSWORD_PLACEHOLDER": {
+  "COMMON_FIELD_PASSWORD_LABEL": { "type": "STRING", "value": "Password" },
+  "COMMON_FIELD_PASSWORD_PLACEHOLDER": {
     "type": "STRING",
     "value": "Enter your password"
   },
   "AUTH_SIGN_IN_TITLE": { "type": "STRING", "value": "Login to FIXOBESE" },
   "AUTH_SIGN_IN_SUBTITLE": {
     "type": "STRING",
-    "value": "Signing in to the Endocrinologist portal"
+    "value": "Signing in to the {role} portal"
   },
   "AUTH_WORK_EMAIL_LABEL": { "type": "STRING", "value": "Work Email" },
   "AUTH_WORK_EMAIL_PLACEHOLDER": {
@@ -94,7 +113,7 @@
   },
   "AUTH_ROLE_FORBIDDEN": {
     "type": "STRING",
-    "value": "This account doesn't have Endocrinologist access."
+    "value": "This account doesn't have {role} access."
   },
   "AUTH_GENERIC_ERROR": {
     "type": "STRING",
@@ -104,14 +123,11 @@
     "type": "STRING",
     "value": "Sign-in successful. Continue to verification."
   },
-  "AUTH_BACK_TO_SIGN_IN": {
-    "type": "STRING",
-    "value": "Back to sign in"
-  },
+  "AUTH_BACK_TO_SIGN_IN": { "type": "STRING", "value": "Back to sign in" },
   "META_LOGIN_TITLE": { "type": "STRING", "value": "Login to FIXOBESE" },
   "META_LOGIN_DESCRIPTION": {
     "type": "STRING",
-    "value": "Sign in to the FIXOBESE Endocrinologist portal."
+    "value": "Sign in to the FIXOBESE {role} portal."
   },
   "META_COMPONENTS_TITLE": {
     "type": "STRING",
@@ -130,18 +146,12 @@
   "SHOWCASE_SECTION_TYPOGRAPHY": { "type": "STRING", "value": "Typography" },
   "SHOWCASE_TYPE_DISPLAY": { "type": "STRING", "value": "Display" },
   "SHOWCASE_TYPE_PAGE_TITLE": { "type": "STRING", "value": "Page title" },
-  "SHOWCASE_TYPE_SECTION_TITLE": {
-    "type": "STRING",
-    "value": "Section title"
-  },
+  "SHOWCASE_TYPE_SECTION_TITLE": { "type": "STRING", "value": "Section title" },
   "SHOWCASE_TYPO_DISPLAY": {
     "type": "STRING",
     "value": "Clear information for better care"
   },
-  "SHOWCASE_TYPO_HEADING": {
-    "type": "STRING",
-    "value": "Patient overview"
-  },
+  "SHOWCASE_TYPO_HEADING": { "type": "STRING", "value": "Patient overview" },
   "SHOWCASE_TYPO_SUBHEADING": {
     "type": "STRING",
     "value": "Care plan and recent activity"
@@ -154,15 +164,9 @@
     "type": "STRING",
     "value": "Updated today at 10:42 AM"
   },
-  "SHOWCASE_TYPO_MONO": {
-    "type": "STRING",
-    "value": "Patient ID · FBC-1042"
-  },
+  "SHOWCASE_TYPO_MONO": { "type": "STRING", "value": "Patient ID · FBC-1042" },
   "SHOWCASE_SECTION_BUTTONS": { "type": "STRING", "value": "Buttons" },
-  "SHOWCASE_BUTTON_PRIMARY": {
-    "type": "STRING",
-    "value": "Primary action"
-  },
+  "SHOWCASE_BUTTON_PRIMARY": { "type": "STRING", "value": "Primary action" },
   "SHOWCASE_BUTTON_SECONDARY": { "type": "STRING", "value": "Secondary" },
   "SHOWCASE_BUTTON_OUTLINE": { "type": "STRING", "value": "Outline" },
   "SHOWCASE_BUTTON_GHOST": { "type": "STRING", "value": "Ghost" },
@@ -178,30 +182,15 @@
   "SHOWCASE_DATE_LABEL": { "type": "STRING", "value": "Appointment date" },
   "SHOWCASE_DATE_START_LABEL": { "type": "STRING", "value": "From date" },
   "SHOWCASE_DATE_END_LABEL": { "type": "STRING", "value": "To date" },
-  "SHOWCASE_RANGE_LABEL": {
-    "type": "STRING",
-    "value": "Appointment duration"
-  },
-  "SHOWCASE_RANGE_VALUE": {
-    "type": "STRING",
-    "value": "{value} minutes"
-  },
+  "SHOWCASE_RANGE_LABEL": { "type": "STRING", "value": "Appointment duration" },
+  "SHOWCASE_RANGE_VALUE": { "type": "STRING", "value": "{value} minutes" },
   "SHOWCASE_SECTION_NAVIGATION": {
     "type": "STRING",
     "value": "Navigation and tabs"
   },
-  "SHOWCASE_BREADCRUMB_LABEL": {
-    "type": "STRING",
-    "value": "Page location"
-  },
-  "SHOWCASE_BREADCRUMB_DASHBOARD": {
-    "type": "STRING",
-    "value": "Dashboard"
-  },
-  "SHOWCASE_BREADCRUMB_PATIENTS": {
-    "type": "STRING",
-    "value": "Patients"
-  },
+  "SHOWCASE_BREADCRUMB_LABEL": { "type": "STRING", "value": "Page location" },
+  "SHOWCASE_BREADCRUMB_DASHBOARD": { "type": "STRING", "value": "Dashboard" },
+  "SHOWCASE_BREADCRUMB_PATIENTS": { "type": "STRING", "value": "Patients" },
   "SHOWCASE_BREADCRUMB_CURRENT": {
     "type": "STRING",
     "value": "Patient profile"
@@ -225,14 +214,8 @@
     "type": "STRING",
     "value": "Preferences for the clinic workspace."
   },
-  "SHOWCASE_SECTION_CHIPS": {
-    "type": "STRING",
-    "value": "Chips and tags"
-  },
-  "SHOWCASE_CHIP_SPECIALTY": {
-    "type": "STRING",
-    "value": "Endocrinology"
-  },
+  "SHOWCASE_SECTION_CHIPS": { "type": "STRING", "value": "Chips and tags" },
+  "SHOWCASE_CHIP_SPECIALTY": { "type": "STRING", "value": "Endocrinology" },
   "SHOWCASE_CHIP_FOLLOW_UP": { "type": "STRING", "value": "Follow-up" },
   "SHOWCASE_TAG_PRIORITY": { "type": "STRING", "value": "Priority review" },
   "SHOWCASE_TAG_REMOVE": { "type": "STRING", "value": "Remove tag" },
@@ -246,10 +229,7 @@
     "type": "STRING",
     "value": "Add a care note"
   },
-  "SHOWCASE_SELECT_LABEL": {
-    "type": "STRING",
-    "value": "Appointment status"
-  },
+  "SHOWCASE_SELECT_LABEL": { "type": "STRING", "value": "Appointment status" },
   "SHOWCASE_SELECT_PLACEHOLDER": {
     "type": "STRING",
     "value": "Select a status"
@@ -264,14 +244,8 @@
     "type": "STRING",
     "value": "Send appointment reminders"
   },
-  "SHOWCASE_SECTION_SURFACES": {
-    "type": "STRING",
-    "value": "Cards and status"
-  },
-  "SHOWCASE_CARD_TITLE": {
-    "type": "STRING",
-    "value": "Today’s appointments"
-  },
+  "SHOWCASE_SECTION_SURFACES": { "type": "STRING", "value": "Cards and status" },
+  "SHOWCASE_CARD_TITLE": { "type": "STRING", "value": "Today’s appointments" },
   "SHOWCASE_CARD_DESCRIPTION": {
     "type": "STRING",
     "value": "A compact summary card for dashboard content."
@@ -281,14 +255,8 @@
     "value": "8 appointments scheduled"
   },
   "SHOWCASE_STATUS_ACTIVE": { "type": "STRING", "value": "Active" },
-  "SHOWCASE_STATUS_PENDING": {
-    "type": "STRING",
-    "value": "Pending review"
-  },
-  "SHOWCASE_STATUS_ATTENTION": {
-    "type": "STRING",
-    "value": "Needs attention"
-  },
+  "SHOWCASE_STATUS_PENDING": { "type": "STRING", "value": "Pending review" },
+  "SHOWCASE_STATUS_ATTENTION": { "type": "STRING", "value": "Needs attention" },
   "SHOWCASE_SECTION_FEEDBACK": {
     "type": "STRING",
     "value": "Feedback and loading"
@@ -318,18 +286,12 @@
     "value": "Care plan completion"
   },
   "SHOWCASE_PROGRESS_VALUE": { "type": "STRING", "value": "68%" },
-  "SHOWCASE_EMPTY_TITLE": {
-    "type": "STRING",
-    "value": "No appointments today"
-  },
+  "SHOWCASE_EMPTY_TITLE": { "type": "STRING", "value": "No appointments today" },
   "SHOWCASE_EMPTY_DESCRIPTION": {
     "type": "STRING",
     "value": "New appointments will appear here when scheduled."
   },
-  "SHOWCASE_EMPTY_ACTION": {
-    "type": "STRING",
-    "value": "View schedule"
-  },
+  "SHOWCASE_EMPTY_ACTION": { "type": "STRING", "value": "View schedule" },
   "SHOWCASE_DIALOG_OPEN": { "type": "STRING", "value": "Open dialog" },
   "SHOWCASE_DIALOG_TITLE": {
     "type": "STRING",
@@ -343,40 +305,25 @@
     "type": "STRING",
     "value": "This is the shared dialog surface used for focused tasks."
   },
-  "SHOWCASE_DIALOG_CLOSE": {
-    "type": "STRING",
-    "value": "Close dialog"
-  },
+  "SHOWCASE_DIALOG_CLOSE": { "type": "STRING", "value": "Close dialog" },
   "SHOWCASE_SECTION_TABLE": { "type": "STRING", "value": "Data table" },
   "SHOWCASE_SECTION_TIMELINE": { "type": "STRING", "value": "Timeline" },
-  "SHOWCASE_TIMELINE_BOOKED": {
-    "type": "STRING",
-    "value": "Visit scheduled"
-  },
+  "SHOWCASE_TIMELINE_BOOKED": { "type": "STRING", "value": "Visit scheduled" },
   "SHOWCASE_TIMELINE_BOOKED_DESCRIPTION": {
     "type": "STRING",
     "value": "The follow-up visit was added to the schedule."
   },
-  "SHOWCASE_TIMELINE_NOTE": {
-    "type": "STRING",
-    "value": "Care note updated"
-  },
+  "SHOWCASE_TIMELINE_NOTE": { "type": "STRING", "value": "Care note updated" },
   "SHOWCASE_TIMELINE_NOTE_DESCRIPTION": {
     "type": "STRING",
     "value": "The care plan was reviewed by the clinic team."
   },
-  "SHOWCASE_TIMELINE_REMINDER": {
-    "type": "STRING",
-    "value": "Reminder sent"
-  },
+  "SHOWCASE_TIMELINE_REMINDER": { "type": "STRING", "value": "Reminder sent" },
   "SHOWCASE_TIMELINE_TIME_ONE": {
     "type": "STRING",
     "value": "Today · 10:42 AM"
   },
-  "SHOWCASE_TIMELINE_TIME_TWO": {
-    "type": "STRING",
-    "value": "Today · 9:15 AM"
-  },
+  "SHOWCASE_TIMELINE_TIME_TWO": { "type": "STRING", "value": "Today · 9:15 AM" },
   "SHOWCASE_TIMELINE_TIME_THREE": {
     "type": "STRING",
     "value": "Yesterday · 4:15 PM"
@@ -386,76 +333,55 @@
     "type": "STRING",
     "value": "Appointments by weekday"
   },
-  "SHOWCASE_LINE_CHART_TITLE": {
-    "type": "STRING",
-    "value": "Weekly check-ins"
-  },
-  "SHOWCASE_DONUT_CHART_TITLE": {
-    "type": "STRING",
-    "value": "Appointment mix"
-  },
+  "SHOWCASE_LINE_CHART_TITLE": { "type": "STRING", "value": "Weekly check-ins" },
+  "SHOWCASE_DONUT_CHART_TITLE": { "type": "STRING", "value": "Appointment mix" },
   "SHOWCASE_CHART_MONDAY": { "type": "STRING", "value": "Mon" },
   "SHOWCASE_CHART_TUESDAY": { "type": "STRING", "value": "Tue" },
   "SHOWCASE_CHART_WEDNESDAY": { "type": "STRING", "value": "Wed" },
   "SHOWCASE_CHART_THURSDAY": { "type": "STRING", "value": "Thu" },
   "SHOWCASE_CHART_FRIDAY": { "type": "STRING", "value": "Fri" },
-  "SHOWCASE_CHART_RESCHEDULED": {
-    "type": "STRING",
-    "value": "Rescheduled"
-  },
+  "SHOWCASE_CHART_RESCHEDULED": { "type": "STRING", "value": "Rescheduled" },
   "SHOWCASE_TABLE_RECORD": { "type": "STRING", "value": "Record" },
   "SHOWCASE_TABLE_STATUS": { "type": "STRING", "value": "Status" },
   "SHOWCASE_TABLE_UPDATED": { "type": "STRING", "value": "Last updated" },
-  "SHOWCASE_TABLE_ROW_ONE": {
-    "type": "STRING",
-    "value": "Care plan review"
-  },
-  "SHOWCASE_TABLE_ROW_TWO": {
-    "type": "STRING",
-    "value": "Follow-up visit"
-  },
-  "SHOWCASE_TABLE_DATE_ONE": {
-    "type": "STRING",
-    "value": "Today, 10:42 AM"
-  },
-  "SHOWCASE_TABLE_DATE_TWO": {
-    "type": "STRING",
-    "value": "Yesterday, 4:15 PM"
-  },
+  "SHOWCASE_TABLE_ROW_ONE": { "type": "STRING", "value": "Care plan review" },
+  "SHOWCASE_TABLE_ROW_TWO": { "type": "STRING", "value": "Follow-up visit" },
+  "SHOWCASE_TABLE_DATE_ONE": { "type": "STRING", "value": "Today, 10:42 AM" },
+  "SHOWCASE_TABLE_DATE_TWO": { "type": "STRING", "value": "Yesterday, 4:15 PM" },
   "SHOWCASE_AVATAR_FALLBACK": { "type": "STRING", "value": "DR" },
-  "VALIDATION_REQUIRED": {
+  "COMMON_VALIDATION_REQUIRED": {
     "type": "STRING",
     "value": "This field is required."
   },
-  "VALIDATION_EMAIL_INVALID": {
+  "COMMON_VALIDATION_EMAIL_ERROR": {
     "type": "STRING",
     "value": "Enter a valid email address."
   },
-  "VALIDATION_PASSWORD_MIN_LENGTH": {
+  "COMMON_VALIDATION_PASSWORD_MIN_ERROR": {
     "type": "STRING",
     "value": "Password must be at least {count} characters."
   },
-  "VALIDATION_FORM_INVALID": {
+  "ERR_VALIDATION": {
     "type": "STRING",
     "value": "Please check the information and try again."
   },
-  "PAGE_NOT_FOUND_TITLE": { "type": "STRING", "value": "Page not found" },
-  "PAGE_NOT_FOUND_DESCRIPTION": {
+  "ERR_PAGE_NOT_FOUND_TITLE": { "type": "STRING", "value": "Page not found" },
+  "ERR_PAGE_NOT_FOUND_DESCRIPTION": {
     "type": "STRING",
     "value": "We could not find the page you requested."
   },
-  "ERROR_PAGE_TITLE": { "type": "STRING", "value": "Something went wrong" },
-  "ERROR_PAGE_DESCRIPTION": {
+  "ERR_PAGE_TITLE": { "type": "STRING", "value": "Something went wrong" },
+  "ERR_PAGE_DESCRIPTION": {
     "type": "STRING",
     "value": "An unexpected error occurred. Please try again."
   },
-  "ERROR_GLOBAL_TITLE": {
+  "ERR_GLOBAL_TITLE": {
     "type": "STRING",
     "value": "The application could not be loaded"
   },
-  "ERROR_GLOBAL_DESCRIPTION": {
+  "ERR_GLOBAL_DESCRIPTION": {
     "type": "STRING",
     "value": "Please refresh the page and try again."
   },
-  "ACCESSIBILITY_HOME": { "type": "STRING", "value": "Home" }
+  "COMMON_HOME_ARIA": { "type": "STRING", "value": "Home" }
 }
