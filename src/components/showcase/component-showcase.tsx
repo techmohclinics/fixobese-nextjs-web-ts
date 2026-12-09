@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import useUiLabels from "@/hooks/use-ui-label";
 import {
@@ -84,12 +85,12 @@ export default function ComponentShowcase() {
   return (
     <main className="mx-auto grid w-full max-w-7xl gap-10 px-5 py-10 text-foreground sm:px-8 lg:py-14">
       <header className="grid gap-4">
-        <a
+        <Link
           className="w-fit text-sm font-medium text-primary hover:underline"
           href="/"
         >
           {getUiLabel("AUTH_BACK_TO_SIGN_IN")}
-        </a>
+        </Link>
         <div className="max-w-3xl">
           <p className="mb-3 text-xs font-semibold tracking-[0.18em] text-primary uppercase">
             {getUiLabel("SHOWCASE_EYEBROW")}

@@ -11,5 +11,5 @@ Module: Foundation & Auth
 | [FND-002](FND-002-environment-mapping-session-propagation-and-secr.md) | Environment mapping, session propagation and secret hygiene | P0 | TO DO | none (per-user session model finalised with OD-7) | none | 7 | 10 |
 | [FND-003](FND-003-ui-label-catalogue-enforcement.md) | UI label catalogue enforcement | P0 | TO DO | none | none | 7 | 11 |
 | [FND-018](FND-018-staff-identity-data-contract-erpnext-adapters.md) | Staff identity data contract (ERPNext adapters) | P0 | WAITING EXTERNAL | OD-1 (ERPNext contracts and error envelope), OD-2 (WhatsApp OTP delivery), OD-7  | FND-001 | 6 | 9 |
-| [FND-019](FND-019-ci-quality-pipeline-and-test-foundations.md) | CI quality pipeline and test foundations | P0 | TO DO | none | none | 8 | 9 |
+| [FND-019](FND-019-ci-quality-pipeline-and-test-foundations.md) | CI quality pipeline and test foundations | P0 | READY FOR REVIEW | none | none | 8 | 9 |
 <!-- TASK_TABLE:END -->

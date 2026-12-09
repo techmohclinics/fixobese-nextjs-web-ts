@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { getUiLabels } from "@/lib/services/ui-labels";
 import { getUiLabelValue } from "@/lib/ui-label-messages";
 
@@ -13,12 +14,12 @@ export default async function NotFoundPage() {
       <p className="mt-3 max-w-md text-muted-foreground">
         {getUiLabelValue(labels, "PAGE_NOT_FOUND_DESCRIPTION")}
       </p>
-      <a
+      <Link
         className="mt-6 rounded-lg bg-primary px-4 py-2 font-medium text-primary-foreground"
         href="/"
       >
         {getUiLabelValue(labels, "ACCESSIBILITY_HOME")}
-      </a>
+      </Link>
     </main>
   );
 }

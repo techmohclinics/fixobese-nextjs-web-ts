@@ -44,3 +44,5 @@ sync_tags_to_bitbucket:
     - git push origin $TAG
   only:
     - tags
+include:
+  - local: .gitlab-ci.quality.yml

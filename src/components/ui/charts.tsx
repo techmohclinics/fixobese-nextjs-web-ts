@@ -188,7 +188,19 @@ export function DonutChart({ title, data, className }: DonutChartProps) {
   const total = data.reduce((sum, point) => sum + Math.max(0, point.value), 0);
   const radius = 52;
   const circumference = 2 * Math.PI * radius;
-  let offset = 0;
+  const segments = data.reduce<{ segment: number; offset: number }[]>(
+    (acc, point) => {
+      const value = Math.max(0, point.value);
+      const segment = total ? (value / total) * circumference : 0;
+      const previous = acc[acc.length - 1];
+      acc.push({
+        segment,
+        offset: previous ? previous.offset + previous.segment : 0,
+      });
+      return acc;
+    },
+    [],
+  );
 
   return (
     <ChartFigure className={className} data={data} title={title}>
@@ -209,9 +221,7 @@ export function DonutChart({ title, data, className }: DonutChartProps) {
           />
           {data.map((point, index) => {
             const value = Math.max(0, point.value);
-            const segment = total ? (value / total) * circumference : 0;
-            const currentOffset = offset;
-            offset += segment;
+            const { segment, offset: currentOffset } = segments[index];
             return (
               <circle
                 key={`${point.label}-${index}`}

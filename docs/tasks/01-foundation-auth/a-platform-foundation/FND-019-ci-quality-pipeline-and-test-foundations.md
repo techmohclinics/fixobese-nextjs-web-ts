@@ -6,7 +6,7 @@
 | Portal | All |
 | Type | Task |
 | Priority | P0 |
-| Initial status | TO DO |
+| Initial status | READY FOR REVIEW |
 | Blocked by | none |
 | Depends on | none |
 | FRD reference | DEVELOPMENT_PLAN.md section 8 ("unit, component, integration, authorization and end-to-end suites in CI using synthetic patients and deterministic clock/OTP/API fixtures; never use production health data") |
@@ -45,3 +45,17 @@
 | TC-FND-019-07 | Manual | P2 | Clean-cache CI run | Measure | < 10 minutes | AC-7 |
 | TC-FND-019-08 | Manual | P1 | Sentinel secret in env | CI build + scan | Scan fails if secret in artifacts; passes otherwise | AC-8 |
 | TC-FND-019-LBL | Unit | P3 | n/a | Label check job present and green | CI step `labels:check` runs | All |
+
+## Implementation notes
+
+Status: READY FOR REVIEW (branch `feature/platform-foundation`).
+
+- Runner: Vitest 5 + React Testing Library + jsdom + vitest-axe (registered in `vitest.setup.ts`); `@/` alias and `server-only` stub in `vitest.config.mts`. Scripts: `test`, `test:watch`, `test:coverage`, `test:e2e`, `test:names`.
+- Fixtures in `src/test/`: frozen clock (`2026-12-08T09:15:00.000Z`, OTP 10 min, resend 30 s, lockout 15 min, reset 30 min), stub OTP `123456`, seeded synthetic patients (`@fixobese.test`, `+91 90000 00xxx`), role/session fixtures, MSW ERPNext scenario handlers (200/400/401/403/404/409/423/429/500/503/timeout; unhandled requests fail the test).
+- `scripts/check-test-names.mjs` warns on test titles without a `TC-<ID>-NN` prefix.
+- Playwright scaffold + smoke test in `e2e/` (browsers not installed locally, so not run yet; CI job optional).
+- **Deviation:** this repo uses GitLab CI (synced to Bitbucket), not GitHub Actions. The gate is `.gitlab-ci.quality.yml` (typecheck, lint, format:check, test:names, coverage, build), included from `.gitlab-ci.yml`. `labels:check` is added by FND-003 and the secret scan by FND-002. Required status checks / branch protection must be set by a maintainer in GitLab (AC-1, TC-01, TC-07 need a real pipeline run).
+- Fixed 3 pre-existing lint errors that would have failed the gate (`<a>` to `<Link>` in not-found and showcase; `DonutChart` render mutation).
+- Note: `format:check` reports CRLF files on a Windows checkout (autocrlf); the repo content is LF so CI on Linux is unaffected.
+- Dependencies pinned to exact versions, matching the repo convention.
+- Verified locally: typecheck, lint (0 errors), build, `npm test` (15 pass), `test:names`.
