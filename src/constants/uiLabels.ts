@@ -332,6 +332,13 @@ export const UI_LABEL = {
   COMMON_ACTIVITY_LOAD_MORE: "Load more",
   COMMON_ACTIVITY_LOAD_ERROR: "We couldn't load activity.",
   COMMON_ACTIVITY_TIME_FORMAT: "{date} · {time}",
+  NOTIF_PANEL_TITLE: "Notifications",
+  NOTIF_PANEL_CLOSE_ARIA: "Close notifications",
+  NOTIF_PANEL_EMPTY: "No notifications yet.",
+  NOTIF_ROW_UNREAD_ARIA: "Unread",
+  NOTIF_TARGET_UNAVAILABLE: "This item is no longer available.",
+  NOTIF_LOAD_MORE_BUTTON: "Load more",
+  NOTIF_LOAD_ERROR: "We couldn't load notifications.",
 } as const;
 
 export type UiLabelKey = keyof typeof UI_LABEL;

@@ -6,7 +6,7 @@
 | Portal | All three |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | BACKLOG |
+| Initial status | READY FOR REVIEW (panel, state and merge logic); real adapter WAITING EXTERNAL (OD-1) |
 | Blocked by | OD-1 (notification list/read contract) |
 | Depends on | FND-006, FND-001, FND-004 |
 | FRD reference | Dietitian 2.3 and 11; Endocrinologist 2.3 and 10; DEVELOPMENT_PLAN.md 3.7, 5.A.7, 5.B.8, 5.C.8 |
@@ -31,7 +31,7 @@
 - AC-11 Given a notification type unknown to the client, then it renders with its title/description and a non-navigating row (no crash).
 
 **Checklist**
-- [ ] Dev · [ ] Labels · [ ] Authorization (server returns only own notifications; target open re-checks scope per FND-012) · [ ] Audit: n/a · [ ] Notifications (this task) · [ ] API adapter (`notifications.list`, `notifications.markRead`) · [ ] Accessibility · [ ] Responsive (full-width on phone) · [ ] Tests written · [ ] Docs
+- [x] Dev · [x] Labels · [ ] Authorization (server returns only own notifications; the scope re-check on open is a hook, `isTargetAvailable`, that FND-012 must supply) · [x] Audit: n/a · [x] Notifications (this task) · [ ] API adapter (`NotificationsApi` interface and tests with fakes; the real `notifications.list/markRead` need OD-1) · [x] Accessibility · [ ] Responsive (full width below `sm`; not checked in a browser) · [x] Tests written · [x] Docs
 
 **UI labels**
 
@@ -62,3 +62,13 @@
 | TC-FND-014-10 | Component | P2 | List API 503 | Open | Inline error + Try again | AC-10 |
 | TC-FND-014-11 | Component | P2 | Type "future_event" | Render and click | Row renders; click does nothing harmful | AC-11 |
 | TC-FND-014-LBL | Unit | P1 | Catalogue | Keys exist; panel with keys shows no English | Pass | All |
+
+## Implementation notes
+
+Status: READY FOR REVIEW for the UI, state and merge logic. There is no real backend adapter (OD-1), so everything is tested against a fake `NotificationsApi`; nothing renders the panel in the app yet because the shell is not mounted until FND-012.
+
+- `src/lib/notifications.ts`: types, `NotificationsApi { list({limit,before}), markRead(id) }` (mark-read must be idempotent), `mergeNotifications` (one row per id, newest first by `createdAt`, read is sticky so a stale poll cannot un-read), `unreadCountOf` (never negative), `formatNotificationTime` ("HH:MM" for the clinic-local current day, otherwise "DD MMM"; IST default until OD-6), and a `NOTIFICATION_TARGETS` registry (type -> route; provisional paths, portal tasks add their own types).
+- `src/hooks/use-notifications.ts`: loads on mount, polls every 60 s while the tab is visible (and on becoming visible), "Load more" with a `before` cursor, optimistic mark-read with rollback if the call fails, failed polls keep the current list and bell state.
+- `src/components/shell/notifications-panel.tsx`: left of the bell the shell exposes `unreadCount`, `onBellClick`, `bellExpanded`; the panel is a right-hand `Drawer` (Escape, outside click, close button, focus trap, focus returns to the bell) with a list of buttons (unread dot, bold title, truncated one-liner with `title`, `<time>`), empty state, inline error with Try again, "Load more". Click: marks read, closes and navigates; unknown types do nothing but mark read; if `isTargetAvailable` resolves false it shows "This item is no longer available." (no target details), marks read and does not navigate.
+- Not done / for later: (1) the real adapter and any push channel; (2) wiring into the shell/layout (needs a session, FND-012); (3) the scope re-check implementation (FND-012); (4) activity-idle exclusion for polling (FND-011); (5) `NOTIF_TARGET_UNAVAILABLE`, `NOTIF_LOAD_MORE_BUTTON`, `NOTIF_LOAD_ERROR` are "(proposed)" wording; (6) TC-FND-014-08 covers convergence on poll only, a real two-tab test needs the backend.
+- Tests: `src/components/shell/__tests__/notifications.test.tsx` (TC-FND-014-01..11, LBL). Verified: typecheck, lint (0 errors), labels:check, build, 182 tests pass.

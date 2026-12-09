@@ -1266,5 +1266,33 @@
   "COMMON_ACTIVITY_TIME_FORMAT": {
     "type": "STRING",
     "value": "{date} · {time}"
+  },
+  "NOTIF_PANEL_TITLE": {
+    "type": "STRING",
+    "value": "Notifications"
+  },
+  "NOTIF_PANEL_CLOSE_ARIA": {
+    "type": "STRING",
+    "value": "Close notifications"
+  },
+  "NOTIF_PANEL_EMPTY": {
+    "type": "STRING",
+    "value": "No notifications yet."
+  },
+  "NOTIF_ROW_UNREAD_ARIA": {
+    "type": "STRING",
+    "value": "Unread"
+  },
+  "NOTIF_TARGET_UNAVAILABLE": {
+    "type": "STRING",
+    "value": "This item is no longer available."
+  },
+  "NOTIF_LOAD_MORE_BUTTON": {
+    "type": "STRING",
+    "value": "Load more"
+  },
+  "NOTIF_LOAD_ERROR": {
+    "type": "STRING",
+    "value": "We couldn't load notifications."
   }
 }
