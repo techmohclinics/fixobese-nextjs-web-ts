@@ -38,7 +38,8 @@ export function useSearchParams() {
   return new URLSearchParams(current.split("?")[1] ?? "");
 }
 export function usePathname() {
-  return url.split("?")[0];
+  const current = useSyncExternalStore(subscribe, () => url, () => url);
+  return current.split("?")[0];
 }
 export function useRouter() {
   return {

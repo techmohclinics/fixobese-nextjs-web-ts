@@ -6,7 +6,7 @@
 | Portal | All three |
 | Type | Feature |
 | Priority | P0 |
-| Initial status | BACKLOG |
+| Initial status | READY FOR REVIEW (UI and navigation); session wiring and route guard WAITING on FND-012 |
 | Blocked by | FND-012 (session/role in context); portal URL structure OD-new-A |
 | Depends on | FND-003, FND-004, FND-012 |
 | FRD reference | Dietitian 2.1-2.2; Endocrinologist 2.1-2.2; Trainer 2.1; DEVELOPMENT_PLAN.md 3.1, 5.A.7, 5.B.1, 5.C.9 |
@@ -39,7 +39,7 @@
 - AC-11 Given keyboard use, then Tab order is skip link -> sidebar -> top bar -> content, the current item has `aria-current="page"`, and every control has a visible focus ring.
 
 **Checklist**
-- [ ] Dev · [ ] Labels · [ ] Authorization (nav filtered server-side from role; route guard is FND-012) · [ ] Audit: n/a · [ ] Notifications (bell slot) · [ ] API adapter (profile + clinics + open/closed read) · [ ] Accessibility · [ ] Responsive (desktop/laptop priority; usable drawer on phone; Trainer pages usable on phone/tablet) · [ ] Tests written · [ ] Docs
+- [x] Dev (shell, nav configs, breadcrumb, initials, drawer, route states) · [x] Labels · [ ] Authorization (nav is chosen from the role it is given; the server-side role source and route guard are FND-012) · [x] Audit: n/a · [x] Notifications (bell slot with unread dot; panel is FND-014) · [ ] API adapter (profile, clinics and open/closed read: the shell takes them as props, nothing fetches them yet) · [x] Accessibility · [ ] Responsive (drawer below 1024 px built; needs a browser pass at 360/768/1280) · [x] Tests written · [x] Docs
 
 **UI labels**
 
@@ -102,3 +102,14 @@
 | TC-FND-006-11 | A11y | P1 | Shell | Tab through; axe | Order skip -> sidebar -> top bar -> content; visible focus; 0 serious violations | AC-11 |
 | TC-FND-006-12 | Manual | P2 | 360 px phone | Open menu, navigate | No horizontal scroll; drawer usable | AC-4 |
 | TC-FND-006-LBL | Unit | P1 | Catalogue | Every SHELL_* key above exists in both files; shell rendered with keys shows no literal | Pass | All |
+
+## Implementation notes
+
+Status: READY FOR REVIEW for the UI and navigation. It is not wired to a session: AC-9 and TC-FND-006-09 (wrong-role route is never shown the shell) belong to FND-012, which does not exist yet.
+
+- `src/components/shell/portal-shell.tsx` (`PortalShell`): props `user { name, role, clinics, clinicOpen }`, `unreadCount`, `onBellClick`, `onLogout`, `children`. Skip link, sticky sidebar at >= 1024 px (`hidden lg:block`), left-hand drawer below that (44 px menu icon, focus trap, Escape, closes on navigation, focus back to the icon), top bar with breadcrumb, bell with red dot and unread label, role chip, avatar with initials ("Account: {name}"), `<main id="main-content">` that takes focus on route change (not on first load). Unknown clinic status shows no open/closed text.
+- `src/nav/{dietitian,endocrinologist,personal-trainer}.ts` + `getNavigation(role)`: label keys, route, group and "home" flag exactly as in the task table. `src/lib/portal-nav.ts`: grouping, longest-prefix active matching (patient details keep "My patients" active), `buildBreadcrumb`, `initialsOf`.
+- `route-states.tsx`: `RouteLoading` and `RouteError` (ERR_SERVER + Try again) for each portal's `loading.tsx` / `error.tsx`.
+- `Modal` gained `placement` ("left" | "right") for the drawer.
+- Not done / for later: (1) route paths (`/dietitian/...`, `/endocrinologist/...`, `/trainer/...`) are provisional until the portal URL structure decision (OD-new-A); patient details are matched on `/patients` for now. (2) No `app/` route files, `loading.tsx` or `error.tsx` were added because there is no session to put the shell behind; they come with FND-012. (3) Clinic open/closed data and timezone (OD-6) are not fetched. (4) Page titles via metadata label keys are left to the screens. (5) `SHELL_SKIP_LINK` is "(proposed)" wording. (6) Showcase page does not include the shell.
+- Tests: `src/components/shell/__tests__/portal-shell.test.tsx` (TC-FND-006-01..08, 10, 11, LBL; 09 and 12 are not automated). Verified: typecheck, lint (0 errors), labels:check, build, 160 tests pass.

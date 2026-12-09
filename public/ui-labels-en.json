@@ -1094,5 +1094,153 @@
   "COMMON_UPLOAD_PROGRESS_ARIA": {
     "type": "STRING",
     "value": "Uploading {fileName}, {percent}%"
+  },
+  "SHELL_SIDEBAR_ARIA": {
+    "type": "STRING",
+    "value": "Main navigation"
+  },
+  "SHELL_MENU_OPEN_ARIA": {
+    "type": "STRING",
+    "value": "Open menu"
+  },
+  "SHELL_MENU_CLOSE_ARIA": {
+    "type": "STRING",
+    "value": "Close menu"
+  },
+  "SHELL_SKIP_LINK": {
+    "type": "STRING",
+    "value": "Skip to main content"
+  },
+  "SHELL_CLINIC_OPEN_BADGE": {
+    "type": "STRING",
+    "value": "clinic open"
+  },
+  "SHELL_CLINIC_CLOSED_BADGE": {
+    "type": "STRING",
+    "value": "clinic closed"
+  },
+  "SHELL_CLINIC_ITEM": {
+    "type": "STRING",
+    "value": "{clinic} · {city}"
+  },
+  "SHELL_CLINICS_ARIA": {
+    "type": "STRING",
+    "value": "Assigned clinics"
+  },
+  "SHELL_LOGOUT_BUTTON": {
+    "type": "STRING",
+    "value": "Log out"
+  },
+  "SHELL_BREADCRUMB_ARIA": {
+    "type": "STRING",
+    "value": "Breadcrumb"
+  },
+  "SHELL_BREADCRUMB_TRAIL": {
+    "type": "STRING",
+    "value": "{group} / {screen}"
+  },
+  "SHELL_BELL_ARIA": {
+    "type": "STRING",
+    "value": "Notifications"
+  },
+  "SHELL_BELL_UNREAD_ARIA": {
+    "type": "STRING",
+    "value": "Notifications, you have unread items"
+  },
+  "SHELL_AVATAR_ARIA": {
+    "type": "STRING",
+    "value": "Account: {name}"
+  },
+  "SHELL_NAV_DIET_TRACKING": {
+    "type": "STRING",
+    "value": "Diet tracking"
+  },
+  "SHELL_NAV_MY_PATIENTS": {
+    "type": "STRING",
+    "value": "My patients"
+  },
+  "SHELL_NAV_GROUP_NUTRITION": {
+    "type": "STRING",
+    "value": "Nutrition"
+  },
+  "SHELL_NAV_CONSULTATIONS": {
+    "type": "STRING",
+    "value": "Consultations"
+  },
+  "SHELL_NAV_MACRO_TARGETS": {
+    "type": "STRING",
+    "value": "Macro targets"
+  },
+  "SHELL_NAV_DIET_PLANS": {
+    "type": "STRING",
+    "value": "Diet plans"
+  },
+  "SHELL_NAV_GROUP_MASTERS": {
+    "type": "STRING",
+    "value": "Masters"
+  },
+  "SHELL_NAV_DIET_TEMPLATES": {
+    "type": "STRING",
+    "value": "Diet templates"
+  },
+  "SHELL_NAV_GROUP_CLINICAL": {
+    "type": "STRING",
+    "value": "Clinical"
+  },
+  "SHELL_NAV_PRESCRIBE": {
+    "type": "STRING",
+    "value": "Prescribe & titrate"
+  },
+  "SHELL_NAV_WELLBEING_FLAGS": {
+    "type": "STRING",
+    "value": "Wellbeing flags"
+  },
+  "SHELL_NAV_REFERRALS": {
+    "type": "STRING",
+    "value": "Referrals"
+  },
+  "SHELL_NAV_MEDICATIONS": {
+    "type": "STRING",
+    "value": "Medications"
+  },
+  "SHELL_NAV_DOSAGE_FORMS": {
+    "type": "STRING",
+    "value": "Dosage forms"
+  },
+  "SHELL_NAV_PRESCRIPTION_DOSAGE": {
+    "type": "STRING",
+    "value": "Prescription dosage"
+  },
+  "SHELL_NAV_PRESCRIPTION_DURATION": {
+    "type": "STRING",
+    "value": "Prescription duration"
+  },
+  "SHELL_NAV_LAB_TESTS": {
+    "type": "STRING",
+    "value": "Lab tests"
+  },
+  "SHELL_NAV_TODAY": {
+    "type": "STRING",
+    "value": "Today"
+  },
+  "SHELL_NAV_PLAN_BUILDER": {
+    "type": "STRING",
+    "value": "Plan builder"
+  },
+  "SHELL_NAV_EXERCISE_LIBRARY": {
+    "type": "STRING",
+    "value": "Exercise library"
+  },
+  "SHELL_NAV_WEEKLY_AVAILABILITY": {
+    "type": "STRING",
+    "value": "Weekly availability"
+  },
+  "SHELL_NAV_SESSION_DATES": {
+    "type": "STRING",
+    "value": "Session dates"
+  },
+  "SHELL_ROUTE_LOADING_ARIA": {
+    "type": "STRING",
+    "value": "Loading page"
   }
 }

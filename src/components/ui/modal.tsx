@@ -20,6 +20,8 @@ export type ModalProps = {
   footer?: ReactNode;
   /** `dialog` is centred; `drawer` is a right-hand side panel. */
   variant?: "dialog" | "drawer";
+  /** Drawer edge; default right. */
+  placement?: "left" | "right";
   /** Click on the backdrop closes the modal. Off by default so forms are not lost. */
   dismissOnBackdrop?: boolean;
   /** `alertdialog` for confirmations. */
@@ -40,6 +42,7 @@ export default function Modal({
   footer,
   onOpenChange,
   open,
+  placement = "right",
   role = "dialog",
   title,
   variant = "dialog",
@@ -61,7 +64,9 @@ export default function Modal({
     <div
       className={cn(
         "fixed inset-0 z-50 flex bg-foreground/40 p-4",
-        drawer ? "justify-end p-0" : "items-center justify-center",
+        drawer
+          ? cn("p-0", placement === "left" ? "justify-start" : "justify-end")
+          : "items-center justify-center",
       )}
       data-modal-root=""
       onMouseDown={(event) => {
@@ -77,7 +82,10 @@ export default function Modal({
         className={cn(
           "flex max-h-full flex-col bg-card text-card-foreground shadow-xl outline-none",
           drawer
-            ? "h-full w-[min(100%,24rem)] border-l"
+            ? cn(
+                "h-full w-[min(100%,24rem)]",
+                placement === "left" ? "border-r" : "border-l",
+              )
             : "w-[min(100%,32rem)] rounded-xl border",
           className,
         )}
