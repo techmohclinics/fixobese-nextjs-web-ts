@@ -6,7 +6,7 @@
 | Portal | All three |
 | Type | Feature |
 | Priority | P0 |
-| Initial status | BACKLOG |
+| Initial status | IN PROGRESS |
 | Blocked by | OD-7 (session model: ERPNext session vs own signed cookie), OD-6 (idle-activity definition) |
 | Depends on | FND-007, FND-001, FND-002 |
 | FRD reference | Dietitian 1.5; Endocrinologist 1.5; DEVELOPMENT_PLAN.md section 4 and 6; Trainer FRD 1.2 (revocation, session replaced by standard deactivation) |
@@ -63,3 +63,7 @@ Open question (OD-new-B): no idle warning is specified in the FRDs; none is buil
 | TC-FND-011-12 | API | P1 | Audit spy | Sign-in, logout, timeout, revoke | 4 entries with action/role/UTC ISO time | AC-11 |
 | TC-FND-011-13 | API | P2 | Absolute limit config | Keep refreshing session past limit | Session ends at absolute limit | AC-12 |
 | TC-FND-011-LBL | Unit | P1 | Catalogue | Keys exist; banners with keys show no English | Pass | All |
+
+## Implementation notes
+
+Decision: tokens live in httpOnly cookies (not localStorage), so the cross-tab rules from auth.md (Web Locks, BroadcastChannel) are not needed. Done: `GET /api/auth/session` (me, refreshes once on UNAUTHENTICATED, clears cookies on SESSION_IDLE / SESSION_EXPIRED / REFRESH_INVALID), `POST /api/auth/logout`. The 30 minute idle rule is enforced by the ERP; refresh is not activity. Not done: idle warning, timeout banner, cross-tab logout, route guard.

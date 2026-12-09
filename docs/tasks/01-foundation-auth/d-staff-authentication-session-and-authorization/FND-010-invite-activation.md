@@ -6,7 +6,7 @@
 | Portal | All three |
 | Type | Feature |
 | Priority | P0 |
-| Initial status | BACKLOG |
+| Initial status | IN PROGRESS |
 | Blocked by | FND-018 (invite lookup/activate endpoints, OD-1, OD-7) |
 | Depends on | FND-009, FND-018 |
 | FRD reference | Dietitian 1.4; Endocrinologist 1.4; DEVELOPMENT_PLAN.md section 4 |
@@ -55,3 +55,7 @@
 | TC-FND-010-07 | API | P1 | Audit/log spy | Activate success and failure | UTC ISO audit entries; no token/password in logs; token cleared from URL | AC-7 |
 | TC-FND-010-08 | API | P2 | Deactivated account with old token | Activate | Refused with generic message | AC-8 |
 | TC-FND-010-LBL | Unit | P1 | Catalogue | Keys exist; screen with keys shows no English | Pass | All |
+
+## Implementation notes
+
+Server side done: `POST /api/auth/invite` (lookup with `token`, activate when `password` is present). The ERP email links to `/activate?token=` (the old task said `/activate-invite`; the sign-in link must be changed to match). Roles outside the three portals get the same answer as an expired link.

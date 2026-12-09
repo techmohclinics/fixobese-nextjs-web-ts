@@ -273,7 +273,7 @@ describe("TC-FND-001-11 sign-in route regression", () => {
     vi.stubEnv("ERPNEXT_API_SECRET", "svc-secret-456");
     server.use(
       http.post(
-        "https://erpnext.fixobese.test/api/method/fixobese.api.auth.sign_in",
+        "https://erpnext.fixobese.test/api/method/fixobese.api.v1.auth.staff_login",
         () => new HttpResponse("INTERNAL TRACE secret-stack", { status: 500 }),
       ),
     );
@@ -284,6 +284,7 @@ describe("TC-FND-001-11 sign-in route regression", () => {
         body: JSON.stringify({
           email: "a@fixobese.test",
           password: "abcdef12",
+          portal: "dietitian",
         }),
       }),
     );

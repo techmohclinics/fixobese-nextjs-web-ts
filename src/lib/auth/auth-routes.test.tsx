@@ -1,0 +1,251 @@
+// @vitest-environment node
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { http, HttpResponse } from "msw";
+import { setupServer } from "msw/node";
+
+const BASE = "https://erp.fixobese.test";
+const V1 = `${BASE}/api/method/fixobese.api.v1.`;
+const jar = new Map<string, string>();
+vi.mock("next/headers", () => ({
+  cookies: async () => ({
+    get: (n: string) => (jar.has(n) ? { value: jar.get(n) } : undefined),
+  }),
+}));
+vi.mock("server-only", () => ({}));
+
+const server = setupServer();
+beforeEach(() => {
+  server.listen();
+  vi.resetModules();
+  vi.stubEnv("ERPNEXT_BASE_URL", BASE);
+  jar.clear();
+});
+afterEach(() => {
+  server.resetHandlers();
+  server.close();
+  vi.unstubAllEnvs();
+});
+
+const post = (url: string, body: unknown) =>
+  new Request(`https://portal.test${url}`, {
+    method: "POST",
+    body: JSON.stringify(body),
+  });
+const challenge = {
+  challenge_id: "CH1",
+  masked_mobile: "+91 98••• ••657",
+  expires_in: 600,
+  resend_in: 30,
+};
+const me = (roleId: string) => ({
+  user: { id: "a@fixobese.in", email: "a@fixobese.in", full_name: "Riya Shah" },
+  roles: [{ id: roleId, label: "x" }],
+  clinics: [],
+  capabilities: ["patient.view"],
+});
+const verified = (roleId: string) => ({
+  data: {
+    access_token: "fxa_1",
+    access_expires_in: 899,
+    refresh_token: "fxr_1",
+    refresh_expires_in: 43199,
+    me: me(roleId),
+  },
+});
+
+describe("TC-FND-007-17 sign-in against the ERP v1 API", () => {
+  it("TC-FND-007-17 sets httpOnly challenge cookies and keeps the id out of the body", async () => {
+    server.use(
+      http.post(`${V1}auth.staff_login`, () =>
+        HttpResponse.json({ data: challenge }),
+      ),
+    );
+    const { POST } = await import("@/app/api/auth/sign-in/route");
+    const res = await POST(
+      post("/api/auth/sign-in", {
+        email: "A@Fixobese.in ",
+        password: "Passw0rd1",
+        portal: "dietitian",
+        keepSignedIn: true,
+      }),
+    );
+    expect(res.status).toBe(200);
+    expect(await res.text()).not.toContain("CH1");
+    const cookie = res.headers.get("set-cookie") ?? "";
+    expect(cookie).toMatch(/fixobese_auth_challenge=CH1/);
+    expect(cookie).toMatch(/HttpOnly/i);
+    expect(cookie).toMatch(/SameSite=strict/i);
+    expect(cookie).toMatch(/dietitian%3A1/);
+  });
+
+  it("TC-FND-007-06 maps INVALID_CREDENTIALS with attempts left and ACCOUNT_LOCKED with retry_in", async () => {
+    server.use(
+      http.post(`${V1}auth.staff_login`, () =>
+        HttpResponse.json(
+          {
+            error: {
+              code: "INVALID_CREDENTIALS",
+              message: "secret wording",
+              details: { attempts_left: 4 },
+            },
+          },
+          { status: 401 },
+        ),
+      ),
+    );
+    const { POST } = await import("@/app/api/auth/sign-in/route");
+    const res = await POST(
+      post("/api/auth/sign-in", {
+        email: "a@fixobese.in",
+        password: "Passw0rd1",
+        portal: "dietitian",
+      }),
+    );
+    const body = await res.json();
+    expect(res.status).toBe(401);
+    expect(body.error).toEqual({
+      code: "invalid_credentials",
+      details: { attemptsLeft: 4 },
+    });
+    server.use(
+      http.post(`${V1}auth.staff_login`, () =>
+        HttpResponse.json(
+          { error: { code: "ACCOUNT_LOCKED", details: { retry_in: 900 } } },
+          { status: 429 },
+        ),
+      ),
+    );
+    const locked = await POST(
+      post("/api/auth/sign-in", {
+        email: "a@fixobese.in",
+        password: "Passw0rd1",
+        portal: "dietitian",
+      }),
+    );
+    expect(locked.status).toBe(429);
+    expect((await locked.json()).error.details.retryIn).toBe(900);
+  });
+});
+
+describe("TC-FND-008 verify", () => {
+  it("TC-FND-008-12 refuses without a challenge cookie", async () => {
+    const { POST } = await import("@/app/api/auth/verify/route");
+    expect(
+      (await POST(post("/api/auth/verify", { code: "123456" }))).status,
+    ).toBe(401);
+  });
+
+  it("TC-FND-008-07 stores tokens only in httpOnly cookies and clears the challenge", async () => {
+    jar.set("fixobese_auth_challenge", "CH1");
+    jar.set("fixobese_auth_portal", "dietitian:0");
+    let sent: unknown;
+    server.use(
+      http.post(`${V1}auth.staff_verify_otp`, async ({ request }) => {
+        sent = await request.json();
+        return HttpResponse.json(verified("FX Dietitian"));
+      }),
+    );
+    const { POST } = await import("@/app/api/auth/verify/route");
+    const res = await POST(post("/api/auth/verify", { code: "048213" }));
+    expect(sent).toEqual({
+      challenge_id: "CH1",
+      code: "048213",
+      keep_signed_in: false,
+    });
+    const text = await res.text();
+    expect(text).not.toMatch(/fxa_1|fxr_1/);
+    const cookies = res.headers.getSetCookie().join("\n");
+    expect(cookies).toMatch(/fixobese_access=fxa_1.*HttpOnly/i);
+    expect(cookies).toMatch(/fixobese_refresh=fxr_1/);
+  });
+
+  it("TC-FND-007-10 a role for another portal gets role_forbidden, no tokens, and the session is ended", async () => {
+    jar.set("fixobese_auth_challenge", "CH1");
+    jar.set("fixobese_auth_portal", "dietitian:0");
+    const logout = vi.fn(() => HttpResponse.json({ data: {} }));
+    server.use(
+      http.post(`${V1}auth.staff_verify_otp`, () =>
+        HttpResponse.json(verified("FX Endocrinologist")),
+      ),
+      http.post(`${V1}auth.logout`, logout),
+    );
+    const { POST } = await import("@/app/api/auth/verify/route");
+    const res = await POST(post("/api/auth/verify", { code: "048213" }));
+    expect(res.status).toBe(403);
+    expect((await res.json()).error.code).toBe("role_forbidden");
+    expect(res.headers.getSetCookie().join("\n")).not.toMatch(
+      /fixobese_access=fxa/,
+    );
+    expect(logout).toHaveBeenCalled();
+  });
+
+  it("TC-FND-008-05 returns OTP_INVALID with attempts left", async () => {
+    jar.set("fixobese_auth_challenge", "CH1");
+    jar.set("fixobese_auth_portal", "dietitian:0");
+    server.use(
+      http.post(`${V1}auth.staff_verify_otp`, () =>
+        HttpResponse.json(
+          { error: { code: "OTP_INVALID", details: { attempts_left: 3 } } },
+          { status: 400 },
+        ),
+      ),
+    );
+    const { POST } = await import("@/app/api/auth/verify/route");
+    const res = await POST(post("/api/auth/verify", { code: "000000" }));
+    expect((await res.json()).error).toEqual({
+      code: "otp_invalid",
+      details: { attemptsLeft: 3 },
+    });
+  });
+});
+
+describe("TC-FND-011 no Authorization on sign-in calls and session refresh", () => {
+  it("TC-FND-011-01 never sends a bearer token to refresh and replaces both tokens", async () => {
+    jar.set("fixobese_access", "fxa_old");
+    jar.set("fixobese_refresh", "fxr_old");
+    let refreshAuth: string | null = "unset";
+    server.use(
+      http.get(`${V1}portal.me.get`, ({ request }) =>
+        request.headers.get("authorization") === "Bearer fxa_new"
+          ? HttpResponse.json({ data: me("FX Dietitian") })
+          : HttpResponse.json(
+              { error: { code: "UNAUTHENTICATED" } },
+              { status: 401 },
+            ),
+      ),
+      http.post(`${V1}auth.refresh`, ({ request }) => {
+        refreshAuth = request.headers.get("authorization");
+        return HttpResponse.json({
+          data: {
+            access_token: "fxa_new",
+            access_expires_in: 899,
+            refresh_token: "fxr_new",
+            refresh_expires_in: 43199,
+          },
+        });
+      }),
+    );
+    const { GET } = await import("@/app/api/auth/session/route");
+    const res = await GET();
+    expect(res.status).toBe(200);
+    expect(refreshAuth).toBeNull();
+    expect(res.headers.getSetCookie().join("\n")).toMatch(
+      /fixobese_refresh=fxr_new/,
+    );
+    expect((await res.json()).data.portals).toEqual(["dietitian"]);
+  });
+
+  it("TC-FND-011-08 a dead refresh clears the cookies and answers once with a stable code", async () => {
+    jar.set("fixobese_refresh", "fxr_old");
+    server.use(
+      http.post(`${V1}auth.refresh`, () =>
+        HttpResponse.json({ error: { code: "SESSION_IDLE" } }, { status: 401 }),
+      ),
+    );
+    const { GET } = await import("@/app/api/auth/session/route");
+    const res = await GET();
+    expect(res.status).toBe(401);
+    expect((await res.json()).error.code).toBe("session_idle");
+    expect(res.headers.getSetCookie().join("\n")).toMatch(/fixobese_refresh=;/);
+  });
+});

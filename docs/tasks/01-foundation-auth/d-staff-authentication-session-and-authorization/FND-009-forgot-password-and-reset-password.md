@@ -6,7 +6,7 @@
 | Portal | All three |
 | Type | Feature |
 | Priority | P0 |
-| Initial status | BACKLOG |
+| Initial status | IN PROGRESS |
 | Blocked by | FND-018 (reset request/consume endpoints, OD-1, OD-7) |
 | Depends on | FND-007, FND-018 |
 | FRD reference | Dietitian 1.3; Endocrinologist 1.3; DEVELOPMENT_PLAN.md section 4 |
@@ -64,3 +64,7 @@
 | TC-FND-009-09 | API | P0 | Log/audit spy | Request, complete, fail | Audit entries with UTC ISO time; token and password absent from logs; URL token cleared from address bar | AC-8 |
 | TC-FND-009-10 | A11y | P1 | Screen reader | Fill both screens with errors | Labels, alerts, focus order correct | AC-9 |
 | TC-FND-009-LBL | Unit | P1 | Catalogue | Keys exist; both screens with keys show no English | Pass | All |
+
+## Implementation notes
+
+Server side done: `POST /api/auth/forgot-password`, `POST /api/auth/reset-password` (password 8-128, letter and number). Pages `/forgot-password` and `/reset-password?token=` still to build; the ERP email links to `/reset-password`, so the route must be exactly that. `RESET_LINK_INVALID` (410) is only known after submit.

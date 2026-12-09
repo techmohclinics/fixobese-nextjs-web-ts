@@ -1,53 +1,44 @@
-import { NextResponse } from "next/server";
 import { z } from "zod";
-import env from "@/env";
-import { authCookieOptions } from "@/lib/security/cookies";
-import { apiFailure, apiSuccess } from "@/lib/api/response";
-import { identity } from "@/lib/adapters/identity";
+import { apiSuccess, apiFailure } from "@/lib/api/response";
+import { erpV1 } from "@/lib/erp";
+import { challengeSchema } from "@/lib/auth/types";
+import { setChallenge } from "@/lib/auth/session-cookies";
+import { failFromError } from "@/lib/auth/route-helpers";
+import { PORTAL_ROLES } from "@/lib/portal-role";
 
-const signInRequestSchema = z.object({
+const requestSchema = z.object({
   email: z
     .string()
     .trim()
     .email()
-    .transform((value) => value.toLowerCase()),
+    .transform((v) => v.toLowerCase()),
   password: z
     .string()
     .min(8)
     .regex(/[A-Za-z]/)
     .regex(/[0-9]/),
   keepSignedIn: z.boolean().default(false),
+  portal: z.enum(PORTAL_ROLES),
 });
 
 export async function POST(request: Request) {
-  const body = await request.json().catch(() => null);
-  const parsedRequest = signInRequestSchema.safeParse(body);
-  if (!parsedRequest.success) {
-    return apiFailure("invalid_request", 400);
-  }
+  const parsed = requestSchema.safeParse(
+    await request.json().catch(() => null),
+  );
+  if (!parsed.success) return apiFailure("invalid_request", 400);
+  const { email, password, keepSignedIn, portal } = parsed.data;
 
   try {
-    const { email, password } = parsedRequest.data;
-    const result = await identity.signIn({ email, password });
-
-    if (result.status === "verification_required") {
-      const nextResponse = apiSuccess({ status: result.status });
-      nextResponse.cookies.set(
-        "fixobese_auth_challenge",
-        result.challengeId,
-        authCookieOptions(env.NEXT_PUBLIC_ENV),
-      );
-      return nextResponse;
-    }
-
-    if (result.status === "invalid_credentials") {
-      return apiFailure("invalid_credentials", 401, {
-        details: { attemptsLeft: result.attemptsLeft },
-      });
-    }
-
-    return apiFailure(result.status, result.status === "locked" ? 423 : 403);
-  } catch {
-    return apiFailure("unavailable", 503);
+    const { data } = await erpV1<unknown>({
+      method: "auth.staff_login",
+      body: { email, password },
+    });
+    const challenge = challengeSchema.parse(data);
+    const res = apiSuccess({ status: "verification_required" });
+    setChallenge(res, challenge, `${portal}:${keepSignedIn ? 1 : 0}`);
+    return res;
+  } catch (error) {
+    if (error instanceof z.ZodError) return apiFailure("unavailable", 503);
+    return failFromError(error);
   }
 }

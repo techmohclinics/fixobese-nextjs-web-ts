@@ -6,7 +6,7 @@
 | Portal | All three |
 | Type | Feature |
 | Priority | P0 |
-| Initial status | WAITING EXTERNAL |
+| Initial status | IN PROGRESS |
 | Blocked by | OD-2 (WhatsApp provider, template, fallback, failure copy), OD-7 (OTP ownership); UI can be built against the FND-018 stub |
 | Depends on | FND-007, FND-018 |
 | FRD reference | Dietitian 1.2; Endocrinologist 1.2; DEVELOPMENT_PLAN.md section 4 decision (WhatsApp replaces SMS) |
@@ -74,3 +74,7 @@
 | TC-FND-008-14 | Manual | P2 | Android Chrome with WhatsApp | Receive code | Autofill suggestion appears where supported | AC-13 |
 | TC-FND-008-15 | A11y | P1 | Screen reader | Navigate boxes; resend countdown | Group named, digit labels read, countdown announced politely not every second | AC-2, AC-8 |
 | TC-FND-008-LBL | Unit | P1 | Catalogue | Keys exist; screen with keys shows no literal English | Pass | All |
+
+## Implementation notes
+
+Server side done: `POST /api/auth/verify` (6-digit code, keep-signed-in remembered from step one, tokens only in httpOnly cookies, wrong-portal accounts get `role_forbidden`), `POST /api/auth/resend` (new challenge replaces the old one). OTP screen (`/verify`) still to build. Doc notes to honour: "WhatsApp, not SMS"; a successful send does not prove delivery (proposed hint text needs client sign-off); `OTP_RESEND_TOO_SOON` means keep the current challenge.

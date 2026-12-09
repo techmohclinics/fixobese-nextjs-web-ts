@@ -6,7 +6,7 @@
 | Portal | Dietitian, Endocrinologist, Personal trainer (same flow) |
 | Type | Feature |
 | Priority | P0 |
-| Initial status | TO DO (UI and route against stub; real ERPNext wiring via FND-018) |
+| Initial status | IN PROGRESS |
 | Blocked by | none for UI; OD-new-A (portal entry URLs) |
 | Depends on | FND-001, FND-003, FND-004 |
 | FRD reference | Dietitian 1.1; Endocrinologist 1.1; Gym Trainer 1 (overridden by plan section 4); DEVELOPMENT_PLAN.md section 4 |
@@ -87,3 +87,8 @@ Remaining: (1) role parameterisation via FND-003 labels and the portal the page 
 | TC-FND-007-16 | Authz | P1 | Valid Trainer session cookie | Open Dietitian sign-in route | Redirected to Trainer home | AC-14 |
 | TC-FND-007-17 | API | P1 | Success response | Inspect Set-Cookie | `fixobese_auth_challenge` httpOnly, sameSite=strict, secure (non-dev), Max-Age 600; not in body | AC-5 |
 | TC-FND-007-LBL | Unit | P1 | Catalogue | Every key above exists; sign-in rendered with keys shows no English | Pass | All |
+
+## Implementation notes
+
+Server side done against the real ERP API: `POST /api/auth/sign-in` calls `auth.staff_login` with the portal role from the form, stores the challenge in httpOnly cookies (Max-Age from `expires_in`), and maps `INVALID_CREDENTIALS` (attempts left), `ACCOUNT_LOCKED`, `ACCOUNT_DEACTIVATED`, `NO_PORTAL_ACCESS` and the rate-limit codes. The wrong-portal check happens after the code step (the ERP role list only arrives with `staff_verify_otp`); that session is ended with `auth.logout`. The form sends `portal`.
+Not done: banners (AC-11), route-level rate limit (AC-12, the ERP also limits), role-specific subtitle per portal URL (OD-new-A), redirect of signed-in users (needs FND-012), audit of failures (the ERP does not return an actor for failures; to confirm).

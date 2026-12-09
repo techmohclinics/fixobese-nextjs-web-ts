@@ -11,8 +11,13 @@ import { createSignInSchema } from "@/lib/validation";
 import useUiLabels from "@/hooks/use-ui-label";
 import useApiRequest from "@/hooks/use-api-request";
 import { ApiClientError } from "@/lib/api/client";
+import type { PortalRole } from "@/lib/portal-role";
 
-export default function SignInForm() {
+export default function SignInForm({
+  portal = "endocrinologist",
+}: {
+  portal?: PortalRole;
+}) {
   const router = useRouter();
   const { getUiLabel } = useUiLabels();
   const [email, setEmail] = useState("");
@@ -58,7 +63,7 @@ export default function SignInForm() {
         "/api/auth/sign-in",
         {
           method: "POST",
-          body: parsed.data,
+          body: { ...parsed.data, portal },
         },
       );
 
@@ -82,14 +87,21 @@ export default function SignInForm() {
           );
           break;
         }
-        case "locked":
+        case "account_locked":
+        case "otp_locked":
           setError(getUiLabel("AUTH_ACCOUNT_LOCKED"));
           break;
-        case "deactivated":
+        case "account_deactivated":
           setError(getUiLabel("AUTH_ACCOUNT_DEACTIVATED"));
           break;
+        case "no_portal_access":
         case "role_forbidden":
           setError(getUiLabel("AUTH_ROLE_FORBIDDEN"));
+          break;
+        case "rate_limited":
+        case "otp_send_limit":
+        case "otp_resend_too_soon":
+          setError(getUiLabel("ERR_RATE_LIMITED"));
           break;
         default:
           setError(getUiLabel("AUTH_GENERIC_ERROR"));
