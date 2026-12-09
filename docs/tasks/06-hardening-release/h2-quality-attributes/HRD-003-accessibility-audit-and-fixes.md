@@ -1,0 +1,51 @@
+# HRD-003 — Accessibility audit and fixes
+
+| Field | Value |
+| ----- | ----- |
+| Epic | H2 — Quality attributes |
+| Portal | All three (Trainer marking on phone/tablet) |
+| Type | Task |
+| Priority | P1 |
+| Initial status | BACKLOG |
+| Blocked by | none (runs as screens land) |
+| Depends on | FND-004, FND-005, FND-006, FND-007, FND-008 and portal screens |
+| FRD reference | DEVELOPMENT_PLAN.md section 3.8 and section 8 (Accessibility/regression); Trainer FRD 6 (marking on phone/tablet) |
+
+**Description** — Audit and fix keyboard operation, visible focus, focus trapping/restoration, ARIA, labels and error association, colour contrast, reduced motion and screen-reader labels for critical forms (sign-in, OTP, reset, invite, prescription, macro targets, plan builders, marking). Trainer marking must work with touch on phone and tablet.
+
+**Scope**
+- In: automated axe checks in CI on key pages and states; manual keyboard walkthroughs; screen-reader pass (NVDA + Chrome on Windows, VoiceOver on iOS Safari for Trainer marking); contrast measurement; reduced-motion; zoom/reflow 200%/400%; touch target >= 44 px on Trainer marking; findings log with severity and owner; fixes (or follow-up tasks for large items).
+- Out: native mobile app accessibility; WCAG AAA.
+
+**Acceptance criteria**
+- AC-1 Given each page in the inventory (sign-in, verify, forgot, reset, activate, shell, each list, patient details, dialogs, charts page, Trainer marking), then automated axe reports 0 critical and 0 serious violations in the default, error, loading and empty states.
+- AC-2 Given keyboard only, then every interactive element is reachable and operable in logical order, focus is always visible (>= 3:1), no keyboard traps, skip link works, and custom controls (OTP boxes, segmented control, date picker, tabs, dialogs, drawers, table sort, pager) follow ARIA authoring patterns.
+- AC-3 Given any dialog/drawer/panel (notifications, PDF viewer, confirmation, add/edit dialogs, mobile menu), then focus moves in on open, is trapped, Escape closes, and focus returns to the trigger.
+- AC-4 Given forms, then every field has a programmatic label, required state, `aria-invalid` and `aria-describedby` linking its inline error; submission errors are announced; the password toggle exposes state; the OTP group exposes six labelled digits and announces the resend countdown politely.
+- AC-5 Given text and UI components, then contrast is >= 4.5:1 (normal text), 3:1 (large text, icons, focus indicators, chart marks), including badge colours (green/amber/red/grey/blue) and chart red markers and target dashes (not colour-only: markers also differ by shape or text, status badges carry text).
+- AC-6 Given `prefers-reduced-motion: reduce`, then no non-essential animation runs (skeleton shimmer, spinner replaced with static indicator, transitions removed).
+- AC-7 Given zoom 200% and 400% at 1280 px width, then content reflows without loss; at 360 px width no horizontal scrolling except inside data tables.
+- AC-8 Given Trainer marking on a 360x640 phone and a 768x1024 tablet (touch), then targets are >= 44x44 px, set inputs show numeric keypads (`inputmode`), mark-all and save are reachable without precision gestures, no hover-only function, and the flow can be completed with VoiceOver/TalkBack.
+- AC-9 Given charts, then each has a text alternative (data table or summary), and tooltips are available on keyboard focus.
+- AC-10 Given findings, then each is logged (page, WCAG criterion, severity, fix PR); all critical/serious are closed before release; moderate/minor have owners and dates.
+
+**Checklist**
+- [ ] Dev (fixes) · [ ] Labels (add missing aria-label keys through the catalogue and update HRD-011 audit) · [ ] Authorization: n/a · [ ] Audit: n/a · [ ] Notifications: n/a · [ ] API adapter: n/a · [ ] Accessibility (this task) · [ ] Responsive · [ ] Tests written (axe in CI) · [ ] Docs (findings log)
+
+**UI labels** — Added only as findings require; each new key goes to `uiLabels.ts` and `ui-labels-en.json` and is recorded in the findings log.
+
+**Test cases**
+
+| TC ID | Type | Pri | Preconditions | Steps | Expected result | Covers |
+| ----- | ---- | --- | ------------- | ----- | --------------- | ------ |
+| TC-HRD-003-01 | A11y | P0 | Page inventory | Run axe on every page in default/error/loading/empty states | 0 critical/serious | AC-1 |
+| TC-HRD-003-02 | A11y | P0 | Sign-in, OTP, reset, activate | Keyboard only: complete flows | All steps reachable; visible focus; Enter submits | AC-2, AC-4 |
+| TC-HRD-003-03 | A11y | P0 | Dialogs/drawers list | Open, Tab loop, Escape | Focus trapped and restored on each | AC-3 |
+| TC-HRD-003-04 | A11y | P1 | NVDA + Chrome | Submit sign-in with empty fields; OTP wrong code | Errors announced; invalid fields identified; OTP group read as one-time code with digit labels | AC-4 |
+| TC-HRD-003-05 | A11y | P1 | Contrast tool | Measure text, badges, focus ring, chart markers | All meet thresholds; red marker has non-colour cue | AC-5 |
+| TC-HRD-003-06 | A11y | P2 | Reduced-motion emulation | Load pages | No animations | AC-6 |
+| TC-HRD-003-07 | A11y | P2 | 200% and 400% zoom; 360 px | Inspect key pages | No clipped content; no horizontal scroll outside tables | AC-7 |
+| TC-HRD-003-08 | Manual | P0 | Real iPhone and Android phone, iPad | Trainer marks 3 exercises incl. 10 sets, mark-all, save | Targets >= 44 px; numeric keypad; completes with VoiceOver/TalkBack | AC-8 |
+| TC-HRD-003-09 | A11y | P1 | Chart page | Focus a point with keyboard; read table | Tooltip on focus; table lists all values | AC-9 |
+| TC-HRD-003-10 | Manual | P1 | Findings log | Review before release | No open critical/serious; owners for others | AC-10 |
+| TC-HRD-003-LBL | Unit | P2 | Catalogue | Every aria-label added in this task exists in both label files | Pass | All |

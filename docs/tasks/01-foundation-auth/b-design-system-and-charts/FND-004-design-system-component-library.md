@@ -1,0 +1,91 @@
+# FND-004 — Design-system component library
+
+| Field | Value |
+| ----- | ----- |
+| Epic | B — Design system and charts |
+| Portal | All |
+| Type | Feature |
+| Priority | P0 |
+| Initial status | TO DO |
+| Blocked by | none |
+| Depends on | FND-003 |
+| FRD reference | DEVELOPMENT_PLAN.md section 3.2 and 3.8; Dietitian/Endocrinologist FRD 2 ("light mode only; no theme toggle", shared list/dialog/detail/child-table/Comments-Activity components) |
+
+**Description** — Complete and harden the shared component set in `src/components/ui/` so portal tasks only compose, never re-implement. Light mode only: no dark-mode classes, no theme toggle. Everything accessible (keyboard, visible focus, label/error association, contrast, reduced motion) and label-driven.
+
+Already present: alert, avatar, badge, breadcrumb, button, card, checkbox, chip, date-picker, date-range-picker, dialog, empty-state, field, input, label-button, label-text, loader, progress, range-picker, select, separator, skeleton, switch, table, tabs, tag, text-field, textarea, timeline (showcase at `/components`).
+To build or extend: password input with toggle (extract from `sign-in-form.tsx`, which currently renders its own absolutely-positioned button), segmented control, pager (page-size buttons), sortable table headers, drawer (side panel for notifications), confirmation dialog, file upload, toast + inline feedback region, required-field asterisk, empty-state variants, skeleton variants (table/card/chart), tabs with keyboard roving, date picker constraints (min/max/disabled dates, keyboard grid), timeline extension for Activity.
+
+**Scope**
+- In: components listed, props typed (label keys not strings), Storybook-less showcase page sections at `/components` for every component and state (default, hover, focus, disabled, error, loading, empty); light-mode token audit; `prefers-reduced-motion` handling; `forwardRef` and `aria-*` pass-through; focus trap and restore in dialog/drawer; `Escape` closes; scroll lock; inline validation association via `aria-describedby`/`aria-invalid`; mandatory asterisk (red `*`, `aria-hidden` with `required` attribute announced); toast region `aria-live="polite"`, errors `role="alert"`.
+- Out: chart wrappers (FND-005); list/dialog behaviour contracts (FND-013); upload primitive logic (FND-016); shell (FND-006).
+
+**Acceptance criteria**
+- AC-1 Given any text input/select/date/checkbox/textarea with an error, when rendered, then the error is inline under the field, linked by `aria-describedby`, the control has `aria-invalid="true"`, and screen readers announce it on submit (focus moves to first invalid field).
+- AC-2 Given a mandatory field, when rendered, then a red asterisk `*` follows the label (hidden from assistive tech) and the input has `required`/`aria-required`.
+- AC-3 Given the password input, when the toggle is pressed (mouse, Enter or Space), then the type switches between password and text, the toggle `aria-pressed` reflects state, its accessible name changes between "Show password" and "Hide password", the toggle has a touch target >= 44 px, and the value is never logged.
+- AC-4 Given the segmented control with options (for example 7 / 15 / 30), then it behaves as a radio group: arrow keys move, one option is selected, the selected option is announced, and the default is configurable.
+- AC-5 Given a dialog or drawer opens, then focus moves inside, Tab/Shift+Tab are trapped, Escape and the close icon close it, focus returns to the opener, background is inert, and body scroll is locked.
+- AC-6 Given a confirmation dialog, then it exposes title, message, destructive and cancel actions, default focus on Cancel, and returns a promise result (`confirmed | cancelled`).
+- AC-7 Given a table with sortable columns, then header buttons expose `aria-sort` (ascending/descending/none), sorting is keyboard operable, and rows with `onRowClick` are keyboard focusable (Enter opens).
+- AC-8 Given a pager, then page-size buttons 20, 100, 500, 2500 are shown as a group, the active one has `aria-pressed="true"`, and the footer region takes `count`/`total` props (wiring owned by FND-013).
+- AC-9 Given file upload, then it accepts click and keyboard activation, shows selected file name/size and a remove control, and surfaces errors passed in (validation logic in FND-016).
+- AC-10 Given a timeline, then entries render actor, action, time and optional detail as a list with a visible connector, ordered as supplied (newest first by caller).
+- AC-11 Given `prefers-reduced-motion: reduce`, then skeleton shimmer, loader spin, toast and dialog transitions are disabled or replaced by opacity change.
+- AC-12 Given light mode only, then no `dark:` classes or theme toggle exist and the document has `color-scheme: light`; contrast of text/background and focus ring meets WCAG AA (4.5:1 text, 3:1 UI).
+- AC-13 Given the `/components` page, then every component and state above is shown, the page loads with no console errors, and it is excluded from the sitemap and production indexing (`robots` noindex).
+- AC-14 Given a toast, then it auto-dismisses after 5 s unless it is an error, can be dismissed with a button, never stacks more than 3, and the same message is also available inline when specified by the caller.
+
+**Checklist**
+- [ ] Dev · [ ] Labels · [ ] Authorization: n/a (presentation only) · [ ] Audit: n/a · [ ] Notifications: toast/inline feedback only · [ ] API adapter: n/a · [ ] Accessibility: axe pass on every showcase section · [ ] Responsive: 360/768/1280 widths verified · [ ] Tests written · [ ] Docs: prop tables as TSDoc on exports
+
+**UI labels** (shared; other tasks say "existing: KEY")
+
+| Key | English value | Where used |
+| --- | ------------- | ---------- |
+| COMMON_BUTTON_SAVE | Save | Dialog footer (FRD 2.4) |
+| COMMON_BUTTON_CANCEL | Cancel | Dialog footer |
+| COMMON_BUTTON_DELETE | Delete | Dialog footer, edit only |
+| COMMON_BUTTON_CLOSE | Close | Viewers, panels |
+| COMMON_BUTTON_CONTINUE | Continue | Wizard/forms |
+| COMMON_BUTTON_SUBMIT | Submit | Forms |
+| COMMON_BUTTON_TRY_AGAIN | Try again | Error states |
+| COMMON_BUTTON_CONFIRM | Confirm | Confirmation dialog (proposed) |
+| COMMON_DIALOG_CLOSE_ARIA | Close dialog | Dialog "✕" icon |
+| COMMON_DRAWER_CLOSE_ARIA | Close panel | Drawer close |
+| COMMON_FIELD_REQUIRED_ARIA | required | SR text for asterisk |
+| COMMON_PASSWORD_SHOW | Show password | Password toggle (moves from AUTH_SHOW_PASSWORD; AUTH key kept as alias until migrated) |
+| COMMON_PASSWORD_HIDE | Hide password | Password toggle |
+| COMMON_SELECT_PLACEHOLDER | Select | Default select placeholder |
+| COMMON_DATEPICKER_OPEN_ARIA | Choose date | Date picker trigger |
+| COMMON_DATEPICKER_CLEAR_ARIA | Clear date | Date picker clear |
+| COMMON_SORT_ASC_ARIA | Sorted ascending | Column header |
+| COMMON_SORT_DESC_ARIA | Sorted descending | Column header |
+| COMMON_SORT_NONE_ARIA | Not sorted. Activate to sort. | Column header |
+| COMMON_UPLOAD_CHOOSE_BUTTON | Choose file | File upload |
+| COMMON_UPLOAD_REMOVE_ARIA | Remove file | File upload |
+| COMMON_LOADING_ARIA | Loading | Loader/skeleton |
+| COMMON_TOAST_DISMISS_ARIA | Dismiss notification | Toast |
+| COMMON_EMPTY_TITLE | Nothing to show yet. (proposed default) | Empty state fallback |
+| COMMON_TIMELINE_ARIA | Activity | Timeline list |
+
+**Test cases**
+
+| TC ID | Type | Pri | Preconditions | Steps | Expected result | Covers |
+| ----- | ---- | --- | ------------- | ----- | --------------- | ------ |
+| TC-FND-004-01 | Component | P0 | TextField required with error "This field is required." | Submit empty | Error under field; `aria-invalid=true`; `aria-describedby` id matches error; focus on field | AC-1, AC-2 |
+| TC-FND-004-02 | Component | P0 | Password field value "Passw0rd1" | Click toggle; press Enter on toggle; press Space | Input type toggles text/password; `aria-pressed` flips; accessible name flips Show/Hide | AC-3 |
+| TC-FND-004-03 | Component | P1 | Segmented 7/15/30 default 15 | Tab in; ArrowRight; ArrowLeft x2 | Selection 15 -> 30 -> 15 -> 7; one `aria-checked=true` at a time | AC-4 |
+| TC-FND-004-04 | Component | P0 | Dialog with 2 buttons | Open, Tab x5, Shift+Tab, Escape | Focus never leaves dialog; Escape closes; focus back on opener | AC-5 |
+| TC-FND-004-05 | Component | P1 | Confirm dialog | Open; press Enter immediately | Cancel has focus and is activated; promise resolves `cancelled` | AC-6 |
+| TC-FND-004-06 | Component | P1 | Table with 3 sortable columns | Click "Last updated on" header twice | `aria-sort` goes ascending then descending; others "none" | AC-7 |
+| TC-FND-004-07 | Component | P1 | Table `onRowClick` | Tab to a row, press Enter | Row handler fires once | AC-7 |
+| TC-FND-004-08 | Component | P1 | Pager sizes | Render with value 20; click 100 | `onChange(100)`; 100 has `aria-pressed=true`, 20 false | AC-8 |
+| TC-FND-004-09 | Component | P2 | File upload with error prop | Activate via keyboard; select `a.pdf` | File name shown; remove control works; error prop displayed with `role="alert"` | AC-9 |
+| TC-FND-004-10 | Component | P2 | Timeline of 3 entries | Render | `<ol>` of 3 items in supplied order | AC-10 |
+| TC-FND-004-11 | A11y | P1 | Emulate `prefers-reduced-motion` | Render skeleton, loader, dialog | No animation/transition applied (computed style) | AC-11 |
+| TC-FND-004-12 | A11y | P0 | `/components` page | Run axe on each section; contrast check | 0 serious/critical violations; text >= 4.5:1; focus ring >= 3:1 | AC-12, AC-13 |
+| TC-FND-004-13 | Unit | P1 | Source scan | grep `dark:` and theme toggle | 0 matches | AC-12 |
+| TC-FND-004-14 | Component | P2 | Toast API | Fire 4 info toasts + 1 error | Max 3 visible; info disappears at 5 s; error stays until dismissed; region `aria-live` | AC-14 |
+| TC-FND-004-15 | Manual | P2 | Production build | Open `/components`, check `robots` meta/sitemap | noindex, absent from sitemap | AC-13 |
+| TC-FND-004-LBL | Unit | P1 | Catalogue | Render showcase with labels as keys | No English literals; all keys above exist in both files | All |
