@@ -1,12 +1,13 @@
 "use client";
 
 import { useCallback, useRef, useState } from "react";
-import { apiRequest, ApiClientError } from "@/lib/api/client";
+import { apiRequest } from "@/lib/api/client";
+import { AppError } from "@/lib/errors/app-error";
 import type { ApiRequestOptions } from "@/types/api";
 
 type ApiRequestState = {
   isLoading: boolean;
-  error: ApiClientError | Error | null;
+  error: AppError | Error | null;
   successMessage: string | undefined;
 };
 
@@ -28,7 +29,7 @@ export default function useApiRequest() {
         const response = await apiRequest<T>(path, options);
         if (requestId.current === currentRequestId) {
           setState({
-            isLoading: true,
+            isLoading: false,
             error: null,
             successMessage: response.message,
           });
@@ -36,12 +37,11 @@ export default function useApiRequest() {
         return response.data;
       } catch (error) {
         const requestError =
-          error instanceof Error
-            ? error
-            : new Error("The request could not be completed.");
-        if (requestId.current === currentRequestId) {
+          error instanceof Error ? error : new AppError({ kind: "unknown" });
+        const isAbort = requestError.name === "AbortError";
+        if (requestId.current === currentRequestId && !isAbort) {
           setState({
-            isLoading: true,
+            isLoading: false,
             error: requestError,
             successMessage: undefined,
           });

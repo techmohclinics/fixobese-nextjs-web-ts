@@ -45,13 +45,49 @@
     "type": "STRING",
     "value": "Personal trainer"
   },
+  "ERR_UNAUTHENTICATED": {
+    "type": "STRING",
+    "value": "Please sign in to continue."
+  },
+  "ERR_FORBIDDEN": {
+    "type": "STRING",
+    "value": "You don't have access to this."
+  },
+  "ERR_NOT_FOUND": {
+    "type": "STRING",
+    "value": "We couldn't find what you were looking for."
+  },
+  "ERR_CONFLICT": {
+    "type": "STRING",
+    "value": "This record was changed by someone else. Reload to see the latest version."
+  },
+  "ERR_LOCKED": {
+    "type": "STRING",
+    "value": "This account is locked."
+  },
+  "ERR_EXPIRED": {
+    "type": "STRING",
+    "value": "This link or code has expired."
+  },
+  "ERR_RATE_LIMITED": {
+    "type": "STRING",
+    "value": "Too many requests. Please wait a moment and try again."
+  },
+  "ERR_TIMEOUT": {
+    "type": "STRING",
+    "value": "This is taking longer than expected. Please try again."
+  },
+  "ERR_UNKNOWN": {
+    "type": "STRING",
+    "value": "We could not complete that. Please try again."
+  },
   "ERR_SERVER": {
     "type": "STRING",
     "value": "Something went wrong on our side. Please try again."
   },
   "ERR_NETWORK": {
     "type": "STRING",
-    "value": "We could not reach the server. Check your connection and try again."
+    "value": "We can't reach the server. Check your connection and try again."
   },
   "COMMON_BUTTON_CONTINUE": { "type": "STRING", "value": "Continue" },
   "COMMON_BUTTON_SUBMIT": { "type": "STRING", "value": "Submit" },
@@ -248,7 +284,10 @@
     "type": "STRING",
     "value": "Send appointment reminders"
   },
-  "SHOWCASE_SECTION_SURFACES": { "type": "STRING", "value": "Cards and status" },
+  "SHOWCASE_SECTION_SURFACES": {
+    "type": "STRING",
+    "value": "Cards and status"
+  },
   "SHOWCASE_CARD_TITLE": { "type": "STRING", "value": "Today’s appointments" },
   "SHOWCASE_CARD_DESCRIPTION": {
     "type": "STRING",
@@ -290,7 +329,10 @@
     "value": "Care plan completion"
   },
   "SHOWCASE_PROGRESS_VALUE": { "type": "STRING", "value": "68%" },
-  "SHOWCASE_EMPTY_TITLE": { "type": "STRING", "value": "No appointments today" },
+  "SHOWCASE_EMPTY_TITLE": {
+    "type": "STRING",
+    "value": "No appointments today"
+  },
   "SHOWCASE_EMPTY_DESCRIPTION": {
     "type": "STRING",
     "value": "New appointments will appear here when scheduled."
@@ -327,7 +369,10 @@
     "type": "STRING",
     "value": "Today · 10:42 AM"
   },
-  "SHOWCASE_TIMELINE_TIME_TWO": { "type": "STRING", "value": "Today · 9:15 AM" },
+  "SHOWCASE_TIMELINE_TIME_TWO": {
+    "type": "STRING",
+    "value": "Today · 9:15 AM"
+  },
   "SHOWCASE_TIMELINE_TIME_THREE": {
     "type": "STRING",
     "value": "Yesterday · 4:15 PM"
@@ -337,8 +382,14 @@
     "type": "STRING",
     "value": "Appointments by weekday"
   },
-  "SHOWCASE_LINE_CHART_TITLE": { "type": "STRING", "value": "Weekly check-ins" },
-  "SHOWCASE_DONUT_CHART_TITLE": { "type": "STRING", "value": "Appointment mix" },
+  "SHOWCASE_LINE_CHART_TITLE": {
+    "type": "STRING",
+    "value": "Weekly check-ins"
+  },
+  "SHOWCASE_DONUT_CHART_TITLE": {
+    "type": "STRING",
+    "value": "Appointment mix"
+  },
   "SHOWCASE_CHART_MONDAY": { "type": "STRING", "value": "Mon" },
   "SHOWCASE_CHART_TUESDAY": { "type": "STRING", "value": "Tue" },
   "SHOWCASE_CHART_WEDNESDAY": { "type": "STRING", "value": "Wed" },
@@ -351,7 +402,10 @@
   "SHOWCASE_TABLE_ROW_ONE": { "type": "STRING", "value": "Care plan review" },
   "SHOWCASE_TABLE_ROW_TWO": { "type": "STRING", "value": "Follow-up visit" },
   "SHOWCASE_TABLE_DATE_ONE": { "type": "STRING", "value": "Today, 10:42 AM" },
-  "SHOWCASE_TABLE_DATE_TWO": { "type": "STRING", "value": "Yesterday, 4:15 PM" },
+  "SHOWCASE_TABLE_DATE_TWO": {
+    "type": "STRING",
+    "value": "Yesterday, 4:15 PM"
+  },
   "SHOWCASE_AVATAR_FALLBACK": { "type": "STRING", "value": "DR" },
   "COMMON_VALIDATION_REQUIRED": {
     "type": "STRING",

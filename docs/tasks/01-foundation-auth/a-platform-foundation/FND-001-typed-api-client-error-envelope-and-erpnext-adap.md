@@ -6,7 +6,7 @@
 | Portal | All |
 | Type | Feature |
 | Priority | P0 |
-| Initial status | TO DO |
+| Initial status | READY FOR REVIEW |
 | Blocked by | none for the client/normaliser; endpoint DTOs wait on OD-1 (use contract placeholder + fixtures) |
 | Depends on | FND-002, FND-003 |
 | FRD reference | DEVELOPMENT_PLAN.md section 3.6, section 7 |
@@ -78,3 +78,18 @@ Remaining: everything in the acceptance criteria below. Known defects to fix: `c
 | TC-FND-001-12 | Unit | P1 | Spy on logger | Make failing call with Authorization header and body `{"password":"Passw0rd1"}` | Log line has request id, status, kind; no body, header or cookie values | AC-9 |
 | TC-FND-001-13 | Unit | P2 | Table of kinds | `errorToLabelKey` for each kind | Returns matching ERR_* key; unknown -> ERR_UNKNOWN | AC-6 |
 | TC-FND-001-LBL | Unit | P1 | Catalogue | Every key in the table exists in `uiLabels.ts` and `ui-labels-en.json`; no English literals remain in `src/lib/api/client.ts` | Check passes; deleting `ERR_NETWORK` fails the label check | All |
+
+## Implementation notes
+
+Status: READY FOR REVIEW (branch `feature/platform-foundation`). Client, normaliser, retry, parsing and pagination are complete. Endpoint DTOs for specific capabilities are not part of this task (they wait on OD-1).
+
+- `src/lib/errors/app-error.ts`: `AppError` (kind, stable code, `fieldErrors`, `retryAfterSeconds`, `requestId`, `details`), `kindFromStatus`, `statusFromKind`, `errorToLabelKey`. `message` is the code, never backend text. `ApiClientError` is now an alias of `AppError` (sign-in form unchanged).
+- `src/lib/api/client.ts` (browser): per-request timeout (15 s, 60 s for uploads), caller `AbortSignal` merge (caller abort stays an `AbortError`, deadline becomes kind `timeout`), `X-Request-Id`, optional `schema` (zod) with `invalid_response` on mismatch, `Retry-After` parsing. English literals removed.
+- `src/lib/api/retry.ts`: GET/HEAD or `idempotent: true` only, 2 retries at 300/900 ms, on network/timeout/502/503/504, or 429 with `Retry-After` <= 5 s (waits that long); 4xx never.
+- `src/lib/erpnext/client.ts` (server): same timeout/retry/request-id; `classifyERPNextFailure` reads `exc_type` only to pick a kind (Frappe 417 -> validation) and drops all text; redacted `safeLog` line (request id, method, path without query, status, kind) with no body/headers/cookies; optional `schema`. `ERPNextError` removed (nothing used it).
+- `src/lib/api/parse.ts` (`parseResponse`), `src/lib/api/pagination.ts` (page sizes 20/100/500/2500, mandatory `total`), `apiError()` in `response.ts`, adapter folder convention in `src/lib/adapters/index.ts`.
+- `useApiRequest`: fixed success state (`isLoading` was stuck true until `finally`), aborts no longer set error state, non-Error throws become `AppError`.
+- Labels added: `ERR_UNAUTHENTICATED/FORBIDDEN/NOT_FOUND/CONFLICT/LOCKED/EXPIRED/RATE_LIMITED/TIMEOUT/UNKNOWN`; `ERR_NETWORK` text aligned to the spec. The task table marks several as "(proposed)" - UX/BA should confirm wording.
+- Sign-in route still answers `unavailable`/503 for any ERPNext failure (AC-8 regression covered by a test).
+- Not done / for later: contract placeholder fixtures per capability (added with each adapter task); `retryAfterSeconds` is read from the `Retry-After` header only.
+- Tests: `src/lib/__tests__/api-platform.test.tsx` (TC-FND-001-01..13, LBL). Verified locally: typecheck, lint (0 errors), build, labels:check, 73 tests pass.

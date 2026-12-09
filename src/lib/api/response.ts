@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { statusFromKind, type AppError } from "@/lib/errors/app-error";
 import type { ApiFailure, ApiSuccess } from "@/types/api";
 
 export function apiSuccess<T>(data: T, message?: string, status = 200) {
@@ -24,4 +25,12 @@ export function apiFailure(
     },
   };
   return NextResponse.json(body, { status });
+}
+
+/** Failure envelope from an `AppError`: stable code/kind only, no backend text. */
+export function apiError(error: AppError) {
+  const body: ApiFailure = { success: false, error: error.toJSON() };
+  return NextResponse.json(body, {
+    status: error.status || statusFromKind(error.kind),
+  });
 }

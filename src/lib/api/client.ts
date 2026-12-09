@@ -4,18 +4,21 @@ import type {
   ApiRequestOptions,
   ApiSuccess,
 } from "@/types/api";
+import { parseResponse } from "@/lib/api/parse";
+import { withRetry } from "@/lib/api/retry";
+import {
+  APP_ERROR_KINDS,
+  AppError,
+  kindFromStatus,
+  type AppErrorKind,
+} from "@/lib/errors/app-error";
 
-export class ApiClientError extends Error {
-  constructor(
-    message: string,
-    public readonly code: string,
-    public readonly status: number,
-    public readonly details?: unknown,
-  ) {
-    super(message);
-    this.name = "ApiClientError";
-  }
-}
+/** Browser-facing error type; same class as the server-side `AppError`. */
+export { AppError as ApiClientError } from "@/lib/errors/app-error";
+
+export const DEFAULT_TIMEOUT_MS = 15_000;
+export const UPLOAD_TIMEOUT_MS = 60_000;
+export const REQUEST_ID_HEADER = "X-Request-Id";
 
 function appendParams(url: URL, params: ApiParams = {}) {
   for (const [key, value] of Object.entries(params)) {
@@ -41,6 +44,54 @@ async function readResponse(response: Response): Promise<unknown> {
   }
   const text = await response.text().catch(() => "");
   return text || null;
+}
+
+function newRequestId() {
+  return typeof crypto !== "undefined" && "randomUUID" in crypto
+    ? crypto.randomUUID()
+    : `${Date.now()}-${Math.random().toString(16).slice(2)}`;
+}
+
+function parseRetryAfter(header: string | null) {
+  if (!header) return undefined;
+  const seconds = Number(header);
+  return Number.isFinite(seconds) && seconds >= 0 ? seconds : undefined;
+}
+
+function isKind(value: unknown): value is AppErrorKind {
+  return (
+    typeof value === "string" &&
+    (APP_ERROR_KINDS as readonly string[]).includes(value)
+  );
+}
+
+type ErrorBody = {
+  code?: string;
+  kind?: string;
+  details?: unknown;
+  fieldErrors?: Record<string, string[]>;
+  retryAfterSeconds?: number;
+};
+
+function toAppError(
+  response: Response,
+  failure: ErrorBody | undefined,
+  requestId: string,
+) {
+  const kind = isKind(failure?.kind)
+    ? failure.kind
+    : kindFromStatus(response.status);
+  return new AppError({
+    kind,
+    code: failure?.code ?? kind,
+    status: response.status,
+    fieldErrors: failure?.fieldErrors,
+    retryAfterSeconds:
+      failure?.retryAfterSeconds ??
+      parseRetryAfter(response.headers.get("Retry-After")),
+    details: failure?.details,
+    requestId,
+  });
 }
 
 /** Browser-side requests must target a same-origin Next.js API route. */
@@ -75,49 +126,69 @@ export async function apiRequest<T>(
     body = JSON.stringify(options.body);
   }
   headers.set("Accept", headers.get("Accept") ?? "application/json");
+  const requestId = headers.get(REQUEST_ID_HEADER) ?? newRequestId();
+  headers.set(REQUEST_ID_HEADER, requestId);
 
-  const { params: _params, body: _body, ...requestOptions } = options;
-  let response: Response;
-  try {
-    response = await fetch(url, {
-      ...requestOptions,
-      method: requestOptions.method ?? (hasBody ? "POST" : "GET"),
-      body,
-      headers,
-      credentials: requestOptions.credentials ?? "same-origin",
-      cache: requestOptions.cache ?? "no-store",
-    });
-  } catch (error) {
-    if (error instanceof Error && error.name === "AbortError") throw error;
-    throw new ApiClientError(
-      "The service could not be reached.",
-      "NETWORK_ERROR",
-      0,
-    );
-  }
-  const payload = await readResponse(response);
+  const {
+    params: _params,
+    body: _body,
+    timeoutMs,
+    idempotent,
+    schema,
+    signal: callerSignal,
+    ...requestOptions
+  } = options;
+  void _params;
+  void _body;
+  const method = requestOptions.method ?? (hasBody ? "POST" : "GET");
+  const deadline =
+    timeoutMs ?? (isFormData ? UPLOAD_TIMEOUT_MS : DEFAULT_TIMEOUT_MS);
 
-  if (isApiEnvelope<T>(payload)) {
-    if (!response.ok || !payload.success) {
-      const failure = payload.success ? undefined : payload.error;
-      throw new ApiClientError(
-        failure?.message ?? "The request could not be completed.",
-        failure?.code ?? "HTTP_ERROR",
-        response.status,
-        failure?.details,
-      );
+  const attempt = async (): Promise<ApiSuccess<T>> => {
+    const timeout = new AbortController();
+    const timer = setTimeout(() => timeout.abort(), deadline);
+    const signal = callerSignal
+      ? AbortSignal.any([callerSignal, timeout.signal])
+      : timeout.signal;
+    let response: Response;
+    try {
+      response = await fetch(url, {
+        ...requestOptions,
+        method,
+        body,
+        headers,
+        signal,
+        credentials: requestOptions.credentials ?? "same-origin",
+        cache: requestOptions.cache ?? "no-store",
+      });
+    } catch (error) {
+      if (callerSignal?.aborted) throw error;
+      if (timeout.signal.aborted) {
+        throw new AppError({ kind: "timeout", requestId });
+      }
+      throw new AppError({ kind: "network", requestId });
+    } finally {
+      clearTimeout(timer);
     }
-    return payload;
-  }
+    const payload = await readResponse(response);
 
-  if (!response.ok) {
-    throw new ApiClientError(
-      "The request could not be completed.",
-      "HTTP_ERROR",
-      response.status,
-    );
-  }
+    if (isApiEnvelope<T>(payload)) {
+      if (!response.ok || !payload.success) {
+        throw toAppError(
+          response,
+          payload.success ? undefined : payload.error,
+          requestId,
+        );
+      }
+      if (schema) parseResponse(schema, payload.data, requestId);
+      return payload;
+    }
 
-  // Supports standard JSON route payloads while new routes adopt ApiEnvelope.
-  return { success: true, data: payload as T };
+    if (!response.ok) throw toAppError(response, undefined, requestId);
+    if (schema) parseResponse(schema, payload, requestId);
+    // Supports standard JSON route payloads while new routes adopt ApiEnvelope.
+    return { success: true, data: payload as T };
+  };
+
+  return withRetry({ method, idempotent }, attempt);
 }
