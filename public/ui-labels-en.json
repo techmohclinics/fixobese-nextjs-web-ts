@@ -1294,5 +1294,165 @@
   "NOTIF_LOAD_ERROR": {
     "type": "STRING",
     "value": "We couldn't load notifications."
+  },
+  "AUTH_VERIFY_TITLE": {
+    "type": "STRING",
+    "value": "2-Step Verification"
+  },
+  "AUTH_VERIFY_SUBTITLE": {
+    "type": "STRING",
+    "value": "We sent a 6-digit code by WhatsApp to {maskedNumber}."
+  },
+  "AUTH_VERIFY_NOTE": {
+    "type": "STRING",
+    "value": "One-time code · expires in 10 min"
+  },
+  "AUTH_OTP_GROUP_ARIA": {
+    "type": "STRING",
+    "value": "One-time code"
+  },
+  "AUTH_OTP_DIGIT_ARIA": {
+    "type": "STRING",
+    "value": "Digit {index} of 6"
+  },
+  "AUTH_OTP_INCOMPLETE_ERROR": {
+    "type": "STRING",
+    "value": "Enter the 6-digit code."
+  },
+  "AUTH_OTP_INVALID_ERROR": {
+    "type": "STRING",
+    "value": "That code is incorrect or has expired."
+  },
+  "AUTH_OTP_ATTEMPTS_LEFT": {
+    "type": "STRING",
+    "value": "{count} attempts left."
+  },
+  "AUTH_VERIFY_BUTTON": {
+    "type": "STRING",
+    "value": "Verify"
+  },
+  "AUTH_RESEND_BUTTON": {
+    "type": "STRING",
+    "value": "Resend Code"
+  },
+  "AUTH_RESEND_COUNTDOWN": {
+    "type": "STRING",
+    "value": "Resend available in {seconds}s"
+  },
+  "AUTH_RESEND_SENT": {
+    "type": "STRING",
+    "value": "A new code was sent."
+  },
+  "AUTH_OTP_NO_WHATSAPP_HINT": {
+    "type": "STRING",
+    "value": "Didn't get the code? Check that this number has WhatsApp, or contact your clinic."
+  },
+  "AUTH_OTP_DELIVERY_FAILED": {
+    "type": "STRING",
+    "value": "We couldn't send the code by WhatsApp. Try again in a moment or contact your super-admin."
+  },
+  "AUTH_OTP_LOCKED": {
+    "type": "STRING",
+    "value": "Too many incorrect codes. Please wait {minutes} minutes and sign in again."
+  },
+  "AUTH_SESSION_ENDED": {
+    "type": "STRING",
+    "value": "Your sign-in has ended. Please sign in again."
+  },
+  "AUTH_FORGOT_TITLE": {
+    "type": "STRING",
+    "value": "Forgot password"
+  },
+  "AUTH_FORGOT_SUBTITLE": {
+    "type": "STRING",
+    "value": "Enter your work email and we will send you a reset link."
+  },
+  "AUTH_FORGOT_BUTTON": {
+    "type": "STRING",
+    "value": "Send Reset Link"
+  },
+  "AUTH_FORGOT_CONFIRMATION": {
+    "type": "STRING",
+    "value": "If an account exists for {email}, a reset link is on its way. It expires in 30 minutes."
+  },
+  "AUTH_RESET_TITLE": {
+    "type": "STRING",
+    "value": "Reset your password"
+  },
+  "AUTH_RESET_SUBTITLE": {
+    "type": "STRING",
+    "value": "Choose a new password for your account."
+  },
+  "AUTH_NEW_PASSWORD_LABEL": {
+    "type": "STRING",
+    "value": "New Password"
+  },
+  "AUTH_CONFIRM_PASSWORD_LABEL": {
+    "type": "STRING",
+    "value": "Confirm Password"
+  },
+  "AUTH_PASSWORDS_MISMATCH": {
+    "type": "STRING",
+    "value": "Passwords do not match."
+  },
+  "AUTH_PASSWORD_MAX": {
+    "type": "STRING",
+    "value": "Password must be at most 128 characters."
+  },
+  "AUTH_RESET_BUTTON": {
+    "type": "STRING",
+    "value": "Update Password"
+  },
+  "AUTH_RESET_SUCCESS": {
+    "type": "STRING",
+    "value": "Password updated — sign in with your new password."
+  },
+  "AUTH_RESET_LINK_INVALID": {
+    "type": "STRING",
+    "value": "This reset link has expired or was already used."
+  },
+  "AUTH_REQUEST_NEW_LINK": {
+    "type": "STRING",
+    "value": "Request a new link"
+  },
+  "AUTH_ACTIVATE_TITLE": {
+    "type": "STRING",
+    "value": "Activate your account"
+  },
+  "AUTH_ACTIVATE_SUBTITLE": {
+    "type": "STRING",
+    "value": "Set a password to finish setting up your account."
+  },
+  "AUTH_ACTIVATE_NAME": {
+    "type": "STRING",
+    "value": "Name"
+  },
+  "AUTH_ACTIVATE_EMAIL": {
+    "type": "STRING",
+    "value": "Work Email"
+  },
+  "AUTH_ACTIVATE_ROLE": {
+    "type": "STRING",
+    "value": "Role"
+  },
+  "AUTH_ACTIVATE_BUTTON": {
+    "type": "STRING",
+    "value": "Activate Account"
+  },
+  "AUTH_INVITE_EXPIRED": {
+    "type": "STRING",
+    "value": "This invite has expired. Ask your super-admin to send a new one."
+  },
+  "AUTH_ALREADY_ACTIVATED": {
+    "type": "STRING",
+    "value": "Already activated? Sign in"
+  },
+  "AUTH_CHECKING_LINK": {
+    "type": "STRING",
+    "value": "Checking your link…"
+  },
+  "AUTH_IDLE_TIMEOUT": {
+    "type": "STRING",
+    "value": "For security, you were signed out after 30 minutes of inactivity. Nothing was saved."
   }
 }

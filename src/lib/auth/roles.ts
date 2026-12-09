@@ -22,3 +22,10 @@ export function portalRolesOf(roleIds: string[]): PortalRole[] {
     ...new Set(roleIds.map(portalRoleOf).filter((r): r is PortalRole => !!r)),
   ];
 }
+
+/** Where each portal lands after sign-in (provisional until OD-new-A fixes the URLs). */
+export const PORTAL_HOME: Record<PortalRole, string> = {
+  dietitian: "/dietitian",
+  endocrinologist: "/endocrinologist",
+  personal_trainer: "/trainer",
+};

@@ -6,7 +6,7 @@
 | Portal | All three |
 | Type | Feature |
 | Priority | P0 |
-| Initial status | IN PROGRESS |
+| Initial status | READY FOR REVIEW |
 | Blocked by | FND-018 (invite lookup/activate endpoints, OD-1, OD-7) |
 | Depends on | FND-009, FND-018 |
 | FRD reference | Dietitian 1.4; Endocrinologist 1.4; DEVELOPMENT_PLAN.md section 4 |
@@ -28,7 +28,7 @@
 - AC-8 Given a deactivated account later receives an old invite token, then activation is refused (generic message).
 
 **Checklist**
-- [ ] Dev · [ ] Labels · [ ] Authorization · [ ] Audit · [ ] Notifications: n/a · [ ] API adapter (`identity.getInvite`, `identity.activate`) · [ ] Accessibility · [ ] Responsive · [ ] Tests written · [ ] Docs
+- [x] Dev · [x] Labels · [ ] Authorization · [ ] Audit · [ ] Notifications: n/a · [ ] API adapter (`identity.getInvite`, `identity.activate`) · [x] Accessibility · [ ] Responsive · [x] Tests written · [ ] Docs
 
 **UI labels**
 
@@ -59,3 +59,5 @@
 ## Implementation notes
 
 Server side done: `POST /api/auth/invite` (lookup with `token`, activate when `password` is present). The ERP email links to `/activate?token=` (the old task said `/activate-invite`; the sign-in link must be changed to match). Roles outside the three portals get the same answer as an expired link.
+
+Update 2026-12-09: `/activate` built (path taken from the ERP email link; the old task text said `/activate-invite`). Shows name, email and role as text, two password fields, then continues to `/verify`; expired invites show the message and an "Already activated? Sign in" link (needed because closing the page before the code step also gives `INVITE_EXPIRED`). Invites for roles outside the three portals get the same expired message. Tests TC-FND-010-01, 03, 04. Open: the real ERP role ids for Endocrinologist and Personal trainer.

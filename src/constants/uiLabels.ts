@@ -339,6 +339,53 @@ export const UI_LABEL = {
   NOTIF_TARGET_UNAVAILABLE: "This item is no longer available.",
   NOTIF_LOAD_MORE_BUTTON: "Load more",
   NOTIF_LOAD_ERROR: "We couldn't load notifications.",
+  AUTH_VERIFY_TITLE: "2-Step Verification",
+  AUTH_VERIFY_SUBTITLE: "We sent a 6-digit code by WhatsApp to {maskedNumber}.",
+  AUTH_VERIFY_NOTE: "One-time code · expires in 10 min",
+  AUTH_OTP_GROUP_ARIA: "One-time code",
+  AUTH_OTP_DIGIT_ARIA: "Digit {index} of 6",
+  AUTH_OTP_INCOMPLETE_ERROR: "Enter the 6-digit code.",
+  AUTH_OTP_INVALID_ERROR: "That code is incorrect or has expired.",
+  AUTH_OTP_ATTEMPTS_LEFT: "{count} attempts left.",
+  AUTH_VERIFY_BUTTON: "Verify",
+  AUTH_RESEND_BUTTON: "Resend Code",
+  AUTH_RESEND_COUNTDOWN: "Resend available in {seconds}s",
+  AUTH_RESEND_SENT: "A new code was sent.",
+  AUTH_OTP_NO_WHATSAPP_HINT:
+    "Didn't get the code? Check that this number has WhatsApp, or contact your clinic.",
+  AUTH_OTP_DELIVERY_FAILED:
+    "We couldn't send the code by WhatsApp. Try again in a moment or contact your super-admin.",
+  AUTH_OTP_LOCKED:
+    "Too many incorrect codes. Please wait {minutes} minutes and sign in again.",
+  AUTH_SESSION_ENDED: "Your sign-in has ended. Please sign in again.",
+  AUTH_FORGOT_TITLE: "Forgot password",
+  AUTH_FORGOT_SUBTITLE:
+    "Enter your work email and we will send you a reset link.",
+  AUTH_FORGOT_BUTTON: "Send Reset Link",
+  AUTH_FORGOT_CONFIRMATION:
+    "If an account exists for {email}, a reset link is on its way. It expires in 30 minutes.",
+  AUTH_RESET_TITLE: "Reset your password",
+  AUTH_RESET_SUBTITLE: "Choose a new password for your account.",
+  AUTH_NEW_PASSWORD_LABEL: "New Password",
+  AUTH_CONFIRM_PASSWORD_LABEL: "Confirm Password",
+  AUTH_PASSWORDS_MISMATCH: "Passwords do not match.",
+  AUTH_PASSWORD_MAX: "Password must be at most 128 characters.",
+  AUTH_RESET_BUTTON: "Update Password",
+  AUTH_RESET_SUCCESS: "Password updated — sign in with your new password.",
+  AUTH_RESET_LINK_INVALID: "This reset link has expired or was already used.",
+  AUTH_REQUEST_NEW_LINK: "Request a new link",
+  AUTH_ACTIVATE_TITLE: "Activate your account",
+  AUTH_ACTIVATE_SUBTITLE: "Set a password to finish setting up your account.",
+  AUTH_ACTIVATE_NAME: "Name",
+  AUTH_ACTIVATE_EMAIL: "Work Email",
+  AUTH_ACTIVATE_ROLE: "Role",
+  AUTH_ACTIVATE_BUTTON: "Activate Account",
+  AUTH_INVITE_EXPIRED:
+    "This invite has expired. Ask your super-admin to send a new one.",
+  AUTH_ALREADY_ACTIVATED: "Already activated? Sign in",
+  AUTH_CHECKING_LINK: "Checking your link…",
+  AUTH_IDLE_TIMEOUT:
+    "For security, you were signed out after 30 minutes of inactivity. Nothing was saved.",
 } as const;
 
 export type UiLabelKey = keyof typeof UI_LABEL;

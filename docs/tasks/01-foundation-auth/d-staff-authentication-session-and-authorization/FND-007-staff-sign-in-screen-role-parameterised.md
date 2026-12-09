@@ -38,7 +38,7 @@ Remaining: (1) role parameterisation via FND-003 labels and the portal the page 
 - AC-14 Given an already authenticated user opening the sign-in route, then they are redirected to their own portal home (FND-012).
 
 **Checklist**
-- [ ] Dev (remaining items 1-10 above) · [ ] Labels · [ ] Authorization (role claim verified server-side, never trusted from client) · [ ] Audit (failures/locks) · [ ] Notifications: n/a · [ ] API adapter (identity adapter in FND-018) · [ ] Accessibility · [ ] Responsive (360 px card) · [ ] Tests written · [ ] Docs
+- [ ] Dev (remaining items 1-10 above) · [x] Labels · [ ] Authorization (role claim verified server-side, never trusted from client) · [ ] Audit (failures/locks) · [ ] Notifications: n/a · [ ] API adapter (identity adapter in FND-018) · [ ] Accessibility · [ ] Responsive (360 px card) · [ ] Tests written · [ ] Docs
 
 **UI labels** (existing keys kept; renamed ones per FND-003)
 
@@ -92,3 +92,5 @@ Remaining: (1) role parameterisation via FND-003 labels and the portal the page 
 
 Server side done against the real ERP API: `POST /api/auth/sign-in` calls `auth.staff_login` with the portal role from the form, stores the challenge in httpOnly cookies (Max-Age from `expires_in`), and maps `INVALID_CREDENTIALS` (attempts left), `ACCOUNT_LOCKED`, `ACCOUNT_DEACTIVATED`, `NO_PORTAL_ACCESS` and the rate-limit codes. The wrong-portal check happens after the code step (the ERP role list only arrives with `staff_verify_otp`); that session is ended with `auth.logout`. The form sends `portal`.
 Not done: banners (AC-11), route-level rate limit (AC-12, the ERP also limits), role-specific subtitle per portal URL (OD-new-A), redirect of signed-in users (needs FND-012), audit of failures (the ERP does not return an actor for failures; to confirm).
+
+Update 2026-12-09: sign-in banners done (`?reason=password-reset|timeout|session`, shown once then removed from the address bar), form sends `portal`, ERP error codes mapped, "Activate an Invite" link now points to `/activate` (the ERP email link). Open: portal-specific subtitle (OD-new-A), route rate limit, audit of failures, redirect of signed-in users (FND-012).

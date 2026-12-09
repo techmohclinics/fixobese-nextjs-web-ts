@@ -6,7 +6,7 @@
 | Portal | All three |
 | Type | Feature |
 | Priority | P0 |
-| Initial status | IN PROGRESS |
+| Initial status | READY FOR REVIEW |
 | Blocked by | FND-018 (reset request/consume endpoints, OD-1, OD-7) |
 | Depends on | FND-007, FND-018 |
 | FRD reference | Dietitian 1.3; Endocrinologist 1.3; DEVELOPMENT_PLAN.md section 4 |
@@ -29,7 +29,7 @@
 - AC-9 Given keyboard and SR use, then both screens have labels, inline errors with `role="alert"`, and focus on the first invalid field.
 
 **Checklist**
-- [ ] Dev · [ ] Labels · [ ] Authorization (token binding, no existence leak) · [ ] Audit · [ ] Notifications: n/a (email by backend) · [ ] API adapter (`identity.requestReset`, `identity.consumeReset`) · [ ] Accessibility · [ ] Responsive · [ ] Tests written · [ ] Docs
+- [x] Dev · [x] Labels · [ ] Authorization (token binding, no existence leak) · [ ] Audit · [ ] Notifications: n/a (email by backend) · [ ] API adapter (`identity.requestReset`, `identity.consumeReset`) · [x] Accessibility · [ ] Responsive · [x] Tests written · [ ] Docs
 
 **UI labels**
 
@@ -68,3 +68,5 @@
 ## Implementation notes
 
 Server side done: `POST /api/auth/forgot-password`, `POST /api/auth/reset-password` (password 8-128, letter and number). Pages `/forgot-password` and `/reset-password?token=` still to build; the ERP email links to `/reset-password`, so the route must be exactly that. `RESET_LINK_INVALID` (410) is only known after submit.
+
+Update 2026-12-09: `/forgot-password` and `/reset-password` built. Same confirmation for every address; token read once, removed from the address bar and kept in memory; `RESET_LINK_INVALID` shows the expired message with "Request a new link"; success returns to sign-in with the banner. Password rules from the ERP docs: 8 to 128 characters, letter and number. Tests TC-FND-009-01..05, 08, 09. Open: rate-limit wording check, audit (ERP side).

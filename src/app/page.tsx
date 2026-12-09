@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import BrandMark from "@/components/brand/brand-mark";
+import SignInBanner from "@/components/auth/sign-in-banner";
 import SignInForm from "@/components/auth/sign-in-form";
 import { getUiLabels } from "@/lib/services/ui-labels";
 import { getUiLabelValue } from "@/lib/ui-label-messages";
@@ -25,6 +26,7 @@ export default async function SignInPage() {
         <p className="mt-2 text-sm text-muted-foreground">
           {getUiLabelValue(labels, "AUTH_SIGN_IN_SUBTITLE")}
         </p>
+        <SignInBanner />
         <SignInForm />
       </section>
     </main>

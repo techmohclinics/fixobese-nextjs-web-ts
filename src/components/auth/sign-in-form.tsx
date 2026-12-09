@@ -165,7 +165,7 @@ export default function SignInForm({
         </a>
         <a
           className="font-medium text-primary hover:underline"
-          href="/activate-invite"
+          href="/activate"
         >
           {getUiLabel("AUTH_ACTIVATE_INVITE")}
         </a>

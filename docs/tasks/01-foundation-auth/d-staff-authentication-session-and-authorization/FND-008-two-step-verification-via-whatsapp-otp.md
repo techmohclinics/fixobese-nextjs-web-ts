@@ -6,7 +6,7 @@
 | Portal | All three |
 | Type | Feature |
 | Priority | P0 |
-| Initial status | IN PROGRESS |
+| Initial status | READY FOR REVIEW |
 | Blocked by | OD-2 (WhatsApp provider, template, fallback, failure copy), OD-7 (OTP ownership); UI can be built against the FND-018 stub |
 | Depends on | FND-007, FND-018 |
 | FRD reference | Dietitian 1.2; Endocrinologist 1.2; DEVELOPMENT_PLAN.md section 4 decision (WhatsApp replaces SMS) |
@@ -33,7 +33,7 @@
 - AC-13 Given a phone browser that supports it, then the OTP autofill (`autocomplete="one-time-code"`) populates the boxes.
 
 **Checklist**
-- [ ] Dev · [ ] Labels · [ ] Authorization (cookie-bound challenge; challenge role must equal portal role) · [ ] Audit · [ ] Notifications: n/a (delivery is a backend concern) · [ ] API adapter (FND-018 `otp.verify`, `otp.resend`) · [ ] Accessibility (box group, per-digit labels, polite countdown) · [ ] Responsive · [ ] Tests written · [ ] Docs
+- [x] Dev · [x] Labels · [ ] Authorization (cookie-bound challenge; challenge role must equal portal role) · [ ] Audit · [ ] Notifications: n/a (delivery is a backend concern) · [ ] API adapter (FND-018 `otp.verify`, `otp.resend`) · [x] Accessibility (box group, per-digit labels, polite countdown) · [ ] Responsive · [x] Tests written · [ ] Docs
 
 **UI labels**
 
@@ -78,3 +78,5 @@
 ## Implementation notes
 
 Server side done: `POST /api/auth/verify` (6-digit code, keep-signed-in remembered from step one, tokens only in httpOnly cookies, wrong-portal accounts get `role_forbidden`), `POST /api/auth/resend` (new challenge replaces the old one). OTP screen (`/verify`) still to build. Doc notes to honour: "WhatsApp, not SMS"; a successful send does not prove delivery (proposed hint text needs client sign-off); `OTP_RESEND_TOO_SOON` means keep the current challenge.
+
+Update 2026-12-09: `/verify` built (guarded by the challenge cookie, redirects to `/` without it), six-box OTP input (auto-advance, Backspace, arrows, paste of "123 456", `autocomplete=one-time-code`), 30 s resend countdown from the server's `resend_in` (a resend replaces the challenge), attempts-left shown from `OTP_INVALID`, `OTP_LOCKED` message, delivery failure message, WhatsApp hint (proposed text, not yet agreed with the client). Tests TC-FND-008-02..05, 07, 08, 12, 15. Not verified: the real ERP (no test server), phone autofill (TC-14, manual), two-tab resend (TC-10, E2E needs Playwright browsers), audit entries (the ERP owns them; to confirm).
