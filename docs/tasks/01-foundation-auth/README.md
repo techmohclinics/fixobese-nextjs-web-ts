@@ -117,7 +117,7 @@ Requirements not turned into tasks / flagged:
 
 | Epic | Tasks | Test cases | Status mix |
 | ---- | ----- | ---------- | ---------- |
-| [A — Platform foundation](a-platform-foundation/README.md) | 5 | 53 | 1 WAITING EXTERNAL · 4 READY FOR REVIEW |
+| [A — Platform foundation](a-platform-foundation/README.md) | 5 | 53 | 5 READY FOR REVIEW |
 | [B — Design system and charts](b-design-system-and-charts/README.md) | 4 | 56 | 4 READY FOR REVIEW |
 | [C — Portal shell and notifications](c-portal-shell-and-notifications/README.md) | 3 | 35 | 3 READY FOR REVIEW |
 | [D — Staff authentication, session and authorization](d-staff-authentication-session-and-authorization/README.md) | 6 | 84 | 4 BACKLOG · 1 TO DO · 1 WAITING EXTERNAL |

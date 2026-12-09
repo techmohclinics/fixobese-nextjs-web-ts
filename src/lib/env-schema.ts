@@ -28,6 +28,14 @@ const environmentSchema = z.object({
     .min(60)
     .max(86_400)
     .default(1800),
+  /** Dev/test only: in-memory identity fixtures instead of ERPNext (FND-018). */
+  IDENTITY_STUB: z.preprocess(
+    (value) =>
+      typeof value === "string"
+        ? ["1", "true"].includes(value.trim().toLowerCase())
+        : value,
+    z.boolean().default(false),
+  ),
   TRUSTED_MEETING_HOSTS: z.string().default(""),
   NEXT_PUBLIC_APP_URL: z.string().url().default("http://localhost:3000"),
   NEXT_PUBLIC_ENV: z.enum(APP_ENVIRONMENTS).default("development"),
@@ -77,6 +85,11 @@ export function parseEnvironment(raw: Record<string, string | undefined>) {
     }
   }
 
+  // The identity stub accepts a fixed OTP; it must never run in production.
+  if (values?.IDENTITY_STUB && values.NEXT_PUBLIC_ENV === "production") {
+    bad.add("IDENTITY_STUB");
+  }
+
   if (bad.size > 0 || !values) throw new EnvironmentError([...bad].sort());
 
   return {
@@ -87,6 +100,7 @@ export function parseEnvironment(raw: Record<string, string | undefined>) {
     SESSION_COOKIE_NAME: values.SESSION_COOKIE_NAME,
     SESSION_SECRET: values.SESSION_SECRET,
     SESSION_IDLE_TIMEOUT_SECONDS: values.SESSION_IDLE_TIMEOUT_SECONDS,
+    IDENTITY_STUB: values.IDENTITY_STUB,
     TRUSTED_MEETING_HOSTS: values.TRUSTED_MEETING_HOSTS.split(",")
       .map((host) => host.trim().toLowerCase())
       .filter(Boolean),

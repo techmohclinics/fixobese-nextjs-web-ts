@@ -128,7 +128,8 @@ describe("TC-FND-014-02 rows", () => {
       n("c", "2026-11-28T10:00:00.000Z", { read: true }),
     ]);
     renderWithProviders(<Harness api={api} />);
-    const list = within(await screen.findByRole("dialog")).getByRole("list");
+    await screen.findByText("Title a");
+    const list = within(screen.getByRole("dialog")).getByRole("list");
     const rows = within(list).getAllByRole("listitem");
     expect(rows).toHaveLength(3);
     expect(rows[0]).toHaveTextContent("Title a");

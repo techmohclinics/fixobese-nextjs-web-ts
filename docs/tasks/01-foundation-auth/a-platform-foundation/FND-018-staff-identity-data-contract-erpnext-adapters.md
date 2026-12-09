@@ -6,7 +6,7 @@
 | Portal | All three |
 | Type | Spike + Feature |
 | Priority | P0 |
-| Initial status | WAITING EXTERNAL |
+| Initial status | READY FOR REVIEW (stub and adapters on an assumed contract); contract answers (AC-5) WAITING EXTERNAL |
 | Blocked by | OD-1 (ERPNext contracts and error envelope), OD-2 (WhatsApp OTP delivery), OD-7 (identity/OTP ownership) |
 | Depends on | FND-001 |
 | FRD reference | DEVELOPMENT_PLAN.md section 7 "Identity" row, section 4, section 10 |
@@ -36,7 +36,7 @@
 - AC-6 Given audit requirements (OD-1), then the adapter either triggers backend audit or calls the FND-015 helper for portal-owned events, matching the agreed owner.
 
 **Checklist**
-- [ ] Dev (after contract) · [ ] Labels: n/a (no UI) · [ ] Authorization (role claim from backend only) · [ ] Audit · [ ] Notifications: OTP delivery (WhatsApp) per OD-2 · [ ] API adapter (this task) · [ ] Accessibility: n/a · [ ] Responsive: n/a · [ ] Tests written (contract + stub) · [ ] Docs (contract table)
+- [x] Dev (adapters, schemas, stub, production guard; on an assumed contract) · [x] Labels: n/a (no UI) · [ ] Authorization (role claim comes from the backend response; unknown roles fail closed; real source of truth still unconfirmed) · [x] Audit (portal-owned events for sign-in failure, lock and denial; owner is an assumption) · [ ] Notifications: OTP delivery (WhatsApp) per OD-2: not built · [x] API adapter (this task) · [x] Accessibility: n/a · [x] Responsive: n/a · [x] Tests written (stub + parsing; no real contract tests) · [ ] Docs (contract table: the assumed table below must be replaced by the agreed one)
 
 **UI labels** — none (adapter layer). Error text uses FND-001 keys.
 
@@ -58,4 +58,25 @@
 
 ## Implementation notes
 
-Deferred by product decision: staff identity work is skipped for now. Status stays WAITING EXTERNAL (OD-1, OD-2, OD-7 unanswered). Related: FND-002 actor propagation exists but is not to be built upon.
+Status: the code is done against an assumed contract and is READY FOR REVIEW. The task is not closed: AC-5 (a recorded answer for each of the 8 questions) and TC-FND-018-07 (contract workshop) still need OD-1, OD-2 and OD-7. If the real contract differs, only `schema.ts`, `real.ts` and the method names change.
+
+- `src/lib/adapters/identity/`: `types.ts` (domain results), `schema.ts` (zod; unknown fields ignored, unknown status or role fails closed as `server` / `invalid_response`; role aliases such as "Personal Trainer" map to portal roles), `real.ts` (`createErpNextIdentity(call)`: signIn, otpVerify, otpResend, requestReset, consumeReset, getInvite, activateInvite, getSession, revokeSession), `stub.ts` (in-memory), `index.ts` (picks stub or ERPNext, adds audit; `identity` is the server singleton).
+- Stub (`IDENTITY_STUB=true`): accounts `dietitian@`, `endo@`, `trainer@`, `deactivated@`, `wrongrole@`, `locked@` (all `@fixobese.test`), password `Passw0rd1`, OTP `123456`, wrong password reports 4,3,2,1 attempts left and the 5th locks for 15 minutes, a reset clears the counter and revokes sessions, OTP expires after 10 minutes and can be resent after 30 s, unknown email gets the same answer as a wrong password, tokens ending `-valid`, `-expired`, `-used` cover reset and invite cases. All time comes from the clock so tests freeze it.
+- Production guard: `parseEnvironment` rejects `IDENTITY_STUB` when `NEXT_PUBLIC_ENV=production` (startup fails naming only the variable). Allowed in development, staging and UAT.
+- Transport errors keep the FND-001 kinds because the real adapter calls `erpNextRequest`; `lockedUntil` must be a UTC ISO string or the response is rejected.
+- Audit: `withIdentityAudit` records one portal-side event per sign-in failure, lock and wrong-role/deactivated denial with a pseudonymous actor (`anonymous:<hash>`, never the email) and no secrets. Whether ERPNext or the portal owns these events is an assumption.
+- The sign-in route now calls `identity.signIn` (same statuses, cookie and error codes as before); a malformed backend answer now ends as 503 `unavailable` instead of 502.
+- Note on FND-002: its actor-propagation code is still unverified by ERPNext and is not used by these adapters.
+
+**Assumed contract (to replace at the workshop)**
+
+| Operation | Assumed ERPNext method | Assumed result statuses |
+| --------- | ---------------------- | ----------------------- |
+| signIn | `ERPNEXT_AUTH_SIGN_IN_METHOD` (default `fixobese.api.auth.sign_in`) | verification_required (challengeId), invalid_credentials (attemptsLeft 0-4), locked (lockedUntil?), deactivated, role_forbidden |
+| otpVerify / otpResend | `fixobese.api.auth.otp_verify` / `otp_resend` | verified (sessionId, user), invalid_code, expired, locked / sent, too_soon, expired |
+| requestReset / consumeReset | `request_reset` / `consume_reset` | accepted / reset, expired, used, invalid_password |
+| getInvite / activateInvite | `get_invite` / `activate_invite` | valid, expired, used, not_found / activated, expired, used, invalid_password |
+| getSession / revokeSession | `get_session` / `revoke_session` | active (user), expired, revoked / none |
+
+- Not done: WhatsApp OTP delivery (OD-2), real contract tests (HRD-008), session cookie issuing and renewal (FND-009/FND-010 consume `getSession`), contract answers for the 8 questions.
+- Tests: `src/lib/adapters/identity/__tests__/identity.test.ts` (TC-FND-018-01..06, 08, LBL; 07 is the manual workshop). Verified: typecheck, lint (0 errors), labels:check, build, 194 tests pass.
