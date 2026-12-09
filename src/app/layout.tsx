@@ -1,10 +1,17 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { Figtree } from "next/font/google";
 import env from "@/env";
 import Providers from "@/providers";
 import { getUiLabels } from "@/lib/services/ui-labels";
 import { getUiLabelValue } from "@/lib/ui-label-messages";
 import "./globals.css";
+
+const figtree = Figtree({
+  subsets: ["latin"],
+  variable: "--font-figtree",
+  display: "swap",
+});
 
 export async function generateMetadata(): Promise<Metadata> {
   const labels = await getUiLabels();
@@ -27,7 +34,7 @@ export default async function RootLayout({
   const uiLabels = await getUiLabels();
 
   return (
-    <html lang="en">
+    <html className={figtree.variable} lang="en">
       <body>
         <Providers uiLabels={uiLabels}>{children}</Providers>
       </body>

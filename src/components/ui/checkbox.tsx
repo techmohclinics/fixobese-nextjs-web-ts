@@ -20,7 +20,7 @@ export default function Checkbox({
       aria-describedby={errorMessage ? errorId : undefined}
       aria-invalid={errorMessage ? true : undefined}
       className={cn(
-        "size-4 shrink-0 rounded border-input accent-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none disabled:opacity-50",
+        "checked:bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22 fill=%22none%22 stroke=%22white%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22><path d=%22M3 8.5l3 3 7-7%22/></svg>')] size-5 shrink-0 cursor-pointer appearance-none rounded-[4px] border border-foreground bg-card bg-center bg-no-repeat checked:border-primary checked:bg-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:border-input disabled:checked:bg-primary-disabled",
         className,
       )}
       id={inputId}
@@ -29,7 +29,7 @@ export default function Checkbox({
     />
   );
   const control = label ? (
-    <label className="inline-flex cursor-pointer items-center gap-2 text-sm text-foreground">
+    <label className="inline-flex cursor-pointer items-center gap-2 text-sm leading-5 text-muted-foreground">
       {checkbox}
       {label}
     </label>

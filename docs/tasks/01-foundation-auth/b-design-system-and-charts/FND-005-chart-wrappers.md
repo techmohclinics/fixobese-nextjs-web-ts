@@ -76,3 +76,11 @@ Status: READY FOR REVIEW (branch `feature/platform-foundation`).
 - Not done / for later: (1) Ring and sparkline are not part of the existing `charts.tsx` exports; the old `DonutChart` was left as is. (2) The 100 ms render budget (AC-10) is only checked on the geometry work plus a loose render bound in jsdom; the real benchmark is HRD-004. (3) X-axis labels are capped at 6 per chart rather than measured against the container width; a visual check at 320/768/1280 is still to do. (4) Y-axis always starts at 0.
 - Labels added: all `COMMON_CHART_*` keys from the table plus `COMMON_CHART_COLUMN_LABEL/VALUE/STATUS` and `COMMON_CHART_SPARKLINE_ARIA` (hidden table headers and sparkline text). "(proposed)" wording for `COMMON_CHART_EMPTY` still needs BA/UX sign-off.
 - Tests: `src/components/ui/__tests__/chart-wrappers.test.tsx` (TC-FND-005-01..12, LBL). Verified: typecheck, lint (0 errors), labels:check, build, 110 tests pass.
+
+## Update 2026-12-09: Figma component library
+
+The web design system now follows the Figma file "FIXOBESE | COMPONENT LIBRARY" (page "Web components"): primary colour `#325D0E` (Figma `green/g-shade-5`), Figtree font, pill buttons (small 32 / medium 40 / large 48 / extra large 56 px; filled, outline, ghost; hover `#163100`; disabled `#ABBC9D`; loading shows only the spinner), 12 px inputs with 14 px label and footnote (focus border `#171717`, error border red), square 20 px checkbox with a green checked state, and status badges (24 px pill, Soft and Outline, Success / Warning / Danger / Info / Neutral).
+- Tokens live in `src/app/globals.css` (grey scale, green, orange, blue, red from the Figma variables).
+- Deviation for contrast: Figma red `#F6494C` and orange `#EE7B3C` fail 4.5:1 for text, so text uses `--destructive #C6282B` and `--warning #9A4A12`, while the Figma colours stay on borders (`--danger-border`). The chart orange is `#E0651F` (3:1 against white for the over-target rule), the neutral chart colour `#737373`.
+- Not yet aligned (sections of the Figma file not read in detail): password field details, OTP boxes, dropdown and menu, phone selector, date picker, radio button (no radio component exists yet), and the sidebar colours (set to the dark green shade, to confirm).
+
