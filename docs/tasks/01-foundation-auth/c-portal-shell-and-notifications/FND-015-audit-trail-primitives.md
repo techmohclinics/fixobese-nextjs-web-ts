@@ -6,7 +6,7 @@
 | Portal | All three |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | BACKLOG |
+| Initial status | READY FOR REVIEW (helpers and UI); persistence and sign-in wiring WAITING EXTERNAL (OD-1) |
 | Blocked by | OD-1 (audit semantics, who writes: ERPNext or portal) |
 | Depends on | FND-001, FND-004 |
 | FRD reference | Endocrinologist 10 ("user, role, action, record and timestamp YYYY-MM-DDTHH:MM:SS.SSSZ"); Dietitian 1.1 and 11; DEVELOPMENT_PLAN.md 3.7 and 2 |
@@ -28,7 +28,7 @@
 - AC-8 Given timestamps near midnight or DST-free zone IST (+05:30), then UTC storage renders correctly in local time (23:45 UTC on 31 Dec shows 05:15 on 01 Jan IST).
 
 **Checklist**
-- [ ] Dev · [ ] Labels · [ ] Authorization (activity visibility follows record scope) · [ ] Audit (this task) · [ ] Notifications: n/a · [ ] API adapter (`audit.list(recordRef)`) · [ ] Accessibility (list semantics, time elements) · [ ] Responsive · [ ] Tests written · [ ] Docs (event schema in code comments)
+- [x] Dev (schema, UTC util, redaction, `audit.record`, activity timeline) · [x] Labels · [ ] Authorization (activity visibility follows record scope: FND-012) · [x] Audit (helper built; events are not yet emitted by the sign-in route) · [x] Notifications: n/a · [ ] API adapter (`audit.list(recordRef)` and the real sink: OD-1) · [x] Accessibility (list semantics, `<time>` elements) · [ ] Responsive (not checked in a browser) · [x] Tests written · [x] Docs (event schema in code comments)
 
 **UI labels**
 
@@ -55,3 +55,15 @@
 | TC-FND-015-08 | Unit | P1 | 2026-12-31T23:45:00.000Z, TZ Asia/Kolkata | Format | "01 Jan 2027 05:15" | AC-8 |
 | TC-FND-015-09 | Authz | P0 | Dietitian out of patient scope | Request patient activity API | Same as not found (FND-012) | AC-5 |
 | TC-FND-015-LBL | Unit | P1 | Catalogue | Keys exist; panel with keys shows no English | Pass | All |
+
+## Implementation notes
+
+Status: READY FOR REVIEW for the helpers and the timeline. Nothing persists events yet and no route emits them: that depends on OD-1 (who writes audit, ERPNext or the portal).
+
+- `src/lib/audit/time.ts`: `toUtcIso` (always `YYYY-MM-DDTHH:MM:SS.SSSZ`), `formatActivityTime` / `activityTimeParts` ("DD MMM YYYY HH:MM" in a given timezone; IST default until OD-6 decides the clinic timezone).
+- `src/lib/audit/schema.ts`: zod `auditEventSchema` (id, actor, role, action, record {type,id}, outcome `success|failure|locked|denied`, UTC timestamp, optional redacted meta).
+- `src/lib/audit/record.ts` (server-only): `createAudit(sink)` / `audit.record({ actor, role, action, recordType, recordId, outcome, meta }, { critical, requestId })`. Meta is redacted first. If the sink fails: failure/denied events carry on and log an error with the request id; `critical: true` (mutations) throws an `AppError` of kind `server` (shown as `ERR_SERVER`), following the default OD-1 proposal. The default sink is a redacted log line (`logAuditSink`).
+- `src/lib/security/redact.ts` extended: file-content/base64 keys, JWT-like values, long base64 blobs, and a bare 6-digit value under an `otp`/`code`/`pin` key. Other `code` values (for example `invalid_credentials`) stay readable.
+- `src/lib/audit/activity.ts` (`mergeActivity`: dedupe by id, newest first, ties by id) and `ActivityTimeline` (`components/ui/activity-timeline.tsx`): actor and role, action text, clinic-local time with the UTC string in `dateTime` and `title`, empty state, error with retry, "Load more". It reuses the FND-004 `Timeline`; the role is shown as text in the header, not a chip.
+- Not done / for later: (1) emitting the sign-in failure, lock, wrong-role and denied-write events (AC-3 / TC-03 only verifies one event per outcome at helper level); (2) the ERPNext sink and `audit.list` adapter; (3) activity text label keys with `{actor}/{patient}/{consultant}` belong to the portal tasks; (4) record links (`ActivityEvent.href`) are not rendered yet; (5) `COMMON_ACTIVITY_*` copy marked "(proposed)" needs sign-off; (6) TC-FND-015-09 (scope) is FND-012's.
+- Tests: `src/lib/audit/__tests__/audit.test.tsx` (TC-FND-015-01..08, LBL). Verified: typecheck, lint (0 errors), labels:check, build, 170 tests pass.

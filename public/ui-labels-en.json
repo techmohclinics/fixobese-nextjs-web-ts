@@ -1242,5 +1242,29 @@
   "SHELL_ROUTE_LOADING_ARIA": {
     "type": "STRING",
     "value": "Loading page"
+  },
+  "COMMON_ACTIVITY_TITLE": {
+    "type": "STRING",
+    "value": "Comments / Activity"
+  },
+  "COMMON_ACTIVITY_EMPTY": {
+    "type": "STRING",
+    "value": "No activity yet."
+  },
+  "COMMON_ACTIVITY_ACTOR_ROLE": {
+    "type": "STRING",
+    "value": "{actor} · {role}"
+  },
+  "COMMON_ACTIVITY_LOAD_MORE": {
+    "type": "STRING",
+    "value": "Load more"
+  },
+  "COMMON_ACTIVITY_LOAD_ERROR": {
+    "type": "STRING",
+    "value": "We couldn't load activity."
+  },
+  "COMMON_ACTIVITY_TIME_FORMAT": {
+    "type": "STRING",
+    "value": "{date} · {time}"
   }
 }

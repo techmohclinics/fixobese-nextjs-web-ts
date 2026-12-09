@@ -326,6 +326,12 @@ export const UI_LABEL = {
   SHELL_NAV_WEEKLY_AVAILABILITY: "Weekly availability",
   SHELL_NAV_SESSION_DATES: "Session dates",
   SHELL_ROUTE_LOADING_ARIA: "Loading page",
+  COMMON_ACTIVITY_TITLE: "Comments / Activity",
+  COMMON_ACTIVITY_EMPTY: "No activity yet.",
+  COMMON_ACTIVITY_ACTOR_ROLE: "{actor} · {role}",
+  COMMON_ACTIVITY_LOAD_MORE: "Load more",
+  COMMON_ACTIVITY_LOAD_ERROR: "We couldn't load activity.",
+  COMMON_ACTIVITY_TIME_FORMAT: "{date} · {time}",
 } as const;
 
 export type UiLabelKey = keyof typeof UI_LABEL;

@@ -38,7 +38,11 @@ export function useSearchParams() {
   return new URLSearchParams(current.split("?")[1] ?? "");
 }
 export function usePathname() {
-  const current = useSyncExternalStore(subscribe, () => url, () => url);
+  const current = useSyncExternalStore(
+    subscribe,
+    () => url,
+    () => url,
+  );
   return current.split("?")[0];
 }
 export function useRouter() {
