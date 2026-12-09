@@ -278,6 +278,17 @@ export const UI_LABEL = {
   COMMON_DIALOG_REQUIRED_NOTE: "* Required",
   COMMON_DELETE_CONFIRM_TITLE: "Delete this record?",
   COMMON_DELETE_CONFIRM_BODY: "This cannot be undone.",
+  COMMON_MEETING_LINK_INVALID: "This meeting link can't be opened.",
+  COMMON_MEETING_OPENS_ARIA: "Opens in a new tab",
+  COMMON_PDF_DOWNLOAD_BUTTON: "Download",
+  COMMON_PDF_VIEWER_ARIA: "PDF viewer: {fileName}",
+  COMMON_PDF_LOAD_ERROR: "The PDF could not be loaded.",
+  COMMON_UPLOAD_TYPE_ERROR: "Only PDF, JPG or PNG files are allowed.",
+  COMMON_UPLOAD_SIZE_ERROR: "File must be {maxSize} MB or smaller.",
+  COMMON_UPLOAD_SINGLE_ERROR: "Attach one file only.",
+  COMMON_UPLOAD_INTERRUPTED: "Upload interrupted.",
+  COMMON_UPLOAD_RETRY_BUTTON: "Retry upload",
+  COMMON_UPLOAD_PROGRESS_ARIA: "Uploading {fileName}, {percent}%",
 } as const;
 
 export type UiLabelKey = keyof typeof UI_LABEL;

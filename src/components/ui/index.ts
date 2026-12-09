@@ -83,3 +83,7 @@ export {
   Sparkline,
 } from "@/components/ui/chart-wrappers";
 export type { MarkerRule, SeriesPoint } from "@/components/ui/chart-wrappers";
+export { default as MeetingLinkButton } from "@/components/ui/meeting-link-button";
+export { default as FileUploadField } from "@/components/ui/file-upload-field";
+export type { UploadContext } from "@/components/ui/file-upload-field";
+export { default as PdfViewer } from "@/components/ui/pdf-viewer";

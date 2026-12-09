@@ -6,7 +6,7 @@
 | Portal | Dietitian, Endocrinologist (links, PDF, upload); Trainer (upload not needed) |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | TO DO (client primitives); PDF/upload endpoints wait on OD-1 |
+| Initial status | READY FOR REVIEW (client primitives); proxy route and upload endpoint WAITING EXTERNAL (OD-1) |
 | Blocked by | none for client; OD-1 for PDF/upload storage and access |
 | Depends on | FND-004, FND-001 |
 | FRD reference | Dietitian 6 (Meet/Zoom), Endocrinologist 4 and 6.6 (PDF viewer "Download/Close", name RX-YYYY-NNNN.pdf; one PDF/JPG/PNG attachment <= 10 MB); DEVELOPMENT_PLAN.md 5.A.3, 5.B.4, section 6 |
@@ -30,7 +30,7 @@
 - AC-10 Given file names, then they are never rendered as HTML and path characters are stripped for display.
 
 **Checklist**
-- [ ] Dev · [ ] Labels · [ ] Authorization (proxy route scope check) · [ ] Audit (PDF opened/downloaded only if clinical audit requires; OD-1) · [ ] Notifications: n/a · [ ] API adapter (`files.upload`, `documents.getPdf`) · [ ] Accessibility · [ ] Responsive · [ ] Tests written · [ ] Docs
+- [x] Dev (client primitives) · [x] Labels · [ ] Authorization (proxy route scope check: not built, needs OD-1 and FND-012) · [ ] Audit (PDF opened/downloaded only if clinical audit requires; OD-1) · [x] Notifications: n/a · [ ] API adapter (`files.upload`, `documents.getPdf`: only the browser upload helper exists; the server adapters need OD-1) · [x] Accessibility · [ ] Responsive (PDF dialog widens to 56rem and is 100% wide on small screens; needs a browser pass) · [x] Tests written · [x] Docs
 
 **UI labels**
 
@@ -65,3 +65,15 @@
 | TC-FND-016-10 | A11y | P1 | SR | Select file, trigger error | File name/size/error announced; keyboard operable | AC-9 |
 | TC-FND-016-11 | Unit | P2 | Name `<img src=x onerror=alert(1)>.pdf` | Render name | Escaped text; no element injected | AC-10 |
 | TC-FND-016-LBL | Unit | P1 | Catalogue | Keys exist; components with keys show no English | Pass | All |
+
+## Implementation notes
+
+Status: READY FOR REVIEW for the client primitives only. AC-5 (viewer proxy route, scope check, no ERPNext URL or token in the browser) and the server-side upload re-validation are not built: they need the file/document storage contract (OD-1) and the scope rules of FND-012. TC-FND-016-06 has no test for that reason.
+
+- `src/lib/meeting-link.ts`: `validateMeetingLink` (https only, host equals an allowed host or is its subdomain, no userinfo, no port, max 2048 chars, returns `{ ok:false, reason }`), `openMeetingLink` (`window.open(url, "_blank", "noopener,noreferrer")`, nothing opens on rejection). Default hosts `meet.google.com` and `zoom.us`; callers may pass a list. `TRUSTED_MEETING_HOSTS` is a server-only env variable, so a server component has to pass it down (not wired yet).
+- `MeetingLinkButton`: validates on click, shows `COMMON_MEETING_LINK_INVALID` with `role="alert"`, `onOpened` hook for the activity log (DIE/END tasks), sr-only "Opens in a new tab".
+- `src/lib/file-validation.ts`: `validateUpload` checks exactly one file, size <= 10,485,760 bytes, last extension pdf/jpg/jpeg/png (so `x.pdf.exe` fails), MIME agreement when the browser supplies one, and magic bytes (`%PDF-`, FFD8FF, 89504E47). `prescriptionFileName(year, n)` and `isPrescriptionFileName` for `RX-YYYY-NNNN.pdf`.
+- `FileUploadField`: wraps the FND-004 `FileUpload`; validation messages come from labels (size message shows 10 MB); progress bar; a network/timeout failure becomes "Upload interrupted." with Retry (restarts from zero) and Remove; other server errors show the mapped `ERR_*`; Remove or unmount aborts the request; `onUploaded` is only called after success and `onBusyChange` lets a form block submit while uploading or failed. `src/lib/api/upload.ts` (`uploadWithProgress`, XHR for progress, 60 s timeout, `AppError` kinds, `AbortError` on cancel) is the browser transport; the endpoint it talks to does not exist yet.
+- `PdfViewer`: fetches from a same-origin URL, checks the bytes start with `%PDF-`, shows a frame, Download (link with `download` = validated file name; disabled for a non-matching name) and Close (focus returns to the opener); on any failure shows `COMMON_PDF_LOAD_ERROR` with Try again and no frame.
+- Not done / for later: server proxy route and scope check (AC-5); server-side upload validation; "resume" of interrupted uploads (a retry restarts from zero); a showcase section for these three primitives; `COMMON_UPLOAD_*` copy marked "(proposed)" in the label table needs BA/UX sign-off.
+- Tests: `src/components/ui/__tests__/safe-links-and-files.test.tsx` (TC-FND-016-01..05, 07..11, LBL, plus a transfer-helper test). Verified: typecheck, lint (0 errors), labels:check, build, 144 tests pass.

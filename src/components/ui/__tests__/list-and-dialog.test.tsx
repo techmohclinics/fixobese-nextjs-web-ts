@@ -277,14 +277,12 @@ describe("TC-FND-013-09 mandatory fields", () => {
 describe("TC-FND-013-10 server field errors", () => {
   it("TC-FND-013-10 shows the server message under the field and keeps the dialog open", async () => {
     const user = userEvent.setup();
-    const onSave = vi
-      .fn()
-      .mockRejectedValue(
-        new AppError({
-          kind: "validation",
-          fieldErrors: { name: ["A record with this name already exists."] },
-        }),
-      );
+    const onSave = vi.fn().mockRejectedValue(
+      new AppError({
+        kind: "validation",
+        fieldErrors: { name: ["A record with this name already exists."] },
+      }),
+    );
     renderWithProviders(<Dialog onSave={onSave} validate={() => null} />);
     await user.click(screen.getByRole("button", { name: "Save" }));
     expect(

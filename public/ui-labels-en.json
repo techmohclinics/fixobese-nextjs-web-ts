@@ -1050,5 +1050,49 @@
   "COMMON_DELETE_CONFIRM_BODY": {
     "type": "STRING",
     "value": "This cannot be undone."
+  },
+  "COMMON_MEETING_LINK_INVALID": {
+    "type": "STRING",
+    "value": "This meeting link can't be opened."
+  },
+  "COMMON_MEETING_OPENS_ARIA": {
+    "type": "STRING",
+    "value": "Opens in a new tab"
+  },
+  "COMMON_PDF_DOWNLOAD_BUTTON": {
+    "type": "STRING",
+    "value": "Download"
+  },
+  "COMMON_PDF_VIEWER_ARIA": {
+    "type": "STRING",
+    "value": "PDF viewer: {fileName}"
+  },
+  "COMMON_PDF_LOAD_ERROR": {
+    "type": "STRING",
+    "value": "The PDF could not be loaded."
+  },
+  "COMMON_UPLOAD_TYPE_ERROR": {
+    "type": "STRING",
+    "value": "Only PDF, JPG or PNG files are allowed."
+  },
+  "COMMON_UPLOAD_SIZE_ERROR": {
+    "type": "STRING",
+    "value": "File must be {maxSize} MB or smaller."
+  },
+  "COMMON_UPLOAD_SINGLE_ERROR": {
+    "type": "STRING",
+    "value": "Attach one file only."
+  },
+  "COMMON_UPLOAD_INTERRUPTED": {
+    "type": "STRING",
+    "value": "Upload interrupted."
+  },
+  "COMMON_UPLOAD_RETRY_BUTTON": {
+    "type": "STRING",
+    "value": "Retry upload"
+  },
+  "COMMON_UPLOAD_PROGRESS_ARIA": {
+    "type": "STRING",
+    "value": "Uploading {fileName}, {percent}%"
   }
 }
