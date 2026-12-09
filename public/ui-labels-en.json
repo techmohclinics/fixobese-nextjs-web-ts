@@ -946,5 +946,81 @@
   "SHOWCASE_DS_DETAIL": {
     "type": "STRING",
     "value": "Target changed to 1500 kcal."
+  },
+  "COMMON_CHART_LEGEND_ACTUAL": {
+    "type": "STRING",
+    "value": "Consumed"
+  },
+  "COMMON_CHART_LEGEND_TARGET": {
+    "type": "STRING",
+    "value": "Target"
+  },
+  "COMMON_CHART_NO_DATA": {
+    "type": "STRING",
+    "value": "No data"
+  },
+  "COMMON_CHART_GAP_MARKER": {
+    "type": "STRING",
+    "value": "·"
+  },
+  "COMMON_CHART_TOOLTIP": {
+    "type": "STRING",
+    "value": "{label}: {value} {unit}"
+  },
+  "COMMON_CHART_OVER_TARGET_ARIA": {
+    "type": "STRING",
+    "value": "More than 10% over target"
+  },
+  "COMMON_CHART_TABLE_ARIA": {
+    "type": "STRING",
+    "value": "Chart data"
+  },
+  "COMMON_CHART_RING_VALUE": {
+    "type": "STRING",
+    "value": "{done} / {total}"
+  },
+  "COMMON_CHART_RING_ARIA": {
+    "type": "STRING",
+    "value": "{percent}% complete"
+  },
+  "COMMON_CHART_EMPTY": {
+    "type": "STRING",
+    "value": "Nothing to chart yet."
+  },
+  "COMMON_CHART_COLUMN_LABEL": {
+    "type": "STRING",
+    "value": "Label"
+  },
+  "COMMON_CHART_COLUMN_VALUE": {
+    "type": "STRING",
+    "value": "Value"
+  },
+  "COMMON_CHART_COLUMN_STATUS": {
+    "type": "STRING",
+    "value": "Status"
+  },
+  "COMMON_CHART_SPARKLINE_ARIA": {
+    "type": "STRING",
+    "value": "Trend"
+  },
+  "SHOWCASE_DS_CHARTS_TITLE": {
+    "type": "STRING",
+    "value": "Chart wrappers"
+  },
+  "SHOWCASE_DS_CHART_CALORIES": {
+    "type": "STRING",
+    "value": "Calories, last 7 days"
+  },
+  "SHOWCASE_DS_CHART_BARS": {
+    "type": "STRING",
+    "value": "Calories by day"
+  },
+  "SHOWCASE_DS_UNIT_KCAL": {
+    "type": "STRING",
+    "value": "kcal"
+  },
+  "SHOWCASE_DS_CHART_WEIGHT": {
+    "type": "STRING",
+    "value": "Weight trend"
   }
 }

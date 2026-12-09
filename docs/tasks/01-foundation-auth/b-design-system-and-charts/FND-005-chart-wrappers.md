@@ -6,7 +6,7 @@
 | Portal | Dietitian (primary), Endocrinologist, Personal trainer |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | TO DO |
+| Initial status | READY FOR REVIEW |
 | Blocked by | none |
 | Depends on | FND-003, FND-004 |
 | FRD reference | Dietitian FRD 3.3 and 4 (calorie chart, macro charts, Last 7 Days); Endocrinologist FRD 4 (OASIS score line chart, labs sparklines); Trainer FRD 4.5 / 2.2 (progress ring, weight line) |
@@ -31,7 +31,7 @@
 - AC-11 Given loading and empty data, then a skeleton or a "no data" empty message from a label is shown instead of an empty axis.
 
 **Checklist**
-- [ ] Dev · [ ] Labels · [ ] Authorization: n/a · [ ] Audit: n/a · [ ] Notifications: n/a · [ ] API adapter: n/a · [ ] Accessibility (data table alt, keyboard focus on points) · [ ] Responsive · [ ] Tests written (visual + unit on geometry) · [ ] Docs (TSDoc, showcase section)
+- [x] Dev · [x] Labels · [x] Authorization: n/a · [x] Audit: n/a · [x] Notifications: n/a · [x] API adapter: n/a · [x] Accessibility (data table alt, keyboard focus on points) · [ ] Responsive (320/768/1280: wrappers scale by viewBox and thin labels in tests; needs a visual browser pass) · [x] Tests written (geometry unit + component) · [x] Docs (TSDoc, showcase section)
 
 **UI labels**
 
@@ -64,3 +64,15 @@
 | TC-FND-005-10 | Component | P2 | Data `[]` and `loading` | Render | Skeleton for loading; "Nothing to chart yet." for empty | AC-11 |
 | TC-FND-005-11 | Unit | P2 | 90 points | Benchmark render in test | < 100 ms on CI | AC-10 |
 | TC-FND-005-LBL | Unit | P1 | Catalogue | All chart keys exist; no English literal in chart components | Pass | All |
+
+## Implementation notes
+
+Status: READY FOR REVIEW (branch `feature/platform-foundation`).
+
+- In-house SVG, no chart library (zero added bundle). Pure maths lives in `src/lib/chart-geometry.ts` (segments/gaps, strict over-target rule using integer arithmetic so 1650 is not over and 1651 is, stepped target path for effective-dated targets, axis scale, label thinning, ring tone/percent). Components in `src/components/ui/chart-wrappers.tsx`: `LineChartWithTarget`, `BarChartWithTarget`, `Sparkline`, `Ring`. The existing `BarChart/LineChart/DonutChart` in `charts.tsx` are untouched.
+- Each chart: `role="img"` SVG with `aria-label` from `titleKey`, a visually hidden data table (label, value, status incl. "More than 10% over target"), a legend, a skeleton for `loading` and `COMMON_CHART_EMPTY` for empty data. Points are reachable by keyboard through one roving tab stop (arrow keys, Home/End) and by hover; the tooltip reads "{label}: {value} {unit}" or "{label}: · No data".
+- `markerRule` defaults to `{ overPercent: 10 }`; per-point `target` overrides the constant `target`; `actualLabelKey` lets domain tasks replace "Consumed".
+- New colour tokens `--chart-neutral/progress/complete/alert` (grey, dark yellow, blue, red), each >= 3:1 against the card (asserted in a test).
+- Not done / for later: (1) Ring and sparkline are not part of the existing `charts.tsx` exports; the old `DonutChart` was left as is. (2) The 100 ms render budget (AC-10) is only checked on the geometry work plus a loose render bound in jsdom; the real benchmark is HRD-004. (3) X-axis labels are capped at 6 per chart rather than measured against the container width; a visual check at 320/768/1280 is still to do. (4) Y-axis always starts at 0.
+- Labels added: all `COMMON_CHART_*` keys from the table plus `COMMON_CHART_COLUMN_LABEL/VALUE/STATUS` and `COMMON_CHART_SPARKLINE_ARIA` (hidden table headers and sparkline text). "(proposed)" wording for `COMMON_CHART_EMPTY` still needs BA/UX sign-off.
+- Tests: `src/components/ui/__tests__/chart-wrappers.test.tsx` (TC-FND-005-01..12, LBL). Verified: typecheck, lint (0 errors), labels:check, build, 110 tests pass.

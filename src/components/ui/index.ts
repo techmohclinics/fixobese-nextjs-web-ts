@@ -76,3 +76,10 @@ export {
 } from "@/components/ui/skeleton-variants";
 export { SortableTableHead } from "@/components/ui/table";
 export type { SortDirection } from "@/components/ui/table";
+export {
+  BarChartWithTarget,
+  LineChartWithTarget,
+  Ring,
+  Sparkline,
+} from "@/components/ui/chart-wrappers";
+export type { MarkerRule, SeriesPoint } from "@/components/ui/chart-wrappers";

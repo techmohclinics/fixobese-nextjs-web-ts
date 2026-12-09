@@ -5,6 +5,7 @@ import useUiLabels from "@/hooks/use-ui-label";
 import { useConfirm, type ConfirmResult } from "@/providers/confirm-provider";
 import { useToast } from "@/providers/toast-provider";
 import {
+  BarChartWithTarget,
   Button,
   Checkbox,
   DatePicker,
@@ -12,14 +13,17 @@ import {
   EmptyState,
   FileUpload,
   InlineFeedback,
+  LineChartWithTarget,
   Pager,
   PasswordField,
+  Ring,
   SegmentedControl,
   SelectField,
   Separator,
   SkeletonCard,
   SkeletonChart,
   SkeletonTable,
+  Sparkline,
   SortableTableHead,
   Table,
   TableBody,
@@ -57,6 +61,16 @@ function Section({
     </section>
   );
 }
+
+const chartData = [
+  { label: "Mon", value: 1500 },
+  { label: "Tue", value: 1700 },
+  { label: "Wed", value: null },
+  { label: "Thu", value: 1450 },
+  { label: "Fri", value: 1651 },
+  { label: "Sat", value: 1320 },
+  { label: "Sun", value: 1580 },
+];
 
 /** Showcase sections for the FND-004 components and their states. */
 export default function DesignSystemStates() {
@@ -221,6 +235,36 @@ export default function DesignSystemStates() {
             onRemove={() => undefined}
             onSelect={() => undefined}
           />
+        </div>
+      </Section>
+
+      <Section id="ds-charts" title={getUiLabel("SHOWCASE_DS_CHARTS_TITLE")}>
+        <div className="grid gap-5 lg:grid-cols-2">
+          <LineChartWithTarget
+            data={chartData}
+            target={1500}
+            titleKey="SHOWCASE_DS_CHART_CALORIES"
+            unit={getUiLabel("SHOWCASE_DS_UNIT_KCAL")}
+          />
+          <BarChartWithTarget
+            data={chartData}
+            target={1500}
+            titleKey="SHOWCASE_DS_CHART_BARS"
+            unit={getUiLabel("SHOWCASE_DS_UNIT_KCAL")}
+          />
+          <LineChartWithTarget data={[]} titleKey="SHOWCASE_DS_CHART_WEIGHT" />
+          <LineChartWithTarget
+            data={[]}
+            loading
+            titleKey="SHOWCASE_DS_CHART_WEIGHT"
+          />
+          <div className="flex flex-wrap items-center gap-6">
+            <Ring done={0} total={4} />
+            <Ring done={2} total={4} />
+            <Ring done={4} total={4} />
+            <Sparkline values={[3, 5, null, 4, 6]} />
+            <Sparkline values={[]} />
+          </div>
         </div>
       </Section>
 
