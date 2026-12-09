@@ -6,7 +6,7 @@
 | Portal | All three |
 | Type | Feature |
 | Priority | P0 |
-| Initial status | BACKLOG |
+| Initial status | READY FOR REVIEW |
 | Blocked by | OD-1 (scope source of truth: ERPNext permission queries), OD-new-A (portal URLs) |
 | Depends on | FND-011, FND-001 |
 | FRD reference | DEVELOPMENT_PLAN.md sections 2 and 6; Endocrinologist FRD 11; Dietitian FRD permissions; Trainer FRD 1.2 |
@@ -32,7 +32,7 @@
 - AC-12 Given a trainer with two authorized clinics, then data is limited to patients assigned to that trainer within the clinics in the session; there is no clinic picker (clinic context derived from session assignment).
 
 **Checklist**
-- [ ] Dev · [ ] Labels · [ ] Authorization (this task) · [ ] Audit (denied writes) · [ ] Notifications: n/a · [ ] API adapter (scope resolution endpoint) · [ ] Accessibility (forbidden/not-found pages) · [ ] Responsive · [ ] Tests written (authz matrix harness reused by HRD-001) · [ ] Docs (permission matrix table)
+- [x] Dev · [ ] Labels · [ ] Authorization (this task) · [ ] Audit (denied writes) · [ ] Notifications: n/a · [ ] API adapter (scope resolution endpoint) · [ ] Accessibility (forbidden/not-found pages) · [ ] Responsive · [x] Tests written (authz matrix harness reused by HRD-001) · [ ] Docs (permission matrix table)
 
 **UI labels**
 
@@ -63,3 +63,12 @@
 | TC-FND-012-14 | Component | P2 | Role configs | Render nav per role | Items match; each route in config has a guard test | AC-11 |
 | TC-FND-012-15 | Authz | P0 | Trainer with clinics A and B, patients assigned in A only | Request patient list; patient from B unassigned | Only assigned patients; no clinic picker rendered | AC-12 |
 | TC-FND-012-LBL | Unit | P1 | Catalogue | Forbidden page keys exist; page with keys shows no English | Pass | All |
+
+Update 2026-12-09 (built on the ERP v1 API):
+- Decision: authorization uses `me.capabilities` from `portal.me.get` ("build the menu and buttons from capabilities, never from role names", ERP docs). The role x action matrix in the scope is therefore replaced by `can(me, capability)` and per-endpoint capability names from the ERP; HRD-001 tests should assert capabilities, not role names.
+- `src/proxy.ts`: first gate for `/dietitian`, `/endocrinologist`, `/trainer`; no token cookie means redirect to sign-in before any content.
+- `src/lib/auth/guard.ts` `requireSession(portal)`: reads the ERP session on every request (no cross-request cache, so role, clinic or deactivation changes apply on the next request), wrong portal goes to the user's own home, unknown or non-portal roles are refused. Stale access token goes through `/api/auth/refresh?next=` (server components cannot set cookies); return paths are same-origin and in-portal only.
+- `src/lib/auth/api-guard.ts` `guardApi({ portal, capability })`: 401 / 403 from the session only; client-supplied role, clinic or user id is never read. `OUT_OF_SCOPE` and `NOT_FOUND` from the ERP both become the same 404 (`isScopeDenied`, `notFoundResponse`).
+- Layouts for the three portals wrap pages in the shell (with logout and cross-tab sign-out); each has a placeholder home page. The sign-in page redirects signed-in users to their home (FND-007 AC-14).
+- Tests: TC-FND-012-01, 02, 03, 05, 06, 09 and the refresh route (TC-FND-011-08).
+- Not done: server-side scope for lists (AC-10) and denied-write audit (AC-8) belong to each feature endpoint and the ERP (it returns `OUT_OF_SCOPE`); the audit sink is not connected (HRD-002). Portal URLs are still provisional (OD-new-A). The ERP role ids for Endocrinologist and Personal trainer are guesses (`FX Endocrinologist`, `FX Personal Trainer`); a wrong id means those users get no portal.

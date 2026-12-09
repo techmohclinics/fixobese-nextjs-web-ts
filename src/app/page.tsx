@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import BrandMark from "@/components/brand/brand-mark";
 import SignInBanner from "@/components/auth/sign-in-banner";
 import SignInForm from "@/components/auth/sign-in-form";
+import { redirectIfSignedIn } from "@/lib/auth/guard";
 import { getUiLabels } from "@/lib/services/ui-labels";
 import { getUiLabelValue } from "@/lib/ui-label-messages";
 
@@ -13,7 +14,10 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
+export const dynamic = "force-dynamic";
+
 export default async function SignInPage() {
+  await redirectIfSignedIn();
   const labels = await getUiLabels();
 
   return (

@@ -6,7 +6,7 @@
 | Portal | Dietitian, Endocrinologist, Personal trainer (same flow) |
 | Type | Feature |
 | Priority | P0 |
-| Initial status | IN PROGRESS |
+| Initial status | READY FOR REVIEW |
 | Blocked by | none for UI; OD-new-A (portal entry URLs) |
 | Depends on | FND-001, FND-003, FND-004 |
 | FRD reference | Dietitian 1.1; Endocrinologist 1.1; Gym Trainer 1 (overridden by plan section 4); DEVELOPMENT_PLAN.md section 4 |
@@ -38,7 +38,7 @@ Remaining: (1) role parameterisation via FND-003 labels and the portal the page 
 - AC-14 Given an already authenticated user opening the sign-in route, then they are redirected to their own portal home (FND-012).
 
 **Checklist**
-- [ ] Dev (remaining items 1-10 above) · [x] Labels · [ ] Authorization (role claim verified server-side, never trusted from client) · [ ] Audit (failures/locks) · [ ] Notifications: n/a · [ ] API adapter (identity adapter in FND-018) · [ ] Accessibility · [ ] Responsive (360 px card) · [ ] Tests written · [ ] Docs
+- [x] Dev (remaining items 1-10 above) · [x] Labels · [x] Authorization (role claim verified server-side, never trusted from client) · [ ] Audit (failures/locks) · [ ] Notifications: n/a · [ ] API adapter (identity adapter in FND-018) · [ ] Accessibility · [ ] Responsive (360 px card) · [ ] Tests written · [ ] Docs
 
 **UI labels** (existing keys kept; renamed ones per FND-003)
 
@@ -94,3 +94,5 @@ Server side done against the real ERP API: `POST /api/auth/sign-in` calls `auth.
 Not done: banners (AC-11), route-level rate limit (AC-12, the ERP also limits), role-specific subtitle per portal URL (OD-new-A), redirect of signed-in users (needs FND-012), audit of failures (the ERP does not return an actor for failures; to confirm).
 
 Update 2026-12-09: sign-in banners done (`?reason=password-reset|timeout|session`, shown once then removed from the address bar), form sends `portal`, ERP error codes mapped, "Activate an Invite" link now points to `/activate` (the ERP email link). Open: portal-specific subtitle (OD-new-A), route rate limit, audit of failures, redirect of signed-in users (FND-012).
+
+Update 2026-12-09: AC-14 done (signed-in users are redirected to their portal home). Remaining and external: portal-specific subtitle and entry URLs (OD-new-A; today one sign-in page sends `portal=endocrinologist` by default), route-level rate limit (the ERP also limits), audit of failures (ERP side to confirm).

@@ -67,3 +67,5 @@ Open question (OD-new-B): no idle warning is specified in the FRDs; none is buil
 ## Implementation notes
 
 Decision: tokens live in httpOnly cookies (not localStorage), so the cross-tab rules from auth.md (Web Locks, BroadcastChannel) are not needed. Done: `GET /api/auth/session` (me, refreshes once on UNAUTHENTICATED, clears cookies on SESSION_IDLE / SESSION_EXPIRED / REFRESH_INVALID), `POST /api/auth/logout`. The 30 minute idle rule is enforced by the ERP; refresh is not activity. Not done: idle warning, timeout banner, cross-tab logout, route guard.
+
+Update 2026-12-09: logout button in the shell now calls `POST /api/auth/logout`, clears cookies and signs out other tabs through BroadcastChannel; a stale session redirects once through `/api/auth/refresh` (idle gives `?reason=timeout`, anything else `?reason=session`); the sign-in page shows the matching banner. Still open: the idle warning before 30 minutes (the ERP counts only normal signed-in calls, so the portal must warn, not ping), absolute-session messaging, audit of timeouts (ERP side), and a manual check of keep-signed-in across a browser restart (session cookies for unticked, persistent for ticked).
