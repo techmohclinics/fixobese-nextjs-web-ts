@@ -386,6 +386,11 @@ export const UI_LABEL = {
   AUTH_CHECKING_LINK: "Checking your link…",
   AUTH_IDLE_TIMEOUT:
     "For security, you were signed out after 30 minutes of inactivity. Nothing was saved.",
+  SHOWCASE_BUTTON_XL: "Extra large action",
+  SHOWCASE_BUTTON_LOADING: "Saving",
+  SHOWCASE_STATUS_INFO: "Info",
+  SHOWCASE_STATUS_DANGER: "Failed",
+  SHOWCASE_STATUS_NEUTRAL: "Draft",
 } as const;
 
 export type UiLabelKey = keyof typeof UI_LABEL;

@@ -177,6 +177,9 @@ export default function ComponentShowcase() {
               {getUiLabel("SHOWCASE_BUTTON_SMALL")}
             </Button>
             <Button size="lg">{getUiLabel("SHOWCASE_BUTTON_LARGE")}</Button>
+            <Button size="xl">{getUiLabel("SHOWCASE_BUTTON_XL")}</Button>
+            <Button isLoading>{getUiLabel("SHOWCASE_BUTTON_LOADING")}</Button>
+            <Button disabled>{getUiLabel("SHOWCASE_BUTTON_PRIMARY")}</Button>
           </CardContent>
         </Card>
       </ShowcaseSection>
@@ -395,6 +398,19 @@ export default function ComponentShowcase() {
               </Badge>
               <Badge variant="outline">
                 {getUiLabel("SHOWCASE_STATUS_ACTIVE")}
+              </Badge>
+              <Badge variant="info">{getUiLabel("SHOWCASE_STATUS_INFO")}</Badge>
+              <Badge variant="destructive">
+                {getUiLabel("SHOWCASE_STATUS_DANGER")}
+              </Badge>
+              <Badge variant="neutral">
+                {getUiLabel("SHOWCASE_STATUS_NEUTRAL")}
+              </Badge>
+              <Badge appearance="outline" variant="success">
+                {getUiLabel("SHOWCASE_STATUS_ACTIVE")}
+              </Badge>
+              <Badge appearance="outline" variant="destructive">
+                {getUiLabel("SHOWCASE_STATUS_DANGER")}
               </Badge>
             </CardContent>
           </Card>

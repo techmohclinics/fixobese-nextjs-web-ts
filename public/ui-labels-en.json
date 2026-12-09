@@ -1454,5 +1454,25 @@
   "AUTH_IDLE_TIMEOUT": {
     "type": "STRING",
     "value": "For security, you were signed out after 30 minutes of inactivity. Nothing was saved."
+  },
+  "SHOWCASE_BUTTON_XL": {
+    "type": "STRING",
+    "value": "Extra large action"
+  },
+  "SHOWCASE_BUTTON_LOADING": {
+    "type": "STRING",
+    "value": "Saving"
+  },
+  "SHOWCASE_STATUS_INFO": {
+    "type": "STRING",
+    "value": "Info"
+  },
+  "SHOWCASE_STATUS_DANGER": {
+    "type": "STRING",
+    "value": "Failed"
+  },
+  "SHOWCASE_STATUS_NEUTRAL": {
+    "type": "STRING",
+    "value": "Draft"
   }
 }

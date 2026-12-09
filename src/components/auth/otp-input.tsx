@@ -82,7 +82,7 @@ export default function OtpInput({
           aria-invalid={invalid || undefined}
           aria-label={getUiLabel("AUTH_OTP_DIGIT_ARIA", { index: i + 1 })}
           autoComplete={i === 0 ? "one-time-code" : "off"}
-          className="size-12 rounded-lg border border-input bg-background text-center text-lg font-semibold focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none aria-[invalid=true]:border-destructive"
+          className="h-12 min-w-0 flex-1 rounded-lg border border-input bg-card text-center text-base leading-6 text-foreground focus-visible:border-foreground focus-visible:ring-2 focus-visible:ring-ring/20 focus-visible:outline-none disabled:text-disabled-foreground aria-[invalid=true]:border-danger-border"
           disabled={disabled}
           inputMode="numeric"
           key={i}
