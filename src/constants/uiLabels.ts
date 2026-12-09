@@ -271,6 +271,13 @@ export const UI_LABEL = {
   SHOWCASE_DS_CHART_BARS: "Calories by day",
   SHOWCASE_DS_UNIT_KCAL: "kcal",
   SHOWCASE_DS_CHART_WEIGHT: "Weight trend",
+  COMMON_SEARCH_PLACEHOLDER: "Search by ID or name",
+  COMMON_SEARCH_ARIA: "Filter list by ID or name",
+  COMMON_SORT_LAST_UPDATED: "Last updated on",
+  COMMON_EMPTY_NO_RESULTS: "No records match.",
+  COMMON_DIALOG_REQUIRED_NOTE: "* Required",
+  COMMON_DELETE_CONFIRM_TITLE: "Delete this record?",
+  COMMON_DELETE_CONFIRM_BODY: "This cannot be undone.",
 } as const;
 
 export type UiLabelKey = keyof typeof UI_LABEL;

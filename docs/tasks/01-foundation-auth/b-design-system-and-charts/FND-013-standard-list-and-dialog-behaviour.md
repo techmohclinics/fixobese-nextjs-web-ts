@@ -6,7 +6,7 @@
 | Portal | All three |
 | Type | Feature |
 | Priority | P0 |
-| Initial status | TO DO |
+| Initial status | READY FOR REVIEW |
 | Blocked by | none (server-side filter/sort params depend on OD-1; build with client contract and fixtures) |
 | Depends on | FND-004 |
 | FRD reference | Dietitian 2.4; Endocrinologist 2.4; DEVELOPMENT_PLAN.md section 3.4 |
@@ -31,7 +31,7 @@
 - AC-11 Given 2500 rows per page, then the list stays interactive (budget in HRD-004).
 
 **Checklist**
-- [ ] Dev · [ ] Labels · [ ] Authorization (list data scoped server-side per FND-012) · [ ] Audit: n/a (calls by consumers) · [ ] Notifications: n/a · [ ] API adapter (paginated list helper from FND-001) · [ ] Accessibility · [ ] Responsive (table scrolls horizontally inside its card on small screens) · [ ] Tests written · [ ] Docs
+- [x] Dev · [x] Labels · [ ] Authorization (list data scoped server-side per FND-012; nothing to verify until FND-012 exists) · [x] Audit: n/a (calls by consumers) · [x] Notifications: n/a · [x] API adapter (server mode takes the `total` from the paginated envelope of FND-001; client fallback built) · [x] Accessibility · [ ] Responsive (table scrolls inside its card via `Table`; needs a browser pass at 360/768/1280) · [x] Tests written · [x] Docs
 
 **UI labels**
 
@@ -73,3 +73,15 @@
 | TC-FND-013-14 | A11y | P1 | List + dialog | Keyboard-only run | Reachable pager, sort, rows; dialog trap/restore | AC-5, AC-6 |
 | TC-FND-013-15 | Component | P2 | 2500 rows fixture | Render and type in search | Input latency under 200 ms in test | AC-11 |
 | TC-FND-013-LBL | Unit | P1 | Catalogue | All keys exist; list/dialog with keys shows no English | Pass | All |
+
+## Implementation notes
+
+Status: READY FOR REVIEW (branch `feature/platform-foundation`).
+
+- `src/lib/list-state.ts`: URL param parse/serialise (`q`, `sort`, `dir`, `size`, `page`; defaults omitted; sizes outside 20/100/500/2500 fall back to 20; bad `dir`/`page` fall back), case-insensitive trimmed ID/name match, stable sort (empty values last), pagination.
+- `src/hooks/use-list-state.ts` (`useListState`): state in the URL via `next/navigation`; search is local and debounced 250 ms into `q` (replace, resets to page 1); sort, size and page use push so Back works; an external URL change (Back) updates the search box.
+- `src/components/ui/list-screen.tsx` (`ListScreen`): search box, sortable headers (default sort is column id `updated` descending, i.e. "Last updated on"), `Pager` footer ("N of M", optional context suffix), skeleton, retry panel with `ERR_*`, empty state with a per-screen `emptyKey`, keyboard/click rows that ignore inner controls. Client mode filters/sorts/pages locally; passing `total` switches to server mode (rows are the current page, `onParamsChange` reports the URL state to fetch with). It wraps itself in `Suspense` because `useSearchParams` needs it for static pages.
+- `src/components/ui/form-dialog.tsx` (`FormDialog`): Delete left (edit mode only), Cancel and Save right, `required` fields show the asterisk, client `validate()` keeps the dialog open and sends nothing, server `AppError.fieldErrors` render under the matching field, other errors show the mapped `ERR_*` in the dialog (a `conflict` on delete keeps it open), delete asks via the FND-004 confirmation, in-flight guard against double submit, focus moves to the first invalid field. `PAGE_SIZES` is now defined once in `lib/api/pagination.ts` and re-exported by `Pager`.
+- Test helper `src/test/mock-navigation.ts` gives an in-memory `next/navigation` for component tests.
+- Not done / for later: (1) the unsaved-changes prompt on close belongs to FND-017 and is not wired; Save uses a local ref guard until FND-017's submit guard exists. (2) Per-screen filter chips/columns and the OD-3 archive-instead-of-delete policy are left to portal tasks. (3) No virtualization; 2500 rows filter in test well under 200 ms but the real budget is HRD-004. (4) The authorisation row stays open: scoping is a server concern (FND-012). (5) `COMMON_EMPTY_NO_RESULTS`, `COMMON_DIALOG_REQUIRED_NOTE`, `COMMON_DELETE_CONFIRM_*` are marked "(proposed)" in the table and need BA/UX sign-off.
+- Tests: `src/components/ui/__tests__/list-and-dialog.test.tsx` (TC-FND-013-01..15, LBL). Verified: typecheck, lint (0 errors), labels:check, build, 129 tests pass.

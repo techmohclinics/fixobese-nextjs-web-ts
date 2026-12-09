@@ -2,11 +2,14 @@
 
 import type { PlainUiLabelKey } from "@/types";
 import useUiLabels from "@/hooks/use-ui-label";
+import {
+  PAGE_SIZES,
+  DEFAULT_PAGE_SIZE,
+  type PageSize,
+} from "@/lib/api/pagination";
 import { cn } from "@/lib/utils";
 
-export const PAGE_SIZES = [20, 100, 500, 2500] as const;
-export type PageSize = (typeof PAGE_SIZES)[number];
-export const DEFAULT_PAGE_SIZE: PageSize = 20;
+export { PAGE_SIZES, DEFAULT_PAGE_SIZE, type PageSize };
 
 type PagerProps = {
   /** Active page size. */

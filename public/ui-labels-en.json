@@ -1022,5 +1022,33 @@
   "SHOWCASE_DS_CHART_WEIGHT": {
     "type": "STRING",
     "value": "Weight trend"
+  },
+  "COMMON_SEARCH_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "Search by ID or name"
+  },
+  "COMMON_SEARCH_ARIA": {
+    "type": "STRING",
+    "value": "Filter list by ID or name"
+  },
+  "COMMON_SORT_LAST_UPDATED": {
+    "type": "STRING",
+    "value": "Last updated on"
+  },
+  "COMMON_EMPTY_NO_RESULTS": {
+    "type": "STRING",
+    "value": "No records match."
+  },
+  "COMMON_DIALOG_REQUIRED_NOTE": {
+    "type": "STRING",
+    "value": "* Required"
+  },
+  "COMMON_DELETE_CONFIRM_TITLE": {
+    "type": "STRING",
+    "value": "Delete this record?"
+  },
+  "COMMON_DELETE_CONFIRM_BODY": {
+    "type": "STRING",
+    "value": "This cannot be undone."
   }
 }
