@@ -8,6 +8,8 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: getUiLabelValue(labels, "META_COMPONENTS_TITLE"),
     description: getUiLabelValue(labels, "META_COMPONENTS_DESCRIPTION"),
+    // Internal design-system page: never indexed, not in the sitemap (FND-004 AC-13).
+    robots: { index: false, follow: false },
   };
 }
 

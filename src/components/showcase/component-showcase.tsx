@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import useUiLabels from "@/hooks/use-ui-label";
+import DesignSystemStates from "@/components/showcase/design-system-states";
 import {
   Alert,
   Avatar,
@@ -595,6 +596,7 @@ export default function ComponentShowcase() {
           </Card>
         </div>
       </ShowcaseSection>
+      <DesignSystemStates />
     </main>
   );
 }

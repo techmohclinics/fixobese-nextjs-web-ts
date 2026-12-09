@@ -49,11 +49,11 @@ describe("TC-FND-003-07 role-neutral sign-in labels (single build for all portal
     );
     const user = userEvent.setup();
     await user.type(
-      screen.getByLabelText(UI_LABEL.AUTH_WORK_EMAIL_LABEL),
+      screen.getByLabelText(new RegExp(`^${UI_LABEL.AUTH_WORK_EMAIL_LABEL}`)),
       "staff@fixobese.test",
     );
     await user.type(
-      screen.getByLabelText(UI_LABEL.AUTH_PASSWORD_LABEL),
+      screen.getByLabelText(new RegExp(`^${UI_LABEL.AUTH_PASSWORD_LABEL}`)),
       "abcdef12",
     );
     await user.click(

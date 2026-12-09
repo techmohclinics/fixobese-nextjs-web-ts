@@ -1,9 +1,11 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import LabelButton from "@/components/ui/label-button";
 import TextField from "@/components/ui/text-field";
+import PasswordField from "@/components/ui/password-field";
+import { focusFirstInvalid } from "@/lib/focus-invalid";
 import Checkbox from "@/components/ui/checkbox";
 import { createSignInSchema } from "@/lib/validation";
 import useUiLabels from "@/hooks/use-ui-label";
@@ -16,13 +18,19 @@ export default function SignInForm() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [keepSignedIn, setKeepSignedIn] = useState(false);
-  const [showPassword, setShowPassword] = useState(false);
+  const formRef = useRef<HTMLFormElement>(null);
   const { execute, isLoading } = useApiRequest();
   const [error, setError] = useState("");
   const [fieldErrors, setFieldErrors] = useState<{
     email?: string;
     password?: string;
   }>({});
+
+  useEffect(() => {
+    if (fieldErrors.email || fieldErrors.password) {
+      focusFirstInvalid(formRef.current);
+    }
+  }, [fieldErrors]);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -90,7 +98,12 @@ export default function SignInForm() {
   }
 
   return (
-    <form className="mt-8 grid gap-5" onSubmit={handleSubmit}>
+    <form
+      className="mt-8 grid gap-5"
+      noValidate
+      onSubmit={handleSubmit}
+      ref={formRef}
+    >
       <TextField
         autoComplete="username"
         errorMessage={fieldErrors.email}
@@ -101,31 +114,14 @@ export default function SignInForm() {
         type="email"
         value={email}
       />
-      <div className="relative">
-        <TextField
-          autoComplete="current-password"
-          className="pr-24"
-          errorMessage={fieldErrors.password}
-          labelKey="AUTH_PASSWORD_LABEL"
-          onChange={(event) => setPassword(event.target.value)}
-          placeholderKey="AUTH_PASSWORD_PLACEHOLDER"
-          required
-          type={showPassword ? "text" : "password"}
-          value={password}
-        />
-        <button
-          aria-label={getUiLabel(
-            showPassword ? "AUTH_HIDE_PASSWORD" : "AUTH_SHOW_PASSWORD",
-          )}
-          className="absolute top-9 right-3 min-h-11 px-2 text-sm font-medium text-primary"
-          onClick={() => setShowPassword((current) => !current)}
-          type="button"
-        >
-          {getUiLabel(
-            showPassword ? "AUTH_HIDE_PASSWORD" : "AUTH_SHOW_PASSWORD",
-          )}
-        </button>
-      </div>
+      <PasswordField
+        errorMessage={fieldErrors.password}
+        labelKey="AUTH_PASSWORD_LABEL"
+        onChange={(event) => setPassword(event.target.value)}
+        placeholderKey="AUTH_PASSWORD_PLACEHOLDER"
+        required
+        value={password}
+      />
       <Checkbox
         checked={keepSignedIn}
         className="size-4"

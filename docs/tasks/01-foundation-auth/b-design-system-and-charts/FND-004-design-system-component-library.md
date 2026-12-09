@@ -6,7 +6,7 @@
 | Portal | All |
 | Type | Feature |
 | Priority | P0 |
-| Initial status | TO DO |
+| Initial status | READY FOR REVIEW |
 | Blocked by | none |
 | Depends on | FND-003 |
 | FRD reference | DEVELOPMENT_PLAN.md section 3.2 and 3.8; Dietitian/Endocrinologist FRD 2 ("light mode only; no theme toggle", shared list/dialog/detail/child-table/Comments-Activity components) |
@@ -37,7 +37,7 @@ To build or extend: password input with toggle (extract from `sign-in-form.tsx`,
 - AC-14 Given a toast, then it auto-dismisses after 5 s unless it is an error, can be dismissed with a button, never stacks more than 3, and the same message is also available inline when specified by the caller.
 
 **Checklist**
-- [ ] Dev · [ ] Labels · [ ] Authorization: n/a (presentation only) · [ ] Audit: n/a · [ ] Notifications: toast/inline feedback only · [ ] API adapter: n/a · [ ] Accessibility: axe pass on every showcase section · [ ] Responsive: 360/768/1280 widths verified · [ ] Tests written · [ ] Docs: prop tables as TSDoc on exports
+- [x] Dev · [x] Labels · [x] Authorization: n/a (presentation only) · [x] Audit: n/a · [x] Notifications: toast/inline feedback only · [x] API adapter: n/a · [x] Accessibility: axe pass on the whole showcase page · [ ] Responsive: 360/768/1280 widths verified (needs a browser pass; layouts use wrapping flex/grid, not measured yet) · [x] Tests written · [x] Docs: TSDoc on exports
 
 **UI labels** (shared; other tasks say "existing: KEY")
 
@@ -89,3 +89,18 @@ To build or extend: password input with toggle (extract from `sign-in-form.tsx`,
 | TC-FND-004-14 | Component | P2 | Toast API | Fire 4 info toasts + 1 error | Max 3 visible; info disappears at 5 s; error stays until dismissed; region `aria-live` | AC-14 |
 | TC-FND-004-15 | Manual | P2 | Production build | Open `/components`, check `robots` meta/sitemap | noindex, absent from sitemap | AC-13 |
 | TC-FND-004-LBL | Unit | P1 | Catalogue | Render showcase with labels as keys | No English literals; all keys above exist in both files | All |
+
+## Implementation notes
+
+Status: READY FOR REVIEW (branch `feature/platform-foundation`).
+
+- Form wiring: `form-field.tsx` (label, red hidden `*`, `required`, hint, inline error with `role="alert"`, `aria-describedby`, `aria-invalid`). `TextField`, `SelectField`, `TextareaField`, `DatePicker`, `Checkbox` use it. `focusFirstInvalid()` (`src/lib/focus-invalid.ts`) moves focus to the first invalid control; the sign-in form uses it.
+- `PasswordField` replaces the hand-rolled toggle in `sign-in-form.tsx` (icon button, 44 px, `aria-pressed`, name flips). `AUTH_SHOW_PASSWORD/AUTH_HIDE_PASSWORD` stay in the catalogue as aliases until nothing references them.
+- `Modal` (`modal.tsx`) behind `Dialog` and `Drawer`: portal, focus in (`data-autofocus` first), Tab trap, Escape, focus restore, inert background, scroll lock (`hooks/use-modal-behavior.ts`). It replaces the native `<dialog>` implementation because `showModal` does not lock scroll and is not available in jsdom, so the behaviour could not be tested. `Dialog` props are unchanged except `closeLabel` is now optional.
+- `ConfirmProvider`/`useConfirm()` (promise of `confirmed | cancelled`, Cancel has default focus), `ToastProvider`/`useToast()` (max 3, 5 s auto-dismiss except errors, polite live region), `InlineFeedback`. Both providers are mounted in `src/providers/index.tsx`.
+- `SegmentedControl` (radiogroup, roving tabindex), `Pager` (20/100/500/2500 with `aria-pressed`, "N of M", optional Previous/Next; URL wiring is FND-013), `SortableTableHead` (`aria-sort` plus hidden status text), `TableRow onRowClick` (focusable, Enter/Space, ignores clicks on inner links/buttons/inputs), `FileUpload` (presentational), `SkeletonTable/Card/Chart`, `Timeline` (`actor`, `dateTime`, `ariaLabel`).
+- Reduced motion: global `prefers-reduced-motion` rule in `globals.css` plus `motion-reduce:animate-none` on skeleton and loader.
+- `/components` has `robots: noindex` and is not in the sitemap; new showcase sections live in `showcase/design-system-states.tsx`.
+- Contrast is asserted in a test from the CSS tokens (text pairs >= 4.5:1, focus ring >= 3:1).
+- Deviations / not done: (1) `DatePicker` stays a native `<input type="date">` with `min`/`max`; custom disabled-date lists and a custom keyboard grid are not built (the native control already has a keyboard grid). The planned `COMMON_DATEPICKER_OPEN_ARIA/CLEAR_ARIA` and `COMMON_FIELD_REQUIRED_ARIA` labels were therefore not added (native `required` is announced). (2) `COMMON_TOAST_REGION_ARIA` ("Notifications") was added for the live region. (3) Responsive widths 360/768/1280 have not been checked in a browser. (4) The production-build `robots` check (TC-15) is covered by a source assertion; a manual look at the built page is still advisable. (5) Pager/ConfirmProvider labels use the keys from FND-013's table.
+- Tests: `src/components/ui/__tests__/design-system.test.tsx` (TC-FND-004-01..15, LBL), plus `src/test/render.tsx` helper. Existing sign-in label test now matches labels that carry the asterisk. Verified: typecheck, lint (0 errors), labels:check, build, 93 tests pass.

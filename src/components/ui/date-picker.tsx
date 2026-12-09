@@ -1,18 +1,31 @@
-import { useId, type InputHTMLAttributes, type ReactNode } from "react";
+"use client";
+
+import type { InputHTMLAttributes, ReactNode } from "react";
+import FormField from "@/components/ui/form-field";
 import Input from "@/components/ui/input";
-import { Field, FieldLabel } from "@/components/ui/field";
 
 type DatePickerProps = Omit<InputHTMLAttributes<HTMLInputElement>, "type"> & {
   label: ReactNode;
+  errorMessage?: string;
+  /** ISO `YYYY-MM-DD` bounds; the native grid blocks keyboard and pointer entry outside them. */
+  min?: string;
+  max?: string;
 };
 
-export default function DatePicker({ id, label, ...props }: DatePickerProps) {
-  const generatedId = useId();
-  const inputId = id ?? generatedId;
+/**
+ * Native date input (keyboard grid and calendar come from the browser) with
+ * min/max constraints, required asterisk and inline error.
+ */
+export default function DatePicker({
+  errorMessage,
+  id,
+  label,
+  required,
+  ...props
+}: DatePickerProps) {
   return (
-    <Field>
-      <FieldLabel htmlFor={inputId}>{label}</FieldLabel>
-      <Input id={inputId} type="date" {...props} />
-    </Field>
+    <FormField error={errorMessage} id={id} label={label} required={required}>
+      {(control) => <Input {...control} type="date" {...props} />}
+    </FormField>
   );
 }

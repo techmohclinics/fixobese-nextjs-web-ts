@@ -28,7 +28,7 @@ export default function Loader({
       <span
         aria-hidden="true"
         className={cn(
-          "animate-spin rounded-full border-primary/25 border-t-primary",
+          "animate-spin rounded-full border-primary/25 border-t-primary motion-reduce:animate-none motion-reduce:opacity-60",
           sizes[size],
         )}
       />
