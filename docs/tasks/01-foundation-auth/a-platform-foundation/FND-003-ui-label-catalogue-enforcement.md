@@ -40,7 +40,7 @@
 - AC-7 Given FRD synonyms "Nutritionist", "Gym coach", "Gym trainer", then a unit test asserts none of them appears in any label value (except inside the mapping doc comment).
 
 **Checklist**
-- [ ] Dev: sync script, lint rule/test, typed values, rename · [ ] Labels: role keys + rename · [ ] Authorization: n/a · [ ] Audit: n/a · [ ] Notifications: n/a · [ ] API adapter: n/a · [ ] Accessibility: n/a (rule covers aria strings) · [ ] Responsive: n/a · [ ] Tests written · [ ] Docs: key-naming table in code comment, `labels:check` in CI (FND-019)
+- [x] Dev: sync script, lint rule/test, typed values, rename · [x] Labels: role keys + rename · [x] Authorization: n/a · [x] Audit: n/a · [x] Notifications: n/a · [x] API adapter: n/a · [x] Accessibility: n/a (rule covers aria strings) · [x] Responsive: n/a · [x] Tests written · [x] Docs: key-naming table in code comment, `labels:check` script (CI wiring deferred)
 
 **Test cases**
 

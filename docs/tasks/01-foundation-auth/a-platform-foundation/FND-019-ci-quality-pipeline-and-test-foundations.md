@@ -28,7 +28,7 @@
 - AC-8 Given secrets, then CI uses no production credentials and fails the secret scan if `ERPNEXT_API_SECRET` strings appear in artifacts.
 
 **Checklist**
-- [ ] Dev · [ ] Labels: n/a (CI) · [ ] Authorization: n/a · [ ] Audit: n/a · [ ] Notifications: n/a · [ ] API adapter (MSW) · [ ] Accessibility (vitest-axe set up) · [ ] Responsive: n/a · [ ] Tests written (sample tests) · [ ] Docs (scripts listed in PR; no new .md)
+- [x] Dev (CI job deferred) · [x] Labels: n/a (CI) · [x] Authorization: n/a · [x] Audit: n/a · [x] Notifications: n/a · [x] API adapter (MSW) · [x] Accessibility (vitest-axe set up) · [x] Responsive: n/a · [x] Tests written (sample tests) · [x] Docs (scripts listed in PR; no new .md)
 
 **UI labels** — none.
 

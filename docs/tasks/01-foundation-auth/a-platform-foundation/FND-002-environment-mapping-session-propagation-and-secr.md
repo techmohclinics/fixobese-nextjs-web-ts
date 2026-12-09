@@ -27,7 +27,7 @@
 - AC-7 Given `.env.example`, then it lists every variable with a placeholder and no real value; `.env*` files other than the example are git-ignored.
 
 **Checklist**
-- [ ] Dev · [ ] Labels (config-error page reuses ERR_SERVER) · [ ] Authorization (identity propagation) · [ ] Audit: n/a · [ ] Notifications: n/a · [ ] API adapter (`withUserSession`) · [ ] Accessibility: n/a · [ ] Responsive: n/a · [ ] Tests written · [ ] Docs (variable table in `.env.example` comments)
+- [x] Dev · [x] Labels (config-error page reuses ERR_SERVER) · [ ] Authorization (identity propagation: code done, ERPNext verification deferred with FND-018) · [x] Audit: n/a · [x] Notifications: n/a · [x] API adapter (`withUserSession`) · [x] Accessibility: n/a · [x] Responsive: n/a · [x] Tests written · [x] Docs (variable table in `.env.example` comments)
 
 **UI labels** — No new keys. Config failure pages reuse `ERR_SERVER` (FND-001) and existing `HOME_ERP_NOT_CONFIGURED`.
 

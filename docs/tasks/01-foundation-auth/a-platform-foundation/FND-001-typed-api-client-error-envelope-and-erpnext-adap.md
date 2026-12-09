@@ -32,16 +32,16 @@ Remaining: everything in the acceptance criteria below. Known defects to fix: `c
 - AC-9 Given any request, then headers include `X-Request-Id` (uuid) and the same id is attached to server log lines; logs never include request/response bodies, `Authorization` or cookies.
 
 **Checklist**
-- [ ] Dev: `AppError` class + `normalizeError()` (shared) · [ ] timeout/abort wrapper · [ ] retry wrapper · [ ] zod `parse` helper · [ ] paginated helper · [ ] adapter folder convention + README note in code comment · [ ] fix `useApiRequest` success loading flag
-- [ ] Labels: ERR_* keys added to `uiLabels.ts` and `ui-labels-en.json`; hard-coded strings in `client.ts` removed
+- [x] Dev: `AppError` class + `normalizeError()` (shared) · [x] timeout/abort wrapper · [x] retry wrapper · [x] zod `parse` helper · [x] paginated helper · [x] adapter folder convention + README note in code comment · [x] fix `useApiRequest` success loading flag
+- [x] Labels: ERR_* keys added to `uiLabels.ts` and `ui-labels-en.json`; hard-coded strings in `client.ts` removed
 - [ ] Authorization: n/a for the client (no scope decisions here); confirm 401/403 normalisation feeds FND-011/FND-012
-- [ ] Audit: n/a (adapter does not audit); correlation id supports audit linking in FND-015
-- [ ] Notifications: n/a
-- [ ] API adapter: this task is the adapter foundation; fixtures for 400/401/403/404/409/423/429/5xx/network/timeout
-- [ ] Accessibility: n/a (non-visual); error text consumers must use `role="alert"` (FND-004)
-- [ ] Responsive: n/a
-- [ ] Tests written: unit tests per AC (FND-019 runner)
-- [ ] Docs: error taxonomy table and adapter how-to in code comments/PR description (no new .md unless asked)
+- [x] Audit: n/a (adapter does not audit); correlation id supports audit linking in FND-015
+- [x] Notifications: n/a
+- [x] API adapter: this task is the adapter foundation; fixtures for 400/401/403/404/409/423/429/5xx/network/timeout
+- [x] Accessibility: n/a (non-visual); error text consumers must use `role="alert"` (FND-004)
+- [x] Responsive: n/a
+- [x] Tests written: unit tests per AC (FND-019 runner)
+- [x] Docs: error taxonomy table and adapter how-to in code comments/PR description (no new .md unless asked)
 
 **UI labels**
 
