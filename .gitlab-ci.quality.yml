@@ -19,7 +19,12 @@ quality:
     - npm run labels:check
     - npm run test:names
     - npm run test:coverage
-    - npm run build
+    - >-
+      ERPNEXT_API_KEY=SENTINEL-KEY-123456 ERPNEXT_API_SECRET=SENTINEL-SECRET-123
+      SESSION_SECRET=SENTINEL-SESSION-SECRET-0123456789ab npm run build
+    - >-
+      ERPNEXT_API_KEY=SENTINEL-KEY-123456 ERPNEXT_API_SECRET=SENTINEL-SECRET-123
+      SESSION_SECRET=SENTINEL-SESSION-SECRET-0123456789ab npm run scan:bundle
   artifacts:
     when: always
     expire_in: 7 days

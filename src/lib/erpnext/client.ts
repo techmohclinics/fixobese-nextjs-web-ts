@@ -1,6 +1,7 @@
 import "server-only";
 
 import env from "@/env";
+import { actorHeaders, type Actor } from "@/lib/security/actor";
 import type { ApiParams, ApiSuccess } from "@/types/api";
 
 const baseUrl = env.ERPNEXT_BASE_URL;
@@ -87,6 +88,8 @@ export async function erpNextFetch<T>(
 }
 
 type ERPNextRequestOptions = {
+  /** Verified staff actor forwarded to ERPNext (see `withUserSession`). */
+  actor?: Actor;
   method?: string;
   params?: ApiParams;
   body?: unknown;
@@ -107,6 +110,7 @@ export async function erpNextRequest<T>(
   const requestPath = `${path}${queryString ? `${path.includes("?") ? "&" : "?"}${queryString}` : ""}`;
   const result = await erpNextFetch<T>(requestPath, {
     method: options.method ?? (options.body === undefined ? "GET" : "POST"),
+    ...(options.actor ? { headers: actorHeaders(options.actor) } : {}),
     ...(options.body === undefined
       ? {}
       : { body: JSON.stringify(options.body) }),

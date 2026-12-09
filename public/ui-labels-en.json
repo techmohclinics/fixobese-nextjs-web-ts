@@ -45,6 +45,10 @@
     "type": "STRING",
     "value": "Personal trainer"
   },
+  "ERR_SERVER": {
+    "type": "STRING",
+    "value": "Something went wrong on our side. Please try again."
+  },
   "ERR_NETWORK": {
     "type": "STRING",
     "value": "We could not reach the server. Check your connection and try again."

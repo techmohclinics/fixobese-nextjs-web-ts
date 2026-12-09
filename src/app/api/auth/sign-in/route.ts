@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import env from "@/env";
+import { authCookieOptions } from "@/lib/security/cookies";
 import { apiFailure, apiSuccess } from "@/lib/api/response";
 import { erpNextRequest } from "@/lib/api/server";
 
@@ -54,12 +55,7 @@ export async function POST(request: Request) {
       nextResponse.cookies.set(
         "fixobese_auth_challenge",
         result.data.challengeId,
-        {
-          httpOnly: true,
-          sameSite: "strict",
-          secure: env.NEXT_PUBLIC_ENV === "production",
-          path: "/",
-        },
+        authCookieOptions(env.NEXT_PUBLIC_ENV),
       );
       return nextResponse;
     }

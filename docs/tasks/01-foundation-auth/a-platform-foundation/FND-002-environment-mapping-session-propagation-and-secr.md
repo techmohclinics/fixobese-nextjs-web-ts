@@ -6,7 +6,7 @@
 | Portal | All |
 | Type | Task |
 | Priority | P0 |
-| Initial status | TO DO |
+| Initial status | READY FOR REVIEW |
 | Blocked by | none (per-user session model finalised with OD-7) |
 | Depends on | none |
 | FRD reference | DEVELOPMENT_PLAN.md section 3.6, section 2 (server-side enforcement) |
@@ -45,3 +45,17 @@
 | TC-FND-002-08 | Unit | P1 | Cookie helper | Set cookie with `NEXT_PUBLIC_ENV=staging` | `secure: true`, httpOnly, sameSite strict | AC-6 |
 | TC-FND-002-09 | Manual | P2 | Repo | Inspect `.env.example` and `.gitignore` | Placeholders only; `.env.local` ignored | AC-7 |
 | TC-FND-002-LBL | Unit | P2 | Catalogue | Config error page rendered with labels replaced by keys | Shows `ERR_SERVER`, no English literal | All |
+
+## Implementation notes
+
+Status: READY FOR REVIEW (branch `feature/platform-foundation`).
+
+- `src/lib/env-schema.ts` (pure, testable) + `src/env.ts` (server-only): new vars `SESSION_COOKIE_NAME`, `SESSION_SECRET`, `SESSION_IDLE_TIMEOUT_SECONDS` (default 1800), `TRUSTED_MEETING_HOSTS`, `NEXT_PUBLIC_PORTAL_ROLE`. Outside development, `ERPNEXT_BASE_URL`, `ERPNEXT_API_KEY`, `ERPNEXT_API_SECRET` and `SESSION_SECRET` (>= 32 chars) are required. Failures throw `EnvironmentError` listing variable names only, never values.
+- `src/lib/security/`: `redact` (+ `safeLog`), `authCookieOptions` (secure for every non-development env, httpOnly, sameSite strict; the sign-in challenge cookie now uses it), `actor.ts` (`withUserSession`, signed actor assertion, `X-Fixobese-Actor` header forwarded with the service token via `erpNextRequest({ actor })`; client-sent role/headers are never copied).
+- ESLint `no-restricted-imports` blocks `@/env`, `@/lib/erpnext/*` and `@/lib/security/actor` from `src/components`, `src/hooks` and `src/providers`; `server-only` already throws at build.
+- `npm run scan:bundle` scans `.next/static` for secret values/names (CI builds with sentinel secrets, then scans; the scanner never prints a secret). Verified it fails when a sentinel is present.
+- `.env.example` rewritten with a variable table and placeholders only; `.gitignore` already ignores other `.env*` files.
+- `ERR_SERVER` label added (FND-001 should reuse it, not redefine it).
+- **Open (OD-7):** the actor mechanism is an HMAC-signed assertion in a header. It needs ERPNext to verify `X-Fixobese-Actor` with the same secret (or an agreed alternative such as per-user session tokens). Cookie issuance and renewal are FND-011; until then `getRequestActor` only verifies. Needs backend confirmation before UAT.
+- Tests: `src/lib/__tests__/env-security.test.ts` (TC-FND-002-01..03, 05..08, LBL). TC-04 is covered by `scan:bundle` in CI; TC-09 by inspection.
+- Verified locally: typecheck, lint (0 errors), build with sentinels, bundle scan, 46 tests pass.

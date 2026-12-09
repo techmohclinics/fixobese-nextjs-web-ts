@@ -14,6 +14,7 @@ export const UI_LABEL = {
   COMMON_ROLE_DIETITIAN: "Dietitian",
   COMMON_ROLE_ENDOCRINOLOGIST: "Endocrinologist",
   COMMON_ROLE_PERSONAL_TRAINER: "Personal trainer",
+  ERR_SERVER: "Something went wrong on our side. Please try again.",
   ERR_NETWORK:
     "We could not reach the server. Check your connection and try again.",
   COMMON_BUTTON_CONTINUE: "Continue",
