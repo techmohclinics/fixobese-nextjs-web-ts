@@ -1,0 +1,106 @@
+import type { LabelTranslator } from "@/types";
+
+/** Clinic timezone until OD-6 is confirmed. Dates are never shown in the browser's zone. */
+export const CLINIC_TIMEZONE = "Asia/Kolkata";
+
+export type VisitMode = "in_person" | "online";
+
+type Parts = {
+  year: number;
+  month: string;
+  day: number;
+  weekday: string;
+  hour: string;
+  minute: string;
+};
+
+/** Calendar parts of an instant in the clinic timezone (English names, 24-hour clock). */
+function partsOf(instant: Date | string, timeZone: string): Parts {
+  const parts = Object.fromEntries(
+    new Intl.DateTimeFormat("en-US", {
+      timeZone,
+      year: "numeric",
+      month: "short",
+      day: "numeric",
+      weekday: "short",
+      hour: "2-digit",
+      minute: "2-digit",
+      hourCycle: "h23",
+    })
+      .formatToParts(new Date(instant))
+      .map((p) => [p.type, p.value]),
+  );
+  return {
+    year: Number(parts.year),
+    month: parts.month,
+    day: Number(parts.day),
+    weekday: parts.weekday,
+    hour: parts.hour,
+    minute: parts.minute,
+  };
+}
+
+const sameDay = (a: Parts, b: Parts) =>
+  a.year === b.year && a.month === b.month && a.day === b.day;
+const time = (p: Parts) => `${p.hour}:${p.minute}`;
+const pad = (n: number) => String(n).padStart(2, "0");
+
+/** '08 Dec' in the clinic timezone. */
+export function formatClinicDate(
+  instant: Date | string,
+  timeZone = CLINIC_TIMEZONE,
+) {
+  const p = partsOf(instant, timeZone);
+  return `${pad(p.day)} ${p.month}`;
+}
+
+/** 'Today · 09:30', or 'Sat 12 Dec · 14:05' (day without a leading zero). */
+export function formatVisitWhen(
+  instant: Date | string,
+  now: Date,
+  t: LabelTranslator,
+  timeZone = CLINIC_TIMEZONE,
+) {
+  const visit = partsOf(instant, timeZone);
+  if (sameDay(visit, partsOf(now, timeZone)))
+    return t("PATIENT_VISIT_TODAY_LABEL", { time: time(visit) });
+  return t("PATIENT_VISIT_DAY_LABEL", {
+    date: `${visit.weekday} ${visit.day} ${visit.month}`,
+    time: time(visit),
+  });
+}
+
+/** '12 Dec · 14:05 · Online', or '—' with no visit. */
+export function formatNextVisit(
+  visit: { at: Date | string; mode: VisitMode } | null | undefined,
+  t: LabelTranslator,
+  timeZone = CLINIC_TIMEZONE,
+) {
+  if (!visit) return t("PATIENT_VALUE_NONE_LABEL");
+  const p = partsOf(visit.at, timeZone);
+  return t("PATIENT_NEXT_VISIT_LABEL", {
+    date: `${pad(p.day)} ${p.month}`,
+    time: time(p),
+    mode: t(
+      visit.mode === "online"
+        ? "PATIENT_VISIT_MODE_ONLINE_LABEL"
+        : "PATIENT_VISIT_MODE_IN_PERSON_LABEL",
+    ),
+  });
+}
+
+/** 'Just now', '5 min ago', '3 h ago', '2 days ago', '2 weeks ago'. */
+export function formatAgo(from: Date | string, now: Date, t: LabelTranslator) {
+  const seconds = Math.max(
+    0,
+    Math.floor((now.getTime() - new Date(from).getTime()) / 1000),
+  );
+  if (seconds < 60) return t("PATIENT_AGO_JUST_NOW_LABEL");
+  const minutes = Math.floor(seconds / 60);
+  if (minutes < 60) return t("PATIENT_AGO_MINUTES_LABEL", { n: minutes });
+  const hours = Math.floor(minutes / 60);
+  if (hours < 24) return t("PATIENT_AGO_HOURS_LABEL", { n: hours });
+  const days = Math.floor(hours / 24);
+  if (days < 7) return t("PATIENT_AGO_DAYS_LABEL", { n: days });
+  return t("PATIENT_AGO_WEEKS_LABEL", { n: Math.floor(days / 7) });
+}

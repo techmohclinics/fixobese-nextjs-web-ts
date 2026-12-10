@@ -1638,5 +1638,113 @@
   "ERR_PARTIAL_SAVE": {
     "type": "STRING",
     "value": "Some changes were saved, but {failedParts} could not be saved."
+  },
+  "PATIENT_ONBOARDING_COMPLETE_BADGE": {
+    "type": "STRING",
+    "value": "Onboarding complete"
+  },
+  "PATIENT_ONBOARDING_PENDING_CLINIC_BADGE": {
+    "type": "STRING",
+    "value": "Pending clinic · 6–7"
+  },
+  "PATIENT_ONBOARDING_AWAITING_PATIENT_BADGE": {
+    "type": "STRING",
+    "value": "Awaiting patient ({done}/5)"
+  },
+  "PATIENT_BAND_MINIMAL_BADGE": {
+    "type": "STRING",
+    "value": "Minimal"
+  },
+  "PATIENT_BAND_LOW_BADGE": {
+    "type": "STRING",
+    "value": "Low"
+  },
+  "PATIENT_BAND_MODERATE_BADGE": {
+    "type": "STRING",
+    "value": "Moderate"
+  },
+  "PATIENT_BAND_HIGH_BADGE": {
+    "type": "STRING",
+    "value": "High"
+  },
+  "PATIENT_BAND_VERY_HIGH_BADGE": {
+    "type": "STRING",
+    "value": "Very high"
+  },
+  "PATIENT_SCORE_VALUE_LABEL": {
+    "type": "STRING",
+    "value": "{percent}% {band}"
+  },
+  "PATIENT_VALUE_NONE_LABEL": {
+    "type": "STRING",
+    "value": "—"
+  },
+  "PATIENT_STATUS_ACTIVE_BADGE": {
+    "type": "STRING",
+    "value": "Active"
+  },
+  "PATIENT_STATUS_INACTIVE_BADGE": {
+    "type": "STRING",
+    "value": "Inactive"
+  },
+  "PATIENT_SEX_FEMALE_LABEL": {
+    "type": "STRING",
+    "value": "F"
+  },
+  "PATIENT_SEX_MALE_LABEL": {
+    "type": "STRING",
+    "value": "M"
+  },
+  "PATIENT_IDENTITY_LINE_LABEL": {
+    "type": "STRING",
+    "value": "{id} · {sex} · {age} yrs · {clinic}"
+  },
+  "PATIENT_IDENTITY_LINE_NO_SEX_LABEL": {
+    "type": "STRING",
+    "value": "{id} · {age} yrs · {clinic}"
+  },
+  "PATIENT_VISIT_MODE_IN_PERSON_LABEL": {
+    "type": "STRING",
+    "value": "In-person"
+  },
+  "PATIENT_VISIT_MODE_ONLINE_LABEL": {
+    "type": "STRING",
+    "value": "Online"
+  },
+  "PATIENT_NEXT_VISIT_LABEL": {
+    "type": "STRING",
+    "value": "{date} · {time} · {mode}"
+  },
+  "PATIENT_VISIT_TODAY_LABEL": {
+    "type": "STRING",
+    "value": "Today · {time}"
+  },
+  "PATIENT_VISIT_DAY_LABEL": {
+    "type": "STRING",
+    "value": "{date} · {time}"
+  },
+  "PATIENT_ROLE_COUNSELLOR_LABEL": {
+    "type": "STRING",
+    "value": "Counsellor"
+  },
+  "PATIENT_AGO_JUST_NOW_LABEL": {
+    "type": "STRING",
+    "value": "Just now"
+  },
+  "PATIENT_AGO_MINUTES_LABEL": {
+    "type": "STRING",
+    "value": "{n} min ago"
+  },
+  "PATIENT_AGO_HOURS_LABEL": {
+    "type": "STRING",
+    "value": "{n} h ago"
+  },
+  "PATIENT_AGO_DAYS_LABEL": {
+    "type": "STRING",
+    "value": "{n} days ago"
+  },
+  "PATIENT_AGO_WEEKS_LABEL": {
+    "type": "STRING",
+    "value": "{n} weeks ago"
   }
 }

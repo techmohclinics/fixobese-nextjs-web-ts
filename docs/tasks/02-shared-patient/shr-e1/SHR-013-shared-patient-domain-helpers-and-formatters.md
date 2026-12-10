@@ -6,7 +6,7 @@
 | Portal | Shared (Dietitian, Endocrinologist, Personal trainer) |
 | Type | Task |
 | Priority | P0 |
-| Initial status | TO DO |
+| Initial status | READY FOR REVIEW |
 | Blocked by | none |
 | Depends on | none (pure code) |
 | FRD reference | Endo §3.1, §4.1, §4.3, §4.5; Dietitian §4.1; Onboarding FRD (m6) §13.4 |
@@ -30,7 +30,7 @@
 - AC-10 Given a relative past time, When `formatAgo` runs, Then it returns catalogue text such as '2 weeks ago' (unit chosen: <1 min just now, minutes, hours, days, weeks).
 
 **Checklist**
-- [ ] Dev (pure module + types)  [ ] Labels  [ ] Authorization (N/A: pure functions)  [ ] Audit (N/A)  [ ] Notifications (N/A)  [ ] API adapter (N/A)  [ ] Accessibility (N/A: no UI; colour tokens carry text, not colour alone, see SHR-001)  [ ] Responsive (N/A)  [ ] Tests written  [ ] Docs (module README with the formatting table)
+- [x] Dev (pure module + types)  [x] Labels  [x] Authorization (N/A: pure functions)  [x] Audit (N/A)  [x] Notifications (N/A)  [x] API adapter (N/A)  [x] Accessibility (N/A: no UI; colour tokens carry text, not colour alone, see SHR-001)  [x] Responsive (N/A)  [x] Tests written  [x] Docs (formatting table in the notes below)
 
 **UI labels** (defined here; used by SHR-001..SHR-010)
 
@@ -83,3 +83,24 @@ If FND/SHELL already defines role-name keys, reuse those and drop `PATIENT_ROLE_
 | TC-SHR-013-09 | Unit | P2 | none | `roleLabelKey` for all 4 roles; unknown role | 4 keys resolved; unknown throws | AC-9 |
 | TC-SHR-013-10 | Unit | P2 | now fixed | `formatAgo` for 20 s, 5 min, 3 h, 2 d, 15 d | 'Just now','5 min ago','3 h ago','2 days ago','2 weeks ago' | AC-10 |
 | TC-SHR-013-LBL | Unit | P1 | none | Label check on the table above | Every key exists in uiLabels.ts and ui-labels-en.json; a missing key fails the check; no hard-coded English in the module | all |
+
+## Implementation notes (2026-12-10)
+
+Module `src/lib/patient/` (`onboarding.ts`, `score.ts`, `datetime.ts`, `identity.ts`, `index.ts`), pure TypeScript, text only through a `LabelTranslator` (`t`) so any component can pass `getUiLabel`. Tests TC-SHR-013-01..10 and -LBL in `src/lib/patient/__tests__/patient-helpers.test.ts` (also run with `TZ=America/New_York`).
+
+| Function | Output |
+| -------- | ------ |
+| `deriveOnboardingStatus(completedSteps)` | `AWAITING_PATIENT` (done of 1-5, grey), `PENDING_CLINIC` (amber), `COMPLETE` (green); `onboardingBadgeText` gives the label |
+| `bandFor(percent)` | Minimal 0-15, Low 16-30, Moderate 31-50, High 51-70, Very high 71-100; `InvalidScoreError` outside 0-100 or not whole; `BAND_TONE` success/info/warning/danger |
+| `formatScore(percent, stepsComplete, t)` | `—` until steps 1-5 are done, else `57% High` |
+| `formatVisitWhen(instant, now, t)` | `Today · 09:30` or `Sat 12 Dec · 14:05` |
+| `formatNextVisit(visit, t)` | `12 Dec · 14:05 · Online` or `—` |
+| `formatClinicDate(instant)` | `08 Dec` in the clinic zone |
+| `formatIdentityLine(patient, t)` | `FXO-0042 · F · 34 yrs · Clinic A · Surat`; unknown sex omitted |
+| `roleLabelKey(role)` | Counsellor, Endocrinologist, Dietitian, Personal trainer; unknown throws |
+| `formatAgo(from, now, t)` | Just now, N min ago, N h ago, N days ago, N weeks ago |
+
+- Clinic timezone: `CLINIC_TIMEZONE = "Asia/Kolkata"` (OD-6 default); every function takes an optional zone.
+- Role names reuse the existing `COMMON_ROLE_*` keys; only `PATIENT_ROLE_COUNSELLOR_LABEL` was added (the task allowed this).
+- Added `PATIENT_IDENTITY_LINE_NO_SEX_LABEL` (`{id} · {age} yrs · {clinic}`) so a missing sex needs no string joining.
+- Known wording gap: the proposed "ago" labels give "1 days ago" and "1 weeks ago" (FRD wording kept); ask the BA for singular forms.
