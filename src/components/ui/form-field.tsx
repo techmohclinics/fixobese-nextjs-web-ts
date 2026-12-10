@@ -47,7 +47,7 @@ export default function FormField({
     undefined;
 
   return (
-    <div className={cn("grid gap-2", className)}>
+    <div className={cn("grid content-start gap-2", className)}>
       <label className="text-sm font-medium text-foreground" htmlFor={fieldId}>
         {label}
         {required ? (
