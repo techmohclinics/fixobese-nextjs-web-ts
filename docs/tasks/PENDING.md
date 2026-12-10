@@ -1,0 +1,84 @@
+# Pending items: Foundation and Authentication (FND)
+
+One place for everything still open after Epics A to E (FND-001..019). Tick an item here when it is done and also in its task file. Last reviewed: 2026-12-10.
+
+How to read it: **Owner** says who has to act. Items marked *ERP* need the ERP team, *Design* needs Figma or UX confirmation, *BA* needs a business decision, *Dev* is ours to build. The **Source** column points to the task file that has the detail.
+
+## 1. Needs the ERP team
+
+| Done | Item | Source |
+| ---- | ---- | ------ |
+| [ ] | Confirm the real role ids for Endocrinologist and Personal trainer (we guess `FX Endocrinologist`, `FX Personal Trainer`; a wrong id means those users get no portal) | FND-010, FND-012, FND-018 |
+| [ ] | Real WhatsApp codes: MSG91 is not connected, so the sign-in and 2-step codes only work through `dev.sign_in_code` on a developer server | FND-008, FND-018 |
+| [ ] | Does the ERP count the notification poll (`portal.notifications.list`) as staff activity? We assume not, so the idle warning may show slightly early if it does | FND-011 |
+| [ ] | Idempotency: `Idempotency-Key` is documented only for `portal.patient.create_minimal`. Ask which other writes support it | FND-017 |
+| [ ] | Concurrency token (`modified` or `version`) for updates: not documented, so stale-data conflicts only work on a generic 409 | FND-017 |
+| [ ] | Audit of sign-in failures, lock-outs, timeouts and denied writes: the ERP returns no actor for failures; who writes the audit trail (ERP or portal)? | FND-007, FND-011, FND-012, FND-015 |
+| [ ] | Notifications and audit adapters: `portal.notifications.list` / `mark_read` are documented (portal.md) but the panel still uses a stub; `audit.list` has no contract | FND-014, FND-015 |
+| [ ] | PDF and file endpoints (`files.init_upload`, `files.complete`, `files.get_url`) for the PDF viewer and attachment upload; the proxy route and scope check are not built | FND-016 |
+| [ ] | Confirm the 12-hour absolute session limit message and the exact limits of `OTP_INVALID` | FND-011, FND-018 |
+| [ ] | A shared test server (today only a developer machine/tunnel is available) | auth.md "Not ready yet" |
+
+## 2. Needs design or BA sign-off
+
+| Done | Item | Source |
+| ---- | ---- | ------ |
+| [ ] | Phone selector with country code is not built (Figma nodes not read in detail) | FND-004, FND-005 |
+| [ ] | Password field: optional left icon and medium-weight hint text from Figma not applied | FND-004 |
+| [ ] | Calendar month/year drop-downs built from the date card, not the Figma month and year variants: compare with the design | FND-004 |
+| [ ] | Sidebar colour (dark green `#163100`) to confirm | FND-004, FND-005 |
+| [ ] | Red and orange fail text contrast (documented deviation from Figma): get design to accept the darker shades | FND-004 |
+| [ ] | Proposed wording needs sign-off: `COMMON_EMPTY_NO_RESULTS`, `COMMON_DIALOG_REQUIRED_NOTE`, `COMMON_DELETE_CONFIRM_*`, `NOTIF_*`, `COMMON_ACTIVITY_*`, `SHELL_SKIP_LINK`, the new `AUTH_TWO_STEP_*`, `SHELL_IDLE_*` and submit-safety labels | FND-013, FND-014, FND-015, FND-006, FND-017 |
+| [ ] | Forgot-password confirmation: ERP docs say show the ERP `message` as it is; we show our own label. Agree the text | auth.md |
+| [ ] | Portal URL structure and role-specific sign-in subtitle (OD-new-A); routes are provisional | FND-006, FND-007, FND-012 |
+| [ ] | Clinic open/closed data and timezone (OD-6) are not fetched; the shell shows no status | FND-006 |
+| [ ] | Where the 2-step settings link should live (today: a "Security" link in the sidebar) | FND-007 |
+
+## 3. Still to build (Dev)
+
+| Done | Item | Source |
+| ---- | ---- | ------ |
+| [ ] | Retry `auth.logout` after a 401 (refresh once, call again) so the ERP session is closed | FND-007, FND-011 |
+| [ ] | Re-read the refresh cookie on `REFRESH_INVALID` (another tab may have refreshed) | FND-011 |
+| [ ] | Route-level rate limit on our sign-in route (AC-12); the ERP also limits | FND-007 |
+| [ ] | Absolute-session (12 h) messaging | FND-011 |
+| [ ] | Server-side scope for lists (AC-10) and denied-write audit (AC-8): built per feature endpoint | FND-012 |
+| [ ] | Wire `useSafeSubmit`, `SubmitFeedback` and the unsaved guard into `FormDialog` (its close prompt and in-flight guard still use local code) | FND-013, FND-017 |
+| [ ] | Unsaved guard does not intercept browser Back inside the app (Next.js has no hook) | FND-017 |
+| [ ] | Contract placeholder fixtures per capability; `retryAfterSeconds` read from the header only | FND-001 |
+| [ ] | Page titles through metadata label keys; `loading.tsx` / `error.tsx` per portal | FND-006 |
+| [ ] | Render record links (`ActivityEvent.href`) in the activity timeline | FND-015 |
+| [ ] | PDF proxy route with the scope check; PDF opened/downloaded audit if required | FND-016 |
+| [ ] | Custom disabled-date lists for the date picker (native `DatePicker` kept) | FND-004 |
+| [ ] | Use the Figma `Dropdown`, `DateField`, `Radio` in real screens when they are built (only on `/components` now) | FND-004 |
+| [ ] | Virtualisation for large lists (2500 rows) once the real budget is known (HRD-004) | FND-013 |
+
+## 4. Checks and tests not done
+
+| Done | Item | Source |
+| ---- | ---- | ------ |
+| [ ] | Look at the built screens in a browser: sign-in, verify, forgot/reset, activate, Security, idle dialog, `/components` (checkbox tick, password eye, toast alignment were fixed but only checked by tests and one headless screenshot) | all |
+| [ ] | Sign-in against the real ERP end to end in a browser (only direct API calls were run: login, 2-step on/off, verify) | FND-007, FND-008 |
+| [ ] | Keep-signed-in across a browser restart (session cookies vs persistent cookies) | FND-011 |
+| [ ] | Responsive pass at 360, 768 and 1280 px | FND-004, FND-016 |
+| [ ] | Playwright end-to-end tests (browsers not installed): session expiry (TC-FND-017-08), real two-tab sign-out, route guards | FND-011, FND-012, FND-017 |
+| [ ] | Manual look at the built `/components` page (noindex, absent from sitemap) | FND-004 |
+| [ ] | Contract tests against the real ERP responses once a shared test server exists (an opt-in live test was declined while OTP is not real) | FND-018 |
+| [ ] | Add a "Covered by" column to task test tables | process |
+
+## 5. Housekeeping
+
+| Done | Item | Notes |
+| ---- | ---- | ----- |
+| [ ] | Rotate the demo account password in `.env.local` | It appeared in an editor selection; keep the file out of git |
+| [ ] | Rename `NEXT_PUBLIC_USER_EMAIL` / `NEXT_PUBLIC_USER_PASSWORD` to non-public names (for example `TEST_USER_*`) | `NEXT_PUBLIC_*` values are bundled into the browser |
+| [ ] | Untracked `AGENTS.md` in the repo root: decide to commit or delete | not created by this work |
+| [ ] | Full test run needs `--testTimeout=30000` on this machine; raise the default in the vitest config so `npm test` is stable | 5 to 6 different tests time out otherwise |
+| [ ] | Line endings: git warns LF will become CRLF; add a `.gitattributes` | cosmetic |
+| [ ] | FND-011 is still IN PROGRESS in the tracker; move it to READY FOR REVIEW after the browser-restart check | FND-011 |
+| [ ] | Branch `feature/platform-foundation` has nothing pushed; open a PR when ready | PR description ends with the Claude Code line |
+| [ ] | CI is skipped by decision; revisit before release | FND-019 |
+
+## Where later modules stand
+
+Epics A to E are the Foundation. The next modules (shared patient, Endocrinologist, Dietitian, Personal trainer, hardening) are all still BACKLOG or TO DO in `TRACKER.md`.
