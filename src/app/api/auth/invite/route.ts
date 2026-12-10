@@ -3,6 +3,7 @@ import { apiSuccess, apiFailure } from "@/lib/api/response";
 import { erpV1 } from "@/lib/erp";
 import { challengeSchema, inviteSchema } from "@/lib/auth/types";
 import { portalRolesOf } from "@/lib/auth/roles";
+import { completeSignIn } from "@/lib/auth/complete-sign-in";
 import { setChallenge } from "@/lib/auth/session-cookies";
 import { failFromError } from "@/lib/auth/route-helpers";
 
@@ -23,18 +24,18 @@ export async function POST(request: Request) {
     if (body && typeof body === "object" && "password" in body) {
       const parsed = activate.safeParse(body);
       if (!parsed.success) return apiFailure("validation_error", 422);
+      // Look the invite up first: the link is used up once it is activated.
+      const portal = await portalFromInvite(parsed.data.token);
+      if (!portal) return apiFailure("invite_expired", 410);
       const { data } = await erpV1<unknown>({
         method: "auth.invite_activate",
-        body: parsed.data,
+        body: { ...parsed.data, keep_signed_in: false },
       });
-      const challenge = challengeSchema.parse(data);
-      // The portal is chosen from the invited role; the OTP step then checks it again.
+      // New staff have the code off, so this usually signs them in straight away.
+      if ((data as { code_required?: boolean }).code_required === false)
+        return await completeSignIn(data, portal, false);
       const res = apiSuccess({ status: "verification_required" });
-      setChallenge(
-        res,
-        challenge,
-        `${await portalFromInvite(parsed.data.token)}:0`,
-      );
+      setChallenge(res, challengeSchema.parse(data), `${portal}:0`);
       return res;
     }
     const parsed = inspect.safeParse(body);
@@ -64,8 +65,5 @@ async function portalFromInvite(token: string) {
     body: { token },
   }).catch(() => ({ data: null }));
   const parsed = inviteSchema.safeParse(data);
-  return (
-    (parsed.success ? portalRolesOf(parsed.data.roles)[0] : undefined) ??
-    "dietitian"
-  );
+  return parsed.success ? portalRolesOf(parsed.data.roles)[0] : undefined;
 }

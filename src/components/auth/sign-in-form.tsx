@@ -12,6 +12,7 @@ import useUiLabels from "@/hooks/use-ui-label";
 import useApiRequest from "@/hooks/use-api-request";
 import { ApiClientError } from "@/lib/api/client";
 import type { PortalRole } from "@/lib/portal-role";
+import { PORTAL_HOME } from "@/lib/auth/roles";
 
 export default function SignInForm({
   portal = "endocrinologist",
@@ -59,16 +60,19 @@ export default function SignInForm({
 
     setFieldErrors({});
     try {
-      const result = await execute<{ status: "verification_required" }>(
-        "/api/auth/sign-in",
-        {
-          method: "POST",
-          body: { ...parsed.data, portal },
-        },
-      );
+      const result = await execute<{
+        status: "verification_required" | "signed_in";
+        role?: PortalRole;
+      }>("/api/auth/sign-in", {
+        method: "POST",
+        body: { ...parsed.data, portal },
+      });
 
       if (result.status === "verification_required") {
         router.push("/verify");
+      } else if (result.status === "signed_in" && result.role) {
+        // 2-step code is off for this person: the session already started.
+        router.replace(PORTAL_HOME[result.role]);
       }
     } catch (requestError) {
       if (!(requestError instanceof ApiClientError)) {

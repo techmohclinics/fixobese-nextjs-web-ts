@@ -9,6 +9,7 @@ import useApiRequest from "@/hooks/use-api-request";
 import useLinkToken from "@/hooks/use-link-token";
 import useUiLabels from "@/hooks/use-ui-label";
 import { ApiClientError } from "@/lib/api/client";
+import { PORTAL_HOME } from "@/lib/auth/roles";
 import { PORTAL_ROLE_LABEL_KEY, type PortalRole } from "@/lib/portal-role";
 
 type Invite = { fullName: string; email: string; roles: PortalRole[] };
@@ -41,11 +42,15 @@ export default function ActivateScreen() {
   async function submit(password: string) {
     setError("");
     try {
-      await execute("/api/auth/invite", {
-        method: "POST",
-        body: { token, password },
-      });
-      router.replace("/verify");
+      const result = await execute<{
+        status: "verification_required" | "signed_in";
+        role?: PortalRole;
+      }>("/api/auth/invite", { method: "POST", body: { token, password } });
+      router.replace(
+        result.status === "signed_in" && result.role
+          ? PORTAL_HOME[result.role]
+          : "/verify",
+      );
     } catch (e) {
       if (e instanceof ApiClientError && e.code === "invite_expired")
         setInvite(null);

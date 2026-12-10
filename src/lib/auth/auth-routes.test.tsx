@@ -249,3 +249,121 @@ describe("TC-FND-011 no Authorization on sign-in calls and session refresh", () 
     expect(res.headers.getSetCookie().join("\n")).toMatch(/fixobese_refresh=;/);
   });
 });
+
+describe("TC-FND-007-20 optional 2-step code (code_required)", () => {
+  it("TC-FND-007-20 signs in straight away when staff_login says code_required false", async () => {
+    let sent: Record<string, unknown> = {};
+    server.use(
+      http.post(`${V1}auth.staff_login`, async ({ request }) => {
+        sent = (await request.json()) as Record<string, unknown>;
+        return HttpResponse.json({
+          data: { ...verified("FX Dietitian").data, code_required: false },
+        });
+      }),
+    );
+    const { POST } = await import("@/app/api/auth/sign-in/route");
+    const res = await POST(
+      post("/api/auth/sign-in", {
+        email: "a@fixobese.in",
+        password: "Passw0rd1",
+        portal: "dietitian",
+        keepSignedIn: true,
+      }),
+    );
+    expect(res.status).toBe(200);
+    expect(sent.keep_signed_in).toBe(true);
+    const body = await res.text();
+    expect(body).toContain("signed_in");
+    expect(body).not.toContain("fxa_1");
+    const cookie = res.headers.get("set-cookie") ?? "";
+    expect(cookie).toMatch(/fixobese_access=fxa_1/);
+    expect(cookie).toMatch(/HttpOnly/i);
+  });
+
+  it("TC-FND-007-21 ends the session and keeps nothing when the no-code sign-in is for another portal", async () => {
+    let loggedOut = false;
+    server.use(
+      http.post(`${V1}auth.staff_login`, () =>
+        HttpResponse.json({
+          data: { ...verified("FX Dietitian").data, code_required: false },
+        }),
+      ),
+      http.post(`${V1}auth.logout`, () => {
+        loggedOut = true;
+        return HttpResponse.json({ data: {} });
+      }),
+    );
+    const { POST } = await import("@/app/api/auth/sign-in/route");
+    const res = await POST(
+      post("/api/auth/sign-in", {
+        email: "a@fixobese.in",
+        password: "Passw0rd1",
+        portal: "personal_trainer",
+      }),
+    );
+    expect(res.status).toBe(403);
+    expect(loggedOut).toBe(true);
+    expect(res.headers.get("set-cookie") ?? "").not.toMatch(
+      /fixobese_access=fxa/,
+    );
+  });
+
+  it("TC-FND-009-20 an invite is inspected before activation and signs in when the code is off", async () => {
+    const order: string[] = [];
+    server.use(
+      http.post(`${V1}auth.invite_inspect`, () => {
+        order.push("inspect");
+        return HttpResponse.json({
+          data: {
+            full_name: "Riya Shah",
+            email: "a@fixobese.in",
+            roles: ["FX Dietitian"],
+          },
+        });
+      }),
+      http.post(`${V1}auth.invite_activate`, () => {
+        order.push("activate");
+        return HttpResponse.json({
+          data: { ...verified("FX Dietitian").data, code_required: false },
+        });
+      }),
+    );
+    const { POST } = await import("@/app/api/auth/invite/route");
+    const res = await POST(
+      post("/api/auth/invite", { token: "T", password: "Passw0rd1" }),
+    );
+    expect(res.status).toBe(200);
+    expect(order).toEqual(["inspect", "activate"]);
+    expect(await res.text()).toContain("signed_in");
+  });
+
+  it("TC-FND-011-20 refresh keeps the tokens on a 5xx or rate limit and clears them on REFRESH_INVALID", async () => {
+    jar.set("fixobese_refresh", "fxr_1");
+    server.use(
+      http.post(`${V1}auth.refresh`, () =>
+        HttpResponse.json(
+          { error: { code: "SERVICE_UNAVAILABLE", message: "x" } },
+          { status: 503 },
+        ),
+      ),
+    );
+    const { GET } = await import("@/app/api/auth/refresh/route");
+    const url = "https://portal.test/api/auth/refresh?next=/dietitian";
+    const kept = await GET(new Request(url));
+    expect(kept.headers.get("set-cookie") ?? "").not.toMatch(
+      /fixobese_refresh=;|Max-Age=0/i,
+    );
+    server.use(
+      http.post(`${V1}auth.refresh`, () =>
+        HttpResponse.json(
+          { error: { code: "REFRESH_INVALID", message: "x" } },
+          { status: 401 },
+        ),
+      ),
+    );
+    const cleared = await GET(new Request(url));
+    expect(cleared.headers.get("set-cookie") ?? "").toMatch(
+      /fixobese_refresh=;/,
+    );
+  });
+});

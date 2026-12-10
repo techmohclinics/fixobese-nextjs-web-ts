@@ -96,3 +96,9 @@ Not done: banners (AC-11), route-level rate limit (AC-12, the ERP also limits), 
 Update 2026-12-09: sign-in banners done (`?reason=password-reset|timeout|session`, shown once then removed from the address bar), form sends `portal`, ERP error codes mapped, "Activate an Invite" link now points to `/activate` (the ERP email link). Open: portal-specific subtitle (OD-new-A), route rate limit, audit of failures, redirect of signed-in users (FND-012).
 
 Update 2026-12-09: AC-14 done (signed-in users are redirected to their portal home). Remaining and external: portal-specific subtitle and entry URLs (OD-new-A; today one sign-in page sends `portal=endocrinologist` by default), route-level rate limit (the ERP also limits), audit of failures (ERP side to confirm).
+
+## Validation against auth.md / auth-flow.md (2026-12-10)
+
+- The staff 2-step code is optional and off by default (decision 0043): `staff_login` and `invite_activate` return tokens with `code_required: false`. Fixed: the sign-in and invite routes now handle both answers through one `completeSignIn` step (wrong-portal check, logout, cookies); `keep_signed_in` is sent to `staff_login`; the invite is inspected before it is activated.
+- Fixed: `/api/auth/refresh` now signs out only on `SESSION_IDLE`, `SESSION_EXPIRED` and `REFRESH_INVALID`; 429 and 5xx keep the tokens.
+- Not built yet: 2-step settings screen (`portal.security.two_step_*`), idle warning, retrying `auth.logout` after a refresh, re-reading the refresh cookie on `REFRESH_INVALID`.

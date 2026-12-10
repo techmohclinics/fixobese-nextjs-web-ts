@@ -1,13 +1,8 @@
 import { z } from "zod";
 import { apiSuccess, apiFailure } from "@/lib/api/response";
 import { erpV1 } from "@/lib/erp";
-import { verifySchema } from "@/lib/auth/types";
-import { portalRolesOf } from "@/lib/auth/roles";
-import {
-  clearChallenge,
-  readTokens,
-  setTokens,
-} from "@/lib/auth/session-cookies";
+import { completeSignIn } from "@/lib/auth/complete-sign-in";
+import { readTokens } from "@/lib/auth/session-cookies";
 import { failFromError } from "@/lib/auth/route-helpers";
 import { PORTAL_ROLES, type PortalRole } from "@/lib/portal-role";
 
@@ -32,26 +27,7 @@ export async function POST(request: Request) {
         keep_signed_in: keep === "1",
       },
     });
-    const result = verifySchema.parse(data);
-    const roles = portalRolesOf(result.me.roles.map((r) => r.id));
-    if (!roles.includes(portal as PortalRole)) {
-      // Right person, wrong portal: end the session just created and keep nothing.
-      await erpV1({
-        method: "auth.logout",
-        body: {},
-        accessToken: result.access_token,
-      }).catch(() => undefined);
-      const res = apiFailure("role_forbidden", 403);
-      clearChallenge(res);
-      return res;
-    }
-    const res = apiSuccess({
-      role: portal,
-      fullName: result.me.user.full_name,
-    });
-    setTokens(res, result, keep === "1");
-    clearChallenge(res);
-    return res;
+    return await completeSignIn(data, portal as PortalRole, keep === "1");
   } catch (error) {
     if (error instanceof z.ZodError) return apiFailure("unavailable", 503);
     return failFromError(error);

@@ -33,7 +33,13 @@ export async function GET(request: Request) {
     setTokens(res, tokensSchema.parse(data), keep);
     return res;
   } catch (error) {
-    if (isV1Error(error))
+    // Sign out only on the codes auth.md names; 429, 5xx and others keep the tokens.
+    if (
+      isV1Error(error) &&
+      ["SESSION_IDLE", "SESSION_EXPIRED", "REFRESH_INVALID"].includes(
+        error.code,
+      )
+    )
       return toSignIn(error.code === "SESSION_IDLE" ? "timeout" : "session");
     // Network or server trouble: keep the tokens, show sign-in without the reason.
     return NextResponse.redirect(new URL("/", base));

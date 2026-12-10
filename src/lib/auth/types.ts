@@ -15,6 +15,7 @@ export const meSchema = z.object({
       id: z.string(),
       mobile: z.string().nullish(),
       practitioner: z.string().nullish(),
+      two_step: z.boolean().nullish(),
     })
     .nullish(),
   roles: z.array(
