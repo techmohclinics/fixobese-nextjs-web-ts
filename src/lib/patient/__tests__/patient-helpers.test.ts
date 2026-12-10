@@ -18,7 +18,7 @@ import { UI_LABEL } from "@/constants/uiLabels";
 
 const labels = labelsJson as unknown as UiLabels;
 const t = ((key: never, values?: never) =>
-  getUiLabelValue(labels, key, values as never)) as LabelTranslator;
+  getUiLabelValue(labels, key, values as never)) as unknown as LabelTranslator;
 const NOW = new Date("2026-12-08T04:30:00Z"); // 10:00 IST on 8 Dec 2026
 
 describe("TC-SHR-013-01 onboarding status", () => {
