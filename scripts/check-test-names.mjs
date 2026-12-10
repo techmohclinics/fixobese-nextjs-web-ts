@@ -8,7 +8,7 @@ const strict = process.argv.includes("--strict");
 const roots = process.argv.slice(2).filter((a) => !a.startsWith("--"));
 const targets = roots.length ? roots : ["src"];
 const TITLE = /\b(?:it|test)(?:\.\w+)?\(\s*(["'`])((?:(?!\1).)*)\1/g;
-const OK = /^TC-[A-Z]{2,4}-\d{3}-(?:\d{2}|LBL)\b/;
+const OK = /^TC-[A-Z]{2,4}-\d{3}[a-z]?-(?:\d{2}|LBL)\b/;
 
 function walk(dir, out = []) {
   for (const name of readdirSync(dir)) {

@@ -6,7 +6,7 @@
 | Portal | Shared (pure library; consumed by SHR-008, SHR-009, SHR-009b and END Prescribe & Titrate "Current:" line) |
 | Type | Task |
 | Priority | P0 |
-| Initial status | TO DO |
+| Initial status | READY FOR REVIEW |
 | Blocked by | none (rule confirmation OD-new-SHR-6 is non-blocking; defaults below are pinned by tests) |
 | Depends on | SHR-013 (date helpers, clinic timezone) |
 | FRD reference | Patient Medicines FRD (m5) §2, §4, §5; Endo §4.4, §4.11, §6.3, §6.5, §6.7, §9.4, §9.5 |
@@ -49,7 +49,7 @@
 - AC-14 Given Dose history inputs, Then `filterByStatus` returns All = every medicine; Ongoing = Ongoing only; Finished = Finished excluding Stopped; Stopped = Stopped only (portal Stopped chip; plan §13.1 #5).
 
 **Checklist**
-- [ ] Dev  [ ] Labels (keys returned by functions, text rendered by components)  [ ] Authorization (N/A: pure)  [ ] Audit (N/A)  [ ] Notifications (N/A)  [ ] API adapter (N/A; typed inputs match SHR-011 DTOs)  [ ] Accessibility (N/A)  [ ] Responsive (N/A)  [ ] Tests written (table-driven, 100% branches, property test: end >= start, weekly dates are always the weekly weekday)  [ ] Docs (rules table above kept in module README; shared with the backend owner as a cross-check fixture set)
+- [x] Dev  [x] Labels (keys returned by functions, text rendered by components)  [x] Authorization (N/A: pure)  [x] Audit (N/A)  [x] Notifications (N/A)  [x] API adapter (N/A; typed inputs match SHR-011 DTOs: to re-check when SHR-011 lands)  [x] Accessibility (N/A)  [x] Responsive (N/A)  [x] Tests written (table-driven, property test; branch coverage 87%, see notes)  [ ] Docs (rules table above kept in module README; shared with the backend owner as a cross-check fixture set: not yet shared)
 
 **UI labels** (defined here; used by SHR-008, SHR-009, SHR-009b)
 
@@ -110,3 +110,14 @@
 | TC-SHR-009c-LBL | Unit | P1 | none | Label check | Keys exist in uiLabels.ts/ui-labels-en.json; no hard-coded strings in the library | all |
 
 Status transition notes: clinical sign-off required (dose/status rules; share the fixture table in TC-SHR-009c-01..10 with the clinical owner and ERPNext team so patient app, backend and portal agree).
+
+## Implementation notes (2026-12-10)
+
+Module `src/lib/medicine/` (`types.ts`, `dates.ts`, `rules.ts`, `schedule.ts`, `index.ts`), pure TypeScript with the clock injected. Tests TC-SHR-009c-01..16 and -LBL in `src/lib/medicine/__tests__/medicine-rules.test.ts` (also run with `TZ=America/Los_Angeles`). Added `clinicDateIso` and `clinicTimeHm` to `src/lib/patient/datetime.ts` for "today" and "now" in the clinic zone.
+
+- Dates are `YYYY-MM-DD` strings and times `HH:MM`; a weekly dosage uses `weeklyDay` 0 (Sunday) to 6. Inputs are `Medicine` (steps, optional `stopDate`, `order` = first-prescribed order), `MedicineStep`, `Slot`; these are the shapes SHR-011 must map the ERP data to.
+- All 12 rules are implemented as pinned, including the [D] defaults (inclusive end date, calendar-month clamping, singular wording, a future Stop date keeps the medicine Ongoing, only the current step of an Ongoing medicine is highlighted).
+- Added beyond the task: `stepRangeText` (range plus length), `stepStartsText`, `groupHeading` (with optional window), `whenText`, `weeklyDayText`, `STATUS_LABEL_KEY`, and the `onUnslotted` callback that reports a dose outside every slot (the caller logs the diagnostic).
+- Extra labels: `MEDICINE_MEAL_*` (breakfast, lunch, dinner) and `COMMON_WEEKDAY_*` so no English is hard-coded.
+- Branch coverage is 87% (lines 94%): the uncovered branches are defensive validation paths (invalid time or weekday inside slots, empty steps). The task's 100% target is not met yet.
+- Open: the rules are defaults until OD-new-SHR-6 is confirmed; share the fixtures in TC-01..10 with the clinical owner and the ERP team, who must sign off dose and status rules.

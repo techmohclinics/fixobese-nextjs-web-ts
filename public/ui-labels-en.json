@@ -1746,5 +1746,173 @@
   "PATIENT_AGO_WEEKS_LABEL": {
     "type": "STRING",
     "value": "{n} weeks ago"
+  },
+  "MEDICINE_STATUS_ONGOING_BADGE": {
+    "type": "STRING",
+    "value": "Ongoing"
+  },
+  "MEDICINE_STATUS_FINISHED_BADGE": {
+    "type": "STRING",
+    "value": "Finished"
+  },
+  "MEDICINE_STATUS_STOPPED_BADGE": {
+    "type": "STRING",
+    "value": "Stopped"
+  },
+  "MEDICINE_CHANGE_START_LABEL": {
+    "type": "STRING",
+    "value": "Starting dose"
+  },
+  "MEDICINE_CHANGE_STEP_UP_LABEL": {
+    "type": "STRING",
+    "value": "Dose increased"
+  },
+  "MEDICINE_CHANGE_STEP_DOWN_LABEL": {
+    "type": "STRING",
+    "value": "Dose decreased"
+  },
+  "MEDICINE_CHANGE_MAINTAIN_LABEL": {
+    "type": "STRING",
+    "value": "Same dose"
+  },
+  "MEDICINE_STEP_LENGTH_WEEKS_LABEL": {
+    "type": "STRING",
+    "value": "{n} weeks"
+  },
+  "MEDICINE_STEP_LENGTH_WEEK_ONE_LABEL": {
+    "type": "STRING",
+    "value": "1 week"
+  },
+  "MEDICINE_STEP_LENGTH_DAYS_LABEL": {
+    "type": "STRING",
+    "value": "{n} days"
+  },
+  "MEDICINE_STEP_LENGTH_DAY_ONE_LABEL": {
+    "type": "STRING",
+    "value": "1 day"
+  },
+  "MEDICINE_STEP_LENGTH_MONTHS_LABEL": {
+    "type": "STRING",
+    "value": "{n} months"
+  },
+  "MEDICINE_STEP_LENGTH_MONTH_ONE_LABEL": {
+    "type": "STRING",
+    "value": "1 month"
+  },
+  "MEDICINE_STEP_RANGE_LABEL": {
+    "type": "STRING",
+    "value": "{range} · {length}"
+  },
+  "MEDICINE_STEP_STARTS_LABEL": {
+    "type": "STRING",
+    "value": "Starts {date}"
+  },
+  "MEDICINE_WHEN_AFTER_MEAL_LABEL": {
+    "type": "STRING",
+    "value": "After {meal}"
+  },
+  "MEDICINE_WHEN_BEFORE_MEAL_LABEL": {
+    "type": "STRING",
+    "value": "Before {meal}"
+  },
+  "MEDICINE_WHEN_WITH_MEAL_LABEL": {
+    "type": "STRING",
+    "value": "With {meal}"
+  },
+  "MEDICINE_WHEN_AFTER_FOOD_LABEL": {
+    "type": "STRING",
+    "value": "After food"
+  },
+  "MEDICINE_WHEN_BEFORE_FOOD_LABEL": {
+    "type": "STRING",
+    "value": "Before food"
+  },
+  "MEDICINE_WHEN_WITH_FOOD_LABEL": {
+    "type": "STRING",
+    "value": "With food"
+  },
+  "MEDICINE_WHEN_EMPTY_STOMACH_LABEL": {
+    "type": "STRING",
+    "value": "Empty stomach"
+  },
+  "MEDICINE_WHEN_BEDTIME_LABEL": {
+    "type": "STRING",
+    "value": "At bedtime"
+  },
+  "MEDICINE_WHEN_ANY_TIME_LABEL": {
+    "type": "STRING",
+    "value": "Any time"
+  },
+  "MEDICINE_WEEKLY_DAY_LABEL": {
+    "type": "STRING",
+    "value": "every {weekday}"
+  },
+  "MEDICINE_SLOT_HEADING_LABEL": {
+    "type": "STRING",
+    "value": "{slot} · {when}"
+  },
+  "MEDICINE_SLOT_HEADING_WINDOW_LABEL": {
+    "type": "STRING",
+    "value": "{heading} ({from} – {to})"
+  },
+  "MEDICINE_SLOT_OTHER_LABEL": {
+    "type": "STRING",
+    "value": "Other times"
+  },
+  "MEDICINE_NEXT_DOSE_LABEL": {
+    "type": "STRING",
+    "value": "{slotHeading} · {medicine}"
+  },
+  "MEDICINE_NEXT_DOSE_MORE_LABEL": {
+    "type": "STRING",
+    "value": "{slotHeading} · {medicine} +{n} more"
+  },
+  "MEDICINE_NEXT_DOSE_TOMORROW_LABEL": {
+    "type": "STRING",
+    "value": "Tomorrow · {slotHeading} · {medicine}"
+  },
+  "MEDICINE_ERROR_RULE": {
+    "type": "STRING",
+    "value": "Medicine data couldn't be read."
+  },
+  "MEDICINE_MEAL_BREAKFAST_LABEL": {
+    "type": "STRING",
+    "value": "breakfast"
+  },
+  "MEDICINE_MEAL_LUNCH_LABEL": {
+    "type": "STRING",
+    "value": "lunch"
+  },
+  "MEDICINE_MEAL_DINNER_LABEL": {
+    "type": "STRING",
+    "value": "dinner"
+  },
+  "COMMON_WEEKDAY_SUNDAY": {
+    "type": "STRING",
+    "value": "Sunday"
+  },
+  "COMMON_WEEKDAY_MONDAY": {
+    "type": "STRING",
+    "value": "Monday"
+  },
+  "COMMON_WEEKDAY_TUESDAY": {
+    "type": "STRING",
+    "value": "Tuesday"
+  },
+  "COMMON_WEEKDAY_WEDNESDAY": {
+    "type": "STRING",
+    "value": "Wednesday"
+  },
+  "COMMON_WEEKDAY_THURSDAY": {
+    "type": "STRING",
+    "value": "Thursday"
+  },
+  "COMMON_WEEKDAY_FRIDAY": {
+    "type": "STRING",
+    "value": "Friday"
+  },
+  "COMMON_WEEKDAY_SATURDAY": {
+    "type": "STRING",
+    "value": "Saturday"
   }
 }

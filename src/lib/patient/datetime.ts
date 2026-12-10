@@ -104,3 +104,28 @@ export function formatAgo(from: Date | string, now: Date, t: LabelTranslator) {
   if (days < 7) return t("PATIENT_AGO_DAYS_LABEL", { n: days });
   return t("PATIENT_AGO_WEEKS_LABEL", { n: Math.floor(days / 7) });
 }
+
+/** The clinic-local calendar date of an instant as `YYYY-MM-DD`. */
+export function clinicDateIso(
+  instant: Date | string,
+  timeZone = CLINIC_TIMEZONE,
+) {
+  const [y, m, d] = new Intl.DateTimeFormat("en-CA", {
+    timeZone,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  })
+    .format(new Date(instant))
+    .split("-");
+  return `${y}-${m}-${d}`;
+}
+
+/** The clinic-local time of an instant as `HH:MM` (24-hour). */
+export function clinicTimeHm(
+  instant: Date | string,
+  timeZone = CLINIC_TIMEZONE,
+) {
+  const p = partsOf(instant, timeZone);
+  return `${p.hour}:${p.minute}`;
+}
