@@ -2,6 +2,7 @@
 
 import { useEffect, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
+import IdleWarning from "@/components/shell/idle-warning";
 import PortalShell, { type ShellUser } from "@/components/shell/portal-shell";
 
 const CHANNEL = "fixobese-auth";
@@ -39,6 +40,7 @@ export default function PortalFrame({
   return (
     <PortalShell onLogout={logout} user={user}>
       {children}
+      <IdleWarning />
     </PortalShell>
   );
 }

@@ -418,6 +418,13 @@ export const UI_LABEL = {
   AUTH_TWO_STEP_ENABLED:
     "2-step verification is on. You will be asked for a code the next time you sign in.",
   AUTH_TWO_STEP_DISABLED: "2-step verification is off.",
+  SHELL_IDLE_WARNING_TITLE: "Still there?",
+  SHELL_IDLE_WARNING_BODY:
+    "For security you will be signed out in {time} because of inactivity.",
+  SHELL_IDLE_WARNING_NOTE:
+    "Anything you have not saved will be lost. Choose Stay signed in to continue.",
+  SHELL_IDLE_STAY_BUTTON: "Stay signed in",
+  SHELL_IDLE_CLOSE_ARIA: "Close and stay signed in",
 } as const;
 
 export type UiLabelKey = keyof typeof UI_LABEL;

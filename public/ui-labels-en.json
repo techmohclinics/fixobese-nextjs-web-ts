@@ -1570,5 +1570,25 @@
   "AUTH_TWO_STEP_DISABLED": {
     "type": "STRING",
     "value": "2-step verification is off."
+  },
+  "SHELL_IDLE_WARNING_TITLE": {
+    "type": "STRING",
+    "value": "Still there?"
+  },
+  "SHELL_IDLE_WARNING_BODY": {
+    "type": "STRING",
+    "value": "For security you will be signed out in {time} because of inactivity."
+  },
+  "SHELL_IDLE_WARNING_NOTE": {
+    "type": "STRING",
+    "value": "Anything you have not saved will be lost. Choose Stay signed in to continue."
+  },
+  "SHELL_IDLE_STAY_BUTTON": {
+    "type": "STRING",
+    "value": "Stay signed in"
+  },
+  "SHELL_IDLE_CLOSE_ARIA": {
+    "type": "STRING",
+    "value": "Close and stay signed in"
   }
 }

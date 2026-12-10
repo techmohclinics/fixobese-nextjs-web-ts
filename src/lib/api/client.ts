@@ -4,6 +4,7 @@ import type {
   ApiRequestOptions,
   ApiSuccess,
 } from "@/types/api";
+import { countsAsActivity, markActivity } from "@/lib/idle";
 import { parseResponse } from "@/lib/api/parse";
 import { withRetry } from "@/lib/api/retry";
 import {
@@ -171,6 +172,7 @@ export async function apiRequest<T>(
       clearTimeout(timer);
     }
     const payload = await readResponse(response);
+    if (response.ok && countsAsActivity(path)) markActivity();
 
     if (isApiEnvelope<T>(payload)) {
       if (!response.ok || !payload.success) {
