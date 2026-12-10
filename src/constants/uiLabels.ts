@@ -391,6 +391,17 @@ export const UI_LABEL = {
   SHOWCASE_STATUS_INFO: "Info",
   SHOWCASE_STATUS_DANGER: "Failed",
   SHOWCASE_STATUS_NEUTRAL: "Draft",
+  COMMON_CALENDAR_PREV_MONTH: "Previous month",
+  COMMON_CALENDAR_NEXT_MONTH: "Next month",
+  COMMON_CALENDAR_CHOOSE_DATE: "Choose date",
+  COMMON_CALENDAR_MONTH_ARIA: "Month",
+  COMMON_CALENDAR_YEAR_ARIA: "Year",
+  COMMON_DROPDOWN_PLACEHOLDER: "Select an option",
+  SHOWCASE_DROPDOWN_LABEL: "Clinic",
+  SHOWCASE_DROPDOWN_A: "Clinic A",
+  SHOWCASE_DROPDOWN_B: "Clinic B",
+  SHOWCASE_RADIO_A: "Morning",
+  SHOWCASE_RADIO_B: "Evening",
 } as const;
 
 export type UiLabelKey = keyof typeof UI_LABEL;

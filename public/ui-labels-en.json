@@ -1474,5 +1474,49 @@
   "SHOWCASE_STATUS_NEUTRAL": {
     "type": "STRING",
     "value": "Draft"
+  },
+  "COMMON_CALENDAR_PREV_MONTH": {
+    "type": "STRING",
+    "value": "Previous month"
+  },
+  "COMMON_CALENDAR_NEXT_MONTH": {
+    "type": "STRING",
+    "value": "Next month"
+  },
+  "COMMON_CALENDAR_CHOOSE_DATE": {
+    "type": "STRING",
+    "value": "Choose date"
+  },
+  "COMMON_CALENDAR_MONTH_ARIA": {
+    "type": "STRING",
+    "value": "Month"
+  },
+  "COMMON_CALENDAR_YEAR_ARIA": {
+    "type": "STRING",
+    "value": "Year"
+  },
+  "COMMON_DROPDOWN_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "Select an option"
+  },
+  "SHOWCASE_DROPDOWN_LABEL": {
+    "type": "STRING",
+    "value": "Clinic"
+  },
+  "SHOWCASE_DROPDOWN_A": {
+    "type": "STRING",
+    "value": "Clinic A"
+  },
+  "SHOWCASE_DROPDOWN_B": {
+    "type": "STRING",
+    "value": "Clinic B"
+  },
+  "SHOWCASE_RADIO_A": {
+    "type": "STRING",
+    "value": "Morning"
+  },
+  "SHOWCASE_RADIO_B": {
+    "type": "STRING",
+    "value": "Evening"
   }
 }

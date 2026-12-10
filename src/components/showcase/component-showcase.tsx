@@ -19,6 +19,9 @@ import {
   CardTitle,
   Checkbox,
   Chip,
+  DateField,
+  Dropdown,
+  Radio,
   DatePicker,
   DateRangePicker,
   Dialog,
@@ -78,6 +81,9 @@ export default function ComponentShowcase() {
   const [archived, setArchived] = useState(false);
   const [reminders, setReminders] = useState(true);
   const [appointmentDate, setAppointmentDate] = useState("");
+  const [clinic, setClinic] = useState("");
+  const [slot, setSlot] = useState("morning");
+  const [birthDate, setBirthDate] = useState("");
   const [rangeStart, setRangeStart] = useState("");
   const [rangeEnd, setRangeEnd] = useState("");
   const [duration, setDuration] = useState(30);
@@ -230,6 +236,18 @@ export default function ComponentShowcase() {
                 label={getUiLabel("SHOWCASE_CHECKBOX_LABEL")}
                 onChange={(event) => setArchived(event.target.checked)}
               />
+              <Radio
+                checked={slot === "morning"}
+                label={getUiLabel("SHOWCASE_RADIO_A")}
+                name="showcase-slot"
+                onChange={() => setSlot("morning")}
+              />
+              <Radio
+                checked={slot === "evening"}
+                label={getUiLabel("SHOWCASE_RADIO_B")}
+                name="showcase-slot"
+                onChange={() => setSlot("evening")}
+              />
               <Switch
                 checked={reminders}
                 label={getUiLabel("SHOWCASE_SWITCH_LABEL")}
@@ -251,6 +269,25 @@ export default function ComponentShowcase() {
               onChange={(event) => setAppointmentDate(event.target.value)}
               value={appointmentDate}
             />
+            <DateField
+              label={getUiLabel("SHOWCASE_DATE_LABEL")}
+              onChange={setBirthDate}
+              value={birthDate}
+            />
+            <div className="grid gap-2">
+              <span className="text-sm font-medium">
+                {getUiLabel("SHOWCASE_DROPDOWN_LABEL")}
+              </span>
+              <Dropdown
+                aria-label={getUiLabel("SHOWCASE_DROPDOWN_LABEL")}
+                onChange={(value) => setClinic(value as string)}
+                options={[
+                  { value: "a", label: getUiLabel("SHOWCASE_DROPDOWN_A") },
+                  { value: "b", label: getUiLabel("SHOWCASE_DROPDOWN_B") },
+                ]}
+                value={clinic}
+              />
+            </div>
             <RangePicker
               label={getUiLabel("SHOWCASE_RANGE_LABEL")}
               max={90}
