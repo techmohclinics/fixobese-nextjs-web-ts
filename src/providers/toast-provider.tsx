@@ -56,7 +56,7 @@ function ToastView({
   return (
     <div
       className={cn(
-        "pointer-events-auto flex items-start gap-3 rounded-lg border p-3 text-sm shadow-lg motion-reduce:transition-none",
+        "pointer-events-auto flex min-h-12 items-center gap-3 rounded-lg border py-2 pr-2 pl-4 text-sm leading-5 shadow-lg motion-reduce:transition-none",
         toneClass[item.tone],
       )}
       role={item.tone === "error" ? "alert" : "status"}

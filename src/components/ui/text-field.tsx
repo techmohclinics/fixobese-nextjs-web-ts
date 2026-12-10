@@ -47,11 +47,7 @@ export default function TextField({
         <div className="relative">
           <Input
             {...control}
-            className={cn(
-              "min-h-11 rounded-lg",
-              endAdornment && "pr-14",
-              className,
-            )}
+            className={cn(endAdornment && "pr-12", className)}
             placeholder={
               placeholderKey ? getUiLabel(placeholderKey) : undefined
             }
@@ -59,7 +55,7 @@ export default function TextField({
             {...props}
           />
           {endAdornment ? (
-            <div className="absolute inset-y-0 right-1 flex items-center">
+            <div className="absolute top-1/2 right-0 flex -translate-y-1/2 items-center">
               {endAdornment}
             </div>
           ) : null}
