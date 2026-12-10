@@ -1590,5 +1590,53 @@
   "SHELL_IDLE_CLOSE_ARIA": {
     "type": "STRING",
     "value": "Close and stay signed in"
+  },
+  "COMMON_SAVED": {
+    "type": "STRING",
+    "value": "Saved."
+  },
+  "COMMON_SAVING_STATUS": {
+    "type": "STRING",
+    "value": "Saving..."
+  },
+  "COMMON_UNSAVED_TITLE": {
+    "type": "STRING",
+    "value": "Discard unsaved changes?"
+  },
+  "COMMON_UNSAVED_BODY": {
+    "type": "STRING",
+    "value": "You have changes that haven't been saved."
+  },
+  "COMMON_UNSAVED_STAY_BUTTON": {
+    "type": "STRING",
+    "value": "Keep editing"
+  },
+  "COMMON_UNSAVED_DISCARD_BUTTON": {
+    "type": "STRING",
+    "value": "Discard"
+  },
+  "ERR_COMMIT_UNKNOWN": {
+    "type": "STRING",
+    "value": "We couldn't confirm that your changes were saved. Check before trying again."
+  },
+  "ERR_CHECK_STATUS_BUTTON": {
+    "type": "STRING",
+    "value": "Check status"
+  },
+  "ERR_NOT_SAVED": {
+    "type": "STRING",
+    "value": "Your changes were not saved. You can try again."
+  },
+  "ERR_CONFLICT_RELOAD_BUTTON": {
+    "type": "STRING",
+    "value": "Reload latest"
+  },
+  "ERR_OFFLINE_BANNER": {
+    "type": "STRING",
+    "value": "You are offline. Changes can't be saved until you reconnect."
+  },
+  "ERR_PARTIAL_SAVE": {
+    "type": "STRING",
+    "value": "Some changes were saved, but {failedParts} could not be saved."
   }
 }

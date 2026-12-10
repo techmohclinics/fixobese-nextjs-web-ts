@@ -425,6 +425,21 @@ export const UI_LABEL = {
     "Anything you have not saved will be lost. Choose Stay signed in to continue.",
   SHELL_IDLE_STAY_BUTTON: "Stay signed in",
   SHELL_IDLE_CLOSE_ARIA: "Close and stay signed in",
+  COMMON_SAVED: "Saved.",
+  COMMON_SAVING_STATUS: "Saving...",
+  COMMON_UNSAVED_TITLE: "Discard unsaved changes?",
+  COMMON_UNSAVED_BODY: "You have changes that haven't been saved.",
+  COMMON_UNSAVED_STAY_BUTTON: "Keep editing",
+  COMMON_UNSAVED_DISCARD_BUTTON: "Discard",
+  ERR_COMMIT_UNKNOWN:
+    "We couldn't confirm that your changes were saved. Check before trying again.",
+  ERR_CHECK_STATUS_BUTTON: "Check status",
+  ERR_NOT_SAVED: "Your changes were not saved. You can try again.",
+  ERR_CONFLICT_RELOAD_BUTTON: "Reload latest",
+  ERR_OFFLINE_BANNER:
+    "You are offline. Changes can't be saved until you reconnect.",
+  ERR_PARTIAL_SAVE:
+    "Some changes were saved, but {failedParts} could not be saved.",
 } as const;
 
 export type UiLabelKey = keyof typeof UI_LABEL;

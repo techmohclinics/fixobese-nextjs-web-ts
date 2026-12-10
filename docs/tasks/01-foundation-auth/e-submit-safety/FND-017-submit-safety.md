@@ -6,7 +6,7 @@
 | Portal | All three |
 | Type | Feature |
 | Priority | P0 |
-| Initial status | BACKLOG |
+| Initial status | READY FOR REVIEW |
 | Blocked by | OD-1 (idempotency-key support and concurrency tokens in ERPNext) |
 | Depends on | FND-001, FND-004 |
 | FRD reference | DEVELOPMENT_PLAN.md section 6 ("Double submit, timeout after server commit, retry/idempotency, partial save, lost network, session expiry during unsaved form, stale-data conflict") and 3.6 ("Never show a successful save unless the server confirms it") |
@@ -31,7 +31,7 @@
 - AC-11 Given two rapid different edits (edit, save, edit, save), then each save has its own key and ordering is preserved; stale response of the first does not overwrite state from the second.
 
 **Checklist**
-- [ ] Dev · [ ] Labels · [ ] Authorization: n/a (server decides) · [ ] Audit (idempotent replay must not double-audit) · [ ] Notifications (replay must not double-notify) · [ ] API adapter (header + version fields) · [ ] Accessibility (busy state, dialog) · [ ] Responsive · [ ] Tests written · [ ] Docs
+- [x] Dev · [x] Labels · [x] Authorization: n/a (server decides) · [ ] Audit (idempotent replay must not double-audit: ERP side) · [ ] Notifications (replay must not double-notify: ERP side) · [x] API adapter (header + version fields) · [x] Accessibility (busy state, dialog) · [x] Responsive · [x] Tests written · [x] Docs
 
 **UI labels**
 
@@ -64,3 +64,11 @@
 | TC-FND-017-09 | Unit | P1 | Error kinds | Map each kind and field errors | Labels only; no backend text | AC-9 |
 | TC-FND-017-10 | Unit | P2 | Two saves overlapping, first response arrives last | Run | Final state = second save | AC-11 |
 | TC-FND-017-LBL | Unit | P1 | Catalogue | Keys exist; dialogs/banners with keys show no English | Pass | All |
+
+## Implementation notes (2026-12-10)
+
+- `useSafeSubmit` (`src/hooks/use-safe-submit.ts`): `run`, `retry`, `checkStatus`, `markEdited`, `reset`, `submitProps` (disabled + `aria-busy`). Pure rules in `src/lib/submit/safe-submit.ts` (`keyedRequest(key)` adds `Idempotency-Key` and the safe-retry flag, `PartialSaveError`, `classifyFailure`). UI: `SubmitFeedback` (offline banner, error text, Try again / Check status / Reload latest) and `UnsavedChangesDialog` with `useUnsavedGuard`.
+- Rules: one request per intent (a second click returns the in-flight promise); one key per intent, kept on retry, rotated after success or after `markEdited()`; a late answer of an older save is ignored; success (toast + `onSuccess`) only after a confirmed answer.
+- **ERP contract:** `Idempotency-Key` is documented only for `portal.patient.create_minimal` (portal.md; a replay returns the first answer, a different body gives `IDEMPOTENCY_KEY_REUSED`). For any write without it, pass `keySupport: false` and a `verify` re-fetch: a timeout then shows `ERR_COMMIT_UNKNOWN` and never a blind retry. No concurrency token (`modified`/`version`) is documented yet: a 409 from the ERP is shown as a conflict, and the form sends the token once the contract names it.
+- Open: browser Back inside the app is not intercepted by the unsaved guard (Next.js has no hook); AC-8 is covered by a component test, not Playwright (browsers not installed).
+- Tests TC-FND-017-01..10 and -LBL in `src/components/ui/__tests__/submit-safety.test.tsx`.

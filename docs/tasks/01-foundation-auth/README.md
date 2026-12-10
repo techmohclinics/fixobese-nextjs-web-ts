@@ -121,5 +121,5 @@ Requirements not turned into tasks / flagged:
 | [B — Design system and charts](b-design-system-and-charts/README.md) | 4 | 56 | 4 READY FOR REVIEW |
 | [C — Portal shell and notifications](c-portal-shell-and-notifications/README.md) | 3 | 35 | 3 READY FOR REVIEW |
 | [D — Staff authentication, session and authorization](d-staff-authentication-session-and-authorization/README.md) | 6 | 84 | 1 IN PROGRESS · 5 READY FOR REVIEW |
-| [E — Submit safety](e-submit-safety/README.md) | 1 | 11 | 1 BACKLOG |
+| [E — Submit safety](e-submit-safety/README.md) | 1 | 11 | 1 READY FOR REVIEW |
 <!-- EPIC_TABLE:END -->
