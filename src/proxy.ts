@@ -14,5 +14,10 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/dietitian/:path*", "/endocrinologist/:path*", "/trainer/:path*"],
+  matcher: [
+    "/dietitian/:path*",
+    "/endocrinologist/:path*",
+    "/trainer/:path*",
+    "/settings/:path*",
+  ],
 };

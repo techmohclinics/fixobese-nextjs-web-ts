@@ -393,3 +393,68 @@ describe("TC-FND-007-13 sign-in banner", () => {
     expect(screen.queryByText(/signed out after 30 minutes/)).toBeNull();
   });
 });
+
+describe("TC-FND-007-22 2-step settings screen", () => {
+  const stepped = async () => {
+    const { default: TwoStepSettings } =
+      await import("@/components/settings/two-step-settings");
+    return TwoStepSettings;
+  };
+
+  it("TC-FND-007-22 turns on with the WhatsApp code and shows the status", async () => {
+    const calls: unknown[] = [];
+    server.use(
+      http.post(`${ORIGIN}/api/auth/two-step`, async ({ request }) => {
+        const body = (await request.json()) as { action: string };
+        calls.push(body);
+        return body.action === "start"
+          ? ok({
+              maskedMobile: "+91 98••• ••657",
+              expiresIn: 600,
+              resendIn: 30,
+            })
+          : ok({ twoStep: true });
+      }),
+    );
+    const TwoStepSettings = await stepped();
+    const user = userEvent.setup();
+    renderWithProviders(<TwoStepSettings initialOn={false} />);
+    expect(screen.getByTestId("two-step-status")).toHaveTextContent("is off");
+    await user.click(screen.getByRole("button", { name: "Turn on" }));
+    expect(await screen.findByText(/\+91 98••• ••657/)).toBeInTheDocument();
+    await user.click(digit(1));
+    await user.paste("048213");
+    await user.click(screen.getByRole("button", { name: "Confirm code" }));
+    await waitFor(() =>
+      expect(screen.getByTestId("two-step-status")).toHaveTextContent("is on"),
+    );
+    expect(calls).toEqual([
+      { action: "start" },
+      { action: "enable", code: "048213" },
+    ]);
+  });
+
+  it("TC-FND-007-23 turning off asks for the password and shows attempts left on a wrong one", async () => {
+    server.use(
+      http.post(`${ORIGIN}/api/auth/two-step`, () =>
+        apiError("invalid_credentials", 401, { attemptsLeft: 3 }),
+      ),
+    );
+    const TwoStepSettings = await stepped();
+    const user = userEvent.setup();
+    renderWithProviders(<TwoStepSettings initialOn />);
+    await user.click(screen.getByRole("button", { name: "Turn off" }));
+    await user.type(screen.getByLabelText(/Password/), "Wrong1234");
+    await user.click(
+      screen.getByRole("button", { name: "Turn off 2-step verification" }),
+    );
+    expect(await screen.findByRole("alert")).toHaveTextContent(/3/);
+    expect(screen.getByTestId("two-step-status")).toHaveTextContent("is on");
+  });
+
+  it("TC-FND-007-24 has no axe violations", async () => {
+    const TwoStepSettings = await stepped();
+    const { container } = renderWithProviders(<TwoStepSettings initialOn />);
+    expect(await axe(container)).toHaveNoViolations();
+  });
+});

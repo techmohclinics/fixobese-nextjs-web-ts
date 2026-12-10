@@ -367,3 +367,75 @@ describe("TC-FND-007-20 optional 2-step code (code_required)", () => {
     );
   });
 });
+
+describe("TC-FND-007-25 2-step settings route", () => {
+  it("TC-FND-007-25 starts, enables with the cookie challenge and disables with the password", async () => {
+    jar.set("fixobese_access", "fxa_1");
+    const seen: Record<string, unknown> = {};
+    server.use(
+      http.post(`${V1}portal.security.two_step_start`, () =>
+        HttpResponse.json({ data: challenge }),
+      ),
+      http.post(`${V1}portal.security.two_step_enable`, async ({ request }) => {
+        seen.enable = await request.json();
+        return HttpResponse.json({ data: { two_step: true } });
+      }),
+      http.post(
+        `${V1}portal.security.two_step_disable`,
+        async ({ request }) => {
+          seen.disable = await request.json();
+          return HttpResponse.json({ data: { two_step: false } });
+        },
+      ),
+    );
+    const { POST } = await import("@/app/api/auth/two-step/route");
+    const start = await POST(post("/api/auth/two-step", { action: "start" }));
+    expect(await start.text()).not.toContain("CH1");
+    expect(start.headers.get("set-cookie")).toMatch(
+      /fixobese_2step_challenge=CH1/,
+    );
+    jar.set("fixobese_2step_challenge", "CH1");
+    const enable = await POST(
+      post("/api/auth/two-step", { action: "enable", code: "048213" }),
+    );
+    expect(enable.status).toBe(200);
+    expect(seen.enable).toEqual({ challenge_id: "CH1", code: "048213" });
+    const off = await POST(
+      post("/api/auth/two-step", { action: "disable", password: "Passw0rd1" }),
+    );
+    expect(await off.json()).toMatchObject({ data: { twoStep: false } });
+    expect(seen.disable).toEqual({ password: "Passw0rd1" });
+  });
+
+  it("TC-FND-007-26 refreshes once on UNAUTHENTICATED and repeats the call", async () => {
+    jar.set("fixobese_access", "old");
+    jar.set("fixobese_refresh", "fxr_1");
+    let attempts = 0;
+    server.use(
+      http.post(`${V1}portal.security.two_step_start`, ({ request }) => {
+        attempts += 1;
+        return request.headers.get("authorization") === "Bearer fxa_new"
+          ? HttpResponse.json({ data: challenge })
+          : HttpResponse.json(
+              { error: { code: "UNAUTHENTICATED", message: "x" } },
+              { status: 401 },
+            );
+      }),
+      http.post(`${V1}auth.refresh`, () =>
+        HttpResponse.json({
+          data: {
+            access_token: "fxa_new",
+            access_expires_in: 899,
+            refresh_token: "fxr_new",
+            refresh_expires_in: 43199,
+          },
+        }),
+      ),
+    );
+    const { POST } = await import("@/app/api/auth/two-step/route");
+    const res = await POST(post("/api/auth/two-step", { action: "start" }));
+    expect(res.status).toBe(200);
+    expect(attempts).toBe(2);
+    expect(res.headers.get("set-cookie")).toMatch(/fixobese_access=fxa_new/);
+  });
+});

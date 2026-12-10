@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Bell, LogOut, Menu, User } from "lucide-react";
+import { Bell, LogOut, Menu, ShieldCheck, User } from "lucide-react";
 import useUiLabels from "@/hooks/use-ui-label";
 import { getNavigation } from "@/nav";
 import { buildBreadcrumb, initialsOf } from "@/lib/portal-nav";
@@ -80,6 +81,14 @@ function SidebarContent({
       >
         <NavMenu items={items} onNavigate={onNavigate} pathname={pathname} />
       </nav>
+      <Link
+        className="flex min-h-11 items-center gap-2 rounded-md px-3 text-sm font-medium text-sidebar-foreground hover:bg-sidebar-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+        href="/settings/security"
+        onClick={onNavigate}
+      >
+        <ShieldCheck aria-hidden="true" className="size-4" />
+        {getUiLabel("SHELL_SECURITY_LINK")}
+      </Link>
       <button
         className="flex min-h-11 items-center gap-2 rounded-md px-3 text-sm font-medium text-sidebar-foreground hover:bg-sidebar-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
         onClick={onLogout}

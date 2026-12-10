@@ -1518,5 +1518,57 @@
   "SHOWCASE_RADIO_B": {
     "type": "STRING",
     "value": "Evening"
+  },
+  "COMMON_CANCEL": {
+    "type": "STRING",
+    "value": "Cancel"
+  },
+  "SHELL_SECURITY_LINK": {
+    "type": "STRING",
+    "value": "Security"
+  },
+  "AUTH_TWO_STEP_TITLE": {
+    "type": "STRING",
+    "value": "2-step verification"
+  },
+  "AUTH_TWO_STEP_DESCRIPTION": {
+    "type": "STRING",
+    "value": "Ask for a 6-digit code, sent by WhatsApp to your own number, each time you sign in. It is off unless you turn it on."
+  },
+  "AUTH_TWO_STEP_STATUS_ON": {
+    "type": "STRING",
+    "value": "2-step verification is on."
+  },
+  "AUTH_TWO_STEP_STATUS_OFF": {
+    "type": "STRING",
+    "value": "2-step verification is off."
+  },
+  "AUTH_TWO_STEP_TURN_ON": {
+    "type": "STRING",
+    "value": "Turn on"
+  },
+  "AUTH_TWO_STEP_TURN_OFF": {
+    "type": "STRING",
+    "value": "Turn off"
+  },
+  "AUTH_TWO_STEP_CODE_SENT": {
+    "type": "STRING",
+    "value": "We sent a 6-digit code by WhatsApp to {maskedNumber}. Enter it to turn 2-step verification on."
+  },
+  "AUTH_TWO_STEP_CONFIRM": {
+    "type": "STRING",
+    "value": "Confirm code"
+  },
+  "AUTH_TWO_STEP_CONFIRM_OFF": {
+    "type": "STRING",
+    "value": "Turn off 2-step verification"
+  },
+  "AUTH_TWO_STEP_ENABLED": {
+    "type": "STRING",
+    "value": "2-step verification is on. You will be asked for a code the next time you sign in."
+  },
+  "AUTH_TWO_STEP_DISABLED": {
+    "type": "STRING",
+    "value": "2-step verification is off."
   }
 }

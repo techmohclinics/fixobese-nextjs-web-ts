@@ -101,4 +101,5 @@ Update 2026-12-09: AC-14 done (signed-in users are redirected to their portal ho
 
 - The staff 2-step code is optional and off by default (decision 0043): `staff_login` and `invite_activate` return tokens with `code_required: false`. Fixed: the sign-in and invite routes now handle both answers through one `completeSignIn` step (wrong-portal check, logout, cookies); `keep_signed_in` is sent to `staff_login`; the invite is inspected before it is activated.
 - Fixed: `/api/auth/refresh` now signs out only on `SESSION_IDLE`, `SESSION_EXPIRED` and `REFRESH_INVALID`; 429 and 5xx keep the tokens.
-- Not built yet: 2-step settings screen (`portal.security.two_step_*`), idle warning, retrying `auth.logout` after a refresh, re-reading the refresh cookie on `REFRESH_INVALID`.
+- Built 2026-12-10: 2-step settings screen at `/settings/security` (link in the sidebar), route `POST /api/auth/two-step` (`start` also serves resend, `enable`, `disable`), signed-in call helper `staffCall` (refresh once on 401). Tests TC-FND-007-22..26.
+- Not built yet: idle warning, retrying `auth.logout` after a refresh, re-reading the refresh cookie on `REFRESH_INVALID`.

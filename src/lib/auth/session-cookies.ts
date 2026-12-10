@@ -18,6 +18,7 @@ export const COOKIE = {
   challenge: "fixobese_auth_challenge",
   challengeMask: "fixobese_auth_mask",
   challengePortal: "fixobese_auth_portal",
+  twoStepChallenge: "fixobese_2step_challenge",
 } as const;
 
 export const CHALLENGE_MAX_AGE = 600;

@@ -14,7 +14,7 @@ export function safeReturnPath(path: string | null | undefined) {
     path.includes("\\")
   )
     return null;
-  const allowed = Object.values(PORTAL_HOME);
+  const allowed = [...Object.values(PORTAL_HOME), "/settings"];
   return allowed.some((home) => path === home || path.startsWith(`${home}/`))
     ? path
     : null;
@@ -38,6 +38,17 @@ export async function requireSession(portal: PortalRole, returnPath?: string) {
     const own = session.portals[0];
     redirect(own ? PORTAL_HOME[own] : "/?reason=session");
   }
+  return { me: session.me, portal };
+}
+
+/** Guard for screens every portal shares (settings): any portal the person may use. */
+export async function requireAnySession(returnPath: string) {
+  const session = await getSession();
+  if (session.status === "refresh")
+    redirect(`/api/auth/refresh?next=${encodeURIComponent(returnPath)}`);
+  if (session.status === "none") redirect("/");
+  const portal = session.portals[0];
+  if (!portal) redirect("/?reason=session");
   return { me: session.me, portal };
 }
 

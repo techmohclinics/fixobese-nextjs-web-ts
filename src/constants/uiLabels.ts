@@ -402,6 +402,22 @@ export const UI_LABEL = {
   SHOWCASE_DROPDOWN_B: "Clinic B",
   SHOWCASE_RADIO_A: "Morning",
   SHOWCASE_RADIO_B: "Evening",
+  COMMON_CANCEL: "Cancel",
+  SHELL_SECURITY_LINK: "Security",
+  AUTH_TWO_STEP_TITLE: "2-step verification",
+  AUTH_TWO_STEP_DESCRIPTION:
+    "Ask for a 6-digit code, sent by WhatsApp to your own number, each time you sign in. It is off unless you turn it on.",
+  AUTH_TWO_STEP_STATUS_ON: "2-step verification is on.",
+  AUTH_TWO_STEP_STATUS_OFF: "2-step verification is off.",
+  AUTH_TWO_STEP_TURN_ON: "Turn on",
+  AUTH_TWO_STEP_TURN_OFF: "Turn off",
+  AUTH_TWO_STEP_CODE_SENT:
+    "We sent a 6-digit code by WhatsApp to {maskedNumber}. Enter it to turn 2-step verification on.",
+  AUTH_TWO_STEP_CONFIRM: "Confirm code",
+  AUTH_TWO_STEP_CONFIRM_OFF: "Turn off 2-step verification",
+  AUTH_TWO_STEP_ENABLED:
+    "2-step verification is on. You will be asked for a code the next time you sign in.",
+  AUTH_TWO_STEP_DISABLED: "2-step verification is off.",
 } as const;
 
 export type UiLabelKey = keyof typeof UI_LABEL;
