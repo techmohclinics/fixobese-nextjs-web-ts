@@ -47,3 +47,5 @@ See PENDING.md section 1 (capability catalogue, multi-role users, admin-only rol
 - **One shared sign-in page:** the portal is now chosen from the person's roles. Before, the page assumed Endocrinologist, so a Dietitian or Gym Trainer would have been refused. Fixed.
 - A stray `console.log("data", data)` in the sign-in route printed the ERP sign-in answer (tokens) to the server log; removed.
 - Appendix of 65 capability codes, rate-limit rule, notification feed titles and the OpenAPI file locations are now in the guide; see PENDING.md for the decisions list.
+
+- **Admin task group written:** `07-admin/` has 140 tasks (ADM-001 to ADM-140; 52 TO DO, 22 BACKLOG, 66 WAITING EXTERNAL) and [OPEN-QUESTIONS.md](07-admin/OPEN-QUESTIONS.md).

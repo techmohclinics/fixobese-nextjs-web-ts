@@ -12,6 +12,7 @@ export const ALLOWED_AREAS = [
   "ENDO",
   "DIET",
   "TRAINER",
+  "ADMIN",
   "ERR",
   "NOTIF",
   "META",

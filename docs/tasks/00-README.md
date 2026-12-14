@@ -15,6 +15,7 @@ This folder holds the work breakdown. Every task is self-contained: description,
 | `04-dietitian-portal.md` | Dietitian portal | DIE |
 | `05-personal-trainer-portal.md` | Personal Trainer portal | TRN |
 | `06-hardening-release.md` | Cross-portal hardening, a11y, performance, UAT, release | HRD |
+| `07-admin/` | Admin / Support (front desk) portal | ADM |
 | `07-task-tracker.md` | Module- and epic-wise tracker with status counts (generated) | all |
 | `tasks.csv` | Flat task list for Excel/Sheets/import (generated) | all |
 | `TASK-EXECUTION-GUIDE.md` | How to pick up, build, test, review and close a task (start here as a developer) |
@@ -35,7 +36,7 @@ Existing mechanism in this repo: keys live in `src/constants/uiLabels.ts` (`UI_L
 
 1. No user-visible string may be hard-coded in components, hooks, providers, middleware, route metadata or API handlers. This includes titles, nav, headings, field labels, placeholders, helper text, buttons, table headers and cells, tabs, chips, badges, chart text, validation, API-error and success messages, toasts, dialogs, empty/loading/error states, aria-labels, notification text, metadata and session messages.
 2. Each task has a **UI labels** table listing every key the task introduces with its English value (FRD wording is the baseline). Add each key to BOTH `uiLabels.ts` and `ui-labels-en.json`.
-3. Key naming: `<AREA>_<SCREEN>_<ELEMENT>` where AREA is one of `COMMON`, `AUTH`, `SHELL`, `PATIENT`, `CONSULT`, `MEDICINE`, `ENDO`, `DIET`, `TRAINER`, `ERR`, `NOTIF`, `META`. Suffixes: `_TITLE`, `_SUBTITLE`, `_LABEL`, `_PLACEHOLDER`, `_HELPER`, `_BUTTON`, `_ERROR`, `_EMPTY`, `_TOAST`, `_ARIA`, `_COLUMN`, `_BADGE`, `_TAB`, `_CHIP`.
+3. Key naming: `<AREA>_<SCREEN>_<ELEMENT>` where AREA is one of `COMMON`, `AUTH`, `SHELL`, `PATIENT`, `CONSULT`, `MEDICINE`, `ENDO`, `DIET`, `TRAINER`, `ADMIN`, `ERR`, `NOTIF`, `META`. Suffixes: `_TITLE`, `_SUBTITLE`, `_LABEL`, `_PLACEHOLDER`, `_HELPER`, `_BUTTON`, `_ERROR`, `_EMPTY`, `_TOAST`, `_ARIA`, `_COLUMN`, `_BADGE`, `_TAB`, `_CHIP`.
 4. A key shared by more than one task is defined once in the owning task and referenced ("existing: KEY") elsewhere. Do not redefine.
 5. Dynamic text uses `{placeholders}` (for example `{count}`, `{patient}`, `{date}`); never string concatenation.
 6. API errors map error codes to label keys; raw backend messages are never displayed.

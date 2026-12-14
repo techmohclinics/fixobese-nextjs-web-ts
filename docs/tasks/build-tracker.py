@@ -4,7 +4,7 @@ To change a task's status, edit the `Initial status` row in its file, then run: 
 import re, glob, os, collections
 here = os.path.dirname(os.path.abspath(__file__))
 MODS = [("01-foundation-auth","Foundation & Auth"),("02-shared-patient","Shared Patient Surfaces"),("03-endocrinologist","Endocrinologist Portal"),
-        ("04-dietitian","Dietitian Portal"),("05-personal-trainer","Personal Trainer Portal"),("06-hardening-release","Hardening & Release")]
+        ("04-dietitian","Dietitian Portal"),("05-personal-trainer","Personal Trainer Portal"),("06-hardening-release","Hardening & Release"),("07-admin","Admin / Support Portal")]
 ST = ["BACKLOG","TO DO","BLOCKED","WAITING EXTERNAL","IN PROGRESS","READY FOR REVIEW","READY FOR QA","QA","QA FAIL","UAT","DONE","CANCELLED"]
 def counts(rs):
     c = collections.Counter(r['status'] for r in rs); return ' · '.join(f"{c[s]} {s}" for s in ST if c[s]) or '-'
@@ -13,7 +13,7 @@ data = {}
 for folder, title in MODS:
     for p in sorted(glob.glob(os.path.join(here, folder, '*', '[A-Z]*-*.md'))):
         b = open(p, encoding='utf-8').read()
-        h = re.match(r'# ((?:FND|SHR|END|DIE|TRN|HRD)-\d+[a-z]?) [—-] (.+)', b)
+        h = re.match(r'# ((?:FND|SHR|END|DIE|TRN|HRD|ADM)-\d+[a-z]?) [—-] (.+)', b)
         def meta(k):
             x = re.search(r'^\|\s*' + k + r'\s*\|\s*(.*?)\s*\|\s*$', b, re.M); return re.sub(r'[*`]', '', x.group(1)).strip() if x else ''
         raw = meta('Initial status'); up = raw.upper()
