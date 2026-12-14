@@ -6,3 +6,4 @@ export * from "./erp-patients";
 export * from "./erp-overview";
 export * from "./comments";
 export * from "./erp-prescriptions";
+export * from "./erp-medicines";

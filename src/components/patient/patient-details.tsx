@@ -13,6 +13,7 @@ import ValuesCard from "@/components/patient/values-card";
 import RecordsCard from "@/components/patient/records-card";
 import CommentsActivity from "@/components/patient/comments-activity";
 import PrescriptionsCard from "@/components/patient/prescriptions-card";
+import MedicinesTab from "@/components/patient/medicines-tab";
 import UpcomingVisitsCard from "@/components/patient/upcoming-visits-card";
 import Badge from "@/components/ui/badge";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";

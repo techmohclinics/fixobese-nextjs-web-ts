@@ -22,6 +22,9 @@ vi.mock("@/components/patient/comments-activity", () => ({
 vi.mock("@/components/patient/prescriptions-card", () => ({
   default: () => null,
 }));
+vi.mock("@/components/patient/medicines-tab", () => ({
+  default: () => null,
+}));
 const request = vi.fn();
 vi.mock("@/lib/api/client", async (orig) => ({
   ...(await orig<object>()),

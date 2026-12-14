@@ -6,10 +6,12 @@
 | Portal | Shared (view-only for Dietitian; Endocrinologist adds Prescribe via slot) |
 | Type | Feature |
 | Priority | P0 |
-| Initial status | BACKLOG |
+| Initial status | READY FOR REVIEW |
 | Blocked by | OD-new-SHR-5 (Medication settings read: Ending soon period, Medicine slots) |
 | Depends on | SHR-002, SHR-009c, SHR-011, FND-016, FND UI primitives (date picker, tabs) |
 | FRD reference | Endo §4.11 (Summary, Schedule), §6.6; Dietitian (view-only); m5 §2–§3 |
+
+**Progress (2026-12-14)** — Built against the ERP: `MedicinesTab` (Summary and Schedule) mounted on the Medicines tab of both portals. **The design decision changed:** the ERP computes the summary and the per-day schedule (`portal.medicines.summary`, `portal.medicines.day`, any date past or future), so the browser does not calculate with SHR-009c; routes `GET /api/patients/<id>/medicines/summary` and `…/medicines/day?date=` (shared helper `src/lib/auth/patient-read.ts`: same 404 for missing and out-of-scope, 503 on a bad response, no-store). Summary: ongoing count and names, next dose (the ERP's `summary` text), last prescription with the PDF chip (opens the viewer through the SHR-008 proxy), ending soon (period set by the ERP). Schedule: date input with previous/next/Today, date in the URL (`?date=`), invalid date falls back to today, groups by slot heading with the window, strength · frequency and form, empty text; no prescriptions at all shows one message and hides the Schedule. Each card has its own error and Try again. Tests TC-SHR-009-01, 04, 05, 06, 09, 11, 12, 13, 14. Open: confirm the ERP's `next_dose.summary` is the text without the "Next dose" prefix; the "Ending soon" setting error state is replaced by the ERP computing it; `medicinesTabActions` slot exists but END does not pass it yet; a medicine slot's form text is the ERP's; the 2-year date limit not enforced; live announcement of "N medicines due" not done; not checked in a browser. Dose history is SHR-009b.
 
 **Description.** The first two sections of the Medicines tab. Summary answers 'what is the patient on, what is next, when was the last prescription and what ends soon'. Schedule shows the doses due on any date (past or future) grouped by Medicine slot, exactly as the patient sees them in the app, so a doctor can check an upcoming dose change. The tab is view-only here; doses change only by issuing a new prescription (END).
 
