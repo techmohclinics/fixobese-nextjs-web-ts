@@ -7,9 +7,7 @@ export default async function Home() {
   return (
     <PatientList
       clinicLabel={me.clinics.map((c) => c.name).join(", ")}
-      patientDetails={(id) =>
-        `/endocrinologist/patients/${encodeURIComponent(id)}`
-      }
+      detailsBase="/endocrinologist/patients"
     />
   );
 }

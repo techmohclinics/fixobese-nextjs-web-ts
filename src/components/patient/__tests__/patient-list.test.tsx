@@ -46,10 +46,7 @@ const result = (rows: object[], pending = 9, total = rows.length) => ({
 
 const show = () =>
   renderWithProviders(
-    <PatientList
-      clinicLabel="Clinic A · Surat"
-      patientDetails={(id) => `/patients/${id}`}
-    />,
+    <PatientList clinicLabel="Clinic A · Surat" detailsBase="/patients" />,
   );
 
 describe("SHR-001 patient list", () => {
