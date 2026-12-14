@@ -4,3 +4,4 @@ export * from "./datetime";
 export * from "./identity";
 export * from "./erp-patients";
 export * from "./erp-overview";
+export * from "./comments";

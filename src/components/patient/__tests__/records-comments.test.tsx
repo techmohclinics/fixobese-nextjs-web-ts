@@ -1,0 +1,184 @@
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { cleanup, screen, waitFor } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { renderWithProviders } from "@/test/render";
+import { AppError } from "@/lib/errors/app-error";
+import RecordsCard from "@/components/patient/records-card";
+import CommentsActivity from "@/components/patient/comments-activity";
+import { mapPatientOverview } from "@/lib/patient";
+
+const request = vi.fn();
+vi.mock("@/lib/api/client", async (orig) => ({
+  ...(await orig<object>()),
+  apiRequest: (...args: unknown[]) => request(...args),
+}));
+afterEach(() => {
+  cleanup();
+  vi.clearAllMocks();
+});
+
+describe("SHR-007 records", () => {
+  const rec = (
+    id: string,
+    name: string,
+    uploadedAt: string,
+    source: "app" | "clinic" | "system",
+    uploadedBy = "",
+  ) => ({ id, name, uploadedAt, source, uploadedBy });
+
+  it("TC-SHR-007-01 lists newest first with who added each", () => {
+    renderWithProviders(
+      <RecordsCard
+        records={[
+          rec("c", "DEXA scan", "2026-11-20T05:00:00Z", "clinic"),
+          rec("a", "HbA1c report", "2026-12-05T05:00:00Z", "app"),
+          rec("b", "RX-2026-0042", "2026-12-01T05:00:00Z", "system", "Dr Rao"),
+        ]}
+      />,
+    );
+    expect(screen.getAllByRole("listitem").map((l) => l.textContent)).toEqual([
+      "HbA1c report · 05 Dec · Uploaded by patient",
+      "RX-2026-0042 · 01 Dec · Dr Rao",
+      "DEXA scan · 20 Nov · Uploaded by clinic",
+    ]);
+  });
+
+  it("TC-SHR-007-02 shows the empty text", () => {
+    renderWithProviders(<RecordsCard records={[]} />);
+    expect(screen.getByText("No records yet.")).toBeVisible();
+  });
+
+  it("TC-SHR-007-03 a long name is cut with the full text in the tooltip", () => {
+    const name = "N".repeat(200);
+    renderWithProviders(
+      <RecordsCard
+        records={[rec("x", name, "2026-12-05T05:00:00Z", "clinic")]}
+      />,
+    );
+    expect(screen.getByRole("listitem")).toHaveClass("truncate");
+    expect(screen.getByRole("listitem").getAttribute("title")).toContain(name);
+  });
+
+  it("TC-SHR-007-03 the overview maps records, a hidden card stays null", () => {
+    const header = { id: "F", full_name: "A B", is_active: true };
+    const out = mapPatientOverview({
+      header,
+      records: [
+        {
+          id: "1",
+          name: "x",
+          source: "app",
+          uploaded_by: "Patient (app)",
+          uploaded_at: "2026-12-05T05:00:00Z",
+        },
+      ],
+    });
+    expect(out.records?.[0].source).toBe("app");
+    expect(mapPatientOverview({ header }).records).toBeNull();
+  });
+});
+
+describe("SHR-007 comments and activity", () => {
+  const feed = {
+    comments: [
+      {
+        id: "c1",
+        author: "Dr Rao",
+        text: "Review labs.",
+        createdAt: "2026-12-10T09:30:00.000Z",
+      },
+    ],
+    activity: [
+      {
+        id: "a1",
+        type: "record_created",
+        createdAt: "2026-11-23T08:00:00.000Z",
+        params: {},
+      },
+      {
+        id: "a2",
+        type: "mystery_event",
+        createdAt: "2026-11-25T08:00:00.000Z",
+        params: {},
+      },
+    ],
+  };
+  const show = (canComment = true) =>
+    renderWithProviders(
+      <CommentsActivity
+        canComment={canComment}
+        now={() => new Date("2026-12-08T04:00:00Z")}
+        patientId="FXO-1"
+      />,
+    );
+
+  it("TC-SHR-007-10 renders comments with author and time, and activity through the registry with a fallback for unknown types", async () => {
+    request.mockResolvedValue({ data: feed });
+    show();
+    expect(await screen.findByText("Review labs.")).toBeVisible();
+    expect(screen.getByText("Dr Rao · 10 Dec")).toBeVisible();
+    expect(screen.getByText("Record created · 2 weeks ago")).toBeVisible();
+    expect(screen.getByText(/Activity recorded/)).toBeVisible();
+  });
+
+  it("TC-SHR-007-05 an empty comment shows the message and sends nothing", async () => {
+    request.mockResolvedValue({ data: feed });
+    const u = userEvent.setup();
+    show();
+    await screen.findByText("Review labs.");
+    await u.type(screen.getByRole("textbox"), "   ");
+    await u.click(screen.getByRole("button", { name: "Comment" }));
+    expect(screen.getByText("Type a comment first")).toBeVisible();
+    expect(request).toHaveBeenCalledTimes(1);
+    expect(screen.getByRole("textbox")).toHaveFocus();
+  });
+
+  it("TC-SHR-007-04 a saved comment goes to the top and the box clears after confirmation", async () => {
+    request.mockResolvedValueOnce({ data: feed });
+    request.mockResolvedValueOnce({
+      data: {
+        id: "n",
+        author: "Kavya N",
+        text: "Visit went well",
+        createdAt: "2026-12-08T04:00:00.000Z",
+      },
+    });
+    const u = userEvent.setup();
+    show();
+    await screen.findByText("Review labs.");
+    await u.type(screen.getByRole("textbox"), "Visit went well");
+    await u.click(screen.getByRole("button", { name: "Comment" }));
+    await waitFor(() => expect(screen.getByRole("textbox")).toHaveValue(""));
+    const items = screen.getAllByRole("listitem");
+    expect(items[0].textContent).toContain("Visit went well");
+    expect(request.mock.calls[1][1].headers["Idempotency-Key"]).toBeTruthy();
+  });
+
+  it("TC-SHR-007-07 a failed save keeps the typed text and shows an error", async () => {
+    request.mockResolvedValueOnce({ data: feed });
+    request.mockRejectedValueOnce(new AppError({ kind: "network" }));
+    const u = userEvent.setup();
+    show();
+    await screen.findByText("Review labs.");
+    await u.type(screen.getByRole("textbox"), "Keep me");
+    await u.click(screen.getByRole("button", { name: "Comment" }));
+    expect(await screen.findByText(/wasn't saved/)).toBeVisible();
+    expect(screen.getByRole("textbox")).toHaveValue("Keep me");
+  });
+
+  it("TC-SHR-007-08 the trainer has no comment box", async () => {
+    request.mockResolvedValue({ data: feed });
+    show(false);
+    await screen.findByText("Review labs.");
+    expect(screen.queryByRole("textbox")).toBeNull();
+  });
+
+  it("TC-SHR-007-11 the section is left out when the ERP has no endpoint", async () => {
+    request.mockRejectedValue(
+      new AppError({ kind: "not_found", code: "not_available", status: 404 }),
+    );
+    const view = show();
+    await waitFor(() => expect(request).toHaveBeenCalled());
+    expect(view.container.textContent).toBe("");
+  });
+});

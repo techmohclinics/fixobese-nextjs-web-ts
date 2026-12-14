@@ -1,0 +1,181 @@
+"use client";
+
+import { useCallback, useEffect, useState } from "react";
+import useUiLabels from "@/hooks/use-ui-label";
+import { apiRequest } from "@/lib/api/client";
+import { formatNotificationTime } from "@/lib/notifications";
+import {
+  ACTIVITY_EVENT_KEYS,
+  formatAgo,
+  type CommentsFeed,
+  type PatientComment,
+} from "@/lib/patient";
+import { Card } from "@/components/ui/card";
+import LabelButton from "@/components/ui/label-button";
+import Textarea from "@/components/ui/textarea";
+
+type Props = {
+  patientId: string;
+  /** False for the Personal trainer: no input, existing comments read-only. */
+  canComment?: boolean;
+  now?: () => Date;
+};
+
+/**
+ * Comments & Activity (SHR-007): newest-first comments with a comment box, and a
+ * read-only activity timeline. Hidden when the ERP has no such endpoint.
+ */
+export default function CommentsActivity({
+  canComment = true,
+  now = () => new Date(),
+  patientId,
+}: Props) {
+  const { getUiLabel } = useUiLabels();
+  const [feed, setFeed] = useState<CommentsFeed | null>(null);
+  const [hidden, setHidden] = useState(false);
+  const [text, setText] = useState("");
+  const [emptyError, setEmptyError] = useState(false);
+  const [saveError, setSaveError] = useState(false);
+  const [pending, setPending] = useState(false);
+  const url = `/api/patients/${encodeURIComponent(patientId)}/comments`;
+
+  const load = useCallback(async () => {
+    try {
+      const { data } = await apiRequest<CommentsFeed>(url);
+      setFeed(data);
+    } catch (failure) {
+      // Not built on the ERP yet: leave the section out instead of showing an error.
+      if ((failure as { code?: string }).code === "not_available")
+        setHidden(true);
+    }
+  }, [url]);
+
+  useEffect(() => {
+    const start = setTimeout(() => void load(), 0);
+    return () => clearTimeout(start);
+  }, [load]);
+
+  async function submit() {
+    if (pending) return;
+    if (!text.trim()) {
+      setEmptyError(true);
+      document.getElementById("patient-comment")?.focus();
+      return;
+    }
+    setEmptyError(false);
+    setSaveError(false);
+    setPending(true);
+    try {
+      const { data } = await apiRequest<PatientComment>(url, {
+        method: "POST",
+        body: { text },
+        headers: { "Idempotency-Key": crypto.randomUUID() },
+      });
+      setFeed((current) =>
+        current
+          ? { ...current, comments: [data, ...current.comments] }
+          : current,
+      );
+      setText("");
+    } catch {
+      // Keep what was typed (AC-7).
+      setSaveError(true);
+    } finally {
+      setPending(false);
+    }
+  }
+
+  if (hidden || !feed) return null;
+  const today = now();
+  return (
+    <Card className="grid gap-4 p-4 md:col-span-2">
+      <h2 className="text-base font-semibold">
+        {getUiLabel("PATIENT_COMMENTS_TITLE")}
+      </h2>
+      {canComment ? (
+        <div className="grid gap-2">
+          <label className="text-sm font-medium" htmlFor="patient-comment">
+            {getUiLabel("PATIENT_COMMENTS_INPUT_LABEL")}
+          </label>
+          <Textarea
+            aria-describedby={
+              emptyError || saveError ? "patient-comment-error" : undefined
+            }
+            aria-invalid={emptyError || undefined}
+            id="patient-comment"
+            onChange={(event) => setText(event.target.value)}
+            placeholder={getUiLabel("PATIENT_COMMENTS_INPUT_PLACEHOLDER")}
+            value={text}
+          />
+          {emptyError || saveError ? (
+            <p
+              className="text-sm text-destructive"
+              id="patient-comment-error"
+              role="alert"
+            >
+              {getUiLabel(
+                emptyError
+                  ? "PATIENT_COMMENTS_EMPTY_ERROR"
+                  : "PATIENT_COMMENTS_SAVE_ERROR",
+              )}
+            </p>
+          ) : null}
+          <LabelButton
+            className="w-fit"
+            disabled={pending}
+            labelKey="PATIENT_COMMENTS_SUBMIT_BUTTON"
+            onClick={() => void submit()}
+          />
+        </div>
+      ) : null}
+      {feed.comments.length === 0 ? (
+        <p className="text-sm text-muted-foreground">
+          {getUiLabel("PATIENT_COMMENTS_LIST_EMPTY")}
+        </p>
+      ) : (
+        <ul aria-live="polite" className="grid gap-3" role="list">
+          {feed.comments.map((comment) => (
+            <li className="grid gap-0.5 text-sm" key={comment.id}>
+              <span className="text-xs text-muted-foreground">
+                {getUiLabel("PATIENT_COMMENTS_ENTRY_LABEL", {
+                  author: comment.author,
+                  time: formatNotificationTime(comment.createdAt, today),
+                })}
+              </span>
+              <span className="whitespace-pre-wrap">{comment.text}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+      <section aria-labelledby="patient-activity" className="grid gap-2">
+        <h3 className="text-sm font-semibold" id="patient-activity">
+          {getUiLabel("PATIENT_ACTIVITY_TITLE")}
+        </h3>
+        {feed.activity.length === 0 ? (
+          <p className="text-sm text-muted-foreground">
+            {getUiLabel("PATIENT_ACTIVITY_EMPTY")}
+          </p>
+        ) : (
+          <ul className="grid gap-1 text-sm" role="list">
+            {[...feed.activity]
+              .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+              .map((event) => {
+                const key =
+                  ACTIVITY_EVENT_KEYS[
+                    event.type as keyof typeof ACTIVITY_EVENT_KEYS
+                  ] ?? "PATIENT_ACTIVITY_EVENT_UNKNOWN";
+                return (
+                  <li key={event.id}>
+                    {getUiLabel("PATIENT_ACTIVITY_ENTRY_LABEL", {
+                      event: getUiLabel(key, event.params as never),
+                      when: formatAgo(event.createdAt, today, getUiLabel),
+                    })}
+                  </li>
+                );
+              })}
+          </ul>
+        )}
+      </section>
+    </Card>
+  );
+}

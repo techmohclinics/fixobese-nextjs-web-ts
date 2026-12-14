@@ -6,10 +6,12 @@
 | Portal | Shared |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | BACKLOG |
+| Initial status | IN PROGRESS (Records real; Comments and Activity on dummy data) |
 | Blocked by | OD-new-SHR-3 (trainer comments; comment length), OD-new-SHR-4 (open file from Records) |
 | Depends on | SHR-002, SHR-011, SHR-013 |
 | FRD reference | Endo §4.9, §4.10, §10; Dietitian §5.1, §11; Endo §6.5, §5.2, §7.2, §8.1 (event texts) |
+
+**Progress (2026-12-14)** — **Records** is real: `RecordsCard` from `records` of `portal.patient.overview` (newest first, name, date, who added it: "Uploaded by patient", the prescriber for system files, "Uploaded by clinic"; display only). **Comments & Activity** is built on DUMMY data: `CommentsActivity` (comment box with empty check, disabled while saving, idempotency key, text kept on failure, trainer read-only via `canComment`, activity timeline through an event registry with a fallback) calls `/api/patients/<id>/comments`, which serves `src/lib/patient/fixtures/comments.ts` (in-memory, resets on restart) only when `DEMO_COMMENTS=true`, after the same scope check as the overview; otherwise it answers 404 `not_available` and the section is not drawn. Tests TC-SHR-007-01 to 05, 07, 08, 10, 11. To go live: the ERP comments/activity endpoints (B33/B34), then delete the fixture and flag. Not done: activity paging (AC-12), refetch on focus (AC-13), the full event list of AC-11 (only four types are registered), the trainer details route, file opening.
 
 **Description.** Records: the patient's documents (prescriptions, lab reports, body-composition reports, other uploads) newest first with who added them; documents are shown as uploaded, no OCR. Comments & Activity at the bottom of the page: comment box and list, plus a read-only activity timeline that renders server-generated events (record created, prescription issued, flags actioned, consult joined, referral saved, targets saved, plan published).
 

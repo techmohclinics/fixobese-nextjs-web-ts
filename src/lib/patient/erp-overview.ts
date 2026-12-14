@@ -82,6 +82,17 @@ const overviewSchema = z.object({
       ),
     })
     .nullish(),
+  records: z
+    .array(
+      z.object({
+        id: z.string(),
+        name: z.string(),
+        source: z.string(),
+        uploaded_by: z.string().nullish(),
+        uploaded_at: z.string(),
+      }),
+    )
+    .nullish(),
   upcoming_visits: z
     .array(
       z.object({
@@ -157,7 +168,16 @@ export type ValuesCard = {
   labs: ValueRow[];
   body: BodyRow[];
 };
+export type RecordRow = {
+  id: string;
+  name: string;
+  uploadedAt: string;
+  /** `clinic` and `app` have fixed texts; `system` shows the prescriber name. */
+  source: "app" | "clinic" | "system";
+  uploadedBy: string;
+};
 export type PatientOverview = {
+  records: RecordRow[] | null;
   values: ValuesCard | null;
   assessment: AssessmentCard | null;
   header: PatientHeader;
@@ -246,6 +266,19 @@ export function mapPatientOverview(input: unknown): PatientOverview {
     visits,
     assessment,
     values,
+    records: parsed.records
+      ? parsed.records
+          .map((r) => ({
+            id: r.id,
+            name: r.name,
+            uploadedAt: r.uploaded_at,
+            source: (r.source === "app" || r.source === "system"
+              ? r.source
+              : "clinic") as RecordRow["source"],
+            uploadedBy: r.uploaded_by ?? "",
+          }))
+          .sort((a, b) => b.uploadedAt.localeCompare(a.uploadedAt))
+      : null,
   };
 }
 

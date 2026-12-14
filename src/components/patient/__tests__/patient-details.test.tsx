@@ -16,6 +16,9 @@ vi.mock("next/link", () => ({
     href: string;
   }) => <a href={href}>{children}</a>,
 }));
+vi.mock("@/components/patient/comments-activity", () => ({
+  default: () => null,
+}));
 const request = vi.fn();
 vi.mock("@/lib/api/client", async (orig) => ({
   ...(await orig<object>()),
@@ -44,6 +47,7 @@ const overview = {
   visits: [],
   assessment: null,
   values: null,
+  records: null,
 };
 const show = (tabs: ("overview" | "activity" | "medicines")[]) =>
   renderWithProviders(

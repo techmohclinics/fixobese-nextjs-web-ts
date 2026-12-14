@@ -10,6 +10,8 @@ import { formatIdentityLine, type PatientOverview } from "@/lib/patient";
 import CareTeamCard from "@/components/patient/care-team-card";
 import AssessmentCard from "@/components/patient/assessment-card";
 import ValuesCard from "@/components/patient/values-card";
+import RecordsCard from "@/components/patient/records-card";
+import CommentsActivity from "@/components/patient/comments-activity";
 import UpcomingVisitsCard from "@/components/patient/upcoming-visits-card";
 import Badge from "@/components/ui/badge";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
@@ -30,6 +32,8 @@ type Props = {
   tabs: DetailsTab[];
   /** Where "← Patients" goes when there is no history to go back to. */
   listHref: string;
+  /** False for the Personal trainer (SHR-007 AC-8). */
+  canComment?: boolean;
 };
 
 const initialsOf = (name: string) =>
@@ -45,7 +49,12 @@ const initialsOf = (name: string) =>
  * state that is identical for "missing" and "not yours". Section bodies are
  * mounted into the tabs by SHR-003 onward.
  */
-export default function PatientDetails({ listHref, patientId, tabs }: Props) {
+export default function PatientDetails({
+  canComment = true,
+  listHref,
+  patientId,
+  tabs,
+}: Props) {
   const { getUiLabel } = useUiLabels();
   const router = useRouter();
   const pathname = usePathname();
@@ -137,6 +146,8 @@ export default function PatientDetails({ listHref, patientId, tabs }: Props) {
         <AssessmentCard data={overview.assessment} />
       ) : null}
       {overview.values ? <ValuesCard data={overview.values} /> : null}
+      {overview.records ? <RecordsCard records={overview.records} /> : null}
+      <CommentsActivity canComment={canComment} patientId={patientId} />
       {overview.visits ? <UpcomingVisitsCard visits={overview.visits} /> : null}
     </div>
   );

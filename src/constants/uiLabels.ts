@@ -614,6 +614,32 @@ export const UI_LABEL = {
   PATIENT_LABS_BODY_COLUMN_SOURCE: "Source",
   PATIENT_LABS_OASIS_NOTE:
     "These readings do not change the OASIS score; the Fittr values entered by Admin in step 6 do.",
+  PATIENT_RECORDS_TITLE: "Records",
+  PATIENT_RECORDS_EMPTY: "No records yet.",
+  PATIENT_RECORDS_ADDED_BY_CLINIC_LABEL: "Uploaded by clinic",
+  PATIENT_RECORDS_ADDED_BY_PATIENT_LABEL: "Uploaded by patient",
+  PATIENT_RECORDS_ROW_LABEL: "{name} · {date} · {addedBy}",
+  PATIENT_RECORDS_NOTE:
+    "Files are shown as uploaded — values are not read automatically.",
+  PATIENT_COMMENTS_TITLE: "Comments & Activity",
+  PATIENT_COMMENTS_INPUT_LABEL: "Comment",
+  PATIENT_COMMENTS_INPUT_PLACEHOLDER: "Write a comment",
+  PATIENT_COMMENTS_SUBMIT_BUTTON: "Comment",
+  PATIENT_COMMENTS_EMPTY_ERROR: "Type a comment first",
+  PATIENT_COMMENTS_LIST_EMPTY: "No comments yet.",
+  PATIENT_COMMENTS_ENTRY_LABEL: "{author} · {time}",
+  PATIENT_COMMENTS_SAVE_ERROR: "Your comment wasn't saved. Try again.",
+  PATIENT_ACTIVITY_TITLE: "Activity",
+  PATIENT_ACTIVITY_EMPTY: "No activity yet.",
+  PATIENT_ACTIVITY_EVENT_RECORD_CREATED: "Record created",
+  PATIENT_ACTIVITY_EVENT_PRESCRIPTION_ISSUED:
+    "Issued a prescription for {patient}: {medicines}",
+  PATIENT_ACTIVITY_EVENT_CONSULT_JOINED:
+    "Joined the online consult with {patient}",
+  PATIENT_ACTIVITY_EVENT_CONSULT_ATTENDED:
+    "Marked the consultation with {patient} attended",
+  PATIENT_ACTIVITY_EVENT_UNKNOWN: "Activity recorded",
+  PATIENT_ACTIVITY_ENTRY_LABEL: "{event} · {when}",
 } as const;
 
 export type UiLabelKey = keyof typeof UI_LABEL;
