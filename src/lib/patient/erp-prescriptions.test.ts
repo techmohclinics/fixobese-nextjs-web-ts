@@ -155,3 +155,25 @@ describe("TC-SHR-009-14 medicine day route", () => {
     expect((await day("")).status).toBe(404);
   });
 });
+
+describe("TC-SHR-009b-14 dose history route", () => {
+  const hist = async (query: string) => {
+    const { GET } =
+      await import("@/app/api/patients/[id]/medicines/history/route");
+    return GET(new Request(`https://p.test/x${query}`), {
+      params: Promise.resolve({ id: "FXO-1" }),
+    });
+  };
+  it("TC-SHR-009b-14 forwards a valid status; refuses an unknown one", async () => {
+    let seen = "";
+    server.use(
+      http.get(`${V1}portal.medicines.history`, ({ request }) => {
+        seen = new URL(request.url).search;
+        return HttpResponse.json({ data: { empty: null, courses: [] } });
+      }),
+    );
+    expect((await hist("?status=Stopped")).status).toBe(200);
+    expect(seen).toContain("status=Stopped");
+    expect((await hist("?status=Gone")).status).toBe(422);
+  });
+});

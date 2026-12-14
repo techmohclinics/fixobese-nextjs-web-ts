@@ -6,10 +6,12 @@
 | Portal | Shared (view-only for Dietitian; also reused below the Prescribe & Titrate form by END, Endo §6.7) |
 | Type | Feature |
 | Priority | P0 |
-| Initial status | BACKLOG |
+| Initial status | READY FOR REVIEW |
 | Blocked by | none |
 | Depends on | SHR-009, SHR-009c, SHR-011, FND-016 |
 | FRD reference | Endo §4.11 (Dose History), §6.7; m5 §4, §5 |
+
+**Progress (2026-12-14)** — Built against the ERP: `DoseHistory` (exported, own data load) from `portal.medicines.history` through `GET /api/patients/<id>/medicines/history?status=`, mounted under Schedule on the Medicines tab. Chips All/Ongoing/Finished/Stopped are a radio group and the ERP filters; one card per medicine (name, form, status badge, the ERP's stop line), steps oldest first with the ERP's own dates, length, dose, change label and "when to take", prescriber, "Starts …" for a future step, the current step highlighted and marked "Current step" for screen readers, and a PDF chip per step through the SHR-008 proxy; empty and error states; read only. Tests TC-SHR-009b-01, 02, 04, 05, 09, 10, 13, 14. Open: texts (dates, length, change label, stop reason line) are the ERP's, not built from SHR-009c labels; card order is the ERP's (ongoing first, then name; the task proposed latest step date); the stop line is shown as sent; END has not mounted the component yet; not checked in a browser.
 
 **Description.** One card per medicine showing every dose step, oldest first, with dates and length, dose and frequency, the patient's change label, when to take (and weekly day), prescriber and the PDF chip of the prescription that created the step. Filter chips All / Ongoing / Finished / Stopped. The component is exported so END can mount the same Dose history under the Prescribe form without copying it.
 

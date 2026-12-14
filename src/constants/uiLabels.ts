@@ -668,6 +668,19 @@ export const UI_LABEL = {
   MEDICINE_SCHEDULE_EMPTY: "No medicines are due on this date.",
   MEDICINE_SCHEDULE_ANNOUNCE_ARIA: "{count} medicines due on {date}",
   MEDICINE_EMPTY: "No medicines have been prescribed for this patient yet.",
+  MEDICINE_HISTORY_TITLE: "Dose history",
+  MEDICINE_HISTORY_FILTER_ALL_CHIP: "All",
+  MEDICINE_HISTORY_FILTER_ONGOING_CHIP: "Ongoing",
+  MEDICINE_HISTORY_FILTER_FINISHED_CHIP: "Finished",
+  MEDICINE_HISTORY_FILTER_STOPPED_CHIP: "Stopped",
+  MEDICINE_HISTORY_FILTERS_ARIA: "Filter dose history",
+  MEDICINE_HISTORY_MEDICINE_LABEL: "{medicine} · {form}",
+  MEDICINE_HISTORY_PRESCRIBER_LABEL: "Prescribed by {prescriber}",
+  MEDICINE_HISTORY_CURRENT_ARIA: "Current step",
+  MEDICINE_HISTORY_EMPTY_ONGOING: "No ongoing medicines",
+  MEDICINE_HISTORY_EMPTY_FINISHED: "No finished medicines",
+  MEDICINE_HISTORY_EMPTY_STOPPED: "No stopped medicines",
+  MEDICINE_HISTORY_EMPTY_HINT: "Prescriptions from your clinic show here.",
 } as const;
 
 export type UiLabelKey = keyof typeof UI_LABEL;

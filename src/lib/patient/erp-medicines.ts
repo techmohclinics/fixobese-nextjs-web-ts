@@ -90,3 +90,100 @@ export function mapMedicineSchedule(input: unknown): MedicineSchedule {
 }
 
 export const DATE_PARAM = /^\d{4}-\d{2}-\d{2}$/;
+
+const historySchema = z.object({
+  empty: z.string().nullable(),
+  courses: z.array(
+    z.object({
+      name: z.string(),
+      form: z.string().nullable(),
+      status: z.string(),
+      stop_detail: z.string().nullish(),
+      steps: z.array(
+        z.object({
+          start: z.string(),
+          dates: z.string(),
+          length: z.string(),
+          dose: z.string(),
+          change_label: z.string(),
+          when: z.string().nullish(),
+          starts: z.string().nullable(),
+          current: z.boolean(),
+          prescriber: z.string().nullish(),
+          prescription: z.string(),
+          rx_number: z.string().nullish(),
+          file_name: z.string().nullish(),
+        }),
+      ),
+    }),
+  ),
+});
+
+export const HISTORY_STATUSES = ["Ongoing", "Finished", "Stopped"] as const;
+export type HistoryStatus = (typeof HISTORY_STATUSES)[number];
+
+export type DoseHistory = {
+  /** True when the patient has no medicines at all (not just an empty filter). */
+  none: boolean;
+  courses: {
+    name: string;
+    form: string | null;
+    status: "ONGOING" | "FINISHED" | "STOPPED" | null;
+    /** The ERP's own "Stopped on … · reason · prescriber" line. */
+    stopDetail: string | null;
+    /** Oldest first. */
+    steps: {
+      key: string;
+      dates: string;
+      length: string;
+      dose: string;
+      changeLabel: string;
+      when: string | null;
+      /** "Starts 15 Dec" for a step that has not begun. */
+      starts: string | null;
+      current: boolean;
+      prescriber: string | null;
+      prescriptionId: string;
+      rxNumber: string | null;
+      fileName: string | null;
+    }[];
+  }[];
+};
+
+const COURSE_STATUS = {
+  ongoing: "ONGOING",
+  finished: "FINISHED",
+  stopped: "STOPPED",
+} as const;
+
+/** `portal.medicines.history`. Texts (dates, length, change label) are the ERP's. */
+export function mapDoseHistory(input: unknown): DoseHistory {
+  const h = historySchema.parse(input);
+  return {
+    none: h.empty !== null,
+    courses: h.courses.map((c) => ({
+      name: c.name,
+      form: c.form,
+      status:
+        COURSE_STATUS[c.status.toLowerCase() as keyof typeof COURSE_STATUS] ??
+        null,
+      stopDetail: c.stop_detail ?? null,
+      steps: [...c.steps]
+        .sort((a, b) => a.start.localeCompare(b.start))
+        .map((s) => ({
+          key: `${s.prescription}-${s.start}`,
+          dates: s.dates,
+          length: s.length,
+          dose: s.dose,
+          changeLabel: s.change_label,
+          when: s.when ?? null,
+          starts: s.starts,
+          current: s.current,
+          prescriber: s.prescriber ?? null,
+          prescriptionId: s.prescription,
+          rxNumber: s.rx_number ?? null,
+          fileName: s.file_name ?? null,
+        })),
+    })),
+  };
+}

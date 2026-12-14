@@ -6,6 +6,7 @@ import { navigation } from "@/test/mock-navigation";
 import MedicinesTab from "@/components/patient/medicines-tab";
 import { mapMedicineSchedule, mapMedicineSummary } from "@/lib/patient";
 
+vi.mock("@/components/patient/dose-history", () => ({ default: () => null }));
 vi.mock("next/navigation", async () => await import("@/test/mock-navigation"));
 const request = vi.fn();
 vi.mock("@/lib/api/client", async (orig) => ({

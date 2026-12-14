@@ -15,6 +15,7 @@ import {
 import { Card } from "@/components/ui/card";
 import Input from "@/components/ui/input";
 import LabelButton from "@/components/ui/label-button";
+import DoseHistory from "@/components/patient/dose-history";
 import PdfViewer from "@/components/ui/pdf-viewer";
 
 const MONTHS = [
@@ -301,6 +302,7 @@ export default function MedicinesTab({
           ) : null}
         </Card>
       )}
+      {noMedicines ? null : <DoseHistory patientId={patientId} />}
     </div>
   );
 }
