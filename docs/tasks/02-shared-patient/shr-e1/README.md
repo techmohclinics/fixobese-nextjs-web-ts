@@ -7,7 +7,7 @@ Module: Shared Patient Surfaces
 
 | ID | Task | Pri | Status | Blocked by | Depends on | AC | TC |
 | -- | ---- | --- | ------ | ---------- | ---------- | -- | -- |
-| [SHR-001](SHR-001-scoped-patient-list-component-my-patients.md) | Scoped patient list component (My Patients) | P0 | BACKLOG | none (uses SHR-011 fixture adapter until OD-1 resolved) | SHR-013, SHR-011, FND UI primitives (table, chip, pager, sea | 17 | 17 |
+| [SHR-001](SHR-001-scoped-patient-list-component-my-patients.md) | Scoped patient list component (My Patients) | P0 | READY FOR REVIEW | none (uses SHR-011 fixture adapter until OD-1 resolved) | SHR-013, SHR-011, FND UI primitives (table, chip, pager, sea | 17 | 17 |
 | [SHR-002](SHR-002-patient-details-page-shell-header-and-tab-framew.md) | Patient Details page shell, header and tab framework | P0 | BACKLOG | none | SHR-013, SHR-011 (patient header read model), FND UI primiti | 14 | 15 |
 | [SHR-003](SHR-003-care-team-and-upcoming-visits.md) | Care team and Upcoming visits | P1 | BACKLOG | none | SHR-002, SHR-013, SHR-011 | 10 | 11 |
 | [SHR-004](SHR-004-oasis-onboarding-assessment-card.md) | OASIS onboarding assessment card | P0 | BACKLOG | none (OD-new-SHR-9: 'Provisional' label and re-take cadence, non-blocking) | SHR-002, SHR-013, SHR-011, FND UI primitives (chart wrapper) | 14 | 17 |

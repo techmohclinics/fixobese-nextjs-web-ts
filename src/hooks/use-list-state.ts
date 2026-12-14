@@ -11,6 +11,7 @@ import {
 import type { PageSize } from "@/lib/api/pagination";
 
 export const SEARCH_DEBOUNCE_MS = 250;
+const LIST_KEYS = ["q", "sort", "dir", "size", "page"];
 
 /**
  * List state kept in the URL so sort, filter, size and page survive reload and
@@ -42,12 +43,16 @@ export default function useListState(defaults: ListDefaults) {
 
   const navigate = useCallback(
     (next: ListParams, mode: "push" | "replace") => {
-      const qs = serializeListParams(next, defaults);
+      // Keep parameters this hook does not own (for example a screen's `chip`).
+      const merged = new URLSearchParams(serializeListParams(next, defaults));
+      for (const [key, value] of new URLSearchParams(searchKey))
+        if (!LIST_KEYS.includes(key)) merged.set(key, value);
+      const qs = merged.toString();
       const url = qs ? `${pathname}?${qs}` : pathname;
       if (mode === "replace") router.replace(url, { scroll: false });
       else router.push(url, { scroll: false });
     },
-    [defaults, pathname, router],
+    [defaults, pathname, router, searchKey],
   );
 
   useEffect(() => {

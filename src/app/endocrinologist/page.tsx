@@ -1,13 +1,15 @@
-import { getUiLabels } from "@/lib/services/ui-labels";
-import { getUiLabelValue } from "@/lib/ui-label-messages";
-import { PORTAL_ROLE_LABEL_KEY } from "@/lib/portal-role";
+import PatientList from "@/components/patient/patient-list";
+import { requireSession } from "@/lib/auth/guard";
 
-// Placeholder home until the portal's own screens land (epics E onward).
+// Endocrinologist home = My Patients (SHR-001).
 export default async function Home() {
-  const labels = await getUiLabels();
+  const { me } = await requireSession("endocrinologist");
   return (
-    <h1 className="text-2xl font-semibold">
-      {getUiLabelValue(labels, PORTAL_ROLE_LABEL_KEY.endocrinologist)}
-    </h1>
+    <PatientList
+      clinicLabel={me.clinics.map((c) => c.name).join(", ")}
+      patientDetails={(id) =>
+        `/endocrinologist/patients/${encodeURIComponent(id)}`
+      }
+    />
   );
 }
