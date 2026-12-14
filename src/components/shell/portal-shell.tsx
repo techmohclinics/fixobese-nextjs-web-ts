@@ -74,10 +74,22 @@ function SidebarContent({
   return (
     <div className="flex h-full flex-col gap-4 p-4">
       <div className="grid gap-1 rounded-xl border-[0.5px] border-[color:var(--profile-border)] bg-[var(--profile-bg)] p-3 text-[var(--profile-fg)]">
-        <p className="text-sm font-semibold">{user.name}</p>
-        <p className="text-xs opacity-80">
-          {getUiLabel(PORTAL_ROLE_LABEL_KEY[user.role])}
-        </p>
+        <div className="flex items-center gap-3">
+          {user.role === "endocrinologist" ? (
+            <span
+              aria-hidden="true"
+              className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-[#edf7fe] text-xs font-semibold text-primary"
+            >
+              {initialsOf(user.name)}
+            </span>
+          ) : null}
+          <div className="min-w-0">
+            <p className="truncate text-sm font-semibold">{user.name}</p>
+            <p className="truncate text-xs opacity-80">
+              {getUiLabel(PORTAL_ROLE_LABEL_KEY[user.role])}
+            </p>
+          </div>
+        </div>
         {user.clinicOpen === true || user.clinicOpen === false ? (
           <p className="text-xs">
             {getUiLabel(

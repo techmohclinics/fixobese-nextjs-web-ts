@@ -3,6 +3,7 @@
 import Link from "next/link";
 import useUiLabels from "@/hooks/use-ui-label";
 import { findActiveItem, toSections, type NavItem } from "@/lib/portal-nav";
+import NavIcon from "@/components/shell/nav-icons";
 import { cn } from "@/lib/utils";
 
 /** Grouped menu: group headers are plain text, items are links with `aria-current`. */
@@ -21,13 +22,14 @@ export default function NavMenu({
     <Link
       aria-current={active?.id === item.id ? "page" : undefined}
       className={cn(
-        "flex min-h-11 items-center rounded-lg px-3 text-sm text-[var(--sidebar-item)] hover:bg-[var(--sidebar-hover)] focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
+        "flex min-h-11 items-center gap-3 rounded-lg px-3 text-sm text-[var(--sidebar-item)] hover:bg-[var(--sidebar-hover)] focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
         active?.id === item.id &&
           "bg-sidebar-accent font-semibold text-sidebar-accent-foreground hover:bg-sidebar-accent",
       )}
       href={item.href}
       onClick={onNavigate}
     >
+      <NavIcon id={item.id} />
       {getUiLabel(item.labelKey)}
     </Link>
   );
