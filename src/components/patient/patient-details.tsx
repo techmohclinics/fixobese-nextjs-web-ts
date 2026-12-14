@@ -213,7 +213,13 @@ export default function PatientDetails({
           value: tab,
           label: getUiLabel(TAB_LABEL[tab]),
           content:
-            tab === "overview" ? overviewBody : <div className="min-h-24" />,
+            tab === "overview" ? (
+              overviewBody
+            ) : tab === "medicines" ? (
+              <MedicinesTab patientId={patientId} />
+            ) : (
+              <div className="min-h-24" />
+            ),
         }))}
         value={active}
       />

@@ -23,7 +23,7 @@ vi.mock("@/components/patient/prescriptions-card", () => ({
   default: () => null,
 }));
 vi.mock("@/components/patient/medicines-tab", () => ({
-  default: () => null,
+  default: () => <p>medicines tab body</p>,
 }));
 const request = vi.fn();
 vi.mock("@/lib/api/client", async (orig) => ({
@@ -105,6 +105,13 @@ describe("SHR-002 patient details shell", () => {
       "true",
     );
     expect(screen.queryByRole("tab", { name: "Activity" })).toBeNull();
+  });
+
+  it("TC-SHR-009-15 the Medicines tab mounts the medicines body", async () => {
+    navigation.reset("/patients/FXO-0012?tab=medicines");
+    request.mockResolvedValue({ data: overview });
+    show(["overview", "medicines"]);
+    expect(await screen.findByText("medicines tab body")).toBeVisible();
   });
 
   it("TC-SHR-002-07 not-found and forbidden look the same and show no patient data", async () => {

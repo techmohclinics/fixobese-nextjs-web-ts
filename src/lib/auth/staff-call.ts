@@ -26,6 +26,7 @@ export async function staffCall<T>(
   options: {
     http?: "GET" | "POST";
     query?: Record<string, string | number | undefined>;
+    idempotencyKey?: string;
   } = {},
 ) {
   const { access, refresh, keep } = await readTokens();
@@ -36,6 +37,7 @@ export async function staffCall<T>(
       body,
       http: options.http,
       query: options.query,
+      idempotencyKey: options.idempotencyKey,
       accessToken: token,
     });
   const refreshTokens = async () => {

@@ -681,6 +681,46 @@ export const UI_LABEL = {
   MEDICINE_HISTORY_EMPTY_FINISHED: "No finished medicines",
   MEDICINE_HISTORY_EMPTY_STOPPED: "No stopped medicines",
   MEDICINE_HISTORY_EMPTY_HINT: "Prescriptions from your clinic show here.",
+  CONSULT_PAGE_TITLE: "Consultations",
+  CONSULT_SUBTITLE_ENDOCRINOLOGIST:
+    "Your endocrinologist visits — join online ones with the link the front desk added, open the patient, and mark them attended.",
+  CONSULT_SUBTITLE_DIETITIAN:
+    "Your dietitian visits — join online ones with the link the front desk added, open the patient, and mark them attended.",
+  CONSULT_INFO_NOTE:
+    "Online meetings are created in Google Meet / Zoom by the front desk; the link appears here and in your email / calendar. The call itself runs in Meet or Zoom.",
+  CONSULT_TODAY_TITLE: "Today",
+  CONSULT_UPCOMING_TITLE: "Upcoming",
+  CONSULT_COUNT_ARIA: "{count} consultations",
+  CONSULT_COLUMN_WHEN: "When",
+  CONSULT_COLUMN_PATIENT: "Patient",
+  CONSULT_COLUMN_MODE: "Mode · Join",
+  CONSULT_COLUMN_STATUS: "Status",
+  CONSULT_COLUMN_ACTIONS: "Actions",
+  CONSULT_DURATION_LABEL: "{n} min",
+  CONSULT_MODE_IN_CLINIC_LABEL: "In clinic",
+  CONSULT_MODE_JOIN_MEET_LABEL: "Join · Google Meet",
+  CONSULT_MODE_JOIN_ZOOM_LABEL: "Join · Zoom",
+  CONSULT_MODE_LINK_PENDING_LABEL: "Link pending",
+  CONSULT_JOIN_ARIA:
+    "Join online consultation with {patient} (opens in a new tab)",
+  CONSULT_JOIN_RECORD_ERROR:
+    "The join couldn't be recorded in the activity log.",
+  CONSULT_OPEN_BUTTON: "Open",
+  CONSULT_OPEN_ARIA: "Open {patient}",
+  CONSULT_MARK_ATTENDED_BUTTON: "Mark attended",
+  CONSULT_MARK_ATTENDED_ARIA: "Mark consultation with {patient} as attended",
+  CONSULT_MARK_ATTENDED_ERROR:
+    "You can only mark today's or past visits as attended.",
+  CONSULT_STATUS_ATTENDED_BADGE: "Attended",
+  CONSULT_STATUS_DUE_NOW_LABEL: "Due now",
+  CONSULT_STATUS_IN_MINUTES_LABEL: "in {m} min",
+  CONSULT_STATUS_IN_HOURS_LABEL: "in {h} h {m} min",
+  CONSULT_STATUS_IN_DAYS_LABEL: "in {n} days",
+  CONSULT_STATUS_IN_ONE_DAY_LABEL: "in 1 day",
+  CONSULT_STATUS_AWAITING_OUTCOME_LABEL: "Awaiting outcome",
+  CONSULT_STATUS_DIDNT_ATTEND_LABEL: "Didn't attend",
+  CONSULT_TODAY_EMPTY: "No consultations today.",
+  CONSULT_UPCOMING_EMPTY: "No upcoming consultations.",
 } as const;
 
 export type UiLabelKey = keyof typeof UI_LABEL;
