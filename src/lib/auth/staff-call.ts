@@ -20,10 +20,24 @@ const SESSION_ENDED = [
  * returns 401"). `finish` puts any new tokens on the response, or clears the
  * cookies when the session has ended.
  */
-export async function staffCall<T>(method: string, body: unknown) {
+export async function staffCall<T>(
+  method: string,
+  body: unknown,
+  options: {
+    http?: "GET" | "POST";
+    query?: Record<string, string | number | undefined>;
+  } = {},
+) {
   const { access, refresh, keep } = await readTokens();
   let fresh: Tokens | undefined;
-  const run = (token: string) => erpV1<T>({ method, body, accessToken: token });
+  const run = (token: string) =>
+    erpV1<T>({
+      method,
+      body,
+      http: options.http,
+      query: options.query,
+      accessToken: token,
+    });
   const refreshTokens = async () => {
     if (!refresh) throw apiFailure("unauthenticated", 401);
     const r = await erpV1<unknown>({

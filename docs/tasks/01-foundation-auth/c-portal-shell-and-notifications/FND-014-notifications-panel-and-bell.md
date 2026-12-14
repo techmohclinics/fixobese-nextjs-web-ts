@@ -6,12 +6,14 @@
 | Portal | All three |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | READY FOR REVIEW (panel, state and merge logic); real adapter WAITING EXTERNAL (OD-1) |
-| Blocked by | OD-1 (notification list/read contract) |
+| Initial status | READY FOR REVIEW |
+| Blocked by | none (contract received in the ERP guide of 2026-12-14) |
 | Depends on | FND-006, FND-001, FND-004 |
 | FRD reference | Dietitian 2.3 and 11; Endocrinologist 2.3 and 10; DEVELOPMENT_PLAN.md 3.7, 5.A.7, 5.B.8, 5.C.8 |
 
 **Description** — Side panel (drawer) opened from the top-bar bell. Lists in-portal notifications newest first. Row = title, one-line description, time (HH:MM for today, DD MMM for older). Clicking a row opens the related screen (patient, consultation, diet review, flag, plan...) and marks it read. Unread red dot on the bell. Empty state "No notifications yet.". Notification triggers and texts belong to each portal's tasks; this task renders and manages state generically.
+
+**Real adapter (2026-12-14)** — Done against `portal.notifications.list` and `mark_read`: server routes `GET /api/notifications?limit&before` and `POST /api/notifications/read { ids }` (through `staffCall`, so a 401 refreshes once and an ended session clears the cookies), browser adapter `src/lib/notifications-client.ts`, wired in `PortalFrame` (bell dot from the unread count, panel from the bell). Notes: `limit` is at least 2 because the ERP repeats the `before` row; the ERP gives only a route `link` (`/appointments/<id>`, `/counselling-sessions`, or none), mapped to a target per portal, anything else shows a non-navigating row; polling is excluded from session activity; titles and descriptions come from the ERP as text. Open: the feed has 11 fixed titles and no type field, so new event kinds need a mapping (ERP to confirm links for the others). Tests TC-FND-014-09 to 15.
 
 **Scope**
 - In: panel + bell wiring; list fetch (paged, latest 50 first, "Load more"); unread count; mark-read on open (optimistic, rollback on failure); target resolver map (`type` -> route) with unavailable-target fallback; polling every 60 s while the tab is visible (does not count as idle activity, FND-011) or push if backend offers; duplicate suppression by notification id; out-of-order sort by `createdAt` UTC; read-state race handling (two tabs); close button, Escape, focus return to bell.

@@ -1,4 +1,5 @@
 import { DEFAULT_CLINIC_TIME_ZONE } from "@/lib/audit/time";
+import type { PortalRole } from "@/lib/portal-role";
 
 /** In-portal notification as returned by the backend (contract pending OD-1). */
 export type AppNotification = {
@@ -24,25 +25,52 @@ export type NotificationsApi = {
 export const NOTIFICATION_PAGE_SIZE = 50;
 export const NOTIFICATION_POLL_MS = 60_000;
 
+type TargetBuilder = (id: string, role: PortalRole) => string | null;
+
 /**
- * Notification type -> route. Portal tasks register their own types here.
+ * Notification type -> route for the signed-in portal; `null` = nothing to open
+ * (the row still shows). Portal tasks register their own types here.
  * Paths are provisional until the portal URL structure is decided (OD-new-A).
  */
-export const NOTIFICATION_TARGETS: Record<
-  string,
-  ((id: string) => string) | undefined
-> = {
+export const NOTIFICATION_TARGETS: Record<string, TargetBuilder | undefined> = {
   patient: (id) => `/patients/${encodeURIComponent(id)}`,
   consultation: (id) => `/consultations/${encodeURIComponent(id)}`,
   diet_review: (id) => `/diet-reviews/${encodeURIComponent(id)}`,
   wellbeing_flag: (id) => `/wellbeing-flags/${encodeURIComponent(id)}`,
   plan: (id) => `/plans/${encodeURIComponent(id)}`,
+  appointment: (id, role) =>
+    ({
+      admin: `/admin/appointments/${encodeURIComponent(id)}`,
+      endocrinologist: "/endocrinologist/consultations",
+      dietitian: "/dietitian/consultations",
+      personal_trainer: null,
+    })[role],
+  counselling_sessions: (_id, role) =>
+    role === "admin" ? "/admin/counselling-sessions" : null,
 };
 
 /** Route for a notification, or `null` when the type is unknown or has no target. */
-export function resolveNotificationTarget(notification: AppNotification) {
+export function resolveNotificationTarget(
+  notification: AppNotification,
+  role: PortalRole = "admin",
+) {
   const build = NOTIFICATION_TARGETS[notification.type];
-  return build && notification.target ? build(notification.target.id) : null;
+  return build && notification.target
+    ? build(notification.target.id, role)
+    : null;
+}
+
+/**
+ * The ERP gives a route path in `link` (guide 2026-12-14): `/appointments/<id>`
+ * or `/counselling-sessions`, or nothing. Map it to a type and target.
+ */
+export function targetFromErpLink(link: string | null | undefined) {
+  if (!link) return { type: "none" } as const;
+  const visit = /^\/appointments\/([^/?#]+)$/.exec(link);
+  if (visit) return { type: "appointment", target: { id: visit[1] } } as const;
+  if (link === "/counselling-sessions")
+    return { type: "counselling_sessions", target: { id: "list" } } as const;
+  return { type: "unknown" } as const;
 }
 
 /**

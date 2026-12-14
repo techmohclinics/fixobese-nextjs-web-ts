@@ -9,6 +9,7 @@ import {
   resolveNotificationTarget,
   type AppNotification,
 } from "@/lib/notifications";
+import type { PortalRole } from "@/lib/portal-role";
 import { cn } from "@/lib/utils";
 import Drawer from "@/components/ui/drawer";
 import EmptyState from "@/components/ui/empty-state";
@@ -27,6 +28,8 @@ type NotificationsPanelProps = {
   isTargetAvailable?: (notification: AppNotification) => Promise<boolean>;
   timeZone?: string;
   now?: () => Date;
+  /** Signed-in portal: decides where a notification opens. */
+  role?: PortalRole;
 };
 
 /**
@@ -39,6 +42,7 @@ export default function NotificationsPanel({
   onNavigate,
   onOpenChange,
   open,
+  role,
   state,
   timeZone,
 }: NotificationsPanelProps) {
@@ -46,7 +50,7 @@ export default function NotificationsPanel({
   const [unavailable, setUnavailable] = useState(false);
 
   async function handleClick(item: AppNotification) {
-    const href = resolveNotificationTarget(item);
+    const href = resolveNotificationTarget(item, role);
     setUnavailable(false);
     if (href && isTargetAvailable && !(await isTargetAvailable(item))) {
       void state.markRead(item.id);

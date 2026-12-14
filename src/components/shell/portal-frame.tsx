@@ -1,7 +1,10 @@
 "use client";
 
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
+import NotificationsPanel from "@/components/shell/notifications-panel";
+import useNotifications from "@/hooks/use-notifications";
+import { notificationsApi } from "@/lib/notifications-client";
 import IdleWarning from "@/components/shell/idle-warning";
 import PortalShell, { type ShellUser } from "@/components/shell/portal-shell";
 
@@ -16,6 +19,8 @@ export default function PortalFrame({
   children: ReactNode;
 }) {
   const router = useRouter();
+  const notifications = useNotifications(notificationsApi);
+  const [panelOpen, setPanelOpen] = useState(false);
 
   useEffect(() => {
     if (typeof BroadcastChannel === "undefined") return;
@@ -38,8 +43,21 @@ export default function PortalFrame({
   }
 
   return (
-    <PortalShell onLogout={logout} user={user}>
+    <PortalShell
+      bellExpanded={panelOpen}
+      onBellClick={() => setPanelOpen(true)}
+      onLogout={logout}
+      unreadCount={notifications.unreadCount}
+      user={user}
+    >
       {children}
+      <NotificationsPanel
+        onNavigate={(href) => router.push(href)}
+        onOpenChange={setPanelOpen}
+        open={panelOpen}
+        role={user.role}
+        state={notifications}
+      />
       <IdleWarning />
     </PortalShell>
   );
