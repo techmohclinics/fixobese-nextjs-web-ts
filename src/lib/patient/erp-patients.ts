@@ -1,0 +1,120 @@
+import { z } from "zod";
+import type { OnboardingStatus } from "./onboarding";
+import { bandFor, type Band } from "./score";
+
+/** Chips of the patient list as the ERP spells them. */
+export const PATIENT_CHIPS = [
+  "all",
+  "pending",
+  "complete",
+  "active",
+  "inactive",
+  "flagged",
+] as const;
+export type PatientChip = (typeof PATIENT_CHIPS)[number];
+export const PATIENT_PAGE_SIZES = [20, 100, 500, 2500] as const;
+
+const ONBOARDING: Record<string, OnboardingStatus> = {
+  "Awaiting patient": "AWAITING_PATIENT",
+  "Pending clinic": "PENDING_CLINIC",
+  "Onboarding complete": "COMPLETE",
+};
+
+const BAND_BY_NAME: Record<string, Band> = {
+  minimal: "MINIMAL",
+  low: "LOW",
+  moderate: "MODERATE",
+  high: "HIGH",
+  "very high": "VERY_HIGH",
+  very_high: "VERY_HIGH",
+};
+
+/** `portal.patient.patients` response (patient.patients in ERP-ENDPOINTS.md). Unknown fields are stripped. */
+export const erpPatientListSchema = z.object({
+  chip: z.string(),
+  page: z.number().int(),
+  page_size: z.number().int(),
+  total: z.number().int().nonnegative(),
+  pending: z.number().int().nonnegative(),
+  rows: z.array(
+    z.object({
+      id: z.string(),
+      full_name: z.string(),
+      onboarding: z.object({
+        status: z.string(),
+        sections_done: z.number().int().min(0).max(5),
+      }),
+      score: z
+        .object({ percent: z.number(), band: z.string().nullable().optional() })
+        .nullable(),
+      is_active: z.boolean(),
+      next_visit: z
+        .object({ starts_at: z.string(), mode: z.string().nullable() })
+        .nullable(),
+    }),
+  ),
+});
+
+export type PatientRow = {
+  id: string;
+  name: string;
+  onboarding: { status: OnboardingStatus; done: number };
+  score: { percent: number; band: Band } | null;
+  active: boolean;
+  nextVisit: { startsAt: string; mode: string | null } | null;
+};
+export type PatientList = {
+  chip: PatientChip;
+  page: number;
+  pageSize: number;
+  total: number;
+  /** "N patients still pending": ignores chip and search. */
+  pending: number;
+  rows: PatientRow[];
+};
+
+/** Map the ERP list to the UI model. A status or score we do not know is a contract error, not a guess. */
+export function mapPatientList(input: unknown): PatientList {
+  const data = erpPatientListSchema.parse(input);
+  return {
+    chip: data.chip as PatientChip,
+    page: data.page,
+    pageSize: data.page_size,
+    total: data.total,
+    pending: data.pending,
+    rows: data.rows.map((row) => {
+      const status = ONBOARDING[row.onboarding.status];
+      if (!status) throw new z.ZodError([]);
+      let score: PatientRow["score"] = null;
+      if (row.score) {
+        const percent = Math.round(row.score.percent);
+        const named = row.score.band
+          ? BAND_BY_NAME[row.score.band.toLowerCase()]
+          : undefined;
+        score = { percent, band: named ?? bandFor(percent) };
+      }
+      return {
+        id: row.id,
+        name: row.full_name,
+        onboarding: { status, done: row.onboarding.sections_done },
+        score,
+        active: row.is_active,
+        nextVisit: row.next_visit
+          ? { startsAt: row.next_visit.starts_at, mode: row.next_visit.mode }
+          : null,
+      };
+    }),
+  };
+}
+
+/** Query accepted from the browser. Scope (clinic, role, user) is never read from it. */
+export const patientListQuerySchema = z.object({
+  chip: z.enum(PATIENT_CHIPS).default("all"),
+  search: z.string().trim().max(140).default(""),
+  page: z.coerce.number().int().min(1).max(100000).default(1),
+  pageSize: z.coerce
+    .number()
+    .int()
+    .refine((n) => (PATIENT_PAGE_SIZES as readonly number[]).includes(n))
+    .default(20),
+});
