@@ -5,8 +5,10 @@ import {
   deriveOnboardingStatus,
   formatClinicDate,
   onboardingBadgeText,
+  bandFor,
   type AssessmentCard as AssessmentData,
 } from "@/lib/patient";
+import { LineChartWithTarget } from "@/components/ui/chart-wrappers";
 import Badge from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 
@@ -52,6 +54,19 @@ export default function AssessmentCard({ data }: { data: AssessmentData }) {
         : [1, 2, 3, 4, 5, ...(data.status === "COMPLETE" ? [6, 7] : [])],
     ),
   };
+  const lastRetake = data.history.length > 1 ? data.history.at(-1) : undefined;
+  const rows = [...data.history]
+    .sort((a, b) => b.at.localeCompare(a.at))
+    .map((entry, index, all) => {
+      const previous = all[index + 1];
+      const percent = Math.round((entry.points / entry.max) * 100);
+      return {
+        ...entry,
+        percent,
+        band: bandFor(percent),
+        delta: previous ? entry.points - previous.points : null,
+      };
+    });
   return (
     <Card className="grid gap-4 p-4 md:col-span-2">
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -94,11 +109,25 @@ export default function AssessmentCard({ data }: { data: AssessmentData }) {
               </Badge>
             ) : null}
             {data.submittedAt ? (
-              <p className="text-sm text-muted-foreground">
-                {getUiLabel("PATIENT_OASIS_ONBOARDED_ONLY_LABEL", {
-                  onboarded: formatClinicDate(data.submittedAt),
-                })}
-              </p>
+              <div className="grid text-sm text-muted-foreground">
+                <p>
+                  {lastRetake
+                    ? getUiLabel("PATIENT_OASIS_DATES_LABEL", {
+                        onboarded: formatClinicDate(data.submittedAt),
+                        retake: formatClinicDate(lastRetake.at),
+                      })
+                    : getUiLabel("PATIENT_OASIS_ONBOARDED_ONLY_LABEL", {
+                        onboarded: formatClinicDate(data.submittedAt),
+                      })}
+                </p>
+                {data.nextRetakeAt ? (
+                  <p>
+                    {getUiLabel("PATIENT_OASIS_NEXT_RETAKE_LABEL", {
+                      date: formatClinicDate(data.nextRetakeAt),
+                    })}
+                  </p>
+                ) : null}
+              </div>
             ) : null}
           </div>
           {data.domains.length ? (
@@ -156,6 +185,75 @@ export default function AssessmentCard({ data }: { data: AssessmentData }) {
                   );
                 })}
               </ul>
+            </section>
+          ) : null}
+          {rows.length ? (
+            <section aria-labelledby="oasis-history" className="grid gap-3">
+              <h3 className="text-sm font-semibold" id="oasis-history">
+                {getUiLabel("PATIENT_OASIS_HISTORY_TITLE")}
+              </h3>
+              {rows.length > 1 ? (
+                <LineChartWithTarget
+                  data={[...rows].reverse().map((r) => ({
+                    label: formatClinicDate(r.at),
+                    value: r.percent,
+                  }))}
+                  titleKey="PATIENT_OASIS_CHART_ARIA"
+                  unit="%"
+                />
+              ) : null}
+              <div className="overflow-x-auto">
+                <table className="w-full text-sm">
+                  <thead>
+                    <tr className="text-left text-muted-foreground">
+                      <th className="py-1 pr-3 font-medium">
+                        {getUiLabel("PATIENT_OASIS_HISTORY_COLUMN_DATE")}
+                      </th>
+                      <th className="py-1 pr-3 font-medium">
+                        {getUiLabel("PATIENT_OASIS_HISTORY_COLUMN_POINTS")}
+                      </th>
+                      <th className="py-1 pr-3 font-medium">
+                        {getUiLabel("PATIENT_OASIS_HISTORY_COLUMN_PERCENT")}
+                      </th>
+                      <th className="py-1 pr-3 font-medium">
+                        {getUiLabel("PATIENT_OASIS_HISTORY_COLUMN_BAND")}
+                      </th>
+                      <th className="py-1 font-medium">
+                        {getUiLabel("PATIENT_OASIS_HISTORY_COLUMN_CHANGE")}
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {rows.map((r) => (
+                      <tr key={r.at}>
+                        <td className="py-1 pr-3">{formatClinicDate(r.at)}</td>
+                        <td className="py-1 pr-3">
+                          {getUiLabel("PATIENT_OASIS_POINTS_LABEL", {
+                            points: r.points,
+                            max: r.max,
+                          })}
+                        </td>
+                        <td className="py-1 pr-3">{r.percent}%</td>
+                        <td className="py-1 pr-3">
+                          {getUiLabel(BAND_LABEL_KEY[r.band])}
+                        </td>
+                        <td className="py-1">
+                          {r.delta === null
+                            ? getUiLabel("PATIENT_VALUE_NONE_LABEL")
+                            : r.delta === 0
+                              ? getUiLabel("PATIENT_OASIS_CHANGE_SAME_LABEL")
+                              : getUiLabel(
+                                  r.delta < 0
+                                    ? "PATIENT_OASIS_CHANGE_DOWN_LABEL"
+                                    : "PATIENT_OASIS_CHANGE_UP_LABEL",
+                                  { n: Math.abs(r.delta) },
+                                )}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             </section>
           ) : null}
         </>

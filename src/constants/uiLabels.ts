@@ -531,7 +531,8 @@ export const UI_LABEL = {
   SHELL_NAV_CLINIC_DETAILS: "Clinic details",
   SHELL_NAV_MASTERS_PRESCRIPTIONS: "Masters · Prescriptions",
   PATIENT_LIST_TITLE: "My Patients",
-  PATIENT_LIST_SUBTITLE: "Patients assigned to you · {clinic}. Onboarding is the 7-step assessment: steps 1–5 by the patient in the app (or filled here with them), 6–7 by the clinic. It's complete only when all 7 are done. {pending}",
+  PATIENT_LIST_SUBTITLE:
+    "Patients assigned to you · {clinic}. Onboarding is the 7-step assessment: steps 1–5 by the patient in the app (or filled here with them), 6–7 by the clinic. It's complete only when all 7 are done. {pending}",
   PATIENT_LIST_PENDING_COUNT_LABEL: "{count} patients still pending.",
   PATIENT_LIST_PENDING_COUNT_ONE_LABEL: "1 patient still pending.",
   PATIENT_LIST_COLUMN_NAME: "Full Name",
@@ -551,7 +552,8 @@ export const UI_LABEL = {
   PATIENT_LIST_FILTERS_ARIA: "Filter patients",
   PATIENT_LIST_ROW_OPEN_ARIA: "Open details for {name}",
   PATIENT_DETAIL_PAGE_TITLE: "Patient details",
-  PATIENT_DETAIL_SUBTITLE: "The same view for every role — actions depend on who you are.",
+  PATIENT_DETAIL_SUBTITLE:
+    "The same view for every role — actions depend on who you are.",
   PATIENT_DETAIL_BACK_BUTTON: "← Patients",
   PATIENT_DETAIL_BACK_ARIA: "Back to patients",
   PATIENT_DETAIL_AVATAR_ARIA: "Initials of {name}",
@@ -564,7 +566,8 @@ export const UI_LABEL = {
   PATIENT_VISITS_EMPTY: "No upcoming visits.",
   PATIENT_VISITS_ROW_LABEL: "{when} · {role} · {mode}",
   PATIENT_OASIS_TITLE: "Onboarding assessment (OASIS)",
-  PATIENT_OASIS_NOTE: "Steps 1–5 are filled by the patient in the app and they can update them any time. Steps 6–7 (body composition, labs) are entered by the clinic. Admin and super-admin can edit all 7.",
+  PATIENT_OASIS_NOTE:
+    "Steps 1–5 are filled by the patient in the app and they can update them any time. Steps 6–7 (body composition, labs) are entered by the clinic. Admin and super-admin can edit all 7.",
   PATIENT_OASIS_SCORE_LABEL: "Obesity Score",
   PATIENT_OASIS_ONBOARDED_ONLY_LABEL: "Onboarded {onboarded}",
   PATIENT_OASIS_DOMAINS_TITLE: "Domains",
@@ -579,6 +582,19 @@ export const UI_LABEL = {
   PATIENT_OASIS_DOMAIN_NOT_ENTERED_LABEL: "Not entered",
   PATIENT_OASIS_BAR_ARIA: "{domain}: {score} of {max} points",
   PATIENT_OASIS_EMPTY: "No assessment submitted yet.",
+  PATIENT_OASIS_DATES_LABEL: "Onboarded {onboarded} · Last re-take {retake}",
+  PATIENT_OASIS_NEXT_RETAKE_LABEL: "Next mandatory re-take: {date}",
+  PATIENT_OASIS_HISTORY_TITLE: "Score over time",
+  PATIENT_OASIS_HISTORY_COLUMN_DATE: "Date",
+  PATIENT_OASIS_HISTORY_COLUMN_POINTS: "Points",
+  PATIENT_OASIS_HISTORY_COLUMN_PERCENT: "Percentage",
+  PATIENT_OASIS_HISTORY_COLUMN_BAND: "Band",
+  PATIENT_OASIS_HISTORY_COLUMN_CHANGE: "Change",
+  PATIENT_OASIS_POINTS_LABEL: "{points} / {max}",
+  PATIENT_OASIS_CHANGE_DOWN_LABEL: "↓ {n} points",
+  PATIENT_OASIS_CHANGE_UP_LABEL: "↑ {n} points",
+  PATIENT_OASIS_CHANGE_SAME_LABEL: "No change",
+  PATIENT_OASIS_CHART_ARIA: "Obesity score percentage over time",
 } as const;
 
 export type UiLabelKey = keyof typeof UI_LABEL;

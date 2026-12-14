@@ -91,7 +91,17 @@ export type UpcomingVisit = {
   mode: "online" | "in_person";
 };
 /** `null` = the user may not see that card: it is not drawn at all. */
+/** One submitted assessment, oldest first in the list. */
+export type AssessmentHistoryEntry = {
+  at: string;
+  points: number;
+  max: number;
+};
+
 export type AssessmentCard = {
+  /** Empty until the ERP sends history (see fixtures/assessment-history.ts). */
+  history: AssessmentHistoryEntry[];
+  nextRetakeAt: string | null;
   status: OnboardingStatus;
   done: number;
   submittedAt: string | null;
@@ -131,6 +141,8 @@ export function mapPatientOverview(input: unknown): PatientOverview {
   const a = parsed.assessment;
   const assessment: AssessmentCard | null = a
     ? {
+        history: [],
+        nextRetakeAt: null,
         status: ONBOARDING[a.status] ?? "AWAITING_PATIENT",
         done: a.sections_done,
         submittedAt: a.submitted_at,

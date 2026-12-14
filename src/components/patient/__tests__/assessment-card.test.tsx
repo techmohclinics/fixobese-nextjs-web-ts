@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { cleanup, screen } from "@testing-library/react";
+import { cleanup, screen, within } from "@testing-library/react";
 import { renderWithProviders } from "@/test/render";
 import AssessmentCard, {
   domainTone,
@@ -9,6 +9,8 @@ import { mapPatientOverview, type AssessmentCard as Data } from "@/lib/patient";
 afterEach(cleanup);
 
 const data = (over: Partial<Data> = {}): Data => ({
+  history: [],
+  nextRetakeAt: null,
   status: "PENDING_CLINIC",
   done: 5,
   submittedAt: "2026-07-14T05:00:00.000Z",
@@ -20,6 +22,50 @@ const data = (over: Partial<Data> = {}): Data => ({
     { number: 6, points: null, max: null },
   ],
   ...over,
+});
+
+describe("SHR-004 score history (dummy data)", () => {
+  const history = [
+    { at: "2026-07-14T05:00:00.000Z", points: 44, max: 77 },
+    { at: "2026-10-14T05:00:00.000Z", points: 38, max: 77 },
+    { at: "2027-01-14T05:00:00.000Z", points: 38, max: 77 },
+  ];
+
+  it("TC-SHR-004-10 lists one row per assessment, newest first, with change versus the previous one", () => {
+    renderWithProviders(<AssessmentCard data={data({ history })} />);
+    const table = screen
+      .getAllByRole("table")
+      .find((t) => t.textContent?.includes("Points"))!;
+    const rows = within(table).getAllByRole("row").slice(1);
+    expect(rows.map((r) => r.textContent)).toEqual([
+      "14 Jan38 / 7749%ModerateNo change",
+      "14 Oct38 / 7749%Moderate↓ 6 points",
+      "14 Jul44 / 7757%High—",
+    ]);
+  });
+
+  it("TC-SHR-004-04 shows onboarded, last re-take and the next mandatory re-take", () => {
+    renderWithProviders(
+      <AssessmentCard
+        data={data({ history, nextRetakeAt: "2027-04-14T05:00:00.000Z" })}
+      />,
+    );
+    expect(
+      screen.getByText("Onboarded 14 Jul · Last re-take 14 Jan"),
+    ).toBeVisible();
+    expect(screen.getByText("Next mandatory re-take: 14 Apr")).toBeVisible();
+  });
+
+  it("TC-SHR-004-11 one assessment shows the table but no chart", () => {
+    renderWithProviders(
+      <AssessmentCard data={data({ history: history.slice(0, 1) })} />,
+    );
+    expect(screen.queryByRole("img", { name: /score percentage/i })).toBeNull();
+    const table = screen
+      .getAllByRole("table")
+      .find((t) => t.textContent?.includes("Points"))!;
+    expect(within(table).getAllByRole("row")).toHaveLength(2);
+  });
 });
 
 describe("SHR-004 assessment card", () => {
