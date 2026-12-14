@@ -193,7 +193,7 @@
   },
   "AUTH_ACCOUNT_LOCKED": {
     "type": "STRING",
-    "value": "Too many attempts — this account is locked for 15 minutes. Reset your password to unlock it now."
+    "value": "Too many attempts \u2014 this account is locked for 15 minutes. Reset your password to unlock it now."
   },
   "AUTH_ACCOUNT_DEACTIVATED": {
     "type": "STRING",
@@ -241,7 +241,7 @@
   },
   "SHOWCASE_EYEBROW": {
     "type": "STRING",
-    "value": "FIXOBESE · UI"
+    "value": "FIXOBESE \u00b7 UI"
   },
   "SHOWCASE_SECTION_TYPOGRAPHY": {
     "type": "STRING",
@@ -281,7 +281,7 @@
   },
   "SHOWCASE_TYPO_MONO": {
     "type": "STRING",
-    "value": "Patient ID · FBC-1042"
+    "value": "Patient ID \u00b7 FBC-1042"
   },
   "SHOWCASE_SECTION_BUTTONS": {
     "type": "STRING",
@@ -461,7 +461,7 @@
   },
   "SHOWCASE_CARD_TITLE": {
     "type": "STRING",
-    "value": "Today’s appointments"
+    "value": "Today\u2019s appointments"
   },
   "SHOWCASE_CARD_DESCRIPTION": {
     "type": "STRING",
@@ -577,15 +577,15 @@
   },
   "SHOWCASE_TIMELINE_TIME_ONE": {
     "type": "STRING",
-    "value": "Today · 10:42 AM"
+    "value": "Today \u00b7 10:42 AM"
   },
   "SHOWCASE_TIMELINE_TIME_TWO": {
     "type": "STRING",
-    "value": "Today · 9:15 AM"
+    "value": "Today \u00b7 9:15 AM"
   },
   "SHOWCASE_TIMELINE_TIME_THREE": {
     "type": "STRING",
-    "value": "Yesterday · 4:15 PM"
+    "value": "Yesterday \u00b7 4:15 PM"
   },
   "SHOWCASE_SECTION_CHARTS": {
     "type": "STRING",
@@ -789,7 +789,7 @@
   },
   "COMMON_PAGER_FOOTER_WITH_CONTEXT": {
     "type": "STRING",
-    "value": "{count} of {total} · {context}"
+    "value": "{count} of {total} \u00b7 {context}"
   },
   "COMMON_PAGER_PREVIOUS": {
     "type": "STRING",
@@ -961,7 +961,7 @@
   },
   "COMMON_CHART_GAP_MARKER": {
     "type": "STRING",
-    "value": "·"
+    "value": "\u00b7"
   },
   "COMMON_CHART_TOOLTIP": {
     "type": "STRING",
@@ -1121,7 +1121,7 @@
   },
   "SHELL_CLINIC_ITEM": {
     "type": "STRING",
-    "value": "{clinic} · {city}"
+    "value": "{clinic} \u00b7 {city}"
   },
   "SHELL_CLINICS_ARIA": {
     "type": "STRING",
@@ -1253,7 +1253,7 @@
   },
   "COMMON_ACTIVITY_ACTOR_ROLE": {
     "type": "STRING",
-    "value": "{actor} · {role}"
+    "value": "{actor} \u00b7 {role}"
   },
   "COMMON_ACTIVITY_LOAD_MORE": {
     "type": "STRING",
@@ -1265,7 +1265,7 @@
   },
   "COMMON_ACTIVITY_TIME_FORMAT": {
     "type": "STRING",
-    "value": "{date} · {time}"
+    "value": "{date} \u00b7 {time}"
   },
   "NOTIF_PANEL_TITLE": {
     "type": "STRING",
@@ -1305,7 +1305,7 @@
   },
   "AUTH_VERIFY_NOTE": {
     "type": "STRING",
-    "value": "One-time code · expires in 10 min"
+    "value": "One-time code \u00b7 expires in 10 min"
   },
   "AUTH_OTP_GROUP_ARIA": {
     "type": "STRING",
@@ -1405,7 +1405,7 @@
   },
   "AUTH_RESET_SUCCESS": {
     "type": "STRING",
-    "value": "Password updated — sign in with your new password."
+    "value": "Password updated \u2014 sign in with your new password."
   },
   "AUTH_RESET_LINK_INVALID": {
     "type": "STRING",
@@ -1449,7 +1449,7 @@
   },
   "AUTH_CHECKING_LINK": {
     "type": "STRING",
-    "value": "Checking your link…"
+    "value": "Checking your link\u2026"
   },
   "AUTH_IDLE_TIMEOUT": {
     "type": "STRING",
@@ -1645,7 +1645,7 @@
   },
   "PATIENT_ONBOARDING_PENDING_CLINIC_BADGE": {
     "type": "STRING",
-    "value": "Pending clinic · 6–7"
+    "value": "Pending clinic \u00b7 6\u20137"
   },
   "PATIENT_ONBOARDING_AWAITING_PATIENT_BADGE": {
     "type": "STRING",
@@ -1677,7 +1677,7 @@
   },
   "PATIENT_VALUE_NONE_LABEL": {
     "type": "STRING",
-    "value": "—"
+    "value": "\u2014"
   },
   "PATIENT_STATUS_ACTIVE_BADGE": {
     "type": "STRING",
@@ -1697,11 +1697,11 @@
   },
   "PATIENT_IDENTITY_LINE_LABEL": {
     "type": "STRING",
-    "value": "{id} · {sex} · {age} yrs · {clinic}"
+    "value": "{id} \u00b7 {sex} \u00b7 {age} yrs \u00b7 {clinic}"
   },
   "PATIENT_IDENTITY_LINE_NO_SEX_LABEL": {
     "type": "STRING",
-    "value": "{id} · {age} yrs · {clinic}"
+    "value": "{id} \u00b7 {age} yrs \u00b7 {clinic}"
   },
   "PATIENT_VISIT_MODE_IN_PERSON_LABEL": {
     "type": "STRING",
@@ -1713,15 +1713,15 @@
   },
   "PATIENT_NEXT_VISIT_LABEL": {
     "type": "STRING",
-    "value": "{date} · {time} · {mode}"
+    "value": "{date} \u00b7 {time} \u00b7 {mode}"
   },
   "PATIENT_VISIT_TODAY_LABEL": {
     "type": "STRING",
-    "value": "Today · {time}"
+    "value": "Today \u00b7 {time}"
   },
   "PATIENT_VISIT_DAY_LABEL": {
     "type": "STRING",
-    "value": "{date} · {time}"
+    "value": "{date} \u00b7 {time}"
   },
   "PATIENT_ROLE_COUNSELLOR_LABEL": {
     "type": "STRING",
@@ -1801,7 +1801,7 @@
   },
   "MEDICINE_STEP_RANGE_LABEL": {
     "type": "STRING",
-    "value": "{range} · {length}"
+    "value": "{range} \u00b7 {length}"
   },
   "MEDICINE_STEP_STARTS_LABEL": {
     "type": "STRING",
@@ -1849,11 +1849,11 @@
   },
   "MEDICINE_SLOT_HEADING_LABEL": {
     "type": "STRING",
-    "value": "{slot} · {when}"
+    "value": "{slot} \u00b7 {when}"
   },
   "MEDICINE_SLOT_HEADING_WINDOW_LABEL": {
     "type": "STRING",
-    "value": "{heading} ({from} – {to})"
+    "value": "{heading} ({from} \u2013 {to})"
   },
   "MEDICINE_SLOT_OTHER_LABEL": {
     "type": "STRING",
@@ -1861,15 +1861,15 @@
   },
   "MEDICINE_NEXT_DOSE_LABEL": {
     "type": "STRING",
-    "value": "{slotHeading} · {medicine}"
+    "value": "{slotHeading} \u00b7 {medicine}"
   },
   "MEDICINE_NEXT_DOSE_MORE_LABEL": {
     "type": "STRING",
-    "value": "{slotHeading} · {medicine} +{n} more"
+    "value": "{slotHeading} \u00b7 {medicine} +{n} more"
   },
   "MEDICINE_NEXT_DOSE_TOMORROW_LABEL": {
     "type": "STRING",
-    "value": "Tomorrow · {slotHeading} · {medicine}"
+    "value": "Tomorrow \u00b7 {slotHeading} \u00b7 {medicine}"
   },
   "MEDICINE_ERROR_RULE": {
     "type": "STRING",
@@ -1926,5 +1926,77 @@
   "SHELL_CLINIC_SELECT_ARIA": {
     "type": "STRING",
     "value": "Active clinic"
+  },
+  "COMMON_ROLE_ADMIN": {
+    "type": "STRING",
+    "value": "Admin / Support"
+  },
+  "SHELL_NAV_GROUP_PATIENTS": {
+    "type": "STRING",
+    "value": "Patients"
+  },
+  "SHELL_NAV_PATIENTS": {
+    "type": "STRING",
+    "value": "Patients"
+  },
+  "SHELL_NAV_COUNSELLING_SESSIONS": {
+    "type": "STRING",
+    "value": "Counselling sessions"
+  },
+  "SHELL_NAV_DIET_GAPS": {
+    "type": "STRING",
+    "value": "Diet gaps \u00b7 monthly"
+  },
+  "SHELL_NAV_PATIENT_REQUESTS": {
+    "type": "STRING",
+    "value": "Patient requests"
+  },
+  "SHELL_NAV_GROUP_SCHEDULING": {
+    "type": "STRING",
+    "value": "Scheduling"
+  },
+  "SHELL_NAV_APPOINTMENTS": {
+    "type": "STRING",
+    "value": "Appointments"
+  },
+  "SHELL_NAV_ONLINE_VISIT_LINKS": {
+    "type": "STRING",
+    "value": "Online visit links"
+  },
+  "SHELL_NAV_PRACTITIONER_SCHEDULES": {
+    "type": "STRING",
+    "value": "Practitioner schedules"
+  },
+  "SHELL_NAV_GYM_COACHES": {
+    "type": "STRING",
+    "value": "Personal trainers"
+  },
+  "SHELL_NAV_GROUP_CLINIC": {
+    "type": "STRING",
+    "value": "Clinic"
+  },
+  "SHELL_NAV_REMINDERS_CONTENT": {
+    "type": "STRING",
+    "value": "Reminders & content"
+  },
+  "SHELL_NAV_FLAGS": {
+    "type": "STRING",
+    "value": "Flags"
+  },
+  "SHELL_NAV_ACTIVITY_SETTINGS": {
+    "type": "STRING",
+    "value": "Activity settings"
+  },
+  "SHELL_NAV_MEDICATION_SETTINGS": {
+    "type": "STRING",
+    "value": "Medication settings"
+  },
+  "SHELL_NAV_CLINIC_DETAILS": {
+    "type": "STRING",
+    "value": "Clinic details"
+  },
+  "SHELL_NAV_MASTERS_PRESCRIPTIONS": {
+    "type": "STRING",
+    "value": "Masters \u00b7 Prescriptions"
   }
 }

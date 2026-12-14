@@ -14,11 +14,8 @@ import { ApiClientError } from "@/lib/api/client";
 import type { PortalRole } from "@/lib/portal-role";
 import { PORTAL_HOME } from "@/lib/auth/roles";
 
-export default function SignInForm({
-  portal = "endocrinologist",
-}: {
-  portal?: PortalRole;
-}) {
+/** One shared sign-in page: the portal is chosen from the person's roles unless one is passed. */
+export default function SignInForm({ portal }: { portal?: PortalRole }) {
   const router = useRouter();
   const { getUiLabel } = useUiLabels();
   const [email, setEmail] = useState("");

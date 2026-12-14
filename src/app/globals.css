@@ -183,7 +183,8 @@
   --profile-border: #6295bd;
 }
 
-[data-portal-theme="endocrinologist"] {
+[data-portal-theme="endocrinologist"],
+[data-portal-theme="admin"] {
   --primary: #055391;
   --primary-hover: #044274;
   --primary-disabled: #90b5d2;

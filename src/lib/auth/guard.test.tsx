@@ -116,7 +116,7 @@ describe("TC-FND-012-02 cross-portal access", () => {
 
   it("TC-FND-012-06 an account with no portal role, or an unknown role, is refused everywhere", async () => {
     jar.set("fixobese_access", "a");
-    meReturns({ data: me("FX Business Admin") });
+    meReturns({ data: me("FX Patient") });
     const { requireSession } = await import("@/lib/auth/guard");
     await expect(requireSession("dietitian")).rejects.toThrow(
       "REDIRECT:/?reason=session",
@@ -147,7 +147,7 @@ describe("TC-FND-012-09 return paths", () => {
       "https://evil.test",
       "//evil.test",
       "/\\evil",
-      "/admin",
+      "/unknown",
       "/dietitianx",
       null,
       "",

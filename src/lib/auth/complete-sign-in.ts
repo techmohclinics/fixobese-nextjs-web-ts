@@ -14,12 +14,14 @@ import type { PortalRole } from "@/lib/portal-role";
  */
 export async function completeSignIn(
   data: unknown,
-  portal: PortalRole,
+  requested: PortalRole | undefined,
   keep: boolean,
 ) {
   const result = verifySchema.parse(data);
   const roles = portalRolesOf(result.me.roles.map((r) => r.id));
-  if (!roles.includes(portal)) {
+  // No portal asked for (one shared sign-in page): open the person's first portal.
+  const portal = requested ?? roles[0];
+  if (!portal || !roles.includes(portal)) {
     await erpV1({
       method: "auth.logout",
       body: {},

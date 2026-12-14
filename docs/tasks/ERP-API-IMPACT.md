@@ -38,3 +38,12 @@ See PENDING.md section 1 (capability catalogue, multi-role users, admin-only rol
 3. In parallel, **END-023** (pure calculation tests, no API needed) and **END-002 then END-006/END-003/END-004/END-005/END-007** (masters, all endpoints exist), plus **DIE-026**.
 4. Then **SHR-003 to SHR-010** on top of the shell, then **END-013 to END-019** (prescribe).
 5. Hold: Dietitian diet-plan chain and all Trainer plan work until the ERP builds them.
+
+## Update 2026-12-14 (answers from the team and the revised guide)
+
+- **Admin / Support portal is in this build.** Staff whose roles are only `FX Clinic Admin`, `FX Business Admin` or `FX Counsellor` open `/admin` (navy theme, menu from the Figma "Admin home"). Foundation done: role mapping, `admin` portal role, shell menu, guard, proxy, placeholder home. The screens need an ADM epic written from the six Admin FRDs in `D:ixobese\BA Docs`.
+- **Endocrinologist with admin rights** uses the Endocrinologist portal; `portalRolesOf` drops `admin` in that case. The extra admin menu items must come from `me.capabilities` (tracked in PENDING.md).
+- **Several roles:** the most specific portal opens first (Endocrinologist, then Admin, then Dietitian, then Personal trainer).
+- **One shared sign-in page:** the portal is now chosen from the person's roles. Before, the page assumed Endocrinologist, so a Dietitian or Gym Trainer would have been refused. Fixed.
+- A stray `console.log("data", data)` in the sign-in route printed the ERP sign-in answer (tokens) to the server log; removed.
+- Appendix of 65 capability codes, rate-limit rule, notification feed titles and the OpenAPI file locations are now in the guide; see PENDING.md for the decisions list.

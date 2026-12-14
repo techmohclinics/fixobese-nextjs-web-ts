@@ -15,8 +15,9 @@ export async function POST(request: Request) {
   if (!parsed.success) return apiFailure("validation_error", 422);
   const { challenge, portal: stored } = await readTokens();
   const [portal, keep] = (stored ?? "").split(":");
-  if (!challenge || !(PORTAL_ROLES as readonly string[]).includes(portal))
-    return apiFailure("unauthenticated", 401);
+  const known =
+    portal === "auto" || (PORTAL_ROLES as readonly string[]).includes(portal);
+  if (!challenge || !known) return apiFailure("unauthenticated", 401);
 
   try {
     const { data } = await erpV1<unknown>({
@@ -27,7 +28,11 @@ export async function POST(request: Request) {
         keep_signed_in: keep === "1",
       },
     });
-    return await completeSignIn(data, portal as PortalRole, keep === "1");
+    return await completeSignIn(
+      data,
+      portal === "auto" ? undefined : (portal as PortalRole),
+      keep === "1",
+    );
   } catch (error) {
     if (error instanceof z.ZodError) return apiFailure("unavailable", 503);
     return failFromError(error);

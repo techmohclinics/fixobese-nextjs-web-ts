@@ -11,6 +11,8 @@
 | Depends on | FND-011, FND-001 |
 | FRD reference | DEVELOPMENT_PLAN.md sections 2 and 6; Endocrinologist FRD 11; Dietitian FRD permissions; Trainer FRD 1.2 |
 
+**Roles and portals (2026-12-14).** ERP role ids: `FX Endocrinologist`, `FX Dietitian`, `FX Gym Trainer`; `FX Clinic Admin`, `FX Business Admin`, `FX Counsellor` map to the `admin` portal. An Endocrinologist who also has an admin role gets the Endocrinologist portal only; with several roles the order is Endocrinologist, Admin, Dietitian, Personal trainer (TC-FND-012-10 to 12). The sign-in no longer assumes a portal.
+
 **Description** — A single authorization layer used by every page, route handler and adapter. Scope: role (Dietitian, Endocrinologist, Personal trainer), account active status, clinic, care team (Dietitian), trainer assignment (Trainer). Enforced server-side on reads and writes; hiding buttons is never authorization. Out-of-scope patients are not disclosed (same response as not found). Denied sensitive writes are audited.
 
 **Scope**

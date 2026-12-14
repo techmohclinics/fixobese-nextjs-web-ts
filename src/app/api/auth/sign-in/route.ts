@@ -16,7 +16,7 @@ const requestSchema = z.object({
   // The server decides what a valid password is; only bound the size here.
   password: z.string().min(1).max(512),
   keepSignedIn: z.boolean().default(false),
-  portal: z.enum(PORTAL_ROLES),
+  portal: z.enum(PORTAL_ROLES).optional(),
 });
 
 export async function POST(request: Request) {
@@ -36,7 +36,7 @@ export async function POST(request: Request) {
       return await completeSignIn(data, portal, keepSignedIn);
     const challenge = challengeSchema.parse(data);
     const res = apiSuccess({ status: "verification_required" });
-    setChallenge(res, challenge, `${portal}:${keepSignedIn ? 1 : 0}`);
+    setChallenge(res, challenge, `${portal ?? "auto"}:${keepSignedIn ? 1 : 0}`);
     return res;
   } catch (error) {
     if (error instanceof z.ZodError) return apiFailure("unavailable", 503);

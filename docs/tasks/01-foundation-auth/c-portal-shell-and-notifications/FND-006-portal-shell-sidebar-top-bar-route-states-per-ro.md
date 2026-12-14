@@ -11,6 +11,8 @@
 | Depends on | FND-003, FND-004, FND-012 |
 | FRD reference | Dietitian 2.1-2.2; Endocrinologist 2.1-2.2; Trainer 2.1; DEVELOPMENT_PLAN.md 3.1, 5.A.7, 5.B.1, 5.C.9 |
 
+**Admin / Support portal (decision 2026-12-14).** A fourth portal role `admin` ("Admin / Support", also Business Admin and Counsellor) now exists with the Figma "Admin home" menu (Today; Patients, Scheduling, Clinic groups), route `/admin` and the navy theme shared with the Endocrinologist. Menus must move to `me.capabilities` (open item in PENDING.md). TC-FND-006-02 still holds: no route prefix is shared between roles.
+
 **Description** — One shell component driven by a per-role navigation config. Sidebar: profile card (name, role, clinic open/closed status, assigned clinics), grouped menu, active highlight (patient details keep "My patients" highlighted), Log out at the bottom. Always visible on desktop; collapses behind a menu icon on smaller screens. Top bar: breadcrumb "{group} / {screen}", notifications bell with red unread dot (panel in FND-014), role chip, avatar with initials. Route-level loading, error and empty states. No role/clinic/workspace picker. Light mode only.
 
 

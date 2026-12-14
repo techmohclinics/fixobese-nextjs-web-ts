@@ -18,6 +18,8 @@ import Drawer from "@/components/ui/drawer";
 import ClinicSelect, { clinicText } from "@/components/shell/clinic-select";
 import NavMenu from "@/components/shell/nav-menu";
 
+/** Roles that use the navy frame (Figma "Admin home"). */
+const NAVY_ROLES: PortalRole[] = ["endocrinologist", "admin"];
 const CLINIC_KEY = "fixobese-active-clinic";
 const clinicListeners = new Set<() => void>();
 function subscribeClinic(listener: () => void) {
@@ -75,7 +77,7 @@ function SidebarContent({
     <div className="flex h-full flex-col gap-4 p-4">
       <div className="grid gap-1 rounded-xl border-[0.5px] border-[color:var(--profile-border)] bg-[var(--profile-bg)] p-3 text-[var(--profile-fg)]">
         <div className="flex items-center gap-3">
-          {user.role === "endocrinologist" ? (
+          {NAVY_ROLES.includes(user.role) ? (
             <span
               aria-hidden="true"
               className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-[#edf7fe] text-xs font-semibold text-primary"
@@ -210,7 +212,7 @@ export default function PortalShell({
         {getUiLabel("SHELL_SKIP_LINK")}
       </a>
       <aside
-        className={`sticky top-0 ml-4 hidden h-[calc(100vh-5rem)] w-64 shrink-0 self-start overflow-hidden rounded-2xl bg-sidebar ${user.role === "endocrinologist" ? "" : "border border-[color:var(--sidebar-border)]"} lg:col-start-1 lg:row-start-2 lg:block`}
+        className={`sticky top-0 ml-4 hidden h-[calc(100vh-5rem)] w-64 shrink-0 self-start overflow-hidden rounded-2xl bg-sidebar ${NAVY_ROLES.includes(user.role) ? "" : "border border-[color:var(--sidebar-border)]"} lg:col-start-1 lg:row-start-2 lg:block`}
       >
         {sidebar()}
       </aside>
