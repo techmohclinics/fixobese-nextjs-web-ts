@@ -1914,5 +1914,13 @@
   "COMMON_WEEKDAY_SATURDAY": {
     "type": "STRING",
     "value": "Saturday"
+  },
+  "SHELL_BRAND_MARK": {
+    "type": "STRING",
+    "value": "FX"
+  },
+  "SHELL_BRAND_NAME": {
+    "type": "STRING",
+    "value": "FIXOBESE"
   }
 }

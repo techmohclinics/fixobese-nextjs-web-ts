@@ -49,6 +49,26 @@
   --sidebar-foreground: #e8f9da;
   --sidebar-accent: #325d0e;
   --sidebar-accent-foreground: #ffffff;
+  /* Shell tokens, overridden per role in the [data-portal-theme] blocks below. */
+  --shell-bg: #f4fcec;
+  --topbar-fg: #171717;
+  --topbar-muted: #737373;
+  --topbar-mark-bg: #507b2c;
+  --topbar-mark-fg: #ffffff;
+  --chip-bg: #ffffff;
+  --chip-border: #e5f9d5;
+  --chip-fg: #525252;
+  --chip-dot: #6d9849;
+  --avatar-bg: #507b2c;
+  --avatar-fg: #ffffff;
+  --sidebar-border: #e5f9d5;
+  --sidebar-heading: #a3a3a3;
+  --sidebar-item: #525252;
+  --sidebar-hover: #f4fcec;
+  --profile-bg: #f4fcec;
+  --profile-border: #6d9849;
+  --profile-fg: #171717;
+  --logout-fg: #c6282b;
   --radius: 0.75rem;
   --font-family-sans:
     var(--font-figtree), "Segoe UI", ui-sans-serif, system-ui, -apple-system,
@@ -121,6 +141,71 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
+}
+
+/* Role themes (Figma Dashboard UI Samples). The role is set on the shell root. */
+[data-portal-theme="dietitian"] {
+  /* Green: tokens above are the defaults. */
+  --shell-bg: linear-gradient(180deg, #f4fcec 0%, #ffffff 100%);
+  --sidebar: #ffffff;
+  --sidebar-foreground: #525252;
+}
+
+[data-portal-theme="personal_trainer"] {
+  --primary: #055391;
+  --primary-hover: #044274;
+  --primary-disabled: #90b5d2;
+  --ring: #055391;
+  --accent: #edf7fe;
+  --accent-foreground: #055391;
+  --success: #055391;
+  --chart-complete: #055391;
+  --shell-bg: linear-gradient(180deg, #edf7fe 0%, #ffffff 100%);
+  --sidebar: #ffffff;
+  --sidebar-foreground: #525252;
+  --topbar-mark-bg: #055391;
+  --chip-border: #bfd6e8;
+  --chip-dot: #055391;
+  --avatar-bg: #055391;
+  --sidebar-border: #bfd6e8;
+  --sidebar-accent: #055391;
+  --sidebar-hover: #edf7fe;
+  --profile-bg: #edf7fe;
+  --profile-border: #6295bd;
+}
+
+[data-portal-theme="endocrinologist"] {
+  --primary: #055391;
+  --primary-hover: #044274;
+  --primary-disabled: #90b5d2;
+  --ring: #055391;
+  --accent: #edf7fe;
+  --accent-foreground: #055391;
+  --success: #055391;
+  --chart-complete: #055391;
+  /* Dark navy frame: the sidebar and top bar sit on it, content is a white panel. */
+  --shell-bg: #02213a;
+  --sidebar: transparent;
+  --topbar-fg: #ffffff;
+  --topbar-muted: #90b5d2;
+  --topbar-mark-bg: #ffffff;
+  --topbar-mark-fg: #02213a;
+  --chip-bg: #033257;
+  --chip-border: #033257;
+  --chip-fg: #ffffff;
+  --chip-dot: #90b5d2;
+  --avatar-bg: #044274;
+  --sidebar-border: transparent;
+  --sidebar-heading: #6295bd;
+  --sidebar-item: #ffffff;
+  --sidebar-hover: #033257;
+  --sidebar-accent: #ffffff;
+  --sidebar-accent-foreground: #02213a;
+  --sidebar-foreground: #ffffff;
+  --profile-bg: #02213a;
+  --profile-border: #6295bd;
+  --profile-fg: #ffffff;
+  --logout-fg: #ffffff;
 }
 
 * {
