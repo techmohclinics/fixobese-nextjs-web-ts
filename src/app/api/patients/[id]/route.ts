@@ -3,10 +3,10 @@ import { apiFailure, apiSuccess } from "@/lib/api/response";
 import { staffCall } from "@/lib/auth/staff-call";
 import { failFromError } from "@/lib/auth/route-helpers";
 import { isV1Error } from "@/lib/erp/v1-client";
-import { mapPatientHeader } from "@/lib/patient/erp-overview";
+import { mapPatientOverview } from "@/lib/patient/erp-overview";
 
 /**
- * GET /api/patients/<id> (portal.patient.overview, header only for now).
+ * GET /api/patients/<id> (portal.patient.overview, header, care team and upcoming visits).
  * An unknown patient and one outside the user's scope answer the same 404, so
  * the page cannot tell them apart (SHR-002 AC-7).
  */
@@ -22,7 +22,7 @@ export async function GET(
       undefined,
       { http: "GET", query: { patient: id } },
     );
-    const res = apiSuccess(mapPatientHeader(data));
+    const res = apiSuccess(mapPatientOverview(data));
     res.headers.set("Cache-Control", "no-store");
     return finish(res);
   } catch (error) {

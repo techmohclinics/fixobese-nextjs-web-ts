@@ -34,6 +34,15 @@ const header = {
   clinic: "Clinic A · Surat",
   active: true,
 };
+const overview = {
+  header,
+  careTeam: {
+    COUNSELLOR: ["Meera Iyer"],
+    ENDOCRINOLOGIST: ["Dr Rao"],
+    DIETITIAN: ["Kavya N"],
+  },
+  visits: [],
+};
 const show = (tabs: ("overview" | "activity" | "medicines")[]) =>
   renderWithProviders(
     <PatientDetails listHref="/list" patientId="FXO-0012" tabs={tabs} />,
@@ -42,7 +51,7 @@ const show = (tabs: ("overview" | "activity" | "medicines")[]) =>
 describe("SHR-002 patient details shell", () => {
   it("TC-SHR-002-01 shows avatar initials, name, Active badge, identity line and subtitle", async () => {
     navigation.reset("/patients/FXO-0012");
-    request.mockResolvedValue({ data: header });
+    request.mockResolvedValue({ data: overview });
     show(["overview", "medicines"]);
     expect(
       await screen.findByRole("heading", { name: "Rohan Desai" }),
@@ -57,7 +66,7 @@ describe("SHR-002 patient details shell", () => {
 
   it("TC-SHR-002-03 shows only the tabs the role has", async () => {
     navigation.reset("/patients/FXO-0012");
-    request.mockResolvedValue({ data: header });
+    request.mockResolvedValue({ data: overview });
     show(["overview", "medicines"]);
     await screen.findByRole("tablist");
     expect(screen.getAllByRole("tab").map((t) => t.textContent)).toEqual([
@@ -67,7 +76,7 @@ describe("SHR-002 patient details shell", () => {
   });
 
   it("TC-SHR-002-04 opens ?tab=medicines, and falls back to Overview for a tab the role lacks", async () => {
-    request.mockResolvedValue({ data: header });
+    request.mockResolvedValue({ data: overview });
     navigation.reset("/patients/FXO-0012?tab=medicines");
     const first = show(["overview", "medicines"]);
     await screen.findByRole("tablist");
@@ -104,7 +113,7 @@ describe("SHR-002 patient details shell", () => {
   it("TC-SHR-002-09 a network failure shows an error with Try again, not not-found", async () => {
     navigation.reset("/patients/FXO-0012");
     request.mockRejectedValueOnce(new AppError({ kind: "network" }));
-    request.mockResolvedValue({ data: header });
+    request.mockResolvedValue({ data: overview });
     const u = userEvent.setup();
     show(["overview"]);
     await screen.findByRole("alert");

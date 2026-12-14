@@ -6,7 +6,9 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import useUiLabels from "@/hooks/use-ui-label";
 import { apiRequest } from "@/lib/api/client";
 import { errorToLabelKey } from "@/lib/errors/app-error";
-import { formatIdentityLine, type PatientHeader } from "@/lib/patient";
+import { formatIdentityLine, type PatientOverview } from "@/lib/patient";
+import CareTeamCard from "@/components/patient/care-team-card";
+import UpcomingVisitsCard from "@/components/patient/upcoming-visits-card";
 import Badge from "@/components/ui/badge";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import LabelButton from "@/components/ui/label-button";
@@ -46,14 +48,14 @@ export default function PatientDetails({ listHref, patientId, tabs }: Props) {
   const router = useRouter();
   const pathname = usePathname();
   const search = useSearchParams();
-  const [header, setHeader] = useState<PatientHeader | null>(null);
+  const [overview, setHeader] = useState<PatientOverview | null>(null);
   const [error, setError] = useState<unknown>(null);
   const [loading, setLoading] = useState(true);
 
   const load = useCallback(async () => {
     setLoading(true);
     try {
-      const { data } = await apiRequest<PatientHeader>(
+      const { data } = await apiRequest<PatientOverview>(
         `/api/patients/${encodeURIComponent(patientId)}`,
       );
       setHeader(data);
@@ -100,7 +102,7 @@ export default function PatientDetails({ listHref, patientId, tabs }: Props) {
     );
   }
 
-  if (error || !header) {
+  if (error || !overview) {
     const notFound =
       (error as { kind?: string } | null)?.kind === "not_found" ||
       (error as { kind?: string } | null)?.kind === "forbidden";
@@ -124,6 +126,14 @@ export default function PatientDetails({ listHref, patientId, tabs }: Props) {
       </div>
     );
   }
+
+  const { header } = overview;
+  const overviewBody = (
+    <div className="grid gap-4 md:grid-cols-2">
+      {overview.careTeam ? <CareTeamCard team={overview.careTeam} /> : null}
+      {overview.visits ? <UpcomingVisitsCard visits={overview.visits} /> : null}
+    </div>
+  );
 
   return (
     <div className="grid gap-4">
@@ -179,7 +189,8 @@ export default function PatientDetails({ listHref, patientId, tabs }: Props) {
         tabs={tabs.map((tab) => ({
           value: tab,
           label: getUiLabel(TAB_LABEL[tab]),
-          content: <div className="min-h-24" />,
+          content:
+            tab === "overview" ? overviewBody : <div className="min-h-24" />,
         }))}
         value={active}
       />

@@ -6,10 +6,12 @@
 | Portal | Shared (Endocrinologist, Dietitian; Trainer uses care-team variant) |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | BACKLOG |
+| Initial status | READY FOR REVIEW |
 | Blocked by | none |
 | Depends on | SHR-002, SHR-013, SHR-011 |
 | FRD reference | Endo §4.2, §4.3; Dietitian §5.1; Gym Trainer §4.1 (Care team) |
+
+**Progress (2026-12-14)** — Built: `CareTeamCard` (full and trainer variants, no controls, long names cut with the full text in `title`), `UpcomingVisitsCard` (soonest first, past dropped, role and mode), both mounted on the Overview tab. They read the same `portal.patient.overview` call as the header (`GET /api/patients/<id>` now returns `{header, careTeam, visits}`; a card the ERP returns as null is not drawn). Tests TC-SHR-003-01, 02, 04, 05, 06, 07, 08, 09. Open: the cards share one request, so a failure shows the whole-page error rather than a per-card error (TC-SHR-003-10 not done); refetch on window focus (AC-4) not done; if the ERP gives several people for a role they are joined with commas; unknown ERP consultant roles show without a role word.
 
 **Description.** Two read-only cards on Overview. Care team shows who is assigned (4 roles), auto-filled from the clinic by the admin side; staff cannot change it. Upcoming visits lists all upcoming visits for the patient across all consultants, soonest first.
 

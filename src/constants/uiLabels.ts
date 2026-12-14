@@ -559,6 +559,10 @@ export const UI_LABEL = {
   PATIENT_DETAIL_TAB_ACTIVITY: "Activity",
   PATIENT_DETAIL_TAB_MEDICINES: "Medicines",
   PATIENT_DETAIL_TABS_ARIA: "Patient details sections",
+  PATIENT_CARE_TEAM_TITLE: "Care team",
+  PATIENT_VISITS_TITLE: "Upcoming visits",
+  PATIENT_VISITS_EMPTY: "No upcoming visits.",
+  PATIENT_VISITS_ROW_LABEL: "{when} · {role} · {mode}",
 } as const;
 
 export type UiLabelKey = keyof typeof UI_LABEL;

@@ -161,12 +161,16 @@ describe("TC-SHR-011-06 patient overview route", () => {
     const res = await call("FXO-0012");
     expect(seen).toContain("patient=FXO-0012");
     expect((await res.json()).data).toEqual({
-      id: "FXO-0012",
-      name: "Rohan Desai",
-      sex: "M",
-      age: 41,
-      clinic: "Clinic A · Surat",
-      active: true,
+      header: {
+        id: "FXO-0012",
+        name: "Rohan Desai",
+        sex: "M",
+        age: 41,
+        clinic: "Clinic A · Surat",
+        active: true,
+      },
+      careTeam: null,
+      visits: null,
     });
   });
 
