@@ -563,6 +563,22 @@ export const UI_LABEL = {
   PATIENT_VISITS_TITLE: "Upcoming visits",
   PATIENT_VISITS_EMPTY: "No upcoming visits.",
   PATIENT_VISITS_ROW_LABEL: "{when} · {role} · {mode}",
+  PATIENT_OASIS_TITLE: "Onboarding assessment (OASIS)",
+  PATIENT_OASIS_NOTE: "Steps 1–5 are filled by the patient in the app and they can update them any time. Steps 6–7 (body composition, labs) are entered by the clinic. Admin and super-admin can edit all 7.",
+  PATIENT_OASIS_SCORE_LABEL: "Obesity Score",
+  PATIENT_OASIS_ONBOARDED_ONLY_LABEL: "Onboarded {onboarded}",
+  PATIENT_OASIS_DOMAINS_TITLE: "Domains",
+  PATIENT_OASIS_DOMAIN_BODY_WEIGHT_LABEL: "Body & weight history",
+  PATIENT_OASIS_DOMAIN_COMORBIDITIES_LABEL: "Comorbidities",
+  PATIENT_OASIS_DOMAIN_LIFESTYLE_LABEL: "Lifestyle & eating",
+  PATIENT_OASIS_DOMAIN_MENTAL_HEALTH_LABEL: "Mental health",
+  PATIENT_OASIS_DOMAIN_QUALITY_OF_LIFE_LABEL: "Quality of life",
+  PATIENT_OASIS_DOMAIN_BODY_COMPOSITION_LABEL: "Body composition",
+  PATIENT_OASIS_DOMAIN_METABOLIC_LABS_LABEL: "Metabolic labs",
+  PATIENT_OASIS_DOMAIN_VALUE_LABEL: "{score} / {max} · {percent}%",
+  PATIENT_OASIS_DOMAIN_NOT_ENTERED_LABEL: "Not entered",
+  PATIENT_OASIS_BAR_ARIA: "{domain}: {score} of {max} points",
+  PATIENT_OASIS_EMPTY: "No assessment submitted yet.",
 } as const;
 
 export type UiLabelKey = keyof typeof UI_LABEL;

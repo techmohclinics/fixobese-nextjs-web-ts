@@ -6,10 +6,12 @@
 | Portal | Shared (read-only for Endocrinologist and Dietitian) |
 | Type | Feature |
 | Priority | P0 |
-| Initial status | BACKLOG |
+| Initial status | IN PROGRESS (card built; history, next re-take and chart wait for the ERP) |
 | Blocked by | none (OD-new-SHR-9: 'Provisional' label and re-take cadence, non-blocking) |
 | Depends on | SHR-002, SHR-013, SHR-011, FND UI primitives (chart wrapper) |
 | FRD reference | Endo §4.5, §9.6; Dietitian §5.1; Onboarding FRD (m6) §13.1–§13.5 |
+
+**Progress (2026-12-14)** — Built: `AssessmentCard` on the Overview tab from the `assessment` object of `portal.patient.overview`: status badge, large score with band word, "Onboarded DD MMM" (the submitted date), the note, seven domain bars as meters with printed values and the 25 %/50 % colours, "Not entered" for domain 6/7 with no value, empty state, no edit controls. Tests TC-SHR-004-03, 06, 07, 09, 12, 14. Not possible yet: **score over time table and chart (AC-10, 11)**, **last re-take and next mandatory re-take (AC-4, 5)**, because the overview card has only the latest assessment; ask the ERP team for a history endpoint (or a `retake` date). Not done: AC-13 boundary test (covered by SHR-013), per-card error state.
 
 **Description.** Read-only summary of the 7-step onboarding assessment and obesity score: status, score with band, dates, seven domain bars, and a score-over-time table with a small line chart. The score and all domain values are calculated by the backend; this card only displays them.
 

@@ -42,6 +42,7 @@ const overview = {
     DIETITIAN: ["Kavya N"],
   },
   visits: [],
+  assessment: null,
 };
 const show = (tabs: ("overview" | "activity" | "medicines")[]) =>
   renderWithProviders(

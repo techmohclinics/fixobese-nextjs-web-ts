@@ -1,5 +1,20 @@
 import { z } from "zod";
 import type { ConsultantRole, Sex } from "./identity";
+import type { OnboardingStatus } from "./onboarding";
+import { bandFor, type Band } from "./score";
+
+const ONBOARDING: Record<string, OnboardingStatus> = {
+  "Awaiting patient": "AWAITING_PATIENT",
+  "Pending clinic": "PENDING_CLINIC",
+  "Onboarding complete": "COMPLETE",
+};
+const BAND_BY_NAME: Record<string, Band> = {
+  minimal: "MINIMAL",
+  low: "LOW",
+  moderate: "MODERATE",
+  high: "HIGH",
+  "very high": "VERY_HIGH",
+};
 
 const SEX: Record<string, Sex> = { Female: "F", Male: "M", F: "F", M: "M" };
 
@@ -19,6 +34,25 @@ const overviewSchema = z.object({
   }),
   care_team: z
     .record(z.string(), z.array(z.object({ name: z.string() })))
+    .nullish(),
+  assessment: z
+    .object({
+      status: z.string(),
+      sections_done: z.number().int(),
+      submitted_at: z.string().nullable(),
+      score: z.number().nullable(),
+      band: z.string().nullable(),
+      domains: z
+        .array(
+          z.object({
+            number: z.number().int(),
+            points: z.number().nullable(),
+            max: z.number().nullable(),
+            percent: z.number().nullable(),
+          }),
+        )
+        .nullable(),
+    })
     .nullish(),
   upcoming_visits: z
     .array(
@@ -57,7 +91,16 @@ export type UpcomingVisit = {
   mode: "online" | "in_person";
 };
 /** `null` = the user may not see that card: it is not drawn at all. */
+export type AssessmentCard = {
+  status: OnboardingStatus;
+  done: number;
+  submittedAt: string | null;
+  score: { percent: number; band: Band } | null;
+  /** `points` and `max` are null while nothing is entered for domain 6 or 7. */
+  domains: { number: number; points: number | null; max: number | null }[];
+};
 export type PatientOverview = {
+  assessment: AssessmentCard | null;
   header: PatientHeader;
   careTeam: CareTeam | null;
   visits: UpcomingVisit[] | null;
@@ -85,7 +128,29 @@ export function mapPatientOverview(input: unknown): PatientOverview {
           : ("in_person" as const),
       }))
     : null;
-  return { header: mapPatientHeader(parsed), careTeam, visits };
+  const a = parsed.assessment;
+  const assessment: AssessmentCard | null = a
+    ? {
+        status: ONBOARDING[a.status] ?? "AWAITING_PATIENT",
+        done: a.sections_done,
+        submittedAt: a.submitted_at,
+        score:
+          a.score === null
+            ? null
+            : {
+                percent: a.score,
+                band:
+                  (a.band && BAND_BY_NAME[a.band.toLowerCase()]) ||
+                  bandFor(a.score),
+              },
+        domains: (a.domains ?? []).map((d) => ({
+          number: d.number,
+          points: d.points,
+          max: d.max,
+        })),
+      }
+    : null;
+  return { header: mapPatientHeader(parsed), careTeam, visits, assessment };
 }
 
 export function mapPatientHeader(input: unknown): PatientHeader {
