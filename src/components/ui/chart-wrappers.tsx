@@ -507,10 +507,13 @@ export function BarChartWithTarget(props: BaseProps) {
 /** Trend only: no axes. Decorative with a text alternative (FND-005 AC-7). */
 export function Sparkline({
   className,
+  label,
   titleKey = "COMMON_CHART_SPARKLINE_ARIA",
   values,
 }: {
   values: (number | null)[];
+  /** Replaces the generic title in the text alternative, for example a parameter name. */
+  label?: string;
   titleKey?: PlainUiLabelKey;
   className?: string;
 }) {
@@ -519,7 +522,7 @@ export function Sparkline({
   const height = 28;
   const frame = { width, height, left: 2, right: 2, top: 3, bottom: 3 };
   const real = values.filter((v): v is number => v !== null);
-  const alt = `${getUiLabel(titleKey)}: ${values
+  const alt = `${label ?? getUiLabel(titleKey)}: ${values
     .map((v) => (v === null ? getUiLabel("COMMON_CHART_NO_DATA") : v))
     .join(", ")}`;
   const flat = real.length < 2;

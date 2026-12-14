@@ -43,6 +43,7 @@ const overview = {
   },
   visits: [],
   assessment: null,
+  values: null,
 };
 const show = (tabs: ("overview" | "activity" | "medicines")[]) =>
   renderWithProviders(

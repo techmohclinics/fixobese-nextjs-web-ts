@@ -6,10 +6,12 @@
 | Portal | Shared (read-only for Dietitian; Endocrinologist adds readings via END slot) |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | BACKLOG |
+| Initial status | READY FOR REVIEW |
 | Blocked by | none |
 | Depends on | SHR-002, SHR-011, FND UI primitives (table, sparkline/chart wrapper) |
 | FRD reference | Endo §4.6, §9.6; Dietitian §5.1 |
+
+**Progress (2026-12-14)** — Built: `ValuesCard` on the Overview tab from `values` of `portal.patient.overview`: title and "Manual entry · Phase 1" tag, helper text, lab table (parameter with unit, three month columns, trend sparkline with a text alternative that names the parameter), empty state, body fat / muscle mass block (latest value, source, trend, OASIS note) and an optional `readingActions` slot for END. The ERP already buckets by clinic-local month and limits to three months (AC-11, 12 are the server's). Tests TC-SHR-005-01 to 06, 08, 09, 12. Open: `Sparkline` got an optional `label` prop; a reading from the assessment shows "From assessment" (proposed label); sparkline spans all three months with gaps; the slot is not yet passed by the portals (END); not checked in a browser.
 
 **Description.** Read-only table 'Lab & body-composition values' for the last 3 months with monthly columns and a trend sparkline per parameter, tagged 'Manual entry · Phase 1'. A second block shows the patient's body fat % and muscle mass % (latest value, source, trend). The '+ Record reading' action and its validation (body fat 3–70%, muscle mass 10–70%, one decimal) belong to END tasks; this task provides the extension slot and the display of the resulting source labels.
 

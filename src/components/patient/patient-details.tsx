@@ -9,6 +9,7 @@ import { errorToLabelKey } from "@/lib/errors/app-error";
 import { formatIdentityLine, type PatientOverview } from "@/lib/patient";
 import CareTeamCard from "@/components/patient/care-team-card";
 import AssessmentCard from "@/components/patient/assessment-card";
+import ValuesCard from "@/components/patient/values-card";
 import UpcomingVisitsCard from "@/components/patient/upcoming-visits-card";
 import Badge from "@/components/ui/badge";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
@@ -135,6 +136,7 @@ export default function PatientDetails({ listHref, patientId, tabs }: Props) {
       {overview.assessment ? (
         <AssessmentCard data={overview.assessment} />
       ) : null}
+      {overview.values ? <ValuesCard data={overview.values} /> : null}
       {overview.visits ? <UpcomingVisitsCard visits={overview.visits} /> : null}
     </div>
   );

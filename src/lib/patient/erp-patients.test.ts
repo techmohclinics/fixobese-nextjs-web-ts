@@ -172,6 +172,7 @@ describe("TC-SHR-011-06 patient overview route", () => {
       careTeam: null,
       visits: null,
       assessment: null,
+      values: null,
     });
   });
 

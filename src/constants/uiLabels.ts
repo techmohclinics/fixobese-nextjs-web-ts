@@ -595,6 +595,25 @@ export const UI_LABEL = {
   PATIENT_OASIS_CHANGE_UP_LABEL: "↑ {n} points",
   PATIENT_OASIS_CHANGE_SAME_LABEL: "No change",
   PATIENT_OASIS_CHART_ARIA: "Obesity score percentage over time",
+  PATIENT_LABS_TITLE: "Lab & body-composition values",
+  PATIENT_LABS_TAG: "Manual entry · Phase 1",
+  PATIENT_LABS_COLUMN_PARAMETER: "Parameter",
+  PATIENT_LABS_COLUMN_TREND: "Trend",
+  PATIENT_LABS_PARAMETER_LABEL: "{name} {unit}",
+  PATIENT_LABS_HELPER:
+    "Values are entered by Admin / Super-admin in Records entry; uploaded PDFs are not read automatically. Lab values mapped to an OASIS field update step 7 of the score.",
+  PATIENT_LABS_EMPTY: "No values entered yet.",
+  PATIENT_LABS_SPARKLINE_ARIA: "{name}: {values}",
+  PATIENT_LABS_BODY_TITLE: "Body fat and muscle mass",
+  PATIENT_LABS_BODY_FAT_LABEL: "Body fat %",
+  PATIENT_LABS_MUSCLE_MASS_LABEL: "Muscle mass %",
+  PATIENT_LABS_SOURCE_PATIENT_LABEL: "Added by patient",
+  PATIENT_LABS_SOURCE_CLINIC_LABEL: "Recorded at clinic",
+  PATIENT_LABS_SOURCE_ASSESSMENT_LABEL: "From assessment",
+  PATIENT_LABS_BODY_COLUMN_LATEST: "Latest",
+  PATIENT_LABS_BODY_COLUMN_SOURCE: "Source",
+  PATIENT_LABS_OASIS_NOTE:
+    "These readings do not change the OASIS score; the Fittr values entered by Admin in step 6 do.",
 } as const;
 
 export type UiLabelKey = keyof typeof UI_LABEL;

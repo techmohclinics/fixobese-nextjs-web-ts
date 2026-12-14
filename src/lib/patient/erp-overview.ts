@@ -54,6 +54,34 @@ const overviewSchema = z.object({
         .nullable(),
     })
     .nullish(),
+  values: z
+    .object({
+      months: z.array(z.string()),
+      labs: z.array(
+        z.object({
+          lab_test: z.string(),
+          label: z.string(),
+          unit: z.string().nullish(),
+          values: z.record(z.string(), z.number().nullable()),
+        }),
+      ),
+      body: z.array(
+        z.object({
+          type: z.string(),
+          label: z.string(),
+          unit: z.string().nullish(),
+          values: z.record(z.string(), z.number().nullable()),
+          latest: z
+            .object({
+              value: z.number(),
+              measured_on: z.string(),
+              source: z.string(),
+            })
+            .nullable(),
+        }),
+      ),
+    })
+    .nullish(),
   upcoming_visits: z
     .array(
       z.object({
@@ -109,7 +137,28 @@ export type AssessmentCard = {
   /** `points` and `max` are null while nothing is entered for domain 6 or 7. */
   domains: { number: number; points: number | null; max: number | null }[];
 };
+export type ValueRow = {
+  id: string;
+  label: string;
+  unit: string;
+  /** One per month in `months`, oldest first; null = nothing entered. */
+  values: (number | null)[];
+};
+export type BodyRow = ValueRow & {
+  type: "body_fat" | "muscle_mass";
+  latest: {
+    value: number;
+    measuredOn: string;
+    source: "clinic" | "app" | "assessment";
+  } | null;
+};
+export type ValuesCard = {
+  months: string[];
+  labs: ValueRow[];
+  body: BodyRow[];
+};
 export type PatientOverview = {
+  values: ValuesCard | null;
   assessment: AssessmentCard | null;
   header: PatientHeader;
   careTeam: CareTeam | null;
@@ -162,7 +211,42 @@ export function mapPatientOverview(input: unknown): PatientOverview {
         })),
       }
     : null;
-  return { header: mapPatientHeader(parsed), careTeam, visits, assessment };
+  const v = parsed.values;
+  const values: ValuesCard | null = v
+    ? {
+        months: v.months,
+        labs: v.labs.map((l) => ({
+          id: l.lab_test,
+          label: l.label,
+          unit: l.unit ?? "",
+          values: v.months.map((m) => l.values[m] ?? null),
+        })),
+        body: v.body.map((b) => ({
+          id: b.type,
+          type: b.type === "muscle_mass" ? "muscle_mass" : "body_fat",
+          label: b.label,
+          unit: b.unit ?? "%",
+          values: v.months.map((m) => b.values[m] ?? null),
+          latest: b.latest
+            ? {
+                value: b.latest.value,
+                measuredOn: b.latest.measured_on,
+                source:
+                  b.latest.source === "app" || b.latest.source === "assessment"
+                    ? b.latest.source
+                    : "clinic",
+              }
+            : null,
+        })),
+      }
+    : null;
+  return {
+    header: mapPatientHeader(parsed),
+    careTeam,
+    visits,
+    assessment,
+    values,
+  };
 }
 
 export function mapPatientHeader(input: unknown): PatientHeader {
