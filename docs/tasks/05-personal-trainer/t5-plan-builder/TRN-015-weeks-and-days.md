@@ -11,6 +11,8 @@
 | Depends on | TRN-014, TRN-030 |
 | FRD reference | Gym_Trainer.txt 5.2; m1.txt 3.1 |
 
+**ERP guide update (2026-12-14, `web-portal-api-guide.md`)** — Workout plans are not built on the ERP side (B21 to B28). Endpoint detail: [ERP-ENDPOINTS.md](ERP-ENDPOINTS.md).
+
 **Description** — Week tabs W1..Wn with dates, Monday-to-Sunday rows, Day type (Workout / Rest day), Focus from the Workout focus master, collapsed row summary and per-day exercise limit.
 
 **Scope** — In: week tabs, day rows (expand/collapse), day type, focus select, summary, limit 15, rest-day semantics. Out: exercise rows (TRN-016/017), copying (TRN-018).

@@ -6,10 +6,12 @@
 | Portal | Personal trainer |
 | Type | Task (verification + contract) |
 | Priority | P0 |
-| Initial status | WAITING EXTERNAL (OD-1 ERPNext contract for trainer role and clinic assignments; OD-12 BA re-issue of Trainer FRD) |
+| Initial status | TO DO |
 | Blocked by | OD-1, OD-12 |
 | Depends on | FND-007, FND-008, FND-009, FND-010, FND-011, TRN-001 |
 | FRD reference | DEVELOPMENT_PLAN 4 (Personal Trainer), 10 |
+
+**ERP guide update (2026-12-14, `web-portal-api-guide.md`)** — The Gym Trainer role id is `FX Gym Trainer` (confirmed); sign-in is the same staff flow as the other roles (`auth.staff_login`). Build menus from `me.capabilities`, not role names. OD-12 (BA re-issue of the Trainer FRD) remains. Endpoint detail: [ERP-ENDPOINTS.md](ERP-ENDPOINTS.md).
 
 **Description** — Confirm that every shared authentication flow works for the Personal trainer role without trainer-specific code, and agree with ERPNext how the trainer role, active flag, registered WhatsApp number and clinic assignments are returned at sign-in. Nothing from FRD section 1 is built. Output is a verified checklist, a contract note and the fixes needed.
 

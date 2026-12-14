@@ -6,10 +6,12 @@
 | Portal | Shared (server/BFF layer used by all three portals) |
 | Type | Feature |
 | Priority | P0 |
-| Initial status | WAITING EXTERNAL |
+| Initial status | TO DO |
 | Blocked by | OD-1 (ERPNext endpoint contracts and error envelope). Also OD-7 (identity ownership) for how the session identity maps to practitioner/clinic scope |
 | Depends on | FND-001, FND-004 (API client, error mapping labels) |
 | FRD reference | DEVELOPMENT_PLAN §2 (authorization rules), §3.6, §7 (Patients/access, Visits, Clinical rows), §13; Endo §2.4, §3, §4, §5, §11; Dietitian §2.4, §4, §5, §6, §12 |
+
+**ERP guide update (2026-12-14, `web-portal-api-guide.md`)** — The guide now documents what the shared surfaces need: `portal.patient.patients/overview/clinics/create/set_active/app_account/accepted_consent/send_app_link`, `portal.assessment.*`, `portal.records.*` and `files.*`, `portal.scheduling.*`, `portal.medicines.*`, `portal.prescriptions.*`, `portal.activity.trainer*`. Build the ERP adapter against these. Scope is decided by the server (`OUT_OF_SCOPE` 403, same answer for unknown ids); overview cards a role may not see come back `null`, so render only non-null cards. Not available yet, keep on the fixture adapter and show an empty state: patient `flag` (always null), series/trial, packages, health data, comments and activity panel, wellbeing logs. Endpoint detail: [ERP-ENDPOINTS.md](ERP-ENDPOINTS.md).
 
 **Description.** The typed adapter layer between the shared surfaces (SHR-001..SHR-010) and ERPNext. The UI depends on a `PatientSurfaceApi` port (TypeScript interface) with two implementations: a deterministic fixture adapter (available immediately, used for UI development and tests) and the ERPNext adapter (built when OD-1 is resolved). Scope (role, clinic, care team, trainer assignment, active status) is enforced on the server for every call; the browser never supplies it. Responses are parsed with zod at the trust boundary and mapped into UI domain models that are independent of ERPNext documents.
 

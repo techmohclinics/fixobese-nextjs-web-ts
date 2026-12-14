@@ -11,6 +11,8 @@
 | Depends on | TRN-024, TRN-030 |
 | FRD reference | Gym_Trainer.txt 6.1 (Undo); m1.txt 4.1; DEVELOPMENT_PLAN 13.1 #3 |
 
+**ERP guide update (2026-12-14, `web-portal-api-guide.md`)** — Exercise logs are not built (ERP B22 to B28). Endpoint detail: [ERP-ENDPOINTS.md](ERP-ENDPOINTS.md).
+
 **Description** — "Undo" removes the trainer's marking. Available until the end of the same day in the clinic's local time (Undo window setting, documented default end of day). After the cutoff the button is hidden or disabled.
 
 **Scope** — In: Undo action, cutoff evaluation on server, timezone boundary, effect on patient's earlier entry, audit. Out: undo of patient markings (not allowed).

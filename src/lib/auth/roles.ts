@@ -2,8 +2,10 @@ import type { PortalRole } from "@/lib/portal-role";
 
 /**
  * Map an ERP role (`id` from `me.roles`, for example "FX Dietitian") to a portal.
- * Only "FX Dietitian" is confirmed by the ERP docs; the other two follow the
- * same naming and must be confirmed with the ERP team.
+ * Confirmed by the ERP guide (2026-12-14): `FX Dietitian`, `FX Endocrinologist`,
+ * `FX Gym Trainer`. `FX Clinic Admin` ("Admin / Support"), `FX Business Admin`
+ * ("Super-admin") and `FX Counsellor` have no portal here yet (see PENDING.md).
+ * `FX Personal Trainer` is kept only as a harmless alias.
  */
 const ROLE_BY_ID: Record<string, PortalRole> = {
   "fx dietitian": "dietitian",

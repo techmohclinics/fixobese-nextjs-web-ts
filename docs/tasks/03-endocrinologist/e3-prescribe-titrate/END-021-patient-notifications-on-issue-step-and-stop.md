@@ -11,6 +11,8 @@
 | Depends on | END-019, END-020 |
 | FRD reference | Endocrinologist.txt 6.5; m5.txt section 6; m7.txt section 9; DEVELOPMENT_PLAN 13.2 |
 
+**ERP guide update (2026-12-14, `web-portal-api-guide.md`)** — Patient notices are sent by the server (B40, B41); the portal has nothing to build except showing results. Endpoint detail: [ERP-ENDPOINTS.md](ERP-ENDPOINTS.md).
+
 **Description** — Define and verify the patient-facing events triggered by issuing a prescription. The portal records the event and passes a contract payload; delivery (and scheduling for future start dates) is a backend/ERPNext concern (OD-9). Pushes follow the patient's notification settings but always appear under the app bell.
 
 **Scope** — In: event contract, message templates in the label catalogue, scheduling rules, cancellation/supersede rules, contract tests with the sandbox outbox. Out: push infrastructure, patient settings UI, dose-due reminders at slot time (patient app).

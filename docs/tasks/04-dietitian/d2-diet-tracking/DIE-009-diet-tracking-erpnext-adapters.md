@@ -11,6 +11,8 @@
 | Depends on | FND-001 |
 | FRD reference | Dietitian.txt 3, 7.4, 7.5, 10; m3.txt 17 |
 
+**ERP guide update (2026-12-14, `web-portal-api-guide.md`)** — Nutrition (macro targets, food log, photo scan, diet plans, diet tracking) is not built on the ERP side (C12, C15 to C22). Only diet templates exist. Endpoint detail: [ERP-ENDPOINTS.md](ERP-ENDPOINTS.md).
+
 **Description** — Typed server-side adapters (against a contract placeholder until ERPNext supplies endpoints) returning food logs, historical effective-dated targets, per-day aggregates, photo-log counts and plan-sourced log counts for consult patients. Errors map to codes, never raw messages.
 
 **Scope** — In: interfaces `getTrackingSummary(dietitianId, period)`, `getPatientDailyLogs(patientId, from, to)`, `getTargetHistory(patientId)`, `getRecentLogEntries(patientId, limit)`, `getPlannedMealCounts(patientId, from, to)`, mock adapter for dev/tests, response schema validation, error mapping, caching. Out: UI.

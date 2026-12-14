@@ -6,10 +6,12 @@
 | Portal | Endocrinologist |
 | Type | Feature |
 | Priority | P0 |
-| Initial status | WAITING EXTERNAL |
+| Initial status | TO DO |
 | Blocked by | OD-1 (ERPNext issue/numbering/atomicity contract), clinical sign-off |
 | Depends on | END-017, END-018, END-023, END-029 |
 | FRD reference | Endocrinologist.txt 6.5; DEVELOPMENT_PLAN 5.B.4, 6, 7 |
+
+**ERP guide update (2026-12-14, `web-portal-api-guide.md`)** — `portal.prescriptions.issue` exists (capability `prescription.issue`, optional `Idempotency-Key`, max 30 `rows`, attachment `ticket` from `prescriptions.attachment_upload`). Only a staff member linked to an enabled Healthcare Practitioner (`me.staff.practitioner`) can issue; gate the screen on `can_prescribe` from `portal.medicines.*`. Rule errors come as `lines.<i>.<field>`, input errors as `rows.<i>.<field>`. Clinical sign-off is still open. Endpoint detail: [ERP-ENDPOINTS.md](ERP-ENDPOINTS.md).
 
 **Description** — The 'Issue Prescription' action and its server transaction. One request saves the immutable prescription, allocates a sequential RX-YYYY-NNNN, creates the dose steps (and stop events), ends overlapped steps, writes the activity entry, links the attachment and queues notifications; then the PDF is produced (END-020). The UI never shows success until the server confirms.
 

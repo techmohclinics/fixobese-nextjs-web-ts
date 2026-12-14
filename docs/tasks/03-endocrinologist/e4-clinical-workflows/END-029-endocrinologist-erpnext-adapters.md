@@ -6,10 +6,12 @@
 | Portal | Endocrinologist |
 | Type | Task |
 | Priority | P0 |
-| Initial status | WAITING EXTERNAL |
+| Initial status | TO DO |
 | Blocked by | OD-1 (endpoint contracts and error envelope); OD-9; OD-11 |
 | Depends on | FND-001 (API client), FND-004, SHR-011 |
 | FRD reference | DEVELOPMENT_PLAN 7 (Clinical row), 3.6, 8 |
+
+**ERP guide update (2026-12-14, `web-portal-api-guide.md`)** — Adapters can now be written for: patients, overview, medicines, prescriptions, assessment, records, scheduling, masters (medications, dosage forms, dosages, durations, lab tests) and trainer assignment. Still no endpoint (gate the action as unavailable): wellbeing flags, referrals, packages, body-fat/muscle readings, health data. Masters edits need `id` plus `modified` exactly as listed (409 `CONFLICT` when stale). Endpoint detail: [ERP-ENDPOINTS.md](ERP-ENDPOINTS.md).
 
 **Description** — Typed adapters (DTOs, runtime parsing, error-code mapping, cancellation/timeouts, idempotency) for every Endocrinologist capability, written against a contract placeholder until ERPNext publishes endpoints. Actions whose endpoint is unavailable are gated: the UI shows the action as unavailable instead of faking success.
 

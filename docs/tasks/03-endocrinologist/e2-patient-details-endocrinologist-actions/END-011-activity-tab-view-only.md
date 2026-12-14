@@ -11,6 +11,8 @@
 | Depends on | SHR-002, END-029; coordinate component reuse with the Personal trainer workout page (TRN tasks) |
 | FRD reference | Endocrinologist.txt 4.12; Gym_Trainer.txt 4.2–4.5; m1.txt 2.5, 4.3, 7 |
 
+**ERP guide update (2026-12-14, `web-portal-api-guide.md`)** — Only trainer assignment exists (`portal.activity.trainer`); workout plans and exercise logs are not built (ERP B19 to B28). Build the assignment part only. Endpoint detail: [ERP-ENDPOINTS.md](ERP-ENDPOINTS.md).
+
 **Description** — Read-only Activity tab on Patient Details showing the patient's trainer exercise plan and logs: sub-views Today, Week, Plan (with Past plans), Personal Plan and Progress. The Endocrinologist cannot create or edit plans or mark exercises.
 
 **Scope** — In: five sub-views, set-by-set log, charts, empty states, scope. Out: plan builder, marking (TRN tasks), exercise library.

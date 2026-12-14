@@ -11,6 +11,8 @@
 | Depends on | DIE-026, DIE-014 (shared validation schema), FND-013, FND-015 |
 | FRD reference | Dietitian.txt 9.2, 2.4 |
 
+**ERP guide update (2026-12-14, `web-portal-api-guide.md`)** — Endpoints exist (see DIE-026). Unblocked on the API side. Endpoint detail: [ERP-ENDPOINTS.md](ERP-ENDPOINTS.md).
+
 **Description** — Centred dialog with title, close icon, footer Delete (left, edit only), Cancel and Save (right); name plus the five values with the same ranges as macro targets.
 
 **Acceptance criteria**

@@ -11,6 +11,8 @@
 | Depends on | END-025, END-029 |
 | FRD reference | Endocrinologist.txt 7.2, 4.1 |
 
+**ERP guide update (2026-12-14, `web-portal-api-guide.md`)** — Flag actions are not built (ERP C26). Nothing to call yet. Endpoint detail: [ERP-ENDPOINTS.md](ERP-ENDPOINTS.md).
+
 **Description** — Row actions on a flag: Review (opens the patient's details to read wellbeing history and prescriptions) and Mark Actioned (clears the flag from this list, the patient list and the admin's Flags queue; activity entry).
 
 **Scope** — In: both actions, confirmation, concurrency, cache invalidation. Out: flag creation, admin queue UI.

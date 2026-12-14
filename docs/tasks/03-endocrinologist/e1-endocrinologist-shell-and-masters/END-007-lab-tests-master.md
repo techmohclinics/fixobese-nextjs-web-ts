@@ -11,6 +11,8 @@
 | Depends on | END-002, END-029 |
 | FRD reference | Endocrinologist.txt 9.6, 4.6 |
 
+**ERP guide update (2026-12-14, `web-portal-api-guide.md`)** — Endpoints exist: `portal.masters.lab_tests/lab_test_options/save_lab_test/delete_lab_test`. Endpoint detail: [ERP-ENDPOINTS.md](ERP-ENDPOINTS.md).
+
 **Description** — Master of lab values the clinic enters. A lab test mapped to an OASIS field feeds step 7 of the obesity score; each OASIS field can be mapped to only one lab test.
 
 **Scope** — In: list (ID, Unit, Normal range, OASIS field), dialog, mapping uniqueness, option disabling. Out: entering lab values (Admin), score calculation (backend).

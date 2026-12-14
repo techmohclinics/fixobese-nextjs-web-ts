@@ -11,6 +11,8 @@
 | Depends on | TRN-002, TRN-030, FND-017 |
 | FRD reference | Gym_Trainer.txt 5, 5.1 |
 
+**ERP guide update (2026-12-14, `web-portal-api-guide.md`)** — Workout plans are not built on the ERP side (B21 to B28). Endpoint detail: [ERP-ENDPOINTS.md](ERP-ENDPOINTS.md).
+
 **Description** — First step of the builder: Patient, Plan name, Start date, Number of weeks, calculated End date, and Start from. Opens from the sidebar (no patient), My patients (Create plan) or the workout page (patient pre-filled).
 
 **Scope** — In: fields, validation, defaults, start-from copy sources and pickers. Out: week/day editing (TRN-015).

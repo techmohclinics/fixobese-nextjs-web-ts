@@ -11,6 +11,8 @@
 | Depends on | TRN-023, TRN-030 |
 | FRD reference | Gym_Trainer.txt 6.2; m1.txt 4.5; DEVELOPMENT_PLAN 13.1 #4, 13.4 |
 
+**ERP guide update (2026-12-14, `web-portal-api-guide.md`)** — Exercise logs are not built (ERP B22 to B28). Endpoint detail: [ERP-ENDPOINTS.md](ERP-ENDPOINTS.md).
+
 **Description** — The trainer can mark a past date within the back-dated marking window set by Super-admin (documented default 2 days: yesterday and the day before). Older days open read-only; future dates cannot be marked.
 
 **Scope** — In: date selector on the marking screen, window evaluation on server, read-only state and message, boundaries. Out: changing the setting.

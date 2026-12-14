@@ -11,6 +11,8 @@
 | Depends on | END-002, END-029 |
 | FRD reference | Endocrinologist.txt 9.4, 6.2 (Dosage, Weekly day), 6.6 (PDF times) |
 
+**ERP guide update (2026-12-14, `web-portal-api-guide.md`)** — Endpoints exist: `portal.masters.dosages/save_dosage/delete_dosage`. Endpoint detail: [ERP-ENDPOINTS.md](ERP-ENDPOINTS.md).
+
 **Description** — Master of dosage frequencies (BID, 1-0-1, Once Weekly, TID...). Each dosage has a child table of strength + time rows ('Per day' = number of rows), an App label shown in the patient app, a Weekly flag that makes the prescription table ask for a weekly day, and a read-only Medicine slot per time row computed from the Super-admin Medicine slots master. The times print on the prescription PDF (BID -> 09:00, 21:00) and decide which slot the patient sees.
 
 **Scope** — In: list (columns ID, Dosage, Per day, Times), dialog, child table with Add Row and ✕, slot preview, uniqueness, weekly flag. Out: editing Medicine slots (Super-admin), prescription use (END-014).

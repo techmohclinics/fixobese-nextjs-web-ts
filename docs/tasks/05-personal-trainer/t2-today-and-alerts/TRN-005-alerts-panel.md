@@ -11,6 +11,8 @@
 | Depends on | TRN-004, TRN-029, TRN-030 |
 | FRD reference | Gym_Trainer.txt 2.3, 8, 9 |
 
+**ERP guide update (2026-12-14, `web-portal-api-guide.md`)** — Gym trainer session-request queue is not built (ERP B29). Endpoint detail: [ERP-ENDPOINTS.md](ERP-ENDPOINTS.md).
+
 **Description** — Panel on Today listing six alert kinds. Each alert links to the patient's workout page (the session request also offers "Add session date"). Alerts can be dismissed; dismissed alerts leave the active list but stay in the patient's history (readable on the patient workout page header area as "Alert history").
 
 **Scope**

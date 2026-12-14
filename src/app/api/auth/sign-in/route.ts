@@ -14,7 +14,7 @@ const requestSchema = z.object({
     .email()
     .transform((v) => v.toLowerCase()),
   // The server decides what a valid password is; only bound the size here.
-  password: z.string().min(1).max(128),
+  password: z.string().min(1).max(512),
   keepSignedIn: z.boolean().default(false),
   portal: z.enum(PORTAL_ROLES),
 });

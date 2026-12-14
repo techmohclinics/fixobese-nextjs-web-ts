@@ -11,6 +11,8 @@
 | Depends on | SHR-002, END-009, END-029 |
 | FRD reference | Endocrinologist.txt 4.13, 11; DEVELOPMENT_PLAN 2, 13.2 |
 
+**ERP guide update (2026-12-14, `web-portal-api-guide.md`)** — Packages, the package builder and visits left are not built (ERP tasks B15 to B18, C25). Nothing to call yet. Endpoint detail: [ERP-ENDPOINTS.md](ERP-ENDPOINTS.md).
+
 **Description** — Package card on Patient Details showing the current package and usage, and an Assign Package form. The Endocrinologist can assign an existing active package of the patient's clinic; there is no package create/edit/delete and the end date is never editable. Assigning starts the patient-app reminder 'Your package ends in 7 days' (backend contract, OD-9).
 
 **Scope** — In: card, usage rows, assign form, server-validated clinic/active rule, end-date preview, audit. Out: package CRUD, prices (none exist), reminder delivery (backend).

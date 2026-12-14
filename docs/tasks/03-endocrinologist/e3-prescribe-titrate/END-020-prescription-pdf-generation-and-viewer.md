@@ -6,10 +6,12 @@
 | Portal | Endocrinologist |
 | Type | Feature |
 | Priority | P0 |
-| Initial status | WAITING EXTERNAL |
+| Initial status | TO DO |
 | Blocked by | OD-1 (PDF generation owner, storage, Healthcare Practitioner master access) |
 | Depends on | END-019, FND-016 (PDF viewer) |
 | FRD reference | Endocrinologist.txt 6.6, 4.4 |
+
+**ERP guide update (2026-12-14, `web-portal-api-guide.md`)** — The PDF is produced by the server on issue; `issue` returns the file id and the PDF is opened through `portal.prescriptions.pdf` (needs `prescription.view`), not `files.get_url`. Signed links last 300 s: request a fresh one each time and never store them. Endpoint detail: [ERP-ENDPOINTS.md](ERP-ENDPOINTS.md).
 
 **Description** — The prescription PDF generated automatically on issue (no template designer) and the viewer used from the issue flow and from RX chips ('RX-YYYY-NNNN.pdf'). This task defines the content contract so the PDF can be verified by extracting its text, and wires the viewer with Download PDF and Close.
 

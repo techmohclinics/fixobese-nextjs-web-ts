@@ -11,6 +11,8 @@
 | Depends on | END-002, END-029 |
 | FRD reference | Endocrinologist.txt 9.5 |
 
+**ERP guide update (2026-12-14, `web-portal-api-guide.md`)** — Endpoints exist: `portal.masters.durations/add_duration/delete_duration`. Endpoint detail: [ERP-ENDPOINTS.md](ERP-ENDPOINTS.md).
+
 **Description** — Master of prescription durations. ID is generated as '<Number> <Period>' (for example '3 Day'). Used for Default duration and the Duration dropdown, and by end-date calculation (END-016).
 
 **Scope** — In: list columns ID, Number, Period; dialog Number and Period; generated ID; unique Number+Period. Out: calculation (END-016).

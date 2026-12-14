@@ -11,6 +11,8 @@
 | Depends on | FND-001, FND-018, adapters of feature epics |
 | FRD reference | DEVELOPMENT_PLAN.md section 7 (contract matrix), section 8 (API integration bullet), release gate "ERPNext contract tests pass in test environment" |
 
+**ERP guide update (2026-12-14, `web-portal-api-guide.md`)** — The guide is generated from the OpenAPI files (`openapi/portal`, `openapi/auth`, `openapi/common`); ask the ERP team for them to build contract tests. Still no shared test server. Endpoint detail: [ERP-ENDPOINTS.md](ERP-ENDPOINTS.md).
+
 **Description** — Run each adapter against the real ERPNext test environment (sandbox data) and verify the contract: success, pagination, filters, errors (401/403/409/429/5xx), idempotency, concurrency, upload and PDF failures. Contract snapshots detect drift. This is the evidence for the release gate.
 
 **Scope**

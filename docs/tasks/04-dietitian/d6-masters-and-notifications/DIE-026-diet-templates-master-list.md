@@ -11,6 +11,8 @@
 | Depends on | FND-013 (list/dialog), DIE-001 |
 | FRD reference | Dietitian.txt 9, 9.1, 2.4 |
 
+**ERP guide update (2026-12-14, `web-portal-api-guide.md`)** — Endpoints exist: `portal.masters.diet_templates/save_diet_template/delete_diet_template`. Template name: input allows 1000 characters but the rule is 60; use 60. Endpoint detail: [ERP-ENDPOINTS.md](ERP-ENDPOINTS.md).
+
 **Description** — Page `/diet-templates` with the common list behaviour. The master is shared: the dietitian and Admin / Super-admin see and edit the same records.
 
 **Acceptance criteria**

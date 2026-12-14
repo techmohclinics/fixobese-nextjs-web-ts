@@ -8,21 +8,27 @@ How to read it: **Owner** says who has to act. Items marked *ERP* need the ERP t
 
 | Done | Item | Source |
 | ---- | ---- | ------ |
-| [ ] | Confirm the real role ids for Endocrinologist and Personal trainer (we guess `FX Endocrinologist`, `FX Personal Trainer`; a wrong id means those users get no portal) | FND-010, FND-012, FND-018 |
+| [ ] | **Answered by the ERP guide of 2026-12-14** (kept here until reviewed): role ids are `FX Endocrinologist`, `FX Dietitian`, `FX Gym Trainer`; notification polling does not count as activity; 12 h limit and idle message confirmed; `Idempotency-Key` is supported on booking, move, cancel, call-backs, prescription issue, patient create; masters edits use `id` + `modified` (409 `CONFLICT`); notifications and file endpoints are documented | FND-010/011/014/016/017 |
+| [ ] | The full capability catalogue (`capabilities.json` per module): menus must be built from `me.capabilities`, not role names, so we need the list of codes and which screen each one gates | FND-006, FND-012 |
+| [ ] | Staff with several roles (for example Endocrinologist + Dietitian): which portal opens after sign-in, and can they switch? | FND-010, FND-012 |
+| [ ] | Staff with only `FX Clinic Admin` ("Admin / Support") or `FX Business Admin` or `FX Counsellor` get no portal today (fail closed). Is a front-desk/admin portal in this build? The Figma "Today" dashboard (KPI strip, schedule, action queue) is for that role | BA + ERP |
+| [ ] | Readings: there is no body-fat/muscle endpoint; confirm it goes through `portal.assessment.save` (`labs`) | END-010 |
+| [ ] | Not built on the ERP side yet (tasks stay WAITING EXTERNAL): packages (B15 to B18, C25), workout plans, exercises and logs (B19 to B28), trainer session requests (B29), health data and comments (B31, B33, B34), nutrition and diet plans (C12, C15 to C22), wellbeing flags (C23, C26, C27), referrals (C24), records rename/move/delete (C29), free booking slots (B36) | see ERP-ENDPOINTS.md |
+| [ ] | Rate limits are stated for only a few endpoints; do the others have none? | all |
+| [ ] | `scheduling.book` answers `SLOT_TAKEN` for many causes (unknown practitioner, closed, past, wrong mode): can the ERP return distinct codes? | SHR-010 |
+| [ ] | Notification event types and deep-link targets (the feed has `title`, `description`, `link` only) | END-028, DIE-028, TRN-029 |
+| [ ] | Ask for the OpenAPI files (`openapi/portal`, `openapi/auth`, `openapi/common`) to generate types and contract tests | FND-018, HRD-008 |
 | [ ] | Real WhatsApp codes: MSG91 is not connected, so the sign-in and 2-step codes only work through `dev.sign_in_code` on a developer server | FND-008, FND-018 |
-| [ ] | Does the ERP count the notification poll (`portal.notifications.list`) as staff activity? We assume not, so the idle warning may show slightly early if it does | FND-011 |
-| [ ] | Idempotency: `Idempotency-Key` is documented only for `portal.patient.create_minimal`. Ask which other writes support it | FND-017 |
-| [ ] | Concurrency token (`modified` or `version`) for updates: not documented, so stale-data conflicts only work on a generic 409 | FND-017 |
 | [ ] | Audit of sign-in failures, lock-outs, timeouts and denied writes: the ERP returns no actor for failures; who writes the audit trail (ERP or portal)? | FND-007, FND-011, FND-012, FND-015 |
-| [ ] | Notifications and audit adapters: `portal.notifications.list` / `mark_read` are documented (portal.md) but the panel still uses a stub; `audit.list` has no contract | FND-014, FND-015 |
-| [ ] | PDF and file endpoints (`files.init_upload`, `files.complete`, `files.get_url`) for the PDF viewer and attachment upload; the proxy route and scope check are not built | FND-016 |
-| [ ] | Confirm the 12-hour absolute session limit message and the exact limits of `OTP_INVALID` | FND-011, FND-018 |
 | [ ] | A shared test server (today only a developer machine/tunnel is available) | auth.md "Not ready yet" |
 
 ## 2. Needs design or BA sign-off
 
 | Done | Item | Source |
 | ---- | ---- | ------ |
+| [ ] | Booking has no free-slot list yet (B36): the user types a time and a taken slot is refused. Acceptable for now? | SHR-010 |
+| [ ] | Patients must be 18 or older (create is refused otherwise): confirm this is intended | SHR-001 |
+| [ ] | WhatsApp consent on patient create is a boolean, but the form needs "not asked": confirm the wording | SHR-001 |
 | [ ] | Phone selector with country code is not built (Figma nodes not read in detail) | FND-004, FND-005 |
 | [ ] | Password field: optional left icon and medium-weight hint text from Figma not applied | FND-004 |
 | [ ] | Calendar month/year drop-downs built from the date card, not the Figma month and year variants: compare with the design | FND-004 |

@@ -11,6 +11,8 @@
 | Depends on | FND-014 (notification panel and bell), END-001, END-009, END-024..END-026 |
 | FRD reference | Endocrinologist.txt 2.3, 10; DEVELOPMENT_PLAN 5.B.8 |
 
+**ERP guide update (2026-12-14, `web-portal-api-guide.md`)** — `portal.notifications.list` and `mark_read` exist (cursor paging, `unread_count` for the bell); the guide gives no event-type catalogue. Polling does not keep a session alive (matches our assumption). Endpoint detail: [ERP-ENDPOINTS.md](ERP-ENDPOINTS.md).
+
 **Description** — The Endocrinologist-specific notification types and their navigation targets on top of the shared panel (FND-014: newest first, row = title / one-line description / time, click opens target and marks read, bell dot, empty state 'No notifications yet.'). The FRD lists triggers but not wording; titles and descriptions below are proposed and need sign-off.
 
 **Scope** — In: seven event types, row text templates, deep-link map, unavailable-target handling, scope. Out: panel mechanics (FND-014), event generation (backend).

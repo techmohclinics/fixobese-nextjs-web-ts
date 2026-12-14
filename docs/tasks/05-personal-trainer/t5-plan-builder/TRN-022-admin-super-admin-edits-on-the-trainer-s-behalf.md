@@ -11,6 +11,8 @@
 | Depends on | TRN-020, TRN-005, TRN-029 |
 | FRD reference | Gym_Trainer.txt 5.5 note, 9; DEVELOPMENT_PLAN 5.C.4 |
 
+**ERP guide update (2026-12-14, `web-portal-api-guide.md`)** — Only trainer assignment exists (`portal.activity.assign_trainer`, capability `trainer.assign`, Business Admin and Clinic Admin). Plan editing is not built (B21). Endpoint detail: [ERP-ENDPOINTS.md](ERP-ENDPOINTS.md).
+
 **Description** — Admin/Support and Super-admin can use the same builder on the trainer's behalf. Their edits show "Edited by <name> (Admin)" on the plan, raise an alert for the trainer, and the patient gets "Your trainer updated your plan". The trainer only views the attribution; the trainer cannot alter or remove it.
 
 **Scope** — In: attribution field on plan versions, display in the plan tab/builder/past versions, alert generation hook, patient push through TRN-020 path, trainer read-only handling. Out: Admin UI (their FRDs).

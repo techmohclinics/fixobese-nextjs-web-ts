@@ -11,6 +11,8 @@
 | Depends on | END-002, END-029 |
 | FRD reference | Endocrinologist.txt 9.2, 6.2, 11 |
 
+**ERP guide update (2026-12-14, `web-portal-api-guide.md`)** — Endpoints exist: `portal.masters.medications/medication_options/save_medication/delete_medication`. Strengths are one comma-separated string on input; errors on strengths carry no `fields`. Endpoint detail: [ERP-ENDPOINTS.md](ERP-ENDPOINTS.md).
+
 **Description** — Master of medicines doctors can prescribe: display name, generic name, dosage form, strengths, defaults (dosage, duration, When to take), app label and Active/Inactive status. It feeds the prescription table (END-014). Inactive medicines stay in existing dose histories and cannot be prescribed again. Medication settings (Super-admin) stay out of scope.
 
 **Scope** — In: list, dialog, field validation, strengths parsing, status, seed data, inactive behaviour for pickers. Out: prescribing (END-014..END-019), Medication settings.

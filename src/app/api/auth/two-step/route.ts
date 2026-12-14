@@ -13,7 +13,7 @@ const requestSchema = z.discriminatedUnion("action", [
   z.object({ action: z.literal("enable"), code: z.string().regex(/^\d{6}$/) }),
   z.object({
     action: z.literal("disable"),
-    password: z.string().min(1).max(128),
+    password: z.string().min(1).max(512),
   }),
 ]);
 

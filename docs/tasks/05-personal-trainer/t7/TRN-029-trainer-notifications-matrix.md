@@ -11,6 +11,8 @@
 | Depends on | FND-014, TRN-030 |
 | FRD reference | Gym_Trainer.txt 9; m1.txt 8; DEVELOPMENT_PLAN 13.2 |
 
+**ERP guide update (2026-12-14, `web-portal-api-guide.md`)** — Notifications feed exists; no trainer event catalogue is documented. Endpoint detail: [ERP-ENDPOINTS.md](ERP-ENDPOINTS.md).
+
 **Description** — Implements and verifies each event of the matrix: what the trainer sees (alert, row, bell item) and what the patient gets. The portal records events and requests pushes; delivery is the backend's (13.2). Trainer-side notifications appear in the bell panel (FND-014, newest first, read on open) and, for alert kinds, on Today (TRN-005).
 
 **Matrix**

@@ -11,6 +11,8 @@
 | Depends on | SHR-005 (labs/body composition card), END-009, END-029 |
 | FRD reference | Endocrinologist.txt 4.6, 11 |
 
+**ERP guide update (2026-12-14, `web-portal-api-guide.md`)** — There is no readings endpoint. Lab values are written through `portal.assessment.save` (`labs`) and read from `portal.patient.overview`; body-fat/muscle may fit there. Confirm with the ERP team. Endpoint detail: [ERP-ENDPOINTS.md](ERP-ENDPOINTS.md).
+
 **Description** — In the 'Lab & body-composition values' card, rows 'Body fat %' and 'Muscle mass %' show latest value, source ('Added by patient' / 'Recorded at clinic') and trend (SHR-005). This task adds '+ Record reading', which opens 'Record a reading' with a Measurement select (Body fat %, Muscle mass %) and a Value. The reading is saved with today's date and the source 'Recorded at clinic'. These readings do not change the OASIS score; the Fittr values entered by Admin in step 6 do.
 
 **Scope** — In: button, dialog, validation, save, refresh of the card. Out: OASIS score (backend), Fittr/lab entry (Admin), edit or delete of a reading (not in FRD).

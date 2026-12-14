@@ -11,6 +11,8 @@
 | Depends on | END-002, END-029 (adapter) |
 | FRD reference | Endocrinologist.txt 9.3 |
 
+**ERP guide update (2026-12-14, `web-portal-api-guide.md`)** — Endpoints exist: `portal.masters.dosage_forms/save_dosage_form/delete_dosage_form`. No paging or search (filter in the browser); no `active` flag, so a form in use can be renamed but not retired; delete of an in-use record gives 422. Endpoint detail: [ERP-ENDPOINTS.md](ERP-ENDPOINTS.md).
+
 **Description** — Master of dosage forms (Tablet, Capsule, Injection, Syrup, Cream, Sachet, Drops) used by Medications and the prescription table.
 
 **Scope** — In: list (column Dosage Form), dialog field Dosage Form, uniqueness, archive/delete per END-002. Out: the framework.

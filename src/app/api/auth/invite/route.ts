@@ -12,7 +12,7 @@ const activate = inspect.extend({
   password: z
     .string()
     .min(8)
-    .max(128)
+    .max(512)
     .regex(/[A-Za-z]/)
     .regex(/[0-9]/),
 });

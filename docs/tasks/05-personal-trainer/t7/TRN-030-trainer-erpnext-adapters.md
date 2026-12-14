@@ -11,6 +11,8 @@
 | Depends on | FND-001 |
 | FRD reference | DEVELOPMENT_PLAN 7, 13.4 |
 
+**ERP guide update (2026-12-14, `web-portal-api-guide.md`)** — Only `portal.activity.trainer`, `trainer_options` and `assign_trainer` exist. The activity masters (exercises, body parts), plans and logs are not built (B19, B21 to B28). Endpoint detail: [ERP-ENDPOINTS.md](ERP-ENDPOINTS.md).
+
 **Description** — Typed adapters (server only) for every trainer data need, built first against a contract placeholder and in-memory stub so the UI tasks proceed, then switched to real endpoints. All adapters normalise errors to the shared error codes and pass the trainer session.
 
 **Adapters**

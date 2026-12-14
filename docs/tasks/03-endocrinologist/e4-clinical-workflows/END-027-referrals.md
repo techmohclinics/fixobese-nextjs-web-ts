@@ -11,6 +11,8 @@
 | Depends on | END-001, END-029, SHR-004 (OASIS data) |
 | FRD reference | Endocrinologist.txt 8, 8.1; DEVELOPMENT_PLAN 5.B.6 |
 
+**ERP guide update (2026-12-14, `web-portal-api-guide.md`)** — Referrals are not built (ERP C24). Nothing to call yet. Endpoint detail: [ERP-ENDPOINTS.md](ERP-ENDPOINTS.md).
+
 **Description** — Clinical -> Referrals: after reviewing the patient and the OASIS score, the endocrinologist advises who else the patient needs. One card per patient with score, band, onboarding status, the three highest OASIS domains and the Refer to checkboxes. Saving unlocks the ticked consultants' calendars in the patient app.
 
 **Scope** — In: card list, domains calculation, checkboxes, save, activity, clearing referrals. Out: patient app calendar behaviour, push delivery.

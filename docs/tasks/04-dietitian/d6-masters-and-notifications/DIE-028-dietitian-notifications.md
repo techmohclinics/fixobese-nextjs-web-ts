@@ -11,6 +11,8 @@
 | Depends on | FND-014 (notification panel), DIE-002, DIE-009, SHR-003 |
 | FRD reference | Dietitian.txt 2.3, 11; DEVELOPMENT_PLAN 5.A.7 |
 
+**ERP guide update (2026-12-14, `web-portal-api-guide.md`)** — Notifications feed exists (`portal.notifications.list`); event types for the 15-day review are not documented. Endpoint detail: [ERP-ENDPOINTS.md](ERP-ENDPOINTS.md).
+
 **Description** — Define the seven dietitian notification types (title, one-liner, target screen), their trigger rules, de-duplication and scheduling, and render them in the shared Notifications panel (FND-014). The panel behaviour itself (newest first, HH:MM or DD MMM, click opens and marks read, red dot, empty "No notifications yet.") is FND-014; this task supplies the Dietitian types and targets.
 
 **Acceptance criteria**

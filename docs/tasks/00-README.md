@@ -1,6 +1,6 @@
 # FIXOBESE Staff Portals — Task Backlog
 
-> Open items across the Foundation epics are collected in [PENDING.md](PENDING.md).
+> Open items across the Foundation epics are collected in [PENDING.md](PENDING.md). The ERP API guide of 2026-12-14 and its effect on the tasks: [ERP-API-IMPACT.md](ERP-API-IMPACT.md), [ERP-ENDPOINTS.md](ERP-ENDPOINTS.md).
 
 Source of truth for scope: `DEVELOPMENT_PLAN.md` (repo root) and the FRDs in `D:\fixobese\BA Docs` (staff portals) and `D:\fixobese\BA Docs\mobile` (patient app contracts).
 This folder holds the work breakdown. Every task is self-contained: description, acceptance criteria, checklist, UI labels, test cases.
