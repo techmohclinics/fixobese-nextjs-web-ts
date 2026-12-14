@@ -1,0 +1,116 @@
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { cleanup, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { renderWithProviders } from "@/test/render";
+import { navigation } from "@/test/mock-navigation";
+import { AppError } from "@/lib/errors/app-error";
+import PatientDetails from "@/components/patient/patient-details";
+
+vi.mock("next/navigation", async () => await import("@/test/mock-navigation"));
+vi.mock("next/link", () => ({
+  default: ({
+    children,
+    href,
+  }: {
+    children: React.ReactNode;
+    href: string;
+  }) => <a href={href}>{children}</a>,
+}));
+const request = vi.fn();
+vi.mock("@/lib/api/client", async (orig) => ({
+  ...(await orig<object>()),
+  apiRequest: (...args: unknown[]) => request(...args),
+}));
+afterEach(() => {
+  cleanup();
+  vi.clearAllMocks();
+});
+
+const header = {
+  id: "FXO-0012",
+  name: "Rohan Desai",
+  sex: "M",
+  age: 41,
+  clinic: "Clinic A · Surat",
+  active: true,
+};
+const show = (tabs: ("overview" | "activity" | "medicines")[]) =>
+  renderWithProviders(
+    <PatientDetails listHref="/list" patientId="FXO-0012" tabs={tabs} />,
+  );
+
+describe("SHR-002 patient details shell", () => {
+  it("TC-SHR-002-01 shows avatar initials, name, Active badge, identity line and subtitle", async () => {
+    navigation.reset("/patients/FXO-0012");
+    request.mockResolvedValue({ data: header });
+    show(["overview", "medicines"]);
+    expect(
+      await screen.findByRole("heading", { name: "Rohan Desai" }),
+    ).toBeVisible();
+    expect(screen.getByText("RD")).toBeVisible();
+    expect(screen.getByText("Active")).toBeVisible();
+    expect(
+      screen.getByText("FXO-0012 · M · 41 yrs · Clinic A · Surat"),
+    ).toBeVisible();
+    expect(screen.getByText(/The same view for every role/)).toBeVisible();
+  });
+
+  it("TC-SHR-002-03 shows only the tabs the role has", async () => {
+    navigation.reset("/patients/FXO-0012");
+    request.mockResolvedValue({ data: header });
+    show(["overview", "medicines"]);
+    await screen.findByRole("tablist");
+    expect(screen.getAllByRole("tab").map((t) => t.textContent)).toEqual([
+      "Overview",
+      "Medicines",
+    ]);
+  });
+
+  it("TC-SHR-002-04 opens ?tab=medicines, and falls back to Overview for a tab the role lacks", async () => {
+    request.mockResolvedValue({ data: header });
+    navigation.reset("/patients/FXO-0012?tab=medicines");
+    const first = show(["overview", "medicines"]);
+    await screen.findByRole("tablist");
+    expect(screen.getByRole("tab", { name: "Medicines" })).toHaveAttribute(
+      "aria-selected",
+      "true",
+    );
+    first.unmount();
+    navigation.reset("/patients/FXO-0012?tab=activity");
+    show(["overview", "medicines"]);
+    await screen.findByRole("tablist");
+    expect(screen.getByRole("tab", { name: "Overview" })).toHaveAttribute(
+      "aria-selected",
+      "true",
+    );
+    expect(screen.queryByRole("tab", { name: "Activity" })).toBeNull();
+  });
+
+  it("TC-SHR-002-07 not-found and forbidden look the same and show no patient data", async () => {
+    navigation.reset("/patients/FXO-0999");
+    const texts: string[] = [];
+    for (const kind of ["not_found", "forbidden"] as const) {
+      request.mockRejectedValueOnce(new AppError({ kind, status: 404 }));
+      const view = show(["overview"]);
+      await screen.findByRole("alert");
+      texts.push(screen.getByRole("alert").textContent ?? "");
+      view.unmount();
+    }
+    expect(texts[0]).toBe(texts[1]);
+    expect(texts[0]).not.toContain("FXO-0999");
+    expect(screen.queryByRole("heading")).toBeNull();
+  });
+
+  it("TC-SHR-002-09 a network failure shows an error with Try again, not not-found", async () => {
+    navigation.reset("/patients/FXO-0012");
+    request.mockRejectedValueOnce(new AppError({ kind: "network" }));
+    request.mockResolvedValue({ data: header });
+    const u = userEvent.setup();
+    show(["overview"]);
+    await screen.findByRole("alert");
+    await u.click(screen.getByRole("button", { name: /try again/i }));
+    expect(
+      await screen.findByRole("heading", { name: "Rohan Desai" }),
+    ).toBeVisible();
+  });
+});

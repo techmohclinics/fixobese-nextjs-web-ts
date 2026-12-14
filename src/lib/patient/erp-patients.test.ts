@@ -129,3 +129,61 @@ describe("TC-SHR-011-03 patient list route", () => {
     expect(res.status).toBe(403);
   });
 });
+
+describe("TC-SHR-011-06 patient overview route", () => {
+  const overview = {
+    header: {
+      id: "FXO-0012",
+      full_name: "Rohan Desai",
+      sex: "Male",
+      age: 41,
+      clinic: { id: "C1", name: "Clinic A · Surat" },
+      is_active: true,
+      onboarding: {},
+    },
+    secret: "x",
+  };
+  const call = async (id: string) => {
+    const { GET } = await import("@/app/api/patients/[id]/route");
+    return GET(new Request(`https://p.test/api/patients/${id}`), {
+      params: Promise.resolve({ id }),
+    });
+  };
+
+  it("TC-SHR-011-06 maps the header and sends the patient id", async () => {
+    let seen = "";
+    server.use(
+      http.get(`${V1}portal.patient.overview`, ({ request }) => {
+        seen = new URL(request.url).search;
+        return HttpResponse.json({ data: overview });
+      }),
+    );
+    const res = await call("FXO-0012");
+    expect(seen).toContain("patient=FXO-0012");
+    expect((await res.json()).data).toEqual({
+      id: "FXO-0012",
+      name: "Rohan Desai",
+      sex: "M",
+      age: 41,
+      clinic: "Clinic A · Surat",
+      active: true,
+    });
+  });
+
+  it("TC-SHR-011-06 an out-of-scope and a missing patient answer the same 404", async () => {
+    const answer = async (status: number, code: string) => {
+      server.use(
+        http.get(`${V1}portal.patient.overview`, () =>
+          HttpResponse.json({ error: { code, message: "x" } }, { status }),
+        ),
+      );
+      const res = await call("FXO-0999");
+      return [res.status, await res.text()];
+    };
+    const a = await answer(403, "OUT_OF_SCOPE");
+    const b = await answer(404, "NOT_FOUND");
+    expect(a).toEqual(b);
+    expect(a[0]).toBe(404);
+    expect(a[1]).not.toContain("FXO-0999");
+  });
+});

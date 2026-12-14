@@ -1,0 +1,188 @@
+"use client";
+
+import { useCallback, useEffect, useState } from "react";
+import Link from "next/link";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import useUiLabels from "@/hooks/use-ui-label";
+import { apiRequest } from "@/lib/api/client";
+import { errorToLabelKey } from "@/lib/errors/app-error";
+import { formatIdentityLine, type PatientHeader } from "@/lib/patient";
+import Badge from "@/components/ui/badge";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import LabelButton from "@/components/ui/label-button";
+import Tabs from "@/components/ui/tabs";
+import { SkeletonTable } from "@/components/ui/skeleton-variants";
+
+export type DetailsTab = "overview" | "activity" | "medicines";
+const TAB_LABEL = {
+  overview: "PATIENT_DETAIL_TAB_OVERVIEW",
+  activity: "PATIENT_DETAIL_TAB_ACTIVITY",
+  medicines: "PATIENT_DETAIL_TAB_MEDICINES",
+} as const;
+
+type Props = {
+  patientId: string;
+  /** Tabs this role has, in order (the first is the default). */
+  tabs: DetailsTab[];
+  /** Where "← Patients" goes when there is no history to go back to. */
+  listHref: string;
+};
+
+const initialsOf = (name: string) =>
+  name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase())
+    .join("");
+
+/**
+ * Patient details shell (SHR-002): header, tabs from the role, and a not-found
+ * state that is identical for "missing" and "not yours". Section bodies are
+ * mounted into the tabs by SHR-003 onward.
+ */
+export default function PatientDetails({ listHref, patientId, tabs }: Props) {
+  const { getUiLabel } = useUiLabels();
+  const router = useRouter();
+  const pathname = usePathname();
+  const search = useSearchParams();
+  const [header, setHeader] = useState<PatientHeader | null>(null);
+  const [error, setError] = useState<unknown>(null);
+  const [loading, setLoading] = useState(true);
+
+  const load = useCallback(async () => {
+    setLoading(true);
+    try {
+      const { data } = await apiRequest<PatientHeader>(
+        `/api/patients/${encodeURIComponent(patientId)}`,
+      );
+      setHeader(data);
+      setError(null);
+    } catch (failure) {
+      // No stale PHI stays on screen after a refusal (AC-8).
+      setHeader(null);
+      setError(failure);
+    } finally {
+      setLoading(false);
+    }
+  }, [patientId]);
+
+  useEffect(() => {
+    const start = setTimeout(() => void load(), 0);
+    return () => clearTimeout(start);
+  }, [load]);
+
+  const goBack = () => {
+    if (window.history.length > 1) router.back();
+    else router.push(listHref);
+  };
+
+  const tabParam = search.get("tab") as DetailsTab | null;
+  const active = tabParam && tabs.includes(tabParam) ? tabParam : tabs[0];
+
+  const back = (
+    <button
+      aria-label={getUiLabel("PATIENT_DETAIL_BACK_ARIA")}
+      className="w-fit text-sm font-medium hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+      onClick={goBack}
+      type="button"
+    >
+      {getUiLabel("PATIENT_DETAIL_BACK_BUTTON")}
+    </button>
+  );
+
+  if (loading) {
+    return (
+      <div className="grid gap-4">
+        {back}
+        <SkeletonTable columns={3} />
+      </div>
+    );
+  }
+
+  if (error || !header) {
+    const notFound =
+      (error as { kind?: string } | null)?.kind === "not_found" ||
+      (error as { kind?: string } | null)?.kind === "forbidden";
+    return (
+      <div className="grid justify-items-start gap-3" role="alert">
+        {back}
+        <p className="text-sm">
+          {getUiLabel(notFound ? "ERR_NOT_FOUND" : errorToLabelKey(error))}
+        </p>
+        {notFound ? (
+          <Link className="text-sm underline" href={listHref}>
+            {getUiLabel("PATIENT_DETAIL_BACK_BUTTON")}
+          </Link>
+        ) : (
+          <LabelButton
+            labelKey="COMMON_BUTTON_TRY_AGAIN"
+            onClick={() => void load()}
+            variant="outline"
+          />
+        )}
+      </div>
+    );
+  }
+
+  return (
+    <div className="grid gap-4">
+      {back}
+      <header className="flex flex-wrap items-center gap-4">
+        <Avatar className="size-14">
+          <AvatarFallback
+            aria-label={getUiLabel("PATIENT_DETAIL_AVATAR_ARIA", {
+              name: header.name,
+            })}
+          >
+            {initialsOf(header.name)}
+          </AvatarFallback>
+        </Avatar>
+        <div className="grid gap-1">
+          <div className="flex flex-wrap items-center gap-3">
+            <h1 className="text-2xl font-semibold">{header.name}</h1>
+            <Badge variant={header.active ? "success" : "neutral"}>
+              {getUiLabel(
+                header.active
+                  ? "PATIENT_STATUS_ACTIVE_BADGE"
+                  : "PATIENT_STATUS_INACTIVE_BADGE",
+              )}
+            </Badge>
+          </div>
+          <p className="text-sm text-muted-foreground">
+            {formatIdentityLine(
+              {
+                id: header.id,
+                sex: header.sex,
+                age: header.age ?? 0,
+                clinic: header.clinic ?? "",
+              },
+              getUiLabel,
+            )}
+          </p>
+        </div>
+      </header>
+      <p className="text-sm text-muted-foreground">
+        {getUiLabel("PATIENT_DETAIL_SUBTITLE")}
+      </p>
+      <Tabs
+        ariaLabel={getUiLabel("PATIENT_DETAIL_TABS_ARIA")}
+        onValueChange={(value) => {
+          const next = new URLSearchParams(search.toString());
+          if (value === tabs[0]) next.delete("tab");
+          else next.set("tab", value);
+          const qs = next.toString();
+          router.replace(qs ? `${pathname}?${qs}` : pathname, {
+            scroll: false,
+          });
+        }}
+        tabs={tabs.map((tab) => ({
+          value: tab,
+          label: getUiLabel(TAB_LABEL[tab]),
+          content: <div className="min-h-24" />,
+        }))}
+        value={active}
+      />
+    </div>
+  );
+}

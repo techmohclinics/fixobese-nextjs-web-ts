@@ -550,6 +550,15 @@ export const UI_LABEL = {
   PATIENT_LIST_TABLE_ARIA: "Patients",
   PATIENT_LIST_FILTERS_ARIA: "Filter patients",
   PATIENT_LIST_ROW_OPEN_ARIA: "Open details for {name}",
+  PATIENT_DETAIL_PAGE_TITLE: "Patient details",
+  PATIENT_DETAIL_SUBTITLE: "The same view for every role — actions depend on who you are.",
+  PATIENT_DETAIL_BACK_BUTTON: "← Patients",
+  PATIENT_DETAIL_BACK_ARIA: "Back to patients",
+  PATIENT_DETAIL_AVATAR_ARIA: "Initials of {name}",
+  PATIENT_DETAIL_TAB_OVERVIEW: "Overview",
+  PATIENT_DETAIL_TAB_ACTIVITY: "Activity",
+  PATIENT_DETAIL_TAB_MEDICINES: "Medicines",
+  PATIENT_DETAIL_TABS_ARIA: "Patient details sections",
 } as const;
 
 export type UiLabelKey = keyof typeof UI_LABEL;
