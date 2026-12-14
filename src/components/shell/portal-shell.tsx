@@ -15,7 +15,7 @@ import { getNavigation } from "@/nav";
 import { buildBreadcrumb, initialsOf } from "@/lib/portal-nav";
 import { PORTAL_ROLE_LABEL_KEY, type PortalRole } from "@/lib/portal-role";
 import Drawer from "@/components/ui/drawer";
-import ClinicSelect from "@/components/shell/clinic-select";
+import ClinicSelect, { clinicText } from "@/components/shell/clinic-select";
 import NavMenu from "@/components/shell/nav-menu";
 
 const CLINIC_KEY = "fixobese-active-clinic";
@@ -73,7 +73,7 @@ function SidebarContent({
   const items = getNavigation(user.role);
   return (
     <div className="flex h-full flex-col gap-4 p-4">
-      <div className="grid gap-1 rounded-xl border border-[var(--profile-border)] bg-[var(--profile-bg)] p-3 text-[var(--profile-fg)]">
+      <div className="grid gap-1 rounded-xl border border-[color:var(--profile-border)] bg-[var(--profile-bg)] p-3 text-[var(--profile-fg)]">
         <p className="text-sm font-semibold">{user.name}</p>
         <p className="text-xs opacity-80">
           {getUiLabel(PORTAL_ROLE_LABEL_KEY[user.role])}
@@ -94,17 +94,14 @@ function SidebarContent({
             value={activeClinic}
           />
         ) : user.clinics.length === 1 ? (
-          <p className="mt-1 rounded-lg border border-[var(--profile-border)] px-3 py-2 text-sm">
-            {getUiLabel("SHELL_CLINIC_ITEM", {
-              clinic: user.clinics[0].name,
-              city: user.clinics[0].city,
-            })}
+          <p className="mt-1 rounded-lg border border-[color:var(--profile-border)] px-3 py-2 text-sm">
+            {clinicText(getUiLabel, user.clinics[0])}
           </p>
         ) : null}
       </div>
       <nav
         aria-label={getUiLabel("SHELL_SIDEBAR_ARIA")}
-        className="min-h-0 flex-1 overflow-y-auto"
+        className="min-h-0 flex-1 [scrollbar-width:thin] [scrollbar-color:var(--sidebar-heading)_transparent] overflow-y-auto"
       >
         <NavMenu items={items} onNavigate={onNavigate} pathname={pathname} />
       </nav>
@@ -116,14 +113,16 @@ function SidebarContent({
         <ShieldCheck aria-hidden="true" className="size-4" />
         {getUiLabel("SHELL_SECURITY_LINK")}
       </Link>
-      <button
-        className="flex min-h-11 items-center gap-3 rounded-lg border-t border-[var(--sidebar-border)] px-3 pt-2 text-sm text-[var(--logout-fg)] hover:bg-[var(--sidebar-hover)] focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
-        onClick={onLogout}
-        type="button"
-      >
-        <LogOut aria-hidden="true" className="size-4" />
-        {getUiLabel("SHELL_LOGOUT_BUTTON")}
-      </button>
+      <div className="border-t border-[color:var(--sidebar-border)] pt-3">
+        <button
+          className="flex min-h-11 items-center gap-3 rounded-lg px-3 text-sm text-[var(--logout-fg)] hover:bg-[var(--sidebar-hover)] focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+          onClick={onLogout}
+          type="button"
+        >
+          <LogOut aria-hidden="true" className="size-4" />
+          {getUiLabel("SHELL_LOGOUT_BUTTON")}
+        </button>
+      </div>
     </div>
   );
 }
@@ -198,7 +197,7 @@ export default function PortalShell({
       >
         {getUiLabel("SHELL_SKIP_LINK")}
       </a>
-      <aside className="sticky top-0 ml-4 hidden h-[calc(100vh-5rem)] w-64 shrink-0 self-start overflow-hidden rounded-2xl border border-[var(--sidebar-border)] bg-sidebar lg:col-start-1 lg:row-start-2 lg:block">
+      <aside className="sticky top-0 ml-4 hidden h-[calc(100vh-5rem)] w-64 shrink-0 self-start overflow-hidden rounded-2xl border border-[color:var(--sidebar-border)] bg-sidebar lg:col-start-1 lg:row-start-2 lg:block">
         {sidebar()}
       </aside>
       <Drawer
@@ -265,7 +264,7 @@ export default function PortalShell({
             />
           ) : null}
         </button>
-        <span className="hidden items-center gap-2 rounded-full border border-[var(--chip-border)] bg-[var(--chip-bg)] px-3 py-1 text-sm font-medium text-[var(--chip-fg)] sm:inline-flex">
+        <span className="hidden items-center gap-2 rounded-full border border-[color:var(--chip-border)] bg-[var(--chip-bg)] px-3 py-1 text-sm font-medium text-[var(--chip-fg)] sm:inline-flex">
           <span
             aria-hidden="true"
             className="size-2 rounded-full bg-[var(--chip-dot)]"

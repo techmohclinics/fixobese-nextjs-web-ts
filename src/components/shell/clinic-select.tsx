@@ -1,9 +1,20 @@
 "use client";
 
 import { Building2, ChevronDown } from "lucide-react";
+import type { LabelTranslator } from "@/types";
 import useUiLabels from "@/hooks/use-ui-label";
 
 export type ShellClinic = { name: string; city: string };
+
+/** "Clinic · City", or just the clinic name when the city is not known. */
+export function clinicText(getUiLabel: LabelTranslator, clinic: ShellClinic) {
+  return clinic.city
+    ? getUiLabel("SHELL_CLINIC_ITEM", {
+        clinic: clinic.name,
+        city: clinic.city,
+      })
+    : clinic.name;
+}
 
 /** Clinic switcher for staff assigned to more than one clinic (native select: keyboard and screen-reader friendly). */
 export default function ClinicSelect({
@@ -24,7 +35,7 @@ export default function ClinicSelect({
       />
       <select
         aria-label={getUiLabel("SHELL_CLINIC_SELECT_ARIA")}
-        className="min-h-11 w-full appearance-none rounded-lg border border-[var(--profile-border)] bg-transparent py-2 pr-9 pl-9 text-sm font-medium focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+        className="min-h-11 w-full appearance-none rounded-lg border border-[color:var(--profile-border)] bg-transparent py-2 pr-9 pl-9 text-sm font-medium focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
         onChange={(event) => onChange(Number(event.target.value))}
         value={value}
       >
@@ -34,10 +45,7 @@ export default function ClinicSelect({
             key={`${clinic.name}-${clinic.city}`}
             value={index}
           >
-            {getUiLabel("SHELL_CLINIC_ITEM", {
-              clinic: clinic.name,
-              city: clinic.city,
-            })}
+            {clinicText(getUiLabel, clinic)}
           </option>
         ))}
       </select>
