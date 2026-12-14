@@ -511,6 +511,7 @@ export const UI_LABEL = {
   COMMON_WEEKDAY_SATURDAY: "Saturday",
   SHELL_BRAND_MARK: "FX",
   SHELL_BRAND_NAME: "FIXOBESE",
+  SHELL_CLINIC_SELECT_ARIA: "Active clinic",
 } as const;
 
 export type UiLabelKey = keyof typeof UI_LABEL;

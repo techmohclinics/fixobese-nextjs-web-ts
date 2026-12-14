@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { Figtree } from "next/font/google";
+import { Figtree, Geist } from "next/font/google";
 import env from "@/env";
 import Providers from "@/providers";
 import { getUiLabels } from "@/lib/services/ui-labels";
@@ -10,6 +10,13 @@ import "./globals.css";
 const figtree = Figtree({
   subsets: ["latin"],
   variable: "--font-figtree",
+  display: "swap",
+});
+
+// Headings use Geist (Figma H1 to H6); body text stays Figtree.
+const geist = Geist({
+  subsets: ["latin"],
+  variable: "--font-geist",
   display: "swap",
 });
 
@@ -34,7 +41,7 @@ export default async function RootLayout({
   const uiLabels = await getUiLabels();
 
   return (
-    <html className={figtree.variable} lang="en">
+    <html className={`${figtree.variable} ${geist.variable}`} lang="en">
       <body>
         <Providers uiLabels={uiLabels}>{children}</Providers>
       </body>

@@ -273,6 +273,31 @@ describe("TC-FND-006-10 unknown clinic status", () => {
   });
 });
 
+describe("TC-FND-006-12 clinic switcher", () => {
+  it("TC-FND-006-12 lets staff with several clinics pick one and remembers it", async () => {
+    const user = userEvent.setup();
+    window.localStorage.clear();
+    const onClinicChange = vi.fn();
+    shell(priya, { onClinicChange });
+    const select = screen.getAllByRole("combobox", {
+      name: "Active clinic",
+    })[0];
+    await user.selectOptions(select, "1");
+    expect(onClinicChange).toHaveBeenCalledWith(1);
+    expect(window.localStorage.getItem("fixobese-active-clinic")).toBe("1");
+    expect(select).toHaveValue("1");
+    window.localStorage.clear();
+  });
+
+  it("TC-FND-006-12 shows a plain row, not a select, for one clinic", () => {
+    shell({ ...priya, clinics: [clinics[0]] });
+    expect(
+      screen.queryByRole("combobox", { name: "Active clinic" }),
+    ).toBeNull();
+    expect(screen.getByText("Clinic A · Surat")).toBeInTheDocument();
+  });
+});
+
 describe("TC-FND-006-11 keyboard and axe", () => {
   it("TC-FND-006-11 tabs skip link -> sidebar -> top bar and has no axe violations", async () => {
     const user = userEvent.setup();
@@ -284,6 +309,10 @@ describe("TC-FND-006-11 keyboard and axe", () => {
     await user.tab();
     expect(
       screen.getByRole("link", { name: "Skip to main content" }),
+    ).toHaveFocus();
+    await user.tab();
+    expect(
+      screen.getAllByRole("combobox", { name: "Active clinic" })[0],
     ).toHaveFocus();
     await user.tab();
     expect(within(sidebar()).getAllByRole("link")[0]).toHaveFocus();

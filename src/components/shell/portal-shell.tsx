@@ -1,6 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type ReactNode,
+} from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Bell, LogOut, Menu, ShieldCheck, User } from "lucide-react";
@@ -9,7 +15,23 @@ import { getNavigation } from "@/nav";
 import { buildBreadcrumb, initialsOf } from "@/lib/portal-nav";
 import { PORTAL_ROLE_LABEL_KEY, type PortalRole } from "@/lib/portal-role";
 import Drawer from "@/components/ui/drawer";
+import ClinicSelect from "@/components/shell/clinic-select";
 import NavMenu from "@/components/shell/nav-menu";
+
+const CLINIC_KEY = "fixobese-active-clinic";
+const clinicListeners = new Set<() => void>();
+function subscribeClinic(listener: () => void) {
+  clinicListeners.add(listener);
+  window.addEventListener("storage", listener);
+  return () => {
+    clinicListeners.delete(listener);
+    window.removeEventListener("storage", listener);
+  };
+}
+function readClinic() {
+  const value = Number(window.localStorage.getItem(CLINIC_KEY));
+  return Number.isInteger(value) && value > 0 ? value : 0;
+}
 
 export type ShellUser = {
   name: string;
@@ -27,10 +49,14 @@ type PortalShellProps = {
   bellExpanded?: boolean;
   /** Log out handler (FND-011). */
   onLogout: () => void;
+  /** Called when staff with several clinics pick another one (index into `user.clinics`). */
+  onClinicChange?: (index: number) => void;
   children: ReactNode;
 };
 
 function SidebarContent({
+  activeClinic,
+  onClinicChange,
   onLogout,
   onNavigate,
   pathname,
@@ -38,6 +64,8 @@ function SidebarContent({
 }: {
   user: ShellUser;
   pathname: string;
+  activeClinic: number;
+  onClinicChange: (index: number) => void;
   onLogout: () => void;
   onNavigate?: () => void;
 }) {
@@ -59,20 +87,19 @@ function SidebarContent({
             )}
           </p>
         ) : null}
-        {user.clinics.length ? (
-          <ul
-            aria-label={getUiLabel("SHELL_CLINICS_ARIA")}
-            className="mt-1 grid gap-0.5 text-xs"
-          >
-            {user.clinics.map((clinic) => (
-              <li key={`${clinic.name}-${clinic.city}`}>
-                {getUiLabel("SHELL_CLINIC_ITEM", {
-                  clinic: clinic.name,
-                  city: clinic.city,
-                })}
-              </li>
-            ))}
-          </ul>
+        {user.clinics.length > 1 ? (
+          <ClinicSelect
+            clinics={user.clinics}
+            onChange={onClinicChange}
+            value={activeClinic}
+          />
+        ) : user.clinics.length === 1 ? (
+          <p className="mt-1 rounded-lg border border-[var(--profile-border)] px-3 py-2 text-sm">
+            {getUiLabel("SHELL_CLINIC_ITEM", {
+              clinic: user.clinics[0].name,
+              city: user.clinics[0].city,
+            })}
+          </p>
         ) : null}
       </div>
       <nav
@@ -110,6 +137,7 @@ export default function PortalShell({
   bellExpanded,
   children,
   onBellClick,
+  onClinicChange,
   onLogout,
   unreadCount = 0,
   user,
@@ -117,10 +145,18 @@ export default function PortalShell({
   const { getUiLabel } = useUiLabels();
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  const saved = useSyncExternalStore(subscribeClinic, readClinic, () => 0);
+  const activeClinic = saved < user.clinics.length ? saved : 0;
   const mainRef = useRef<HTMLElement>(null);
   const firstRender = useRef(true);
   const crumb = buildBreadcrumb(getNavigation(user.role), pathname);
   const initials = initialsOf(user.name);
+
+  function chooseClinic(index: number) {
+    window.localStorage.setItem(CLINIC_KEY, String(index));
+    clinicListeners.forEach((listener) => listener());
+    onClinicChange?.(index);
+  }
 
   // The drawer renders in a portal, so the role theme is also set on <html>.
   useEffect(() => {
@@ -141,6 +177,8 @@ export default function PortalShell({
 
   const sidebar = (onNavigate?: () => void) => (
     <SidebarContent
+      activeClinic={activeClinic}
+      onClinicChange={chooseClinic}
       onLogout={onLogout}
       onNavigate={onNavigate}
       pathname={pathname}

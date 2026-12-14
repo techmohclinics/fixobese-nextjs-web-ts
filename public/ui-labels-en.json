@@ -1922,5 +1922,9 @@
   "SHELL_BRAND_NAME": {
     "type": "STRING",
     "value": "FIXOBESE"
+  },
+  "SHELL_CLINIC_SELECT_ARIA": {
+    "type": "STRING",
+    "value": "Active clinic"
   }
 }

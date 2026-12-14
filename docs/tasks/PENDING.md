@@ -23,9 +23,6 @@ How to read it: **Owner** says who has to act. Items marked *ERP* need the ERP t
 
 | Done | Item | Source |
 | ---- | ---- | ------ |
-| [ ] | Confirm which role gets the navy "Admin" theme: the design says "Admin / Support (front desk)", we apply it to Endocrinologist as requested; is there a separate admin portal? | Figma 1795:3053 |
-| [ ] | Geist for headings (design) versus Figtree everywhere (code today) | Figma variables H1 to H6 |
-| [ ] | Clinic selector dropdown in the sidebar profile card: behaviour for staff with more than one clinic | Figma 1795:3069 |
 | [ ] | Phone selector with country code is not built (Figma nodes not read in detail) | FND-004, FND-005 |
 | [ ] | Password field: optional left icon and medium-weight hint text from Figma not applied | FND-004 |
 | [ ] | Calendar month/year drop-downs built from the date card, not the Figma month and year variants: compare with the design | FND-004 |
@@ -41,6 +38,8 @@ How to read it: **Owner** says who has to act. Items marked *ERP* need the ERP t
 
 | Done | Item | Source |
 | ---- | ---- | ------ |
+| [ ] | Active clinic is chosen in the shell (kept in `localStorage`, `onClinicChange` callback) but no data call uses it yet; module screens must scope their requests by the active clinic. Confirm with the ERP team whether the API takes a clinic parameter or returns all assigned clinics | FND-006 |
+| [ ] | Endocrinologists who also hold the admin role: how the admin flag arrives in `me` (role list or separate field) and which admin-only menu items it adds; the navy theme stays, there is no separate admin portal | FND-006, FND-012 |
 | [ ] | Role dashboards from the design team: Endocrinologist/admin "Today" (KPI strip, schedule timeline, action queue), Dietitian "Diet tracking" (period tabs, patient table, follow-through table), Gym coach "Plan builder" (week tabs, day accordion). Build inside the module tasks 03/04/05 using the role theme | Figma nodes 1795:3053, 3346, 3907 |
 | [ ] | Retry `auth.logout` after a 401 (refresh once, call again) so the ERP session is closed | FND-007, FND-011 |
 | [ ] | Re-read the refresh cookie on `REFRESH_INVALID` (another tab may have refreshed) | FND-011 |
