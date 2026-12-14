@@ -73,7 +73,7 @@ function SidebarContent({
   const items = getNavigation(user.role);
   return (
     <div className="flex h-full flex-col gap-4 p-4">
-      <div className="grid gap-1 rounded-xl border border-[color:var(--profile-border)] bg-[var(--profile-bg)] p-3 text-[var(--profile-fg)]">
+      <div className="grid gap-1 rounded-xl border-[0.5px] border-[color:var(--profile-border)] bg-[var(--profile-bg)] p-3 text-[var(--profile-fg)]">
         <p className="text-sm font-semibold">{user.name}</p>
         <p className="text-xs opacity-80">
           {getUiLabel(PORTAL_ROLE_LABEL_KEY[user.role])}
@@ -113,7 +113,7 @@ function SidebarContent({
         <ShieldCheck aria-hidden="true" className="size-4" />
         {getUiLabel("SHELL_SECURITY_LINK")}
       </Link>
-      <div className="border-t border-[color:var(--sidebar-border)] pt-3">
+      <div className="border-t border-[color:var(--sidebar-rule)] pt-3">
         <button
           className="flex min-h-11 items-center gap-3 rounded-lg px-3 text-sm text-[var(--logout-fg)] hover:bg-[var(--sidebar-hover)] focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
           onClick={onLogout}
@@ -197,7 +197,9 @@ export default function PortalShell({
       >
         {getUiLabel("SHELL_SKIP_LINK")}
       </a>
-      <aside className="sticky top-0 ml-4 hidden h-[calc(100vh-5rem)] w-64 shrink-0 self-start overflow-hidden rounded-2xl border border-[color:var(--sidebar-border)] bg-sidebar lg:col-start-1 lg:row-start-2 lg:block">
+      <aside
+        className={`sticky top-0 ml-4 hidden h-[calc(100vh-5rem)] w-64 shrink-0 self-start overflow-hidden rounded-2xl bg-sidebar ${user.role === "endocrinologist" ? "" : "border border-[color:var(--sidebar-border)]"} lg:col-start-1 lg:row-start-2 lg:block`}
+      >
         {sidebar()}
       </aside>
       <Drawer

@@ -62,6 +62,7 @@
   --avatar-bg: #507b2c;
   --avatar-fg: #ffffff;
   --sidebar-border: #e5f9d5;
+  --sidebar-rule: #f5f5f5;
   --sidebar-heading: #a3a3a3;
   --sidebar-item: #525252;
   --sidebar-hover: #f4fcec;
@@ -204,6 +205,7 @@
   --chip-dot: #90b5d2;
   --avatar-bg: #044274;
   --sidebar-border: transparent;
+  --sidebar-rule: #033257;
   --sidebar-heading: #6295bd;
   --sidebar-item: #ffffff;
   --sidebar-hover: #033257;
