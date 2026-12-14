@@ -5,3 +5,4 @@ export * from "./identity";
 export * from "./erp-patients";
 export * from "./erp-overview";
 export * from "./comments";
+export * from "./erp-prescriptions";

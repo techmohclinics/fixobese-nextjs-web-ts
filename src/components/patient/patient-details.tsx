@@ -12,6 +12,7 @@ import AssessmentCard from "@/components/patient/assessment-card";
 import ValuesCard from "@/components/patient/values-card";
 import RecordsCard from "@/components/patient/records-card";
 import CommentsActivity from "@/components/patient/comments-activity";
+import PrescriptionsCard from "@/components/patient/prescriptions-card";
 import UpcomingVisitsCard from "@/components/patient/upcoming-visits-card";
 import Badge from "@/components/ui/badge";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
@@ -34,6 +35,8 @@ type Props = {
   listHref: string;
   /** False for the Personal trainer (SHR-007 AC-8). */
   canComment?: boolean;
+  /** Dietitian and trainer see "View only — so you know" on Prescriptions. */
+  viewOnly?: boolean;
 };
 
 const initialsOf = (name: string) =>
@@ -51,6 +54,7 @@ const initialsOf = (name: string) =>
  */
 export default function PatientDetails({
   canComment = true,
+  viewOnly = false,
   listHref,
   patientId,
   tabs,
@@ -148,6 +152,7 @@ export default function PatientDetails({
       {overview.values ? <ValuesCard data={overview.values} /> : null}
       {overview.records ? <RecordsCard records={overview.records} /> : null}
       <CommentsActivity canComment={canComment} patientId={patientId} />
+      <PrescriptionsCard patientId={patientId} viewOnly={viewOnly} />
       {overview.visits ? <UpcomingVisitsCard visits={overview.visits} /> : null}
     </div>
   );

@@ -6,10 +6,12 @@
 | Portal | Shared (view-only for Dietitian and Personal trainer; Endocrinologist adds actions via slot) |
 | Type | Feature |
 | Priority | P0 |
-| Initial status | BACKLOG |
+| Initial status | READY FOR REVIEW |
 | Blocked by | none |
 | Depends on | SHR-002, SHR-009c, SHR-011, FND-016 (PDF viewer) |
 | FRD reference | Endo §4.4, §6.6; Dietitian §5.2; Gym Trainer §4.1 (Health notes) |
+
+**Progress (2026-12-14)** — Built against the ERP: `PrescriptionsCard` (own data load, so errors stay inside the card) from `portal.medicines.card` through `GET /api/patients/<id>/prescriptions`; PDF chips (`RX-….pdf`, newest first, only prescriptions that have a PDF) open the shared `PdfViewer` through `GET /api/prescriptions/<id>/pdf`, which asks `portal.prescriptions.pdf` for a fresh signed link (audited by the ERP) and streams the bytes from this origin, so no storage URL reaches the browser; medicine rows with dose, issue date, prescriber, status tag (Ongoing/Finished/Stopped from the ERP), step dates, "Current" on the latest issued; "View only — so you know" (`viewOnly`, set for the Dietitian page); `prescriptionActions` slot and `titleKey` for the trainer. Tests TC-SHR-008-01, 03, 06 to 11. Open: status comes from the ERP, not SHR-009c; step dates are the ERP's text; the ERP says the signed link downloads as an attachment and may name the file by storage key, so the viewer works from the bytes and the save name is the card's `file_name`; Endocrinologist slot not passed yet (END); the "Current" vs status question (OD-new-SHR-10) stays with the BA; not checked in a browser.
 
 **Description.** Card on Overview showing issued prescription PDF chips and the current medicines. Same data for everyone; actions depend on role. Dietitian and Personal trainer see 'View only — so you know'; Endocrinologist gets 'Prescribe' and 'See dose history' through the `prescriptionActions` slot. Personal trainer reuses the card as 'Health notes' on the TRN workout page (heading supplied by TRN).
 

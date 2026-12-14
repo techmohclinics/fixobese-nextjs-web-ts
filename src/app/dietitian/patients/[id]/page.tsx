@@ -17,6 +17,7 @@ export default async function Page({
   const { id } = await params;
   return (
     <PatientDetails
+      viewOnly
       listHref="/dietitian/patients"
       patientId={id}
       tabs={["overview", "medicines"]}

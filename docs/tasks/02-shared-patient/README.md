@@ -128,5 +128,5 @@ Suggested build order inside the epic: SHR-013 -> SHR-009c -> (SHR-001, SHR-002 
 
 | Epic | Tasks | Test cases | Status mix |
 | ---- | ----- | ---------- | ---------- |
-| [SHR-E1](shr-e1/README.md) | 15 | 232 | 6 BACKLOG · 1 TO DO · 2 IN PROGRESS · 6 READY FOR REVIEW |
+| [SHR-E1](shr-e1/README.md) | 15 | 232 | 5 BACKLOG · 1 TO DO · 2 IN PROGRESS · 7 READY FOR REVIEW |
 <!-- EPIC_TABLE:END -->

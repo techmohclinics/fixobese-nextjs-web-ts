@@ -640,6 +640,15 @@ export const UI_LABEL = {
     "Marked the consultation with {patient} attended",
   PATIENT_ACTIVITY_EVENT_UNKNOWN: "Activity recorded",
   PATIENT_ACTIVITY_ENTRY_LABEL: "{event} · {when}",
+  PATIENT_RX_TITLE: "Prescriptions",
+  PATIENT_RX_PDF_CHIP: "{rxId}.pdf",
+  PATIENT_RX_PDF_CHIP_ARIA: "Open prescription {rxId}",
+  PATIENT_RX_CURRENT_MEDICINES_TITLE: "Current medicines",
+  PATIENT_RX_ROW_LABEL: "{medicine} · {dose}",
+  PATIENT_RX_ISSUED_LABEL: "Issued {date}",
+  PATIENT_RX_CURRENT_BADGE: "Current",
+  PATIENT_RX_VIEW_ONLY_NOTE: "View only — so you know",
+  PATIENT_RX_EMPTY: "No prescriptions yet.",
 } as const;
 
 export type UiLabelKey = keyof typeof UI_LABEL;
