@@ -43,8 +43,8 @@ const ONBOARDING_TONE = {
 } as const;
 
 type PatientListProps = {
-  /** Portal route for one patient (the portal decides the URL, SHR-001 AC-15). */
-  patientDetails: (id: string) => string;
+  /** Portal route prefix for one patient (the portal decides the URL, SHR-001 AC-15); a string because pages are server components. */
+  detailsBase: string;
   /** Clinic name(s) for the subtitle and footer. */
   clinicLabel: string;
 };
@@ -55,7 +55,7 @@ type PatientListProps = {
  */
 export default function PatientList({
   clinicLabel,
-  patientDetails,
+  detailsBase,
 }: PatientListProps) {
   const { getUiLabel } = useUiLabels();
   const router = useRouter();
@@ -130,7 +130,7 @@ export default function PatientList({
             name: row.name,
           })}
           className="grid font-medium hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
-          href={patientDetails(row.id)}
+          href={`${detailsBase}/${encodeURIComponent(row.id)}`}
         >
           {row.name}
           <span className="text-xs font-normal text-muted-foreground">
