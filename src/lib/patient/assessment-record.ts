@@ -133,23 +133,57 @@ const STATUS: Record<string, OnboardingStatus> = {
   "Onboarding complete": "COMPLETE",
 };
 
-/** Joins `portal.assessment.questions` and `portal.assessment.get` into what the page needs. */
-export function mapAssessmentRecord(
-  questionsInput: unknown,
-  recordInput: unknown,
-): AssessmentRecord {
-  const q = erpQuestions.parse(questionsInput);
+const byNumber = <T>(source: Record<string, T>) =>
+  Object.fromEntries(
+    Object.entries(source).map(([k, v]) => [Number(k), v]),
+  ) as Record<number, T>;
+
+/** The part of an ERP record (from `get` or `save`) that changes after a save. */
+export type RecordState = Omit<AssessmentRecord, "sections">;
+
+export function mapRecordState(recordInput: unknown): RecordState {
   const r = erpRecord.parse(recordInput);
-  const byNumber = <T>(source: Record<string, T>) =>
-    Object.fromEntries(
-      Object.entries(source).map(([k, v]) => [Number(k), v]),
-    ) as Record<number, T>;
   return {
     patientId: r.patient,
     patientName: r.patient_name,
     status: STATUS[r.status],
     done: r.sections_done,
     sex: r.sex,
+    complete: byNumber(r.complete),
+    badges: byNumber(
+      Object.fromEntries(
+        Object.entries(r.badges).map(([k, b]) => [
+          k,
+          b
+            ? {
+                source: b.source === "Clinic" ? "clinic" : "patient",
+                at: b.at,
+                by: b.by_name,
+              }
+            : null,
+        ]),
+      ),
+    ) as Record<number, SectionBadge | null>,
+    answers: r.answers,
+    labs: Object.fromEntries(
+      Object.entries(r.labs).map(([k, v]) => [
+        k,
+        v ? { value: v.value, measuredOn: v.measured_on } : null,
+      ]),
+    ),
+    expectedModified: r.answers_modified,
+    score: r.score,
+  };
+}
+
+/** Joins `portal.assessment.questions` and `portal.assessment.get` into what the page needs. */
+export function mapAssessmentRecord(
+  questionsInput: unknown,
+  recordInput: unknown,
+): AssessmentRecord {
+  const q = erpQuestions.parse(questionsInput);
+  return {
+    ...mapRecordState(recordInput),
     sections: q.sections
       .map((s) => ({
         number: s.number,
@@ -175,30 +209,6 @@ export function mapAssessmentRecord(
         })),
       }))
       .sort((a, b) => a.number - b.number),
-    complete: byNumber(r.complete),
-    badges: byNumber(
-      Object.fromEntries(
-        Object.entries(r.badges).map(([k, b]) => [
-          k,
-          b
-            ? {
-                source: b.source === "Clinic" ? "clinic" : "patient",
-                at: b.at,
-                by: b.by_name,
-              }
-            : null,
-        ]),
-      ),
-    ) as Record<number, SectionBadge | null>,
-    answers: r.answers,
-    labs: Object.fromEntries(
-      Object.entries(r.labs).map(([k, v]) => [
-        k,
-        v ? { value: v.value, measuredOn: v.measured_on } : null,
-      ]),
-    ),
-    expectedModified: r.answers_modified,
-    score: r.score,
   };
 }
 

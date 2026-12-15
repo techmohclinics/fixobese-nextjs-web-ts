@@ -194,7 +194,7 @@ describe("ADM-020 assessment record page", () => {
   it("TC-ADM-020-09 answers read as text; unanswered shows 'Not answered'; labs show their value", async () => {
     serve({ answers: { height: 172, goal: null, eats: ["a", "b"] } });
     const u = userEvent.setup();
-    show();
+    show(false);
     expect(await screen.findByText("172 cm")).toBeVisible();
     expect(screen.getByText("Rice, Dal")).toBeVisible();
     expect(screen.getByText("Not answered")).toBeVisible();

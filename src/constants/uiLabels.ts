@@ -1210,6 +1210,29 @@ export const UI_LABEL = {
   ADMIN_OASIS_REVIEW_NO_SCORE: "No score yet.",
   ADMIN_OASIS_RECORD_LOAD_ERROR: "We could not load the assessment.",
   ADMIN_OASIS_TABS_ARIA: "Assessment sections",
+  ADMIN_OASIS_SEX_LABEL: "Biological Sex",
+  ADMIN_OASIS_SEX_MALE: "Male",
+  ADMIN_OASIS_SEX_FEMALE: "Female",
+  ADMIN_OASIS_SEX_HELPER: "Taken from the patient's profile (Gender).",
+  ADMIN_OASIS_YES_LABEL: "Yes",
+  ADMIN_OASIS_NO_LABEL: "No",
+  ADMIN_OASIS_STORED_AS: "Stored as {value} {unit}",
+  ADMIN_OASIS_UNIT_ARIA: "Unit for {field}",
+  ADMIN_OASIS_INCHES_ARIA: "Inches for {field}",
+  ADMIN_OASIS_UNIT_IN: "in",
+  ADMIN_OASIS_RANGE_ERROR: "Enter a number from {low} to {high} {unit}.",
+  ADMIN_OASIS_CHOOSE_OPTION_ERROR: "Choose one of the options.",
+  ADMIN_OASIS_FEMALE_ONLY_ERROR: "This option is only for female patients.",
+  ADMIN_OASIS_FIELD_INVALID_ERROR: "Check this answer.",
+  ADMIN_OASIS_SECTION_ERROR_ARIA: "{tab}, has errors to fix",
+  ADMIN_OASIS_SAVED_TOAST: "Saved",
+  ADMIN_OASIS_NO_CHANGES_TOAST: "No changes to save",
+  ADMIN_OASIS_SAVE_FIELDS_ERROR:
+    "Nothing was saved. Fix the marked answers and save again.",
+  ADMIN_OASIS_SAVE_CONFLICT_ERROR:
+    "Someone else changed this assessment since you opened it. Reload it and make your changes again.",
+  ADMIN_OASIS_SAVE_ERROR: "We could not save the assessment. Try again.",
+  ADMIN_OASIS_NUMBER_PLACEHOLDER: "Enter a number",
 } as const;
 
 export type UiLabelKey = keyof typeof UI_LABEL;

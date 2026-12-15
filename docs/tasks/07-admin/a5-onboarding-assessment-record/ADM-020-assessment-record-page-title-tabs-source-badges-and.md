@@ -6,7 +6,7 @@
 | Portal | Admin / Support (Admin, Super-admin, Counsellor) |
 | Type | Feature |
 | Priority | P0 |
-| Initial status | IN PROGRESS (page frame built; AC-4 'Not Saved' waits for the editors in ADM-021 to ADM-024) |
+| Initial status | READY FOR REVIEW |
 | Blocked by | Comments & Activity panel needs ERP B34 (comments and activity panel); the rest is buildable |
 | Depends on | FND-004, FND-013, SHR-002, SHR-004, SHR-007, SHR-011, ADM-005, ADM-027 |
 | FRD reference | FRD_Fixobese_Admin_Super_admin_Portal 5 Onboarding Assessment Record, 5.1 Layout & Common Behaviour, 9 App-Portal Naming Reference |
@@ -61,3 +61,5 @@
 | TC-ADM-020-LBL | Unit | P2 | none | Label check | Every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; rendering the screen with each label replaced by its key shows no hard-coded English text; a missing key fails the label check | all |
 
 **Progress notes (2026-12-15)** — Built the page at `/onboarding/{id}` (owned by the Patients menu item, so Admin opens it and other roles get Forbidden): title with the status badge, eight tabs with a green dot on complete sections, section header and source badge from `badges`, a read-only mode (no Save without `assessment.edit`), loading, generic not-found and retry states, and '← Patients'. `GET /api/patients/{id}/assessment` joins `portal.assessment.questions` and `portal.assessment.get`. Until ADM-021 to ADM-024 add the editors, each section lists its answers as text and the lab values. The Save button is drawn for editors but stays disabled (saving is ADM-026), and the 'Not Saved' title and discard prompt are wired to a `dirty` flag that the editors will set (AC-4 is met when they land). Tab names and section headers come from the ERP question list (`name`, `domain`), not from our labels, so they follow the app wording (ADM-027). Open: the one-line section descriptions are still missing (open question 1), and section 7 has no badge in the ERP, so none is drawn for it (open question 2).
+
+**Progress notes (2026-12-15)** — AC-4 is now met: any edit flips the title to 'Not Saved' and arms the discard prompt (ADM-021 editors). Save is wired (see ADM-021 notes).

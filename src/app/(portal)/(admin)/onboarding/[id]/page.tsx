@@ -25,6 +25,7 @@ export default async function Page({
       {({ me }) => (
         <AssessmentRecordScreen
           canEdit={can(me, "assessment.edit")}
+          canEditSex={can(me, "patient.edit_demographics")}
           patientId={id}
         />
       )}

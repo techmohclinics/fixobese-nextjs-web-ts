@@ -4442,5 +4442,89 @@
   "ADMIN_OASIS_TABS_ARIA": {
     "type": "STRING",
     "value": "Assessment sections"
+  },
+  "ADMIN_OASIS_SEX_LABEL": {
+    "type": "STRING",
+    "value": "Biological Sex"
+  },
+  "ADMIN_OASIS_SEX_MALE": {
+    "type": "STRING",
+    "value": "Male"
+  },
+  "ADMIN_OASIS_SEX_FEMALE": {
+    "type": "STRING",
+    "value": "Female"
+  },
+  "ADMIN_OASIS_SEX_HELPER": {
+    "type": "STRING",
+    "value": "Taken from the patient's profile (Gender)."
+  },
+  "ADMIN_OASIS_YES_LABEL": {
+    "type": "STRING",
+    "value": "Yes"
+  },
+  "ADMIN_OASIS_NO_LABEL": {
+    "type": "STRING",
+    "value": "No"
+  },
+  "ADMIN_OASIS_STORED_AS": {
+    "type": "STRING",
+    "value": "Stored as {value} {unit}"
+  },
+  "ADMIN_OASIS_UNIT_ARIA": {
+    "type": "STRING",
+    "value": "Unit for {field}"
+  },
+  "ADMIN_OASIS_INCHES_ARIA": {
+    "type": "STRING",
+    "value": "Inches for {field}"
+  },
+  "ADMIN_OASIS_UNIT_IN": {
+    "type": "STRING",
+    "value": "in"
+  },
+  "ADMIN_OASIS_RANGE_ERROR": {
+    "type": "STRING",
+    "value": "Enter a number from {low} to {high} {unit}."
+  },
+  "ADMIN_OASIS_CHOOSE_OPTION_ERROR": {
+    "type": "STRING",
+    "value": "Choose one of the options."
+  },
+  "ADMIN_OASIS_FEMALE_ONLY_ERROR": {
+    "type": "STRING",
+    "value": "This option is only for female patients."
+  },
+  "ADMIN_OASIS_FIELD_INVALID_ERROR": {
+    "type": "STRING",
+    "value": "Check this answer."
+  },
+  "ADMIN_OASIS_SECTION_ERROR_ARIA": {
+    "type": "STRING",
+    "value": "{tab}, has errors to fix"
+  },
+  "ADMIN_OASIS_SAVED_TOAST": {
+    "type": "STRING",
+    "value": "Saved"
+  },
+  "ADMIN_OASIS_NO_CHANGES_TOAST": {
+    "type": "STRING",
+    "value": "No changes to save"
+  },
+  "ADMIN_OASIS_SAVE_FIELDS_ERROR": {
+    "type": "STRING",
+    "value": "Nothing was saved. Fix the marked answers and save again."
+  },
+  "ADMIN_OASIS_SAVE_CONFLICT_ERROR": {
+    "type": "STRING",
+    "value": "Someone else changed this assessment since you opened it. Reload it and make your changes again."
+  },
+  "ADMIN_OASIS_SAVE_ERROR": {
+    "type": "STRING",
+    "value": "We could not save the assessment. Try again."
+  },
+  "ADMIN_OASIS_NUMBER_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "Enter a number"
   }
 }

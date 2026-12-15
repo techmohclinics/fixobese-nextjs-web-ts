@@ -436,3 +436,83 @@ describe("ADM-020 assessment route", () => {
     ).toBe(404);
   });
 });
+
+describe("ADM-021 assessment save route", () => {
+  it("TC-ADM-021-11 sends answers, token and sex; field messages become codes; a stale token is 409; out of scope is 404", async () => {
+    let sent: Record<string, unknown> = {};
+    const record = {
+      patient: "FXO-1",
+      patient_name: "Rohan",
+      status: "Awaiting patient",
+      sections_done: 0,
+      sex: "Male",
+      answers: {},
+      answers_modified: "tok-2",
+      complete: {},
+      badges: {},
+      labs: {},
+      score: null,
+      changed_sections: [1],
+    };
+    server.use(
+      http.post(`${V1}portal.assessment.save`, async ({ request }) => {
+        sent = (await request.json()) as Record<string, unknown>;
+        return HttpResponse.json({ data: record });
+      }),
+    );
+    const { POST } = await import("@/app/api/patients/[id]/assessment/route");
+    const ctx = { params: Promise.resolve({ id: "FXO-1" }) };
+    const call = (body: unknown) =>
+      POST(
+        new Request("https://p.test/x", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify(body),
+        }),
+        ctx,
+      ) as Promise<Response>;
+    const ok = await call({
+      answers: { weight: 80 },
+      sex: "Male",
+      expectedModified: "tok-1",
+    });
+    expect((await ok.json()).data.changedSections).toEqual([1]);
+    expect(sent).toEqual({
+      patient: "FXO-1",
+      answers: { weight: 80 },
+      expected_modified: "tok-1",
+      sex: "Male",
+    });
+    const answer = (status: number, error: object) =>
+      server.use(
+        http.post(`${V1}portal.assessment.save`, () =>
+          HttpResponse.json({ error }, { status }),
+        ),
+      );
+    answer(422, {
+      code: "VALIDATION_ERROR",
+      message: "x",
+      fields: {
+        weight: "Enter a number from 30 to 300 kg.",
+        conditions: "This option is only for female patients.",
+      },
+    });
+    const bad = await (
+      await call({ answers: {}, expectedModified: null })
+    ).json();
+    expect(bad.error.details.fields).toEqual({
+      weight: "range",
+      conditions: "female_only",
+    });
+    expect(JSON.stringify(bad)).not.toContain("300 kg");
+    answer(409, { code: "CONFLICT", message: "x" });
+    const stale = await call({ answers: {}, expectedModified: "old" });
+    expect(stale.status).toBe(409);
+    expect((await stale.json()).error.code).toBe("conflict");
+    answer(403, { code: "OUT_OF_SCOPE", message: "x" });
+    expect((await call({ answers: {}, expectedModified: null })).status).toBe(
+      404,
+    );
+    expect((await call({ nonsense: 1 })).status).toBe(422);
+  });
+});

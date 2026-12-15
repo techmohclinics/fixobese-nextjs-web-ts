@@ -6,7 +6,7 @@
 | Portal | Admin / Support (Admin, Super-admin, Counsellor) |
 | Type | Feature |
 | Priority | P0 |
-| Initial status | TO DO |
+| Initial status | READY FOR REVIEW |
 | Blocked by | Encoding of multiple-choice and unit-object answers is not given by the ERP guide (Open question 1); a typed assumption from `assessment.questions` is used |
 | Depends on | ADM-020, ADM-027, SHR-011 |
 | FRD reference | FRD_Fixobese_Admin_Super_admin_Portal 5.2 About You, 5.3 Your Health; ERP guide portal.assessment.questions / get / save |
@@ -92,3 +92,5 @@
 | TC-ADM-021-07 | API | P1 | Weight, height, waist saved | Save then reload | Green dot; missing one → no dot | AC-7 |
 | TC-ADM-021-08 | Authz | P0 | No assessment.edit | Open tab | Read-only | AC-8 |
 | TC-ADM-021-LBL | Unit | P2 | none | Label check | Every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; rendering the screen with each label replaced by its key shows no hard-coded English text; a missing key fails the label check | all |
+
+**Progress notes (2026-12-15)** — Built as a question-driven editor so the same code serves sections 1 to 6: number fields (with a unit toggle and kg/lb, cm/in/ft+in conversion, the stored value shown under the field), single choice and rating (radio buttons from the ERP option list), multiple choice (checkboxes; Yes/No pairs for section 2, where an unanswered question shows neither selected and answering one makes the rest No), Biological Sex (radio, changeable only with `patient.edit_demographics`, hides female-only options such as PCOS for Male). Labels, options, ranges and units come from `portal.assessment.questions`, not from our label table, so the ADMIN_OASIS_S1_* label rows in this task are not used. Assumptions to confirm with the ERP: numbers are sent already converted to the stored unit (no unit object); a multiple-choice answer is a list of option codes; a rating answer is its option code. Field errors from the ERP map to fixed codes and are worded with the question's low/high/unit. A basic save (`POST /api/patients/{id}/assessment`) was needed to use the editors; ADM-026 still owns the richer save behaviour. Not checked in a browser (no Admin test account).
