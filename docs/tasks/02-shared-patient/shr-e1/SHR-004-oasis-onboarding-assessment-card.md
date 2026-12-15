@@ -6,7 +6,7 @@
 | Portal | Shared (read-only for Endocrinologist and Dietitian) |
 | Type | Feature |
 | Priority | P0 |
-| Initial status | IN PROGRESS (card built; history, next re-take and chart wait for the ERP) |
+| Initial status | READY FOR REVIEW |
 | Blocked by | none (OD-new-SHR-9: 'Provisional' label and re-take cadence, non-blocking) |
 | Depends on | SHR-002, SHR-013, SHR-011, FND UI primitives (chart wrapper) |
 | FRD reference | Endo §4.5, §9.6; Dietitian §5.1; Onboarding FRD (m6) §13.1–§13.5 |
@@ -105,3 +105,5 @@
 | TC-SHR-004-15 | Authz | P0 | Out-of-scope patient | Call OASIS API directly | 404 identical to not-found | scope |
 | TC-SHR-004-16 | A11y | P1 | Rendered card | Screen reader | Bars announce 'Comorbidities: 4 of 11 points'; chart has data-table alternative | AC-6, AC-11 |
 | TC-SHR-004-LBL | Unit | P1 | none | Label check | All keys exist; domain names exact | all |
+
+**Progress notes (2026-12-15)** — Real data now: `history` and `next_retake_due` from the overview feed the score history table, chart and re-take date (rounds without a score are dropped; the card sorts and computes the change itself). The DEMO_ASSESSMENT_HISTORY switch and fixture were removed.

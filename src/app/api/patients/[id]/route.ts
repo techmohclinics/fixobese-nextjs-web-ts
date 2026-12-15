@@ -3,10 +3,6 @@ import { apiFailure, apiSuccess } from "@/lib/api/response";
 import { staffCall } from "@/lib/auth/staff-call";
 import { failFromError } from "@/lib/auth/route-helpers";
 import { isV1Error } from "@/lib/erp/v1-client";
-import {
-  DEMO_ASSESSMENT_HISTORY,
-  DEMO_NEXT_RETAKE,
-} from "@/lib/patient/fixtures/assessment-history";
 import { mapPatientOverview } from "@/lib/patient/erp-overview";
 
 /**
@@ -27,11 +23,6 @@ export async function GET(
       { http: "GET", query: { patient: id } },
     );
     const overview = mapPatientOverview(data);
-    // Dummy history for building the card, only when explicitly switched on.
-    if (process.env.DEMO_ASSESSMENT_HISTORY === "true" && overview.assessment) {
-      overview.assessment.history = DEMO_ASSESSMENT_HISTORY;
-      overview.assessment.nextRetakeAt = DEMO_NEXT_RETAKE;
-    }
     const res = apiSuccess(overview);
     res.headers.set("Cache-Control", "no-store");
     return finish(res);

@@ -195,6 +195,8 @@ describe("TC-SHR-011-06 patient overview route", () => {
       assessment: null,
       values: null,
       records: null,
+      wellbeing: null,
+      diet: null,
     });
   });
 

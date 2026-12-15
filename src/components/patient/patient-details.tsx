@@ -10,6 +10,8 @@ import { formatIdentityLine, type PatientOverview } from "@/lib/patient";
 import CareTeamCard from "@/components/patient/care-team-card";
 import AssessmentCard from "@/components/patient/assessment-card";
 import RecordReading from "@/components/patient/record-reading";
+import AdherenceCard from "@/components/patient/adherence-card";
+import WellbeingCard from "@/components/patient/wellbeing-card";
 import ValuesCard from "@/components/patient/values-card";
 import RecordsCard from "@/components/patient/records-card";
 import CommentsActivity from "@/components/patient/comments-activity";
@@ -166,6 +168,10 @@ export default function PatientDetails({
             ) : undefined
           }
         />
+      ) : null}
+      {overview.diet ? <AdherenceCard diet={overview.diet} /> : null}
+      {overview.wellbeing ? (
+        <WellbeingCard entries={overview.wellbeing} />
       ) : null}
       {overview.records ? <RecordsCard records={overview.records} /> : null}
       <CommentsActivity canComment={canComment} patientId={patientId} />

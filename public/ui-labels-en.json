@@ -4110,5 +4110,53 @@
   "ENDO_READING_SAVED_TOAST": {
     "type": "STRING",
     "value": "Reading recorded."
+  },
+  "PATIENT_ADHERENCE_TITLE": {
+    "type": "STRING",
+    "value": "Adherence (30 days)"
+  },
+  "PATIENT_ADHERENCE_DIET_LABEL": {
+    "type": "STRING",
+    "value": "Diet"
+  },
+  "PATIENT_ADHERENCE_ACTIVITY_LABEL": {
+    "type": "STRING",
+    "value": "Activity"
+  },
+  "PATIENT_ADHERENCE_VALUE_LABEL": {
+    "type": "STRING",
+    "value": "{percent}%"
+  },
+  "PATIENT_ADHERENCE_NO_PLAN_LABEL": {
+    "type": "STRING",
+    "value": "No plan"
+  },
+  "PATIENT_ADHERENCE_UNAVAILABLE_LABEL": {
+    "type": "STRING",
+    "value": "Not available yet"
+  },
+  "PATIENT_ADHERENCE_BAR_ARIA": {
+    "type": "STRING",
+    "value": "{metric} adherence: {percent}%"
+  },
+  "PATIENT_WELLBEING_TITLE": {
+    "type": "STRING",
+    "value": "Wellbeing (last 3)"
+  },
+  "PATIENT_WELLBEING_FLAG_BADGE": {
+    "type": "STRING",
+    "value": "Flag"
+  },
+  "PATIENT_WELLBEING_NO_SIDE_EFFECTS_LABEL": {
+    "type": "STRING",
+    "value": "No side effects"
+  },
+  "PATIENT_WELLBEING_ENTRY_LABEL": {
+    "type": "STRING",
+    "value": "{date} · {text}"
+  },
+  "PATIENT_WELLBEING_EMPTY": {
+    "type": "STRING",
+    "value": "Nothing logged yet."
   }
 }

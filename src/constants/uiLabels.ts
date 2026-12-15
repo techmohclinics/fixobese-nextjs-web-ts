@@ -1114,6 +1114,18 @@ export const UI_LABEL = {
   ENDO_READING_MUSCLE_RANGE_ERROR: "Muscle mass must be between 10% and 70%.",
   ENDO_READING_DECIMAL_ERROR: "Use at most one decimal place.",
   ENDO_READING_SAVED_TOAST: "Reading recorded.",
+  PATIENT_ADHERENCE_TITLE: "Adherence (30 days)",
+  PATIENT_ADHERENCE_DIET_LABEL: "Diet",
+  PATIENT_ADHERENCE_ACTIVITY_LABEL: "Activity",
+  PATIENT_ADHERENCE_VALUE_LABEL: "{percent}%",
+  PATIENT_ADHERENCE_NO_PLAN_LABEL: "No plan",
+  PATIENT_ADHERENCE_UNAVAILABLE_LABEL: "Not available yet",
+  PATIENT_ADHERENCE_BAR_ARIA: "{metric} adherence: {percent}%",
+  PATIENT_WELLBEING_TITLE: "Wellbeing (last 3)",
+  PATIENT_WELLBEING_FLAG_BADGE: "Flag",
+  PATIENT_WELLBEING_NO_SIDE_EFFECTS_LABEL: "No side effects",
+  PATIENT_WELLBEING_ENTRY_LABEL: "{date} · {text}",
+  PATIENT_WELLBEING_EMPTY: "Nothing logged yet.",
 } as const;
 
 export type UiLabelKey = keyof typeof UI_LABEL;

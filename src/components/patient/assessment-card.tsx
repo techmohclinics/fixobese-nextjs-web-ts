@@ -42,8 +42,8 @@ const BAR_COLOUR = {
 
 /**
  * OASIS card (SHR-004), read only. Shows what `portal.patient.overview` gives:
- * status, score and band, onboarded date and the seven domain bars. Score history,
- * the next re-take date and the chart wait for an ERP endpoint.
+ * status, score and band, onboarded date and the seven domain bars.
+ * the score history, chart and next re-take date come from the same call.
  */
 export default function AssessmentCard({ data }: { data: AssessmentData }) {
   const { getUiLabel } = useUiLabels();

@@ -24,7 +24,7 @@ const data = (over: Partial<Data> = {}): Data => ({
   ...over,
 });
 
-describe("SHR-004 score history (dummy data)", () => {
+describe("SHR-004 score history", () => {
   const history = [
     { at: "2026-07-14T05:00:00.000Z", points: 44, max: 77 },
     { at: "2026-10-14T05:00:00.000Z", points: 38, max: 77 },

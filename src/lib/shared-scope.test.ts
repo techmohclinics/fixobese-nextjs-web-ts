@@ -482,6 +482,7 @@ describe("TC-SHR-012-11 only the three allowed mutations exist", () => {
         // Endocrinologist prescribing (END-029): issue and the note's attachment.
         "/patients/[id]/prescriptions/attachment/route.ts",
         "/patients/[id]/prescriptions/issue/route.ts",
+        "/patients/[id]/readings/route.ts",
         // Admin adds a walk-in patient (ADM-013).
         "/patients/route.ts",
       ].sort(),

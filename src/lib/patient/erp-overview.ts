@@ -53,6 +53,33 @@ const overviewSchema = z.object({
           }),
         )
         .nullable(),
+      next_retake_due: z.string().nullish(),
+      history: z
+        .array(
+          z.object({
+            submitted_at: z.string(),
+            points: z.number().nullable(),
+            max: z.number().nullable(),
+          }),
+        )
+        .nullish(),
+    })
+    .nullish(),
+  wellbeing: z
+    .array(
+      z.object({
+        date: z.string(),
+        side_effects_text: z.string(),
+        flag: z.boolean(),
+      }),
+    )
+    .nullish(),
+  diet_adherence: z
+    .object({
+      logged: z.number(),
+      planned: z.number(),
+      percent: z.number().nullable(),
+      days: z.number(),
     })
     .nullish(),
   values: z
@@ -139,7 +166,7 @@ export type AssessmentHistoryEntry = {
 };
 
 export type AssessmentCard = {
-  /** Empty until the ERP sends history (see fixtures/assessment-history.ts). */
+  /** Oldest first; rounds without a score are left out. */
   history: AssessmentHistoryEntry[];
   nextRetakeAt: string | null;
   status: OnboardingStatus;
@@ -177,7 +204,13 @@ export type RecordRow = {
   source: "app" | "clinic" | "system";
   uploadedBy: string;
 };
+/** A check-in in "Wellbeing (last 3)". `text` is the side effects, or the ERP's dash when none. */
+export type WellbeingEntry = { date: string; text: string; flag: boolean };
+/** Diet adherence over the last `days` complete days; `percent` is null when nothing was planned. */
+export type DietAdherence = { percent: number | null; days: number };
 export type PatientOverview = {
+  wellbeing: WellbeingEntry[] | null;
+  diet: DietAdherence | null;
   records: RecordRow[] | null;
   values: ValuesCard | null;
   assessment: AssessmentCard | null;
@@ -211,8 +244,16 @@ export function mapPatientOverview(input: unknown): PatientOverview {
   const a = parsed.assessment;
   const assessment: AssessmentCard | null = a
     ? {
-        history: [],
-        nextRetakeAt: null,
+        // Newest first from the ERP; the card wants oldest first. A round without a score is left out.
+        history: (a.history ?? [])
+          .filter((h) => h.points !== null && h.max)
+          .map((h) => ({
+            at: h.submitted_at,
+            points: h.points as number,
+            max: h.max as number,
+          }))
+          .reverse(),
+        nextRetakeAt: a.next_retake_due ?? null,
         status: ONBOARDING[a.status] ?? "AWAITING_PATIENT",
         done: a.sections_done,
         submittedAt: a.submitted_at,
@@ -262,6 +303,19 @@ export function mapPatientOverview(input: unknown): PatientOverview {
       }
     : null;
   return {
+    wellbeing: parsed.wellbeing
+      ? parsed.wellbeing.map((w) => ({
+          date: w.date,
+          text: w.side_effects_text,
+          flag: w.flag,
+        }))
+      : null,
+    diet: parsed.diet_adherence
+      ? {
+          percent: parsed.diet_adherence.percent,
+          days: parsed.diet_adherence.days,
+        }
+      : null,
     header: mapPatientHeader(parsed),
     careTeam,
     visits,

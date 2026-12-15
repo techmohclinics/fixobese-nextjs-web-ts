@@ -6,7 +6,7 @@
 | Portal | Shared |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | BACKLOG |
+| Initial status | READY FOR REVIEW |
 | Blocked by | OD-5 (medication adherence stays hidden until the client confirms) |
 | Depends on | SHR-002, SHR-011, SHR-013 |
 | FRD reference | Endo §4.7, §4.8, §12 (Dose-taken tracking out of scope); Dietitian §5.1 ('Diet, Activity and Medication percentages'); m4 §5 |
@@ -66,3 +66,5 @@
 | TC-SHR-006-08 | Authz | P0 | Out-of-scope patient | Direct API | 404 same as SHR-002 | scope |
 | TC-SHR-006-09 | Component | P1 | API 500 on wellbeing only | Render | Wellbeing error + Try again; Adherence unaffected | error state |
 | TC-SHR-006-LBL | Unit | P1 | none | Label check | Keys exist; no hard-coded text | all |
+
+**Progress notes (2026-12-15)** — Built: `AdherenceCard` (Diet from `diet_adherence.percent`; Activity shows a dash and 'Not available yet' because the ERP has no activity source) and `WellbeingCard` (last 3 check-ins, Flag badge, 'No side effects' for the ERP dash). Both are hidden when the ERP sends `null` (no capability). No Medication bar (OD-5). Gap: Activity needs a trainer-exercise adherence field from the ERP.
