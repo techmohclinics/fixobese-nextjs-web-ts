@@ -566,6 +566,7 @@ export default function PrescribeScreen({
                   aria-invalid={errors.note ? true : undefined}
                   disabled={busy}
                   id="prescribe-note"
+                  placeholder={getUiLabel("ENDO_PRESCRIBE_NOTE_PLACEHOLDER")}
                   onChange={(e) => setNote(e.target.value)}
                   value={note}
                 />

@@ -57,6 +57,7 @@ export default function NewPasswordForm({
         autoComplete="new-password"
         errorMessage={errors.password}
         labelKey="AUTH_NEW_PASSWORD_LABEL"
+        placeholderKey="AUTH_NEW_PASSWORD_PLACEHOLDER"
         onChange={(e) => setPassword(e.target.value)}
         required
         value={password}
@@ -65,6 +66,7 @@ export default function NewPasswordForm({
         autoComplete="new-password"
         errorMessage={errors.confirm}
         labelKey="AUTH_CONFIRM_PASSWORD_LABEL"
+        placeholderKey="AUTH_CONFIRM_PASSWORD_PLACEHOLDER"
         onChange={(e) => setConfirm(e.target.value)}
         required
         value={confirm}

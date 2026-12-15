@@ -358,6 +358,9 @@ export default function PrescribeRow({
               <Input
                 {...invalid("stopReasonOther")}
                 maxLength={140}
+                placeholder={getUiLabel(
+                  "ENDO_PRESCRIBE_STOP_OTHER_PLACEHOLDER",
+                )}
                 onChange={(e) => onChange({ stopReasonOther: e.target.value })}
                 value={row.stopReasonOther}
               />,
@@ -370,6 +373,7 @@ export default function PrescribeRow({
         <>
           <Input
             {...invalid("instructions")}
+            placeholder={getUiLabel("ENDO_PRESCRIBE_INSTRUCTIONS_PLACEHOLDER")}
             onChange={(e) => onChange({ instructions: e.target.value })}
             value={row.instructions}
           />

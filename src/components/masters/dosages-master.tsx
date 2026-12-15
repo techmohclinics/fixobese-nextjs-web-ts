@@ -107,6 +107,7 @@ export default function DosagesMaster() {
               disabled={busy}
               errorMessage={errors.name}
               labelKey="ENDO_DOSAGE_NAME_LABEL"
+              placeholderKey="ENDO_DOSAGE_NAME_PLACEHOLDER"
               maxLength={140}
               name="name"
               onChange={(e) => setDraft({ name: e.target.value })}
@@ -118,6 +119,7 @@ export default function DosagesMaster() {
               disabled={busy}
               errorMessage={errors.appLabel}
               labelKey="ENDO_DOSAGE_APP_LABEL_LABEL"
+              placeholderKey="ENDO_DOSAGE_APP_LABEL_PLACEHOLDER"
               maxLength={30}
               name="appLabel"
               onChange={(e) => setDraft({ appLabel: e.target.value })}
@@ -167,6 +169,7 @@ export default function DosagesMaster() {
                         }
                         disabled={busy}
                         id={`dose-strength-${row.key}`}
+                        placeholder={t("ENDO_DOSAGE_STRENGTH_PLACEHOLDER")}
                         inputMode="decimal"
                         onChange={(e) =>
                           setRow(row.key, { strength: e.target.value })
@@ -192,6 +195,7 @@ export default function DosagesMaster() {
                         }
                         disabled={busy}
                         id={`dose-time-${row.key}`}
+                        placeholder={t("ENDO_DOSAGE_TIME_PLACEHOLDER")}
                         onChange={(e) =>
                           setRow(row.key, { time: e.target.value, slot: null })
                         }

@@ -91,13 +91,21 @@ export default function DesignSystemStates() {
           <TextField
             errorMessage={getUiLabel("SHOWCASE_DS_NAME_ERROR")}
             labelKey="SHOWCASE_DS_NAME_LABEL"
+            placeholderKey="SHOWCASE_DS_NAME_PLACEHOLDER"
             required
           />
-          <PasswordField labelKey="COMMON_FIELD_PASSWORD_LABEL" required />
+          <PasswordField
+            labelKey="COMMON_FIELD_PASSWORD_LABEL"
+            placeholderKey="COMMON_FIELD_PASSWORD_PLACEHOLDER"
+            required
+          />
           <SelectField labelKey="SHOWCASE_DS_PLAN_LABEL" required>
             <option value="a">{getUiLabel("SHOWCASE_DS_PLAN_LABEL")}</option>
           </SelectField>
-          <TextareaField labelKey="SHOWCASE_DS_NOTES_LABEL" />
+          <TextareaField
+            labelKey="SHOWCASE_DS_NOTES_LABEL"
+            placeholderKey="SHOWCASE_DS_NOTES_PLACEHOLDER"
+          />
           <DatePicker
             label={getUiLabel("SHOWCASE_DS_DATE_LABEL")}
             max="2030-12-31"

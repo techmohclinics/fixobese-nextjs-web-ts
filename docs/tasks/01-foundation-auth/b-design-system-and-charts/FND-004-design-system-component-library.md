@@ -11,6 +11,8 @@
 | Depends on | FND-003 |
 | FRD reference | DEVELOPMENT_PLAN.md section 3.2 and 3.8; Dietitian/Endocrinologist FRD 2 ("light mode only; no theme toggle", shared list/dialog/detail/child-table/Comments-Activity components) |
 
+**Rule: every input has a placeholder (2026-12-15).** `TextField`, `PasswordField` and `TextareaField` require `placeholderKey` (a label key), so a field without one does not compile. Raw `<Input>`, `<Textarea>` and `<input>` elements must pass `placeholder={getUiLabel(...)}`; the guard test `TC-FND-004-90` (`src/components/ui/__tests__/placeholders.test.ts`) fails the build otherwise. Native date, file, checkbox, radio and time inputs are exempt (the browser shows its own format). Dropdowns already carry a "Select" first option. Write a placeholder as an example ("e.g. HbA1c") or an instruction ("Enter your password"), never as a replacement for the label.
+
 **Description** — Complete and harden the shared component set in `src/components/ui/` so portal tasks only compose, never re-implement. Light mode only: no dark-mode classes, no theme toggle. Everything accessible (keyboard, visible focus, label/error association, contrast, reduced motion) and label-driven.
 
 Already present: alert, avatar, badge, breadcrumb, button, card, checkbox, chip, date-picker, date-range-picker, dialog, empty-state, field, input, label-button, label-text, loader, progress, range-picker, select, separator, skeleton, switch, table, tabs, tag, text-field, textarea, timeline (showcase at `/components`).

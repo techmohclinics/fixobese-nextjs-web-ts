@@ -12,7 +12,8 @@ export type TextFieldProps = Omit<
   "placeholder"
 > & {
   labelKey: PlainUiLabelKey;
-  placeholderKey?: PlainUiLabelKey;
+  /** Required: every input tells the user what to type (FND-004). */
+  placeholderKey: PlainUiLabelKey;
   errorKey?: PlainUiLabelKey;
   errorMessage?: string;
   /** Rendered inside the input's right edge (for example the password toggle). */
@@ -48,9 +49,7 @@ export default function TextField({
           <Input
             {...control}
             className={cn(endAdornment && "pr-12", className)}
-            placeholder={
-              placeholderKey ? getUiLabel(placeholderKey) : undefined
-            }
+            placeholder={getUiLabel(placeholderKey)}
             ref={ref}
             {...props}
           />

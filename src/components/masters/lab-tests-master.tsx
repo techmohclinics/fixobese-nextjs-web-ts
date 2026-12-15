@@ -88,6 +88,7 @@ export default function LabTestsMaster() {
               disabled={busy}
               errorMessage={errors.name}
               labelKey="ENDO_LABTESTS_NAME_LABEL"
+              placeholderKey="ENDO_LABTESTS_NAME_PLACEHOLDER"
               maxLength={140}
               name="name"
               onChange={(e) => setDraft({ name: e.target.value })}
@@ -99,6 +100,7 @@ export default function LabTestsMaster() {
               disabled={busy}
               errorMessage={errors.unit}
               labelKey="ENDO_LABTESTS_UNIT_LABEL"
+              placeholderKey="ENDO_LABTESTS_UNIT_PLACEHOLDER"
               list="lab-test-units"
               maxLength={140}
               name="unit"
@@ -115,6 +117,7 @@ export default function LabTestsMaster() {
               disabled={busy}
               errorMessage={errors.normalRange}
               labelKey="ENDO_LABTESTS_RANGE_LABEL"
+              placeholderKey="ENDO_LABTESTS_RANGE_PLACEHOLDER"
               maxLength={140}
               name="normalRange"
               onChange={(e) => setDraft({ normalRange: e.target.value })}

@@ -181,6 +181,7 @@ export default function MasterListScreen({
             disabled={busy}
             errorMessage={errors.name}
             labelKey={descriptor.nameLabelKey}
+            placeholderKey="ENDO_MASTER_NAME_PLACEHOLDER"
             maxLength={140}
             name="name"
             onChange={(event) => setName(event.target.value)}

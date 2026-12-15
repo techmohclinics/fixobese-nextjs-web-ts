@@ -224,6 +224,7 @@ function Dialog({
           <TextField
             errorMessage={errors.name}
             labelKey="COMMON_FIELD_PASSWORD_LABEL"
+            placeholderKey="COMMON_FIELD_PASSWORD_PLACEHOLDER"
             onChange={(e) => setName(e.target.value)}
             required
             value={name}

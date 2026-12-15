@@ -958,6 +958,27 @@ export const UI_LABEL = {
   ENDO_DOSAGE_NO_SLOT: "No slot for this time",
   PATIENT_AGO_DAY_ONE_LABEL: "1 day ago",
   PATIENT_AGO_WEEK_ONE_LABEL: "1 week ago",
+  AUTH_NEW_PASSWORD_PLACEHOLDER: "Create a new password",
+  AUTH_CONFIRM_PASSWORD_PLACEHOLDER: "Re-enter the new password",
+  ENDO_MASTER_NAME_PLACEHOLDER: "Enter a name",
+  ENDO_DOSAGE_NAME_PLACEHOLDER: "e.g. BID",
+  ENDO_DOSAGE_APP_LABEL_PLACEHOLDER: "e.g. Twice a day",
+  ENDO_DOSAGE_STRENGTH_PLACEHOLDER: "e.g. 1",
+  ENDO_DOSAGE_TIME_PLACEHOLDER: "HH:MM, e.g. 09:00",
+  ENDO_DURATION_NUMBER_PLACEHOLDER: "e.g. 4",
+  ENDO_LABTESTS_NAME_PLACEHOLDER: "e.g. HbA1c",
+  ENDO_LABTESTS_UNIT_PLACEHOLDER: "e.g. %, mg/dL, U/L",
+  ENDO_LABTESTS_RANGE_PLACEHOLDER: "e.g. 4.0 – 5.6",
+  ENDO_MEDICATIONS_NAME_PLACEHOLDER: "e.g. Semaglutide",
+  ENDO_MEDICATIONS_GENERIC_PLACEHOLDER:
+    "Uses the medication name if left blank",
+  ENDO_MEDICATIONS_STRENGTHS_PLACEHOLDER: "e.g. 0.25 mg, 0.5 mg, 1 mg",
+  ENDO_MEDICATIONS_APP_LABEL_PLACEHOLDER: "e.g. Weekly injection",
+  ENDO_PRESCRIBE_STOP_OTHER_PLACEHOLDER: "Describe the reason",
+  ENDO_PRESCRIBE_INSTRUCTIONS_PLACEHOLDER: "e.g. Take with water",
+  ENDO_PRESCRIBE_NOTE_PLACEHOLDER: "Add a note for the patient (optional)",
+  SHOWCASE_DS_NAME_PLACEHOLDER: "Enter a name",
+  SHOWCASE_DS_NOTES_PLACEHOLDER: "Add a note",
 } as const;
 
 export type UiLabelKey = keyof typeof UI_LABEL;

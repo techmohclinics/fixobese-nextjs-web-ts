@@ -128,6 +128,7 @@ export default function MedicationsMaster() {
             disabled={busy}
             errorMessage={errors.name}
             labelKey="ENDO_MEDICATIONS_NAME_LABEL"
+            placeholderKey="ENDO_MEDICATIONS_NAME_PLACEHOLDER"
             maxLength={100}
             name="name"
             onChange={(e) => setDraft({ name: e.target.value })}
@@ -138,6 +139,7 @@ export default function MedicationsMaster() {
             disabled={busy}
             errorMessage={errors.genericName}
             labelKey="ENDO_MEDICATIONS_GENERIC_LABEL"
+            placeholderKey="ENDO_MEDICATIONS_GENERIC_PLACEHOLDER"
             maxLength={140}
             name="genericName"
             onChange={(e) => setDraft({ genericName: e.target.value })}
@@ -161,6 +163,7 @@ export default function MedicationsMaster() {
             disabled={busy}
             errorMessage={errors.strengths}
             labelKey="ENDO_MEDICATIONS_STRENGTHS_LABEL"
+            placeholderKey="ENDO_MEDICATIONS_STRENGTHS_PLACEHOLDER"
             maxLength={1000}
             name="strengths"
             onChange={(e) => setDraft({ strengths: e.target.value })}
@@ -192,6 +195,7 @@ export default function MedicationsMaster() {
             disabled={busy}
             errorMessage={errors.appLabel}
             labelKey="ENDO_MEDICATIONS_APP_LABEL_LABEL"
+            placeholderKey="ENDO_MEDICATIONS_APP_LABEL_PLACEHOLDER"
             maxLength={30}
             name="appLabel"
             onChange={(e) => setDraft({ appLabel: e.target.value })}

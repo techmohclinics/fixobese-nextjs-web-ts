@@ -3546,5 +3546,85 @@
   "PATIENT_AGO_WEEK_ONE_LABEL": {
     "type": "STRING",
     "value": "1 week ago"
+  },
+  "AUTH_NEW_PASSWORD_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "Create a new password"
+  },
+  "AUTH_CONFIRM_PASSWORD_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "Re-enter the new password"
+  },
+  "ENDO_MASTER_NAME_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "Enter a name"
+  },
+  "ENDO_DOSAGE_NAME_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "e.g. BID"
+  },
+  "ENDO_DOSAGE_APP_LABEL_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "e.g. Twice a day"
+  },
+  "ENDO_DOSAGE_STRENGTH_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "e.g. 1"
+  },
+  "ENDO_DOSAGE_TIME_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "HH:MM, e.g. 09:00"
+  },
+  "ENDO_DURATION_NUMBER_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "e.g. 4"
+  },
+  "ENDO_LABTESTS_NAME_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "e.g. HbA1c"
+  },
+  "ENDO_LABTESTS_UNIT_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "e.g. %, mg/dL, U/L"
+  },
+  "ENDO_LABTESTS_RANGE_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "e.g. 4.0 – 5.6"
+  },
+  "ENDO_MEDICATIONS_NAME_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "e.g. Semaglutide"
+  },
+  "ENDO_MEDICATIONS_GENERIC_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "Uses the medication name if left blank"
+  },
+  "ENDO_MEDICATIONS_STRENGTHS_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "e.g. 0.25 mg, 0.5 mg, 1 mg"
+  },
+  "ENDO_MEDICATIONS_APP_LABEL_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "e.g. Weekly injection"
+  },
+  "ENDO_PRESCRIBE_STOP_OTHER_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "Describe the reason"
+  },
+  "ENDO_PRESCRIBE_INSTRUCTIONS_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "e.g. Take with water"
+  },
+  "ENDO_PRESCRIBE_NOTE_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "Add a note for the patient (optional)"
+  },
+  "SHOWCASE_DS_NAME_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "Enter a name"
+  },
+  "SHOWCASE_DS_NOTES_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "Add a note"
   }
 }

@@ -63,6 +63,7 @@ describe("TC-FND-004-01 inline validation and required marker", () => {
       <TextField
         errorMessage="This field is required."
         labelKey="COMMON_FIELD_EMAIL_LABEL"
+        placeholderKey="COMMON_FIELD_EMAIL_PLACEHOLDER"
         required
       />,
     );
@@ -81,6 +82,7 @@ describe("TC-FND-004-01 inline validation and required marker", () => {
         <SelectField
           errorMessage="e1"
           labelKey="COMMON_FIELD_EMAIL_LABEL"
+          placeholderKey="COMMON_FIELD_EMAIL_PLACEHOLDER"
           required
         >
           <option value="a">a</option>
@@ -88,6 +90,7 @@ describe("TC-FND-004-01 inline validation and required marker", () => {
         <TextareaField
           errorMessage="e2"
           labelKey="COMMON_FIELD_PASSWORD_LABEL"
+          placeholderKey="COMMON_FIELD_PASSWORD_PLACEHOLDER"
         />
         <DatePicker errorMessage="e3" label="Date" />
         <Checkbox errorMessage="e4" label="Agree" />
@@ -109,8 +112,15 @@ describe("TC-FND-004-01 inline validation and required marker", () => {
   it("TC-FND-004-01 focuses the first invalid field", () => {
     renderWithProviders(
       <form>
-        <TextField labelKey="COMMON_FIELD_EMAIL_LABEL" />
-        <TextField errorMessage="bad" labelKey="COMMON_FIELD_PASSWORD_LABEL" />
+        <TextField
+          labelKey="COMMON_FIELD_EMAIL_LABEL"
+          placeholderKey="COMMON_FIELD_EMAIL_PLACEHOLDER"
+        />
+        <TextField
+          errorMessage="bad"
+          labelKey="COMMON_FIELD_PASSWORD_LABEL"
+          placeholderKey="COMMON_FIELD_PASSWORD_PLACEHOLDER"
+        />
       </form>,
     );
     expect(focusFirstInvalid(document.querySelector("form"))).toBe(true);
@@ -125,6 +135,7 @@ describe("TC-FND-004-02 password toggle", () => {
       <PasswordField
         defaultValue="Passw0rd1"
         labelKey="COMMON_FIELD_PASSWORD_LABEL"
+        placeholderKey="COMMON_FIELD_PASSWORD_PLACEHOLDER"
       />,
     );
     const input = screen.getByLabelText(/Password/) as HTMLInputElement;

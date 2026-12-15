@@ -242,6 +242,7 @@ export default function TwoStepSettings({ initialOn }: { initialOn: boolean }) {
           <PasswordField
             autoComplete="current-password"
             labelKey="COMMON_FIELD_PASSWORD_LABEL"
+            placeholderKey="COMMON_FIELD_PASSWORD_PLACEHOLDER"
             onChange={(e) => setPassword(e.target.value)}
             required
             value={password}

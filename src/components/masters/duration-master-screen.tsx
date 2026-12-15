@@ -197,6 +197,7 @@ export default function DurationMasterScreen({
               errorMessage={errors.number}
               inputMode="numeric"
               labelKey="ENDO_DURATION_NUMBER_LABEL"
+              placeholderKey="ENDO_DURATION_NUMBER_PLACEHOLDER"
               name="number"
               onChange={(event) => setNumber(event.target.value)}
               required
