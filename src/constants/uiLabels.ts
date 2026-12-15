@@ -982,6 +982,13 @@ export const UI_LABEL = {
   ADMIN_NAV_GROUP_ADMINISTRATION: "Administration",
   ADMIN_NAV_STAFF_CLINICS: "Staff & clinics",
   ADMIN_NAV_PRIVACY_CONSENT: "Privacy & consent",
+  ADMIN_CLINIC_SELECTOR_ARIA: "Choose clinic",
+  ADMIN_CLINIC_ALL_OPTION: "All clinics",
+  ADMIN_CLINIC_ALL_MINE_OPTION: "All my clinics",
+  ADMIN_CLINIC_NOT_LIVE_BADGE: "Not live",
+  ADMIN_CLINIC_NONE_LINKED_EMPTY:
+    "No clinic is linked to your account. Ask your Super-admin.",
+  ADMIN_CLINIC_OPTION_NOT_LIVE: "{clinic} · Not live",
 } as const;
 
 export type UiLabelKey = keyof typeof UI_LABEL;

@@ -7,6 +7,8 @@ import useNotifications from "@/hooks/use-notifications";
 import { notificationsApi } from "@/lib/notifications-client";
 import IdleWarning from "@/components/shell/idle-warning";
 import PortalShell, { type ShellUser } from "@/components/shell/portal-shell";
+import { apiRequest } from "@/lib/api/client";
+import type { ContextClinic } from "@/lib/clinic-context";
 
 const CHANNEL = "fixobese-auth";
 
@@ -21,6 +23,20 @@ export default function PortalFrame({
   const router = useRouter();
   const notifications = useNotifications(notificationsApi);
   const [panelOpen, setPanelOpen] = useState(false);
+  const [allClinics, setAllClinics] = useState<ContextClinic[] | null>(null);
+  const wantsAll = user.clinicScope?.kind === "all";
+
+  // A Super-admin chooses from every clinic (ADM-006 AC-3); until it loads, the linked ones show.
+  useEffect(() => {
+    if (!wantsAll) return;
+    let live = true;
+    apiRequest<{ clinics: ContextClinic[] }>("/api/clinics")
+      .then(({ data }) => live && setAllClinics(data.clinics))
+      .catch(() => undefined);
+    return () => {
+      live = false;
+    };
+  }, [wantsAll]);
 
   useEffect(() => {
     if (typeof BroadcastChannel === "undefined") return;
@@ -48,7 +64,14 @@ export default function PortalFrame({
       onBellClick={() => setPanelOpen(true)}
       onLogout={logout}
       unreadCount={notifications.unreadCount}
-      user={user}
+      user={
+        allClinics && user.clinicScope
+          ? {
+              ...user,
+              clinicScope: { ...user.clinicScope, clinics: allClinics },
+            }
+          : user
+      }
     >
       {children}
       <NotificationsPanel

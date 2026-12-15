@@ -3638,5 +3638,29 @@
   "ADMIN_NAV_PRIVACY_CONSENT": {
     "type": "STRING",
     "value": "Privacy & consent"
+  },
+  "ADMIN_CLINIC_SELECTOR_ARIA": {
+    "type": "STRING",
+    "value": "Choose clinic"
+  },
+  "ADMIN_CLINIC_ALL_OPTION": {
+    "type": "STRING",
+    "value": "All clinics"
+  },
+  "ADMIN_CLINIC_ALL_MINE_OPTION": {
+    "type": "STRING",
+    "value": "All my clinics"
+  },
+  "ADMIN_CLINIC_NOT_LIVE_BADGE": {
+    "type": "STRING",
+    "value": "Not live"
+  },
+  "ADMIN_CLINIC_NONE_LINKED_EMPTY": {
+    "type": "STRING",
+    "value": "No clinic is linked to your account. Ask your Super-admin."
+  },
+  "ADMIN_CLINIC_OPTION_NOT_LIVE": {
+    "type": "STRING",
+    "value": "{clinic} · Not live"
   }
 }

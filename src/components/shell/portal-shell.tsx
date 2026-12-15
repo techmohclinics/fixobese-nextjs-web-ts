@@ -16,11 +16,23 @@ import { buildBreadcrumb, initialsOf } from "@/lib/portal-nav";
 import { PORTAL_ROLE_LABEL_KEY, type PortalRole } from "@/lib/portal-role";
 import Drawer from "@/components/ui/drawer";
 import ClinicSelect, { clinicText } from "@/components/shell/clinic-select";
+import AdminClinicSelect from "@/components/shell/admin-clinic-select";
+import {
+  ClinicContext,
+  makeClinicValue,
+} from "@/components/shell/clinic-context";
+import {
+  resolveSelection,
+  type ClinicScopeKind,
+  type ContextClinic,
+} from "@/lib/clinic-context";
 import NavMenu from "@/components/shell/nav-menu";
 
 /** Roles that use the navy frame (Figma "Admin home"). */
 const NAVY_ROLES: PortalRole[] = ["endocrinologist", "admin"];
 const CLINIC_KEY = "fixobese-active-clinic";
+/** Admin clinic context: a clinic id, or "*" for all (a per-browser choice, no personal data). */
+const CONTEXT_KEY = "fixobese-clinic-context";
 const clinicListeners = new Set<() => void>();
 function subscribeClinic(listener: () => void) {
   clinicListeners.add(listener);
@@ -29,6 +41,9 @@ function subscribeClinic(listener: () => void) {
     clinicListeners.delete(listener);
     window.removeEventListener("storage", listener);
   };
+}
+function readContext() {
+  return window.localStorage.getItem(CONTEXT_KEY);
 }
 function readClinic() {
   const value = Number(window.localStorage.getItem(CLINIC_KEY));
@@ -43,6 +58,12 @@ export type ShellUser = {
   clinics: { name: string; city: string }[];
   /** `null`/`undefined` = unknown (failed to load): no status text is shown. */
   clinicOpen?: boolean | null;
+  /**
+   * Admin portal clinic context (ADM-006): the clinics to choose from and whether the
+   * list is the user's linked clinics (`mine`) or every clinic (`all`). Replaces the plain
+   * clinic list in the sidebar and provides `useClinicContext()` to screens.
+   */
+  clinicScope?: { kind: ClinicScopeKind; clinics: ContextClinic[] };
 };
 
 type PortalShellProps = {
@@ -60,6 +81,8 @@ type PortalShellProps = {
 
 function SidebarContent({
   activeClinic,
+  contextValue,
+  onContextChange,
   onClinicChange,
   onLogout,
   onNavigate,
@@ -67,6 +90,8 @@ function SidebarContent({
   user,
 }: {
   user: ShellUser;
+  contextValue: string;
+  onContextChange: (value: string) => void;
   pathname: string;
   activeClinic: number;
   onClinicChange: (index: number) => void;
@@ -103,7 +128,16 @@ function SidebarContent({
             )}
           </p>
         ) : null}
-        {user.clinics.length > 1 ? (
+        {user.clinicScope ? (
+          user.clinicScope.clinics.length > 0 ? (
+            <AdminClinicSelect
+              clinics={user.clinicScope.clinics}
+              kind={user.clinicScope.kind}
+              onChange={onContextChange}
+              value={contextValue}
+            />
+          ) : null
+        ) : user.clinics.length > 1 ? (
           <ClinicSelect
             clinics={user.clinics}
             onChange={onClinicChange}
@@ -162,6 +196,16 @@ export default function PortalShell({
   const [menuOpen, setMenuOpen] = useState(false);
   const saved = useSyncExternalStore(subscribeClinic, readClinic, () => 0);
   const activeClinic = saved < user.clinics.length ? saved : 0;
+  const storedContext = useSyncExternalStore(
+    subscribeClinic,
+    readContext,
+    () => null,
+  );
+  const scope = user.clinicScope;
+  const contextValue = scope
+    ? resolveSelection(storedContext, scope.clinics, scope.kind)
+    : "";
+  const clinicValue = makeClinicValue(contextValue, scope?.clinics ?? []);
   const mainRef = useRef<HTMLElement>(null);
   const firstRender = useRef(true);
   const crumb = buildBreadcrumb(
@@ -169,6 +213,11 @@ export default function PortalShell({
     pathname,
   );
   const initials = initialsOf(user.name);
+
+  function chooseContext(value: string) {
+    window.localStorage.setItem(CONTEXT_KEY, value);
+    clinicListeners.forEach((listener) => listener());
+  }
 
   function chooseClinic(index: number) {
     window.localStorage.setItem(CLINIC_KEY, String(index));
@@ -196,6 +245,8 @@ export default function PortalShell({
   const sidebar = (onNavigate?: () => void) => (
     <SidebarContent
       activeClinic={activeClinic}
+      contextValue={contextValue}
+      onContextChange={chooseContext}
       onClinicChange={chooseClinic}
       onLogout={onLogout}
       onNavigate={onNavigate}
@@ -306,7 +357,15 @@ export default function PortalShell({
         ref={mainRef}
         tabIndex={-1}
       >
-        {children}
+        {scope && scope.clinics.length === 0 ? (
+          <p className="text-sm text-muted-foreground" role="status">
+            {getUiLabel("ADMIN_CLINIC_NONE_LINKED_EMPTY")}
+          </p>
+        ) : (
+          <ClinicContext.Provider value={clinicValue}>
+            {children}
+          </ClinicContext.Provider>
+        )}
       </main>
     </div>
   );

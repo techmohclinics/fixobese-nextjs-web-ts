@@ -6,10 +6,12 @@
 | Portal | Admin / Support (Admin, Super-admin, Counsellor) |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | TO DO |
+| Initial status | READY FOR REVIEW |
 | Blocked by | none |
 | Depends on | FND-006, FND-018, ADM-005 |
 | FRD reference | FRD_Fixobese_Admin_Super_admin_Portal 1.4 Who Does What; FRD_Fixobese_Admin_Home_Profile_Settings 1.4 Who Can Do What; ERP guide portal.me.get (clinics, scope), portal.patient.clinics |
+
+**Progress (2026-12-15)** — Built. `src/lib/clinic-context.ts` (selection rules: stored choice kept only if still allowed, default = first linked clinic for an Admin and All clinics for a Super-admin, `clinicFilter` gives the `clinic` argument or none), `AdminClinicSelect` in the sidebar profile card (one clinic = plain name; several = selector with "All my clinics" / "All clinics"), and `useClinicContext()` for screens (`clinicId`, `noClinic`). The Admin layout passes `me.clinics` and `me.scope.all_patients`; a Super-admin frame loads every clinic from `GET /api/clinics` (`portal.patient.clinics`, needs `patient.create`) and shows the linked ones until it arrives. No linked clinic: the message replaces the screen, so nothing clinic-scoped is requested. The choice is stored per browser under `fixobese-clinic-context` (clinic id or `*`, no personal data). Differences: a clinic that is not live shows "· Not live" in the selector text (a native select cannot hold a badge) and a badge when it is the only clinic; the selector sits in the sidebar profile card like the other portals, not the top bar. No screen sends the `clinic` argument yet: each Admin list that supports it must read `useClinicContext()` when it is built (ADM-009 onward). Open question 1 stands: a Super-admin without `patient.create` keeps the linked clinics only. Tests: `src/lib/clinic-context.test.ts`, `src/lib/clinics-route.test.ts`, `src/components/shell/__tests__/admin-clinic.test.tsx`. Not checked in a browser (no Admin test account).
 
 **Description** — Admin / Support sees data of the clinics linked to the staff record (`me.clinics`, scope `linked_clinics`); Super-admin sees all clinics (`all_clinics`). This task builds the 'clinic context': a selector in the Admin top bar listing the user's clinics (Admin) or all clinics from `portal.patient.clinics` (Super-admin, needs `patient.create`; Open question 1: which endpoint lists all clinics for a Super-admin without `patient.create`?), with an 'All clinics' option when the user has more than one. The selection is a UI filter only: it is sent as the `clinic` argument where an endpoint supports it, and defaults the Clinic field of Add patient (ADM-011). It never widens access; the server decides scope on every call. Non-live clinics are shown with a 'Not live' badge (`is_live: false`). Open question 2: should the selection persist across sessions (assumed: per browser, localStorage key without personal data).
 
@@ -24,7 +26,7 @@
 - AC-6 Given `me.clinics` is empty (Admin with no linked clinic), When the shell renders, Then a message says 'No clinic is linked to your account. Ask your Super-admin.' and no clinic-scoped data is requested.
 - AC-7 Given a stored selection that is no longer in the user's clinics, When the shell loads, Then it falls back to the default and never sends the stale clinic id.
 
-**Checklist** — [ ] Dev  [ ] Labels  [ ] Authorization  [ ] Audit  [ ] Notifications  [ ] API adapter  [ ] Accessibility  [ ] Responsive  [ ] Tests written  [ ] Docs
+**Checklist** — [x] Dev  [x] Labels  [x] Authorization  [ ] Audit  [ ] Notifications  [x] API adapter  [ ] Accessibility  [ ] Responsive  [x] Tests written  [ ] Docs
 
 **UI labels**
 
