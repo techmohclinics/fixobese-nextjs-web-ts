@@ -1,65 +1,71 @@
+import { z } from "zod";
 import { apiFailure, apiSuccess } from "@/lib/api/response";
 import { staffCall } from "@/lib/auth/staff-call";
 import { failFromError } from "@/lib/auth/route-helpers";
+import { isV1Error } from "@/lib/erp/v1-client";
 import { commentInputSchema } from "@/lib/patient/comments";
-import { demoAddComment, demoFeed } from "@/lib/patient/fixtures/comments";
+import { mapAddedComment, mapFeed } from "@/lib/patient/erp-comments";
 
-const demo = () => process.env.DEMO_COMMENTS === "true";
-
-/** Without the ERP endpoints the section answers 404 `not_available` and the page hides it. */
-const notAvailable = () => apiFailure("not_available", 404);
-
-/**
- * Confirms the signed-in user may see this patient before anything is returned
- * (the same check as the overview), so the demo data cannot leak scope.
- */
-async function checkScope(id: string) {
-  return staffCall<unknown>("portal.patient.overview", undefined, {
-    http: "GET",
-    query: { patient: id },
-  });
+/** A refusal the page can act on; anything else goes through the shared mapper. */
+function refuse(error: unknown) {
+  if (error instanceof Response) return error;
+  if (isV1Error(error)) {
+    // No `comment.view` / `comment.add`: the section is left out, not an error.
+    if (error.code === "FORBIDDEN") return apiFailure("not_available", 404);
+    if (error.code === "OUT_OF_SCOPE") return apiFailure("not_found", 404);
+    if (error.code === "VALIDATION_ERROR")
+      return apiFailure("validation_error", 422);
+  }
+  if (error instanceof z.ZodError) return apiFailure("unavailable", 503);
+  return failFromError(error);
 }
 
+/** GET: the first page of the comment thread and of the activity timeline. */
 export async function GET(
   _request: Request,
   { params }: { params: Promise<{ id: string }> },
 ) {
-  if (!demo()) return notAvailable();
   const { id } = await params;
+  const query = { patient: id };
   try {
-    const { finish } = await checkScope(id);
-    const res = apiSuccess(demoFeed(id));
+    const comments = await staffCall<unknown>(
+      "portal.patient.comments",
+      undefined,
+      { http: "GET", query },
+    );
+    const activity = await staffCall<unknown>(
+      "portal.patient.activity",
+      undefined,
+      { http: "GET", query },
+    );
+    const res = apiSuccess(mapFeed(comments.data, activity.data));
     res.headers.set("Cache-Control", "no-store");
-    return finish(res);
+    return activity.finish(res);
   } catch (error) {
-    if (error instanceof Response) return error;
-    return apiFailure("not_found", 404);
+    return refuse(error);
   }
 }
 
+/** POST: add a comment. A retry with the same Idempotency-Key adds no second one. */
 export async function POST(
   request: Request,
   { params }: { params: Promise<{ id: string }> },
 ) {
-  if (!demo()) return notAvailable();
+  const key = request.headers.get("Idempotency-Key");
+  if (!key) return apiFailure("idempotency_key_required", 400);
   const parsed = commentInputSchema.safeParse(
     await request.json().catch(() => null),
   );
   if (!parsed.success) return apiFailure("validation_error", 422);
   const { id } = await params;
   try {
-    const { finish } = await checkScope(id);
-    const me = await staffCall<{ user?: { full_name?: string } }>(
-      "portal.me.get",
-      undefined,
-      { http: "GET" },
+    const { data, finish } = await staffCall<unknown>(
+      "portal.patient.add_comment",
+      { patient: id, text: parsed.data.text },
+      { idempotencyKey: key },
     );
-    const author = me.data?.user?.full_name ?? "Staff";
-    return finish(
-      apiSuccess(demoAddComment(id, author, parsed.data.text), undefined, 201),
-    );
+    return finish(apiSuccess(mapAddedComment(data)));
   } catch (error) {
-    if (error instanceof Response) return error;
-    return failFromError(error);
+    return refuse(error);
   }
 }

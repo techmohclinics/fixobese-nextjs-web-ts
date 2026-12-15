@@ -6,10 +6,12 @@
 | Portal | Admin / Support |
 | Type | Feature |
 | Priority | P2 |
-| Initial status | WAITING EXTERNAL |
+| Initial status | TO DO |
 | Blocked by | ERP B15 to B18 (packages) not built |
 | Depends on | ADM-076, FND-017 |
 | FRD reference | FRD_Fixobese_Admin_Appointment_Booking_docx.txt 9.1 |
+
+**ERP guide v2 (2026-12-15)** — `portal.packages.package_options` and `portal.packages.save_package` exist (`modified` always sent, CONFLICT on a stale one). A Clinic Admin can change a package only when all its clinics are theirs.
 
 **Description** — Builder for '+ New package' and edit. Fields: Package name (mandatory, unique, max 60; shown in the app header e.g. 'Basic package'), Clinics (mandatory; Admin / Support can choose only their assigned clinics), Duration (months; mandatory whole number 1-24; shown in the app as '<name> · N months'), Services (one row per service: Endocrinologist, Dietitian, Personal trainer, each with Sessions 0-50 and Free trial 0-3; at least one row with 1 or more sessions or trials; each service once; a service can be added only if at least one practitioner of that role is linked to the selected clinics, Admin & Super-admin FRD 7.3, other FRD), Status Active / Inactive (Inactive packages cannot be assigned to new patients). Free trial is booked separately and counted apart. Optimistic concurrency per ERP masters pattern (send the token; stale = conflict) to be confirmed with B15-B18.
 

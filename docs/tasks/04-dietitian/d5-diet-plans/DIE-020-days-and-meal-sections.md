@@ -11,6 +11,8 @@
 | Depends on | DIE-019, DIE-025 (meal slots read) |
 | FRD reference | Dietitian.txt 8.3; m3.txt 1 (meal slots), 13 |
 
+**ERP guide v2 (2026-12-15)** — `portal.diet_plans.plan` and `save_draft` carry the days and meals.
+
 **Description** — The plan body structure: "Same every day" toggle (default on, one day used for Mon–Sun) or Mon–Sun tabs, and one section per Meal slot from the Super-admin Meal slots master in master order, each with an editable per-patient slot time and the "<planned> of <meal target> Cal" summary.
 
 **Acceptance criteria**

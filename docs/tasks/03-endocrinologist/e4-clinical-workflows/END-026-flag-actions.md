@@ -6,12 +6,14 @@
 | Portal | Endocrinologist |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | WAITING EXTERNAL |
+| Initial status | TO DO |
 | Blocked by | OD-1 (action endpoint; effect on admin Flags queue) |
 | Depends on | END-025, END-029 |
 | FRD reference | Endocrinologist.txt 7.2, 4.1 |
 
 **ERP guide update (2026-12-14, `web-portal-api-guide.md`)** — Flag actions are not built (ERP C26). Nothing to call yet. Endpoint detail: [ERP-ENDPOINTS.md](ERP-ENDPOINTS.md).
+
+**ERP guide v2 (2026-12-15)** — `portal.wellbeing_flags.action` (capability `wellbeing_flag.action`, Endocrinologist) closes a flag; `portal.wellbeing_flags.escalate` (capability `wellbeing_flag.escalate`, Clinic Admin) leaves it open. Both are in the guide now.
 
 **Description** — Row actions on a flag: Review (opens the patient's details to read wellbeing history and prescriptions) and Mark Actioned (clears the flag from this list, the patient list and the admin's Flags queue; activity entry).
 

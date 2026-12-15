@@ -6,12 +6,14 @@
 | Portal | Dietitian |
 | Type | Task |
 | Priority | P0 |
-| Initial status | WAITING EXTERNAL |
+| Initial status | TO DO |
 | Blocked by | OD-1 (ERPNext contract), Bon Happetee API access/contract, OD-new-D4 (meal slot master read) |
 | Depends on | FND-001 |
 | FRD reference | Dietitian.txt 8, 8.1-8.8; m3.txt 1, 12, 13 |
 
 **ERP guide update (2026-12-14, `web-portal-api-guide.md`)** — Diet plans are not built on the ERP side (C15 to C22). Only the diet-template masters exist. Endpoint detail: [ERP-ENDPOINTS.md](ERP-ENDPOINTS.md).
+
+**ERP guide v2 (2026-12-15)** — The diet-plan and food endpoints now exist: `portal.diet_plans.*`, `portal.foods.*`, `portal.nutrition.*`, `portal.food_log.*` (digest in [ERP-ENDPOINTS-V2.md](../../ERP-ENDPOINTS-V2.md)). The Bon Happetee food search sits behind the ERP (`portal.foods.search`, 503 when it is down), so the portal does not call it directly.
 
 **Description** — Typed adapters for: Bon Happetee nutrition search, measures and nutrition calculation; Meal slots master read; plan list, read, draft save, publish and versions in ERPNext. Mock implementations unblock DIE-018..024.
 

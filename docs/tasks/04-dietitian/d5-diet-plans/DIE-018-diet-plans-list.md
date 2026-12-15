@@ -11,6 +11,8 @@
 | Depends on | DIE-002, DIE-013 (route), FND-013 (list component) |
 | FRD reference | Dietitian.txt 8, 8.1; DEVELOPMENT_PLAN 5.A.5 |
 
+**ERP guide v2 (2026-12-15)** — `portal.diet_plans.plans` lists the dietitian's patients who had a dietitian consult.
+
 **Description** — Page `/diet-plans` listing consult-qualified care-team patients with plan status, last published, daily calories versus target and an Open action; chips All/Not set/Draft/Published and search by name or ID.
 
 **Acceptance criteria**

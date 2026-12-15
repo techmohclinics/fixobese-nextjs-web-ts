@@ -86,20 +86,22 @@ describe("SHR-007 comments and activity", () => {
         author: "Dr Rao",
         text: "Review labs.",
         createdAt: "2026-12-10T09:30:00.000Z",
+        canDelete: false,
+        deletableUntil: null,
       },
     ],
     activity: [
       {
         id: "a1",
-        type: "record_created",
+        who: "Kavya N",
+        text: "Record created",
         createdAt: "2026-11-23T08:00:00.000Z",
-        params: {},
       },
       {
         id: "a2",
-        type: "mystery_event",
+        who: "Patient",
+        text: "Assessment skipped",
         createdAt: "2026-11-25T08:00:00.000Z",
-        params: {},
       },
     ],
   };
@@ -112,13 +114,19 @@ describe("SHR-007 comments and activity", () => {
       />,
     );
 
-  it("TC-SHR-007-10 renders comments with author and time, and activity through the registry with a fallback for unknown types", async () => {
+  it("TC-SHR-007-10 renders comments with author and time, and the activity sentences the server wrote, newest first", async () => {
     request.mockResolvedValue({ data: feed });
     show();
     expect(await screen.findByText("Review labs.")).toBeVisible();
     expect(screen.getByText("Dr Rao · 10 Dec")).toBeVisible();
-    expect(screen.getByText("Record created · 2 weeks ago")).toBeVisible();
-    expect(screen.getByText(/Activity recorded/)).toBeVisible();
+    expect(
+      screen.getByText("Kavya N: Record created · 2 weeks ago"),
+    ).toBeVisible();
+    const lines = screen
+      .getAllByRole("listitem")
+      .map((li) => li.textContent ?? "")
+      .filter((t) => t.includes(":"));
+    expect(lines[0]).toContain("Assessment skipped");
   });
 
   it("TC-SHR-007-05 an empty comment shows the message and sends nothing", async () => {
@@ -141,6 +149,8 @@ describe("SHR-007 comments and activity", () => {
         author: "Kavya N",
         text: "Visit went well",
         createdAt: "2026-12-08T04:00:00.000Z",
+        canDelete: true,
+        deletableUntil: "2026-12-08T04:15:00.000Z",
       },
     });
     const u = userEvent.setup();
@@ -180,5 +190,66 @@ describe("SHR-007 comments and activity", () => {
     const view = show();
     await waitFor(() => expect(request).toHaveBeenCalled());
     expect(view.container.textContent).toBe("");
+  });
+
+  it("TC-SHR-007-12 the author can delete their own fresh comment; it leaves the list", async () => {
+    const mine = {
+      ...feed.comments[0],
+      id: "mine",
+      text: "My note",
+      canDelete: true,
+      deletableUntil: "2026-12-08T04:15:00.000Z",
+    };
+    request.mockResolvedValueOnce({
+      data: { ...feed, comments: [mine, ...feed.comments] },
+    });
+    request.mockResolvedValueOnce({ data: { deleted: true } });
+    const u = userEvent.setup();
+    show();
+    await screen.findByText("My note");
+    expect(screen.getAllByRole("button", { name: "Delete" })).toHaveLength(1);
+    await u.click(screen.getByRole("button", { name: "Delete" }));
+    await waitFor(() => expect(screen.queryByText("My note")).toBeNull());
+    expect(request.mock.calls[1][0]).toBe(
+      "/api/patients/FXO-1/comments/delete",
+    );
+    expect(request.mock.calls[1][1].body).toEqual({ comment: "mine" });
+  });
+
+  it("TC-SHR-007-12 no Delete once the 15 minutes have passed, and a refusal shows an error and keeps the comment", async () => {
+    const late = {
+      ...feed.comments[0],
+      id: "late",
+      text: "Late note",
+      canDelete: true,
+      deletableUntil: "2026-12-08T03:00:00.000Z",
+    };
+    request.mockResolvedValueOnce({
+      data: { ...feed, comments: [late, ...feed.comments] },
+    });
+    show();
+    await screen.findByText("Late note");
+    expect(screen.queryByRole("button", { name: "Delete" })).toBeNull();
+    cleanup();
+    const fresh = {
+      ...late,
+      id: "fresh",
+      text: "Fresh note",
+      deletableUntil: "2026-12-08T04:10:00.000Z",
+    };
+    request.mockResolvedValueOnce({ data: { ...feed, comments: [fresh] } });
+    request.mockRejectedValueOnce(
+      new AppError({
+        kind: "conflict",
+        code: "delete_window_over",
+        status: 409,
+      }),
+    );
+    const u = userEvent.setup();
+    show();
+    await screen.findByText("Fresh note");
+    await u.click(screen.getByRole("button", { name: "Delete" }));
+    expect(await screen.findByText(/could not be deleted/)).toBeVisible();
+    expect(screen.getByText("Fresh note")).toBeVisible();
   });
 });

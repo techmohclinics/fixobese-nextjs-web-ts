@@ -6,10 +6,12 @@
 | Portal | Admin / Support (Admin, Super-admin, Counsellor) |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | WAITING EXTERNAL |
+| Initial status | TO DO |
 | Blocked by | ERP B31 (health data): no readings endpoint; weight and waist go with B31 (guide) |
 | Depends on | ADM-029, ADM-021, SHR-005, FND-017 |
 | FRD reference | FRD_Fixobese_Admin_Home_Profile_Settings 2.3 Health Data, 7.1 Measurements |
+
+**ERP guide v2 (2026-12-15)** — `portal.health.summary`, `portal.health.history`, `portal.health.record` (capability `measurement.record`, 60/h, Idempotency-Key) and `portal.health.record_body_comp` exist.
 
 **Description** — Health data card of the Profile & settings tab: Height ('Height <value> cm · recorded at clinic <date>' or 'changed by the patient <date>', with a 'Check at next visit' tag when the patient changed it); Weight, Waist, Body Fat and Muscle Mass tables with the last six readings each, newest first: date, value with unit, source ('Added by you' for patient, 'Recorded at clinic' for staff). 'Record a reading' dialog: Measurement (Weight kg, Waist cm, Height cm, Body fat %, Muscle mass %) and Value (mandatory, one decimal place); saved with today's date and source 'Recorded at clinic'; the app updates straight away. Capabilities: `measurement.record` (weight, waist, height: Business Admin, Clinic Admin) and `measurement.record_body_comp` (body fat, muscle mass: also Endocrinologist, who records through END tasks; the shared dialog is reused). Ranges (FRD 2.3/7.1): weight 30-250 kg, waist 50-200 cm, height 120-220 cm, body fat 3-70%, muscle mass 10-70%. Conflict: the OASIS assessment ranges differ (weight 30-300 kg, height 100-230 cm, waist 40-200 cm, ADM-021); Open question 1: which governs which entry path. Rules: one reading per day per source (patient same-day reading replaces the first; a clinic reading on the same day is a separate row); a weight or waist reading also updates the OASIS answer it belongs to so the score recalculates; body fat and muscle mass do not change the OASIS score (the Fittr values of section 6 are separate). Open question 2: ADM-124 (other FRD) already specifies the body fat / muscle mass '+ Record reading' for Admin; this task must reuse it for those two measurements. SHR-005 already shows a body fat/muscle block and a '+ Record reading' extension slot for END; confirm the dialog is shared.
 

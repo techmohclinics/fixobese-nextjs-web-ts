@@ -11,6 +11,8 @@
 | Depends on | DIE-021, DIE-022 |
 | FRD reference | Dietitian.txt 8.6 |
 
+**ERP guide v2 (2026-12-15)** — `portal.diet_plans.copy_day` and `copy_meal` exist (max 15 items a meal).
+
 **Description** — "Copy day to…" (per-day mode only) and "Copy meal to…" (to other meals or days) with explicit targets and overwrite rules.
 
 **Acceptance criteria**

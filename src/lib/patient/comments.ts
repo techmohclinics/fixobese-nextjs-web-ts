@@ -5,28 +5,26 @@ export type PatientComment = {
   author: string;
   text: string;
   createdAt: string;
+  /** True only for the signed-in user's own comment within 15 minutes of writing it. */
+  canDelete: boolean;
+  /** UTC time after which the author can no longer delete it; null on other people's comments. */
+  deletableUntil: string | null;
 };
+/** One sentence of the change history, written by the server (the list of events grows, so none is hard-coded). */
 export type ActivityEvent = {
   id: string;
-  /** Registry key, see ACTIVITY_EVENT_KEYS; unknown types use the fallback text. */
-  type: string;
+  /** The staff member's name, "Patient" or "System". */
+  who: string;
+  text: string;
   createdAt: string;
-  params: Record<string, string | number>;
 };
 export type CommentsFeed = {
   comments: PatientComment[];
   activity: ActivityEvent[];
 };
 
+/** The ERP allows 2000 characters after trimming. */
 export const COMMENT_MAX_LENGTH = 2000;
 export const commentInputSchema = z.object({
   text: z.string().trim().min(1).max(COMMENT_MAX_LENGTH),
 });
-
-/** Event type to label key; the key carries the placeholders (SHR-007 AC-11). */
-export const ACTIVITY_EVENT_KEYS = {
-  record_created: "PATIENT_ACTIVITY_EVENT_RECORD_CREATED",
-  prescription_issued: "PATIENT_ACTIVITY_EVENT_PRESCRIPTION_ISSUED",
-  consult_joined: "PATIENT_ACTIVITY_EVENT_CONSULT_JOINED",
-  consult_attended: "PATIENT_ACTIVITY_EVENT_CONSULT_ATTENDED",
-} as const;

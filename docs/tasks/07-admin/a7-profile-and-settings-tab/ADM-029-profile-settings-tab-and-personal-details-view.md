@@ -6,10 +6,12 @@
 | Portal | Admin / Support (Admin, Super-admin, Counsellor) |
 | Type | Feature |
 | Priority | P2 |
-| Initial status | WAITING EXTERNAL |
+| Initial status | TO DO |
 | Blocked by | ERP B33 (Profile & settings tab): no endpoint exists yet (guide 'What isn't built yet') |
 | Depends on | SHR-002, SHR-011, ADM-005 |
 | FRD reference | FRD_Fixobese_Admin_Home_Profile_Settings 2 Patient Details > Profile & Settings, 2.1 Personal Details |
+
+**ERP guide v2 (2026-12-15)** — `portal.patient.details` returns the personal details with "Last changed by" and a short-lived photo link; health data and wellbeing history have their own endpoints. The one-call Profile & settings tab (B33) is still not built, so the screen is assembled from these parts. No photo upload from the portal (the patient does it in the app).
 
 **Description** — A new tab 'Profile & settings' on Patient details, next to Overview, Records, Food log, Activity and Medicines (tab slot of SHR-002). Admin / Support sees patients of their assigned clinics, Super-admin all; Endocrinologist, Dietitian and Personal trainer see the tab view-only for their assigned patients (shared part; the cards below are admin-extended in later tasks). This task: the tab frame and the Personal Details card (read): Photo ('Uploaded' or 'None'; shown as the avatar in the portal when uploaded), First Name, Middle Name ('—' when empty), Last Name, Gender (Male or Female), Mobile (login) '+91 <10 digits>', Email, Date of Birth (DD MMM YYYY), Last Changed ('Last changed by the patient in the app on <date>' or 'Last changed by <staff name> on <date>'), and an Edit button for users who may edit (ADM-030). Other cards of the tab: Package (ADM-031), Health data (ADM-032), Wellbeing history (ADM-033), Notifications & consent and Requests (ADM-034). No ERP endpoint or capability for the tab exists yet; `patient.view` and `patient.edit_demographics` are the capabilities in the appendix. Open question: which endpoint returns the profile record, its photo and the change record.
 

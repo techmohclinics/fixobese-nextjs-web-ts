@@ -5,7 +5,11 @@ export const PATIENT_STEPS = [1, 2, 3, 4, 5] as const;
 export const CLINIC_STEPS = [6, 7] as const;
 
 export type OnboardingStatus =
-  "AWAITING_PATIENT" | "PENDING_CLINIC" | "COMPLETE";
+  | "AWAITING_PATIENT"
+  /** The patient chose "Skip for now" and has not submitted (counts as pending). */
+  | "SKIPPED_BY_PATIENT"
+  | "PENDING_CLINIC"
+  | "COMPLETE";
 export type BadgeTone = "neutral" | "warning" | "success";
 
 export type OnboardingResult = {
@@ -36,6 +40,8 @@ export function onboardingBadgeText(
 ) {
   if (result.status === "COMPLETE")
     return t("PATIENT_ONBOARDING_COMPLETE_BADGE");
+  if (result.status === "SKIPPED_BY_PATIENT")
+    return t("PATIENT_ONBOARDING_SKIPPED_BADGE");
   if (result.status === "PENDING_CLINIC")
     return t("PATIENT_ONBOARDING_PENDING_CLINIC_BADGE");
   return t("PATIENT_ONBOARDING_AWAITING_PATIENT_BADGE", { done: result.done });

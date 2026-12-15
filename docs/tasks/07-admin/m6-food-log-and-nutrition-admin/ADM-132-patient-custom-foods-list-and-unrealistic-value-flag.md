@@ -6,10 +6,12 @@
 | Portal | Admin / Support (and Super-admin by capability) |
 | Type | Feature |
 | Priority | P2 |
-| Initial status | WAITING EXTERNAL |
+| Initial status | TO DO |
 | Blocked by | ERP nutrition tasks C15 to C22 (food log, diet plan and targets endpoints are not in the guide; no endpoint name yet) |
 | Depends on | ADM-128, FND-013, FND-015 |
 | FRD reference | FRD_Fixobese_Admin_Records_Food_docx.txt Part B 12, 15 (audit) |
+
+**ERP guide v2 (2026-12-15)** — `portal.foods.custom_foods` lists a patient's custom foods (capability `food_log.view`); the unrealistic-value flag also appears in the activity feed (`custom_food.flagged`).
 
 **Description** — 'Custom foods' section of the Food log tab: foods the patient typed because the nutrition API did not have them. They stay private to the patient and are not added to any database; staff only view them. Columns: Food name, Entered quantity and measure, Cal and macros, Date added, Times used. Flag values: a custom food with unrealistic values (the FRD example is more than 2,000 Cal per portion) is marked for the dietitian to check. The buttons 'Add to food database' and 'Keep private' are removed (no clinic food database). Flagged custom foods are recorded in the audit trail (FRD 15). Open question 22: who sets the flag (computed by the ERP, or the portal marks above a threshold) and is 2,000 Cal the confirmed limit? Admin only views; no edit or delete.
 

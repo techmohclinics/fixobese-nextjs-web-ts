@@ -11,6 +11,8 @@
 | Depends on | SHR-002, SHR-013, SHR-011, FND UI primitives (chart wrapper) |
 | FRD reference | Endo §4.5, §9.6; Dietitian §5.1; Onboarding FRD (m6) §13.1–§13.5 |
 
+**ERP guide v2 (2026-12-15)** — The overview's assessment card now also has `round`, `last_retake_at`, `next_retake_due` and `history` ("Score over time", with `change`); `portal.assessment.history` returns the same rows with domains. The card can show the re-take date and the history instead of waiting for an endpoint. Not built yet.
+
 **Progress (2026-12-14)** — Built: `AssessmentCard` on the Overview tab from the `assessment` object of `portal.patient.overview`: status badge, large score with band word, "Onboarded DD MMM" (the submitted date), the note, seven domain bars as meters with printed values and the 25 %/50 % colours, "Not entered" for domain 6/7 with no value, empty state, no edit controls. Tests TC-SHR-004-03, 06, 07, 09, 12, 14. **Score over time table, chart, last re-take and next mandatory re-take (AC-4, 5, 10, 11) are built against DUMMY data**: the ERP card has only the latest assessment, so the server route adds `src/lib/patient/fixtures/assessment-history.ts` only when `DEMO_ASSESSMENT_HISTORY=true` (off by default; tests TC-SHR-004-04, 10, 11). To go live: ask the ERP team for a history endpoint (or re-take dates), map it into `AssessmentCard.history` / `nextRetakeAt`, delete the fixture and the flag. Not done: AC-13 boundary test (covered by SHR-013), per-card error state.
 
 **Description.** Read-only summary of the 7-step onboarding assessment and obesity score: status, score with band, dates, seven domain bars, and a score-over-time table with a small line chart. The score and all domain values are calculated by the backend; this card only displays them.

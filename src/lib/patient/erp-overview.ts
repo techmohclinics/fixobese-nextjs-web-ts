@@ -5,6 +5,7 @@ import { bandFor, type Band } from "./score";
 
 const ONBOARDING: Record<string, OnboardingStatus> = {
   "Awaiting patient": "AWAITING_PATIENT",
+  "Skipped by patient": "SKIPPED_BY_PATIENT",
   "Pending clinic": "PENDING_CLINIC",
   "Onboarding complete": "COMPLETE",
 };

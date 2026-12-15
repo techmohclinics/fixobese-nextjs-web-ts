@@ -11,6 +11,8 @@
 | Depends on | DIE-022, DIE-016, DIE-025, FND-014, FND-015, FND-017 |
 | FRD reference | Dietitian.txt 8.7; m3.txt 12, 14; DEVELOPMENT_PLAN 13.2 |
 
+**ERP guide v2 (2026-12-15)** — `portal.diet_plans.save_draft`, `publish` (needs saved macro targets) and `versions` exist.
+
 **Description** — Persist plan drafts, publish a plan to the patient app, keep a Versions list, and implement the "edit published plan creates a new draft while the live plan stays published" rule, with patient notification and activity log.
 
 **Acceptance criteria**

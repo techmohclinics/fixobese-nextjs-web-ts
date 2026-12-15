@@ -11,6 +11,8 @@
 | Depends on | DIE-013, DIE-008, DIE-009, FND-005 |
 | FRD reference | Dietitian.txt 7.5 |
 
+**ERP guide v2 (2026-12-15)** — `portal.food_log.week` exists; the 7/15/30-day diet tracking (C21, C22) is still not built, so the chart data is not available yet.
+
 **Description** — Two cards on Macro targets for the selected patient: bar chart of daily calories for the last 7 days (Mon–Sun) with the calorie target line, and the Recent log of latest food entries.
 
 **Acceptance criteria**

@@ -6,10 +6,12 @@
 | Portal | Admin / Support (and Super-admin by capability) |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | WAITING EXTERNAL |
+| Initial status | TO DO |
 | Blocked by | ERP nutrition tasks C15 to C22 (food log, diet plan and targets endpoints are not in the guide; no endpoint name yet) |
 | Depends on | SHR-002, SHR-011, DIE-008, FND-005, FND-013 |
 | FRD reference | FRD_Fixobese_Admin_Records_Food_docx.txt Part B 9.3, 10, 10.1, 14 |
+
+**ERP guide v2 (2026-12-15)** — `portal.food_log.day` and `portal.food_log.logged_days` exist (capability `food_log.view`); the Food log tab's day view can be built.
 
 **Description** — Food log tab in patient details (Patients > patient > Food log; no sidebar entry) for holders of `food_log.view` (Business Admin, Clinic Admin, Endocrinologist, Dietitian). It mirrors the app's Today screen read-only. This task is the day header: a week strip (Mon to Sun) and date picker (default today) with a dot on days that have logs; totals 'Calories eaten / target', kcal left and %, and Protein, Carbs, Fat and Fibre 'eaten / target'; status chips per target: In progress (today), Met (90 to 110 % of target), Under (below 90 %), Over (above 110 %) for past days; a link 'Diet plan · set by <dietitian> on <date>' (panel in ADM-131). Rules (14): Kcal left = target - eaten (0 when over); % = eaten / target x 100 rounded; calories shown as 'Cal' on items and 'kcal' on totals (Open question 20: units to be confirmed by the BA, FRD section 16). The status bands here are the portal rule and are the same as the Dietitian portal's rules in DIE-008 (not the patient-app colour bands). Targets come from the dietitian's macro targets (read-only). No endpoint exists in the ERP guide: built against a typed adapter and stub.
 

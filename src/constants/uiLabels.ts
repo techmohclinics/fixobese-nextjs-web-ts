@@ -631,14 +631,6 @@ export const UI_LABEL = {
   PATIENT_COMMENTS_SAVE_ERROR: "Your comment wasn't saved. Try again.",
   PATIENT_ACTIVITY_TITLE: "Activity",
   PATIENT_ACTIVITY_EMPTY: "No activity yet.",
-  PATIENT_ACTIVITY_EVENT_RECORD_CREATED: "Record created",
-  PATIENT_ACTIVITY_EVENT_PRESCRIPTION_ISSUED:
-    "Issued a prescription for {patient}: {medicines}",
-  PATIENT_ACTIVITY_EVENT_CONSULT_JOINED:
-    "Joined the online consult with {patient}",
-  PATIENT_ACTIVITY_EVENT_CONSULT_ATTENDED:
-    "Marked the consultation with {patient} attended",
-  PATIENT_ACTIVITY_EVENT_UNKNOWN: "Activity recorded",
   PATIENT_ACTIVITY_ENTRY_LABEL: "{event} · {when}",
   PATIENT_RX_TITLE: "Prescriptions",
   PATIENT_RX_PDF_CHIP: "{rxId}.pdf",
@@ -1075,6 +1067,11 @@ export const UI_LABEL = {
   ADMIN_NEW_PATIENT_BACK_BUTTON: "Back to patients",
   ADMIN_NEW_PATIENT_IN_PROGRESS_ERROR:
     "Still saving. Check the patient list before trying again.",
+  PATIENT_COMMENTS_DELETE_BUTTON: "Delete",
+  PATIENT_COMMENTS_DELETE_ERROR:
+    "The comment could not be deleted. You can delete your own comment for 15 minutes after writing it.",
+  PATIENT_ONBOARDING_SKIPPED_BADGE: "Skipped by patient",
+  PATIENT_LIST_FLAG_SINCE_LABEL: "Open since {date}",
 } as const;
 
 export type UiLabelKey = keyof typeof UI_LABEL;

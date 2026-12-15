@@ -49,7 +49,7 @@ export default function AssessmentCard({ data }: { data: AssessmentData }) {
   const { getUiLabel } = useUiLabels();
   const status = {
     ...deriveOnboardingStatus(
-      data.status === "AWAITING_PATIENT"
+      data.status === "AWAITING_PATIENT" || data.status === "SKIPPED_BY_PATIENT"
         ? Array.from({ length: data.done }, (_, i) => i + 1)
         : [1, 2, 3, 4, 5, ...(data.status === "COMPLETE" ? [6, 7] : [])],
     ),

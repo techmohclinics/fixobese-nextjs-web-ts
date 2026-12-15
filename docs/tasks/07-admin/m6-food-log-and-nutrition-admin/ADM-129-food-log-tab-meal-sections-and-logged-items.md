@@ -6,10 +6,12 @@
 | Portal | Admin / Support (and Super-admin by capability) |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | WAITING EXTERNAL |
+| Initial status | TO DO |
 | Blocked by | ERP nutrition tasks C15 to C22 (food log, diet plan and targets endpoints are not in the guide; no endpoint name yet) |
 | Depends on | ADM-128, ADM-133, FND-013 |
 | FRD reference | FRD_Fixobese_Admin_Records_Food_docx.txt Part B 10.2, 9.2, 9.4 |
+
+**ERP guide v2 (2026-12-15)** — `portal.food_log.day` returns the meals and items; `portal.food_log.photo` gives a short-lived link for a logged photo.
 
 **Description** — Below the totals, one section per meal slot (the seven default slots Early morning, Breakfast, Mid morning, Lunch, Evening, Dinner, Bedtime, from the Meal slots setting, ADM-137), each titled with '<eaten> of <target> Cal'. Each logged item shows Food (name and portion, for example '1 katori (150 g)'), Calories with P / C / F / Fibre on hover, How it was logged (Diet plan, Search, Photo scan, Saved meal, Custom food or Copied; items from the plan are tagged 'From plan'; search and photo items use the food name from the nutrition API (Bon Happetee)), Logged at (time the item was added or last edited), the meal photo thumbnail for photo scans (only when the setting 'Keep meal photos' is on, ADM-138) and the 'Low match' tag when the patient accepted a low-confidence item. Read-only: there are no edit, move, copy or delete actions for staff. Meal target = daily calories x the slot's share, rounded to the whole Cal (for example 1,800 x 18 % = 324), unless the dietitian overrode it (see ADM-133 for the maths). Past entries keep the values saved when logged; staff never see recalculated values.
 

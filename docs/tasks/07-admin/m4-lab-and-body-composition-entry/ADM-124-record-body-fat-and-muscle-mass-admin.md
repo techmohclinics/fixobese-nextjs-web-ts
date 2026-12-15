@@ -6,10 +6,12 @@
 | Portal | Admin / Support (and Super-admin by capability) |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | WAITING EXTERNAL |
+| Initial status | TO DO |
 | Blocked by | ERP: no body-composition readings endpoint (END-010 note: use `portal.assessment.save` only if the ERP confirms; no ERP task id yet) |
 | Depends on | SHR-005, END-010, ADM-123, FND-013 |
 | FRD reference | FRD_Fixobese_Admin_Records_Food_docx.txt Part A 3 (last paragraph); capability appendix `measurement.record_body_comp` |
+
+**ERP guide v2 (2026-12-15)** — `portal.health.record_body_comp` records body fat or muscle mass (capability `measurement.record_body_comp`; Clinic Admin and Endocrinologist hold it).
 
 **Description** — Admin counterpart of END-010: '+ Record reading' for Body fat % and Muscle mass % by holders of `measurement.record_body_comp` (Business Admin, Clinic Admin, Endocrinologist). Reading saved with today's date and source 'Recorded at clinic' (SHR-005 shows the source). Validation as in END-010: body fat 3 to 70 %, muscle mass 10 to 70 %, one decimal. The ERP has no readings endpoint; `patient.overview.values.body` returns `latest {value, measured_on, source}`. Admin reuses the END-010 dialog through the SHR-005 `readingActions` slot; this task only wires the admin capability and the entry from the Records tab and adds admin tests. It stays WAITING EXTERNAL with END-010. Open question 17 (weight, waist, height `measurement.record`) applies.
 

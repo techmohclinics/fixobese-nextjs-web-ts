@@ -6,10 +6,12 @@
 | Portal | Shared |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | IN PROGRESS (Records real; Comments and Activity on dummy data) |
+| Initial status | READY FOR REVIEW |
 | Blocked by | OD-new-SHR-3 (trainer comments; comment length), OD-new-SHR-4 (open file from Records) |
 | Depends on | SHR-002, SHR-011, SHR-013 |
 | FRD reference | Endo §4.9, §4.10, §10; Dietitian §5.1, §11; Endo §6.5, §5.2, §7.2, §8.1 (event texts) |
+
+**ERP guide v2 (2026-12-15)** — Comments and Activity now use the real endpoints (`portal.patient.comments`, `activity`, `add_comment`, `delete_comment`); the dummy data and `DEMO_COMMENTS` are gone. Activity is one sentence per entry written by the server with `who` and the time (no event registry in the client). The author can delete their own comment for 15 minutes. Only the first page of each list is shown (20 entries); paging by `next` is not built.
 
 **Progress (2026-12-14)** — **Records** is real: `RecordsCard` from `records` of `portal.patient.overview` (newest first, name, date, who added it: "Uploaded by patient", the prescriber for system files, "Uploaded by clinic"; display only). **Comments & Activity** is built on DUMMY data: `CommentsActivity` (comment box with empty check, disabled while saving, idempotency key, text kept on failure, trainer read-only via `canComment`, activity timeline through an event registry with a fallback) calls `/api/patients/<id>/comments`, which serves `src/lib/patient/fixtures/comments.ts` (in-memory, resets on restart) only when `DEMO_COMMENTS=true`, after the same scope check as the overview; otherwise it answers 404 `not_available` and the section is not drawn. Tests TC-SHR-007-01 to 05, 07, 08, 10, 11. To go live: the ERP comments/activity endpoints (B33/B34), then delete the fixture and flag. Not done: activity paging (AC-12), refetch on focus (AC-13), the full event list of AC-11 (only four types are registered), the trainer details route, file opening.
 

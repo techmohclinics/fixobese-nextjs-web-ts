@@ -11,6 +11,8 @@
 | Depends on | DIE-014, DIE-009, DIE-002, FND-015, FND-017 |
 | FRD reference | Dietitian.txt 7.4, 1.5; m3.txt 2 (rings) |
 
+**ERP guide v2 (2026-12-15)** — `portal.nutrition.macro_targets` (read) and `portal.nutrition.save_macro_targets` (whole numbers, replaces today's targets) exist. Still blocked by DIE-014.
+
 **Description** — Save the five targets for the selected consult patient with the dietitian and date recorded, as an effective-dated record, so the patient app updates immediately and Diet Tracking uses the new values from the save date forward while earlier days keep earlier targets.
 
 **Acceptance criteria**

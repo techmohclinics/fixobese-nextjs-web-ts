@@ -6,10 +6,12 @@
 | Portal | Admin / Support |
 | Type | Feature |
 | Priority | P2 |
-| Initial status | WAITING EXTERNAL |
+| Initial status | TO DO |
 | Blocked by | ERP B15 to B18 (packages) not built; no package endpoints in the 74 documented endpoints |
 | Depends on | FND-006, ADM-050 |
 | FRD reference | FRD_Fixobese_Admin_Appointment_Booking_docx.txt 9, 9.1 |
+
+**ERP guide v2 (2026-12-15)** — `portal.packages.packages` (list, inactive too) and `portal.packages.set_package_active` exist (capability `package.edit`). Assigning a package to a patient is still not built (B16).
 
 **Description** — Masters > Clinic > Packages. Admin / Support (their clinics) and the Super-admin (all clinics) build packages by mixing services. A package lists the visits included and how long it lasts; there is no price and no payment. The list shows name, clinics, duration in months, services with sessions and free trials, status Active / Inactive; '+ New package' or a row opens the builder (ADM-077). Capability `package.edit` (Business Admin, Clinic Admin). The endocrinologist cannot create or edit packages (only assigns one: END-012). Whether the Masters entry sits in the Admin sidebar group 'Clinic' is not in the Figma: Open question 35.
 

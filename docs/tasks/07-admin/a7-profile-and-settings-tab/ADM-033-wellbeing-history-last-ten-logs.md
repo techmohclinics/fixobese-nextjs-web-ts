@@ -6,10 +6,12 @@
 | Portal | Admin / Support (Admin, Super-admin, Counsellor) |
 | Type | Feature |
 | Priority | P2 |
-| Initial status | WAITING EXTERNAL |
+| Initial status | TO DO |
 | Blocked by | ERP C23/C26/C27 (wellbeing logs and flags) and B33: nothing to call yet; capability `wellbeing.view` |
 | Depends on | ADM-029, SHR-006 |
 | FRD reference | FRD_Fixobese_Admin_Home_Profile_Settings 2.4 Wellbeing History, 7.2 Wellbeing |
+
+**ERP guide v2 (2026-12-15)** — `portal.wellbeing.history` returns the last ten logs (capability `wellbeing.view`).
 
 **Description** — Card on the Profile & settings tab: the patient's last ten wellbeing logs, newest first, columns Date, Mood (icon and label: Very good, Good, Okay, Bad, Very bad), Hunger (Increased or Decreased), Side effects (selected side effects and any text typed under Other, comma-separated; '—' when none). Empty state 'Nothing logged yet.' Admin / Super-admin see all in scope (capability `wellbeing.view`); consultants see assigned patients. The Endocrinologist's Wellbeing flags and the Overview 'Wellbeing (last 3)' card (SHR-006) read the same logs. Reference only: the daily log rules (mood and hunger mandatory, one log per day, edits for today and two previous days, 'Very bad' mood or a red-flag side effect raises a flag) are patient-app and ERP rules and are not built in this portal. Open question: whether the side-effects master (Admin can add new side effects, FRD 7.2) needs an admin screen; no screen is specified for it in the Admin nav (see ADM-0xx of the other FRDs for masters).
 

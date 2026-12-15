@@ -269,3 +269,29 @@ describe("ADM-009 admin extras on the patient list", () => {
     expect(within(body).getAllByText("—").length).toBeGreaterThan(0);
   });
 });
+
+describe("guide v2 list changes", () => {
+  it("TC-SHR-001-30 an open wellbeing flag shows its reasons in the Flag column, with the day it covers from; a skipped onboarding has its own badge", async () => {
+    navigation.reset("/patients");
+    request.mockResolvedValue(
+      result([
+        row({
+          flag: {
+            reasons: ["Persistent nausea", "Very bad mood"],
+            since: "2026-12-13",
+          },
+        }),
+        row({
+          id: "FXO-0013",
+          name: "Asha Rao",
+          onboarding: { status: "SKIPPED_BY_PATIENT", done: 2 },
+          flag: null,
+        }),
+      ]),
+    );
+    show();
+    const flag = await screen.findByText("Persistent nausea, Very bad mood");
+    expect(flag).toHaveAttribute("title", "Open since 2026-12-13");
+    expect(screen.getByText("Skipped by patient")).toBeVisible();
+  });
+});

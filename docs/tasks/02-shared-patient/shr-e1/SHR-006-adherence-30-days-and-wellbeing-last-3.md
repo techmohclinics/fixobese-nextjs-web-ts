@@ -11,6 +11,8 @@
 | Depends on | SHR-002, SHR-011, SHR-013 |
 | FRD reference | Endo §4.7, §4.8, §12 (Dose-taken tracking out of scope); Dietitian §5.1 ('Diet, Activity and Medication percentages'); m4 §5 |
 
+**ERP guide v2 (2026-12-15)** — The overview cards that were null are filled: `wellbeing` (last 3 check-ins: date, side effects text, flag) and `diet_adherence` ({logged, planned, percent, days}); `null` without `wellbeing.view` / `food_log.view`. `portal.wellbeing.history` gives the last ten logs with mood and hunger. Not built yet.
+
 **Description.** Two read-only cards. Adherence shows 30-day Diet and Activity bars (%). Medication adherence is deliberately not rendered (the patient app cannot mark doses as taken). Wellbeing shows the last three daily check-ins with a 'Flag' badge on red-flag entries.
 
 **Scope**

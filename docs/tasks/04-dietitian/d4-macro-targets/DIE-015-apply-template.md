@@ -11,6 +11,8 @@
 | Depends on | DIE-014, DIE-026 |
 | FRD reference | Dietitian.txt 7.3 |
 
+**ERP guide v2 (2026-12-15)** — Applying a template copies its values in the browser; saving goes through `portal.nutrition.save_macro_targets` (capability `macro_target.edit`).
+
 **Description** — Template dropdown fed by the Diet templates master and an "Apply template" button that copies the five values into the form for review. Nothing is persisted until Save targets.
 
 **Acceptance criteria**

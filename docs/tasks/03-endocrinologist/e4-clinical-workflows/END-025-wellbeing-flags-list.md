@@ -6,12 +6,14 @@
 | Portal | Endocrinologist |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | WAITING EXTERNAL |
+| Initial status | TO DO |
 | Blocked by | OD-1 (flags endpoint), OD-new-4 (flag creation owner) |
 | Depends on | END-001, END-029, SHR-006 |
 | FRD reference | Endocrinologist.txt 7, 7.1; m4.txt (wellbeing check-in rule); DEVELOPMENT_PLAN 5.B.5, 13.3 |
 
 **ERP guide update (2026-12-14, `web-portal-api-guide.md`)** — Wellbeing logs and flags are not built (ERP C23, C26, C27). The patients list `flag` is always null: show a dash. Endpoint detail: [ERP-ENDPOINTS.md](ERP-ENDPOINTS.md).
+
+**ERP guide v2 (2026-12-15)** — `portal.wellbeing_flags.flags` lists the open flags (capability `wellbeing.view`); the patients list also carries `flag {reasons, since}`. Flags are raised by the ERP when a check-in saves (C23), so the open question about who creates a flag is answered: the system.
 
 **Description** — Clinical -> Wellbeing flags: open red flags from patients in the assigned clinics. A flag is created by the patient app/backend when a daily check-in has mood 'Very bad' or a side effect marked as a red flag in the Complications & side effects master (m4: the log is saved, the endocrinologist gets a flag, the patient sees 'Your care team has been told.'), or when the front desk escalates. The portal lists and actions flags; it does not create them.
 

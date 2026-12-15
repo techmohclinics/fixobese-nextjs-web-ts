@@ -6,10 +6,12 @@
 | Portal | Admin / Support (Admin, Super-admin, Counsellor) |
 | Type | Feature |
 | Priority | P2 |
-| Initial status | WAITING EXTERNAL |
+| Initial status | TO DO |
 | Blocked by | ERP B33 (Profile & settings tab): no endpoint exists yet (guide 'What isn't built yet'); no endpoint for editing demographics although capability `patient.edit_demographics` exists |
 | Depends on | ADM-029, FND-017, SHR-007 |
 | FRD reference | FRD_Fixobese_Admin_Home_Profile_Settings 2.1 Personal Details (Edit, Validations), 7.3 Profile Changes |
+
+**ERP guide v2 (2026-12-15)** — `portal.patient.update_details` (send only what changed, `expected_modified` from `details`, CONFLICT on a stale token) and `portal.patient.change_mobile` (separate, rate limit 30/h, ends the patient's app sign-ins) exist; capability `patient.edit_demographics`. The 18-year and name rules are the ERP's.
 
 **Description** — 'Edit personal details' dialog on the Personal Details card for users with `patient.edit_demographics` (Business Admin, Clinic Admin): same fields as the app (names, gender, mobile, email, date of birth; photo is the patient's own and is not edited by staff). Validations (FRD 2.1): First and Last name mandatory, letters, spaces, apostrophes, dots and hyphens only, maximum 40 characters; Middle name optional with the same rules; Mobile mandatory, 10 digits starting 6-9, must not belong to another patient account; Email optional, valid format; Date of birth mandatory, not in the future, patient 18 or older. Changing the mobile number changes how the patient signs in: the patient gets a code on the new number at the next sign-in (no code is sent to the portal user). Every change is stored with who made it and when ('Last changed by <staff name> on <date>'); the audit log keeps old and new values. Conflicts to settle (Open question 1): names max 40 here vs 50 in the Add patient FRD and the ERP create (ADM-011) and 'dots' allowed here but not there; until BA aligns, the stricter combined rule is NOT applied and the ERP answer decides. Open question 2: should editing gender also update the OASIS biological sex (the assessment does this itself, ADM-021).
 

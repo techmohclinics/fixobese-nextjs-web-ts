@@ -16,6 +16,7 @@ export const PATIENT_PAGE_SIZES = [20, 100, 500, 2500] as const;
 
 const ONBOARDING: Record<string, OnboardingStatus> = {
   "Awaiting patient": "AWAITING_PATIENT",
+  "Skipped by patient": "SKIPPED_BY_PATIENT",
   "Pending clinic": "PENDING_CLINIC",
   "Onboarding complete": "COMPLETE",
 };
@@ -48,6 +49,10 @@ export const erpPatientListSchema = z.object({
         .object({ percent: z.number(), band: z.string().nullable().optional() })
         .nullable(),
       is_active: z.boolean(),
+      flag: z
+        .object({ reasons: z.array(z.string()), since: z.string() })
+        .nullable()
+        .optional(),
       next_visit: z
         .object({ starts_at: z.string(), mode: z.string().nullable() })
         .nullable(),
@@ -62,6 +67,8 @@ export type PatientRow = {
   score: { percent: number; band: Band } | null;
   active: boolean;
   nextVisit: { startsAt: string; mode: string | null } | null;
+  /** The open wellbeing flag (reasons, and the clinic day it covers from), or null. */
+  flag: { reasons: string[]; since: string } | null;
 };
 export type PatientList = {
   chip: PatientChip;
@@ -99,6 +106,7 @@ export function mapPatientList(input: unknown): PatientList {
         onboarding: { status, done: row.onboarding.sections_done },
         score,
         active: row.is_active,
+        flag: row.flag ?? null,
         nextVisit: row.next_visit
           ? { startsAt: row.next_visit.starts_at, mode: row.next_visit.mode }
           : null,

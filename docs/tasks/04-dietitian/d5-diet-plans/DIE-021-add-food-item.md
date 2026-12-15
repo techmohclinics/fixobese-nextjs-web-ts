@@ -11,6 +11,8 @@
 | Depends on | DIE-020, DIE-025 |
 | FRD reference | Dietitian.txt 8.4; m3.txt 1, 13 |
 
+**ERP guide v2 (2026-12-15)** — `portal.foods.search`, `portal.foods.food` and `portal.diet_plans.portion` (rate limit 120/min) give foods and the calories and macros of a quantity.
+
 **Description** — Add, edit, remove and reorder food items in a meal using the Bon Happetee nutrition API. Calories and macros are computed for the chosen quantity and measure and shown read-only so planned and logged values match.
 
 **Acceptance criteria**

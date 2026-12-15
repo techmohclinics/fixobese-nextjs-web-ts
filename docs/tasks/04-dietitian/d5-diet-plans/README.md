@@ -19,5 +19,5 @@ Order: DIE-025 (adapter contract, WAITING EXTERNAL) in parallel with stubbed UI 
 | [DIE-022](DIE-022-day-totals-and-soft-warning.md) | Day totals and soft warning | P1 | BLOCKED | DIE-021 | DIE-021, DIE-008 | 7 | 9 |
 | [DIE-023](DIE-023-copy-day-copy-meal.md) | Copy day / copy meal | P2 | BLOCKED | DIE-021 | DIE-021, DIE-022 | 8 | 9 |
 | [DIE-024](DIE-024-save-draft-publish-and-versions.md) | Save draft, Publish and versions | P0 | BLOCKED | DIE-022, DIE-016, DIE-025, FND-014 | DIE-022, DIE-016, DIE-025, FND-014, FND-015, FND-017 | 12 | 15 |
-| [DIE-025](DIE-025-diet-plan-erpnext-and-bon-happetee-adapters.md) | Diet plan ERPNext and Bon Happetee adapters | P0 | WAITING EXTERNAL | OD-1 (ERPNext contract), Bon Happetee API access/contract, OD-new-D4 (meal slot  | FND-001 | 8 | 8 |
+| [DIE-025](DIE-025-diet-plan-erpnext-and-bon-happetee-adapters.md) | Diet plan ERPNext and Bon Happetee adapters | P0 | TO DO | OD-1 (ERPNext contract), Bon Happetee API access/contract, OD-new-D4 (meal slot  | FND-001 | 8 | 8 |
 <!-- TASK_TABLE:END -->

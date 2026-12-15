@@ -1,5 +1,7 @@
 # ERP guide update: what it changes (2026-12-14)
 
+> Guide v2 (2026-12-15) is covered in [ERP-API-V2-IMPACT.md](ERP-API-V2-IMPACT.md). The "Still not available" list below is out of date: see that file.
+
 Source: `D:\fixobese\ERP API Docs\web-portal-api-guide.md` (checked against common-dev `e5723a3`). Endpoint-by-endpoint reference: [ERP-ENDPOINTS.md](ERP-ENDPOINTS.md). Open questions are in [PENDING.md](PENDING.md) sections 1 and 2.
 
 ## What is now unblocked

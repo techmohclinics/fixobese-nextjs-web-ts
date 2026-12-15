@@ -5,7 +5,6 @@ import useUiLabels from "@/hooks/use-ui-label";
 import { apiRequest } from "@/lib/api/client";
 import { formatNotificationTime } from "@/lib/notifications";
 import {
-  ACTIVITY_EVENT_KEYS,
   formatAgo,
   type CommentsFeed,
   type PatientComment,
@@ -22,8 +21,9 @@ type Props = {
 };
 
 /**
- * Comments & Activity (SHR-007): newest-first comments with a comment box, and a
- * read-only activity timeline. Hidden when the ERP has no such endpoint.
+ * Comments & Activity (SHR-007): newest-first comments with a comment box (the author
+ * can delete their own for 15 minutes), and a read-only activity timeline whose sentences
+ * come from the server. Left out when the user may not see comments (`comment.view`).
  */
 export default function CommentsActivity({
   canComment = true,
@@ -37,6 +37,7 @@ export default function CommentsActivity({
   const [emptyError, setEmptyError] = useState(false);
   const [saveError, setSaveError] = useState(false);
   const [pending, setPending] = useState(false);
+  const [deleteError, setDeleteError] = useState(false);
   const url = `/api/patients/${encodeURIComponent(patientId)}/comments`;
 
   const load = useCallback(async () => {
@@ -82,6 +83,31 @@ export default function CommentsActivity({
       setSaveError(true);
     } finally {
       setPending(false);
+    }
+  }
+
+  async function remove(commentId: string) {
+    setDeleteError(false);
+    const gone = () =>
+      setFeed((current) =>
+        current
+          ? {
+              ...current,
+              comments: current.comments.filter((c) => c.id !== commentId),
+            }
+          : current,
+      );
+    try {
+      await apiRequest(`${url}/delete`, {
+        method: "POST",
+        body: { comment: commentId },
+      });
+      gone();
+    } catch (failure) {
+      const code = (failure as { code?: string }).code;
+      // Already deleted somewhere else: it is gone either way.
+      if (code === "not_found") gone();
+      else setDeleteError(true);
     }
   }
 
@@ -143,10 +169,26 @@ export default function CommentsActivity({
                 })}
               </span>
               <span className="whitespace-pre-wrap">{comment.text}</span>
+              {comment.canDelete &&
+              (!comment.deletableUntil ||
+                new Date(comment.deletableUntil) > today) ? (
+                <button
+                  className="w-fit text-xs text-destructive hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                  onClick={() => void remove(comment.id)}
+                  type="button"
+                >
+                  {getUiLabel("PATIENT_COMMENTS_DELETE_BUTTON")}
+                </button>
+              ) : null}
             </li>
           ))}
         </ul>
       )}
+      {deleteError ? (
+        <p className="text-sm text-destructive" role="alert">
+          {getUiLabel("PATIENT_COMMENTS_DELETE_ERROR")}
+        </p>
+      ) : null}
       <section aria-labelledby="patient-activity" className="grid gap-2">
         <h3 className="text-sm font-semibold" id="patient-activity">
           {getUiLabel("PATIENT_ACTIVITY_TITLE")}
@@ -159,20 +201,14 @@ export default function CommentsActivity({
           <ul className="grid gap-1 text-sm" role="list">
             {[...feed.activity]
               .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
-              .map((event) => {
-                const key =
-                  ACTIVITY_EVENT_KEYS[
-                    event.type as keyof typeof ACTIVITY_EVENT_KEYS
-                  ] ?? "PATIENT_ACTIVITY_EVENT_UNKNOWN";
-                return (
-                  <li key={event.id}>
-                    {getUiLabel("PATIENT_ACTIVITY_ENTRY_LABEL", {
-                      event: getUiLabel(key, event.params as never),
-                      when: formatAgo(event.createdAt, today, getUiLabel),
-                    })}
-                  </li>
-                );
-              })}
+              .map((event) => (
+                <li key={event.id}>
+                  {getUiLabel("PATIENT_ACTIVITY_ENTRY_LABEL", {
+                    event: `${event.who}: ${event.text}`,
+                    when: formatAgo(event.createdAt, today, getUiLabel),
+                  })}
+                </li>
+              ))}
           </ul>
         )}
       </section>

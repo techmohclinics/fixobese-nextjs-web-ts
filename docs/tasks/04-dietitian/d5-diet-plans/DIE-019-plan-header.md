@@ -11,6 +11,8 @@
 | Depends on | DIE-018, DIE-016, DIE-002 |
 | FRD reference | Dietitian.txt 8.2 |
 
+**ERP guide v2 (2026-12-15)** — `portal.diet_plans.plan` returns the plan with its daily targets.
+
 **Description** — Header of the plan builder: Patient, optional Plan name, Start date and the read-only Daily targets block with an "Edit targets" link.
 
 **Acceptance criteria**

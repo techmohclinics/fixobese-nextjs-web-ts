@@ -6,10 +6,12 @@
 | Portal | Admin / Support (and Super-admin by capability) |
 | Type | Feature |
 | Priority | P2 |
-| Initial status | WAITING EXTERNAL |
+| Initial status | TO DO |
 | Blocked by | ERP nutrition tasks C15 to C22 (food log, diet plan and targets endpoints are not in the guide; no endpoint name yet) |
 | Depends on | ADM-128, ADM-129, DIE-008 |
 | FRD reference | FRD_Fixobese_Admin_Records_Food_docx.txt Part B 10.3 |
+
+**ERP guide v2 (2026-12-15)** — `portal.food_log.week` returns the week summary.
 
 **Description** — Week summary above or beside the day view: Days logged ('5 of 7 days'), Average calories and macros per logged day versus target, Meals over target (count of meals above their meal target) and Logged from the plan (planned meals logged from the diet plan / planned meals, for example '18 of 28 planned meals'). Calculated in the browser by the ADM-133 library from the week's stored entries, or taken from the server if the ERP delivers it. Week = Monday to Sunday containing the selected date. Open question 21: is 'planned meals' counted per slot-day with at least one planned item, and is a meal 'logged from the plan' when at least one planned item was logged?
 

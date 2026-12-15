@@ -6,10 +6,12 @@
 | Portal | Admin / Support (and Super-admin by capability) |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | WAITING EXTERNAL |
+| Initial status | TO DO |
 | Blocked by | ERP nutrition tasks C15 to C22 and the Bon Happetee integration (DIE-025); no endpoint name yet |
 | Depends on | ADM-128, DIE-015, DIE-016, DIE-024, DIE-025 |
 | FRD reference | FRD_Fixobese_Admin_Records_Food_docx.txt Part B 11, 11.1, 11.2 |
+
+**ERP guide v2 (2026-12-15)** — `portal.diet_plans.card`, `portal.diet_plans.plan` and `portal.nutrition.macro_targets` (all `food_log.view`) give the plan status and targets read-only.
 
 **Description** — Opened from the 'Diet plan · set by <dietitian> on <date>' link: a read-only panel of the plan built by the dietitian (DIE-018..DIE-024 own the building). Shows Set by (dietitian and date), Status (Published with date and dietitian, or 'No diet plan yet'; earlier published versions listed with their dates), and Meals: one section per meal slot and weekday with the time (for example 8:00 AM) and the planned items, for example 'Poha with peanuts · 1 plate · 280 Cal'. Also the Daily targets (Calories kcal, Protein, Carbs, Fat, Fibre g) and Meal targets (daily calories x the slot's share, rounded; dietitian overrides shown with an 'Overridden' tag). Admin cannot edit anything here (capability `food_log.view` only; `macro_target.edit` and `diet_plan.edit` are the dietitian's). Food names, portions and nutrition come from the nutrition API.
 

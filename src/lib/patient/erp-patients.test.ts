@@ -58,8 +58,29 @@ describe("TC-SHR-011-02 list mapping", () => {
       score: { percent: 42, band: "MODERATE" },
       active: true,
       nextVisit: { startsAt: "2026-12-15T05:30:00Z", mode: "Online" },
+      flag: null,
     });
     expect(JSON.stringify(out)).not.toContain("x_secret");
+  });
+
+  it("TC-SHR-011-14 guide v2: 'Skipped by patient' is a known status, and an open wellbeing flag is carried through", () => {
+    const flag = {
+      reasons: ["Persistent nausea", "Very bad mood"],
+      since: "2026-12-13",
+    };
+    const out = mapPatientList(
+      page([
+        row({
+          onboarding: { status: "Skipped by patient", sections_done: 2 },
+          flag,
+        }),
+      ]),
+    );
+    expect(out.rows[0].onboarding).toEqual({
+      status: "SKIPPED_BY_PATIENT",
+      done: 2,
+    });
+    expect(out.rows[0].flag).toEqual(flag);
   });
 
   it("TC-SHR-011-02 a missing id or an unknown onboarding status is a contract error", () => {

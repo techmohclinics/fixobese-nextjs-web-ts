@@ -232,10 +232,22 @@ export default function PatientList({
         ),
     },
     {
-      // The ERP sends no flag text yet (always null): shown as "—" until it does.
+      // The open wellbeing flag (reasons), or a dash when there is none.
       id: "flag",
       header: "PATIENT_LIST_COLUMN_FLAG",
-      cell: () => getUiLabel("PATIENT_VALUE_NONE_LABEL"),
+      cell: (row) =>
+        row.flag ? (
+          <Badge
+            title={getUiLabel("PATIENT_LIST_FLAG_SINCE_LABEL", {
+              date: row.flag.since,
+            })}
+            variant="destructive"
+          >
+            {row.flag.reasons.join(", ")}
+          </Badge>
+        ) : (
+          getUiLabel("PATIENT_VALUE_NONE_LABEL")
+        ),
     },
   ];
 

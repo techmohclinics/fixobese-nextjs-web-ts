@@ -91,6 +91,6 @@ Goal: configure the shared shell for the Dietitian role without role/clinic pick
 | [D2 Diet Tracking](d2-diet-tracking/README.md) | 7 | 68 | 6 TO DO · 1 WAITING EXTERNAL |
 | [D3 Patients and consultations](d3-patients-and-consultations/README.md) | 3 | 30 | 3 BLOCKED |
 | [D4 Macro targets](d4-macro-targets/README.md) | 5 | 51 | 2 TO DO · 3 BLOCKED |
-| [D5 Diet plans](d5-diet-plans/README.md) | 8 | 85 | 7 BLOCKED · 1 WAITING EXTERNAL |
+| [D5 Diet plans](d5-diet-plans/README.md) | 8 | 85 | 1 TO DO · 7 BLOCKED |
 | [D6 Masters and notifications](d6-masters-and-notifications/README.md) | 5 | 50 | 2 BACKLOG · 1 TO DO · 1 BLOCKED · 1 WAITING EXTERNAL |
 <!-- EPIC_TABLE:END -->

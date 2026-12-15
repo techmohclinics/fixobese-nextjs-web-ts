@@ -6,10 +6,12 @@
 | Portal | Admin / Support |
 | Type | Feature |
 | Priority | P2 |
-| Initial status | WAITING EXTERNAL |
+| Initial status | TO DO |
 | Blocked by | ERP B36 (free slots per practitioner and day) |
 | Depends on | ADM-060, ADM-073 |
 | FRD reference | FRD_Fixobese_Admin_Appointment_Booking_docx.txt 4.4 |
+
+**ERP guide v2 (2026-12-15)** — `portal.scheduling.free_days` (date strip, `next_day`) and `portal.scheduling.free_slots` (times with `free`) exist; `book` still re-checks and answers `SLOT_TAKEN` when a time was taken since.
 
 **Description** — Replaces the typed time of ADM-060 with the FRD design: month label and the next 7 clinic days (Sunday closed), a dot on days with free slots, days with none disabled, default the practitioner's next free day; 'Doctor's available slots' from the practitioner schedule where taken, blocked (leave) and past slots are disabled; exactly one slot must be chosen. 'Confirm booking' still rechecks the slot server-side.
 
