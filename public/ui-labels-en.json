@@ -3158,5 +3158,369 @@
   "ENDO_DURATION_IN_USE_ERROR": {
     "type": "STRING",
     "value": "{name} is in use, so it can't be deleted."
+  },
+  "ENDO_MASTER_STATUS_COLUMN": {
+    "type": "STRING",
+    "value": "Status"
+  },
+  "ENDO_MASTER_STATUS_ACTIVE": {
+    "type": "STRING",
+    "value": "Active"
+  },
+  "ENDO_MASTER_STATUS_INACTIVE": {
+    "type": "STRING",
+    "value": "Inactive"
+  },
+  "ENDO_MASTER_STATUS_LABEL": {
+    "type": "STRING",
+    "value": "Status"
+  },
+  "ENDO_MASTER_SELECT_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "Select"
+  },
+  "ENDO_MASTER_NONE_OPTION": {
+    "type": "STRING",
+    "value": "—"
+  },
+  "ENDO_MASTER_IN_USE_FALLBACK": {
+    "type": "STRING",
+    "value": "This record is in use, so it can't be deleted. Make it inactive or rename it."
+  },
+  "ENDO_MEDICATIONS_TITLE": {
+    "type": "STRING",
+    "value": "Medications"
+  },
+  "ENDO_MEDICATIONS_SUBTITLE": {
+    "type": "STRING",
+    "value": "Medicines doctors can prescribe — with dosage form, strengths and defaults"
+  },
+  "ENDO_MEDICATIONS_USED_IN": {
+    "type": "STRING",
+    "value": "Used in: prescriptions and dose histories"
+  },
+  "ENDO_MEDICATIONS_ADD_BUTTON": {
+    "type": "STRING",
+    "value": "+ Add Medication"
+  },
+  "ENDO_MEDICATIONS_ADD_TITLE": {
+    "type": "STRING",
+    "value": "Add Medication"
+  },
+  "ENDO_MEDICATIONS_EDIT_TITLE": {
+    "type": "STRING",
+    "value": "Edit Medication"
+  },
+  "ENDO_MEDICATIONS_EMPTY": {
+    "type": "STRING",
+    "value": "No medications yet."
+  },
+  "ENDO_MEDICATIONS_COLUMN_NAME": {
+    "type": "STRING",
+    "value": "Medication"
+  },
+  "ENDO_MEDICATIONS_COLUMN_GENERIC_NAME": {
+    "type": "STRING",
+    "value": "Generic name"
+  },
+  "ENDO_MEDICATIONS_COLUMN_DOSAGE_FORM": {
+    "type": "STRING",
+    "value": "Dosage form"
+  },
+  "ENDO_MEDICATIONS_COLUMN_STRENGTHS": {
+    "type": "STRING",
+    "value": "Strengths"
+  },
+  "ENDO_MEDICATIONS_COLUMN_DEFAULT_DOSAGE": {
+    "type": "STRING",
+    "value": "Default dosage"
+  },
+  "ENDO_MEDICATIONS_COLUMN_DEFAULT_DURATION": {
+    "type": "STRING",
+    "value": "Default duration"
+  },
+  "ENDO_MEDICATIONS_COLUMN_APP_LABEL": {
+    "type": "STRING",
+    "value": "App label"
+  },
+  "ENDO_MEDICATIONS_COLUMN_WHEN_TO_TAKE": {
+    "type": "STRING",
+    "value": "Default When to take"
+  },
+  "ENDO_MEDICATIONS_NAME_LABEL": {
+    "type": "STRING",
+    "value": "Medication"
+  },
+  "ENDO_MEDICATIONS_NAME_REQUIRED": {
+    "type": "STRING",
+    "value": "Enter a medication name."
+  },
+  "ENDO_MEDICATIONS_NAME_TOO_LONG": {
+    "type": "STRING",
+    "value": "The name can have at most 100 characters."
+  },
+  "ENDO_MEDICATIONS_GENERIC_LABEL": {
+    "type": "STRING",
+    "value": "Generic name"
+  },
+  "ENDO_MEDICATIONS_GENERIC_HELPER": {
+    "type": "STRING",
+    "value": "Left blank, the medication name is used."
+  },
+  "ENDO_MEDICATIONS_FORM_LABEL": {
+    "type": "STRING",
+    "value": "Dosage form"
+  },
+  "ENDO_MEDICATIONS_FORM_REQUIRED": {
+    "type": "STRING",
+    "value": "Choose a dosage form."
+  },
+  "ENDO_MEDICATIONS_STRENGTHS_LABEL": {
+    "type": "STRING",
+    "value": "Strengths"
+  },
+  "ENDO_MEDICATIONS_STRENGTHS_HELPER": {
+    "type": "STRING",
+    "value": "Comma separated, one unit for all, for example 0.25 mg, 0.5 mg, 1.0 mg."
+  },
+  "ENDO_MEDICATIONS_STRENGTHS_REQUIRED": {
+    "type": "STRING",
+    "value": "Add at least one strength."
+  },
+  "ENDO_MEDICATIONS_DEFAULT_DOSAGE_LABEL": {
+    "type": "STRING",
+    "value": "Default dosage"
+  },
+  "ENDO_MEDICATIONS_DEFAULT_DURATION_LABEL": {
+    "type": "STRING",
+    "value": "Default duration"
+  },
+  "ENDO_MEDICATIONS_APP_LABEL_LABEL": {
+    "type": "STRING",
+    "value": "App label"
+  },
+  "ENDO_MEDICATIONS_APP_LABEL_HELPER": {
+    "type": "STRING",
+    "value": "Up to 30 characters. Left blank, the app builds it from the dosage form and default dosage."
+  },
+  "ENDO_MEDICATIONS_APP_LABEL_TOO_LONG": {
+    "type": "STRING",
+    "value": "The app label can have at most 30 characters."
+  },
+  "ENDO_MEDICATIONS_WHEN_LABEL": {
+    "type": "STRING",
+    "value": "Default When to take"
+  },
+  "ENDO_MEDICATIONS_WHEN_REQUIRED": {
+    "type": "STRING",
+    "value": "Choose when to take it."
+  },
+  "ENDO_WHEN_AFTER_FOOD": {
+    "type": "STRING",
+    "value": "After food"
+  },
+  "ENDO_WHEN_BEFORE_FOOD": {
+    "type": "STRING",
+    "value": "Before food"
+  },
+  "ENDO_WHEN_WITH_FOOD": {
+    "type": "STRING",
+    "value": "With food"
+  },
+  "ENDO_WHEN_EMPTY_STOMACH": {
+    "type": "STRING",
+    "value": "Empty stomach"
+  },
+  "ENDO_WHEN_AT_BEDTIME": {
+    "type": "STRING",
+    "value": "At bedtime"
+  },
+  "ENDO_WHEN_ANY_TIME": {
+    "type": "STRING",
+    "value": "Any time"
+  },
+  "ENDO_DOSAGE_TITLE": {
+    "type": "STRING",
+    "value": "Prescription dosage"
+  },
+  "ENDO_DOSAGE_SUBTITLE": {
+    "type": "STRING",
+    "value": "How often — each dosage has its strength and time rows"
+  },
+  "ENDO_DOSAGE_USED_IN": {
+    "type": "STRING",
+    "value": "Used in: Medications (default dosage) and prescriptions"
+  },
+  "ENDO_DOSAGE_ADD_BUTTON": {
+    "type": "STRING",
+    "value": "+ Add Prescription Dosage"
+  },
+  "ENDO_DOSAGE_ADD_TITLE": {
+    "type": "STRING",
+    "value": "Add Prescription Dosage"
+  },
+  "ENDO_DOSAGE_EDIT_TITLE": {
+    "type": "STRING",
+    "value": "Edit Prescription Dosage"
+  },
+  "ENDO_DOSAGE_EMPTY": {
+    "type": "STRING",
+    "value": "No prescription dosages yet."
+  },
+  "ENDO_DOSAGE_COLUMN_NAME": {
+    "type": "STRING",
+    "value": "Dosage"
+  },
+  "ENDO_DOSAGE_COLUMN_PER_DAY": {
+    "type": "STRING",
+    "value": "Per day"
+  },
+  "ENDO_DOSAGE_COLUMN_TIMES": {
+    "type": "STRING",
+    "value": "Times"
+  },
+  "ENDO_DOSAGE_COLUMN_APP_LABEL": {
+    "type": "STRING",
+    "value": "App label"
+  },
+  "ENDO_DOSAGE_COLUMN_WEEKLY": {
+    "type": "STRING",
+    "value": "Weekly"
+  },
+  "ENDO_DOSAGE_NAME_LABEL": {
+    "type": "STRING",
+    "value": "Dosage"
+  },
+  "ENDO_DOSAGE_NAME_REQUIRED": {
+    "type": "STRING",
+    "value": "Enter a dosage name."
+  },
+  "ENDO_DOSAGE_APP_LABEL_LABEL": {
+    "type": "STRING",
+    "value": "App label"
+  },
+  "ENDO_DOSAGE_APP_LABEL_REQUIRED": {
+    "type": "STRING",
+    "value": "Enter an app label (up to 30 characters)."
+  },
+  "ENDO_DOSAGE_WEEKLY_LABEL": {
+    "type": "STRING",
+    "value": "Weekly (the prescription asks for a weekly day)"
+  },
+  "ENDO_DOSAGE_PER_DAY": {
+    "type": "STRING",
+    "value": "Per day: {n}"
+  },
+  "ENDO_DOSAGE_ROWS_TITLE": {
+    "type": "STRING",
+    "value": "Times"
+  },
+  "ENDO_DOSAGE_ROW_ARIA": {
+    "type": "STRING",
+    "value": "Time row {n}"
+  },
+  "ENDO_DOSAGE_ROW_STRENGTH": {
+    "type": "STRING",
+    "value": "Strength"
+  },
+  "ENDO_DOSAGE_ROW_TIME": {
+    "type": "STRING",
+    "value": "Time (HH:MM)"
+  },
+  "ENDO_DOSAGE_ROW_SLOT": {
+    "type": "STRING",
+    "value": "Medicine slot: {slot}"
+  },
+  "ENDO_DOSAGE_ROW_STRENGTH_ERROR": {
+    "type": "STRING",
+    "value": "Strength is mandatory (a number above 0, up to 1000)."
+  },
+  "ENDO_DOSAGE_ROW_TIME_ERROR": {
+    "type": "STRING",
+    "value": "Enter a time as HH:MM, 00:00 to 23:59."
+  },
+  "ENDO_DOSAGE_ROW_TIME_DUPLICATE": {
+    "type": "STRING",
+    "value": "{time} is listed twice."
+  },
+  "ENDO_DOSAGE_ADD_ROW": {
+    "type": "STRING",
+    "value": "Add Row"
+  },
+  "ENDO_DOSAGE_REMOVE_ROW_ARIA": {
+    "type": "STRING",
+    "value": "Remove time row {n}"
+  },
+  "ENDO_LABTESTS_TITLE": {
+    "type": "STRING",
+    "value": "Lab tests"
+  },
+  "ENDO_LABTESTS_SUBTITLE": {
+    "type": "STRING",
+    "value": "Lab values the clinic enters; those mapped to an OASIS field feed step 7 of the score"
+  },
+  "ENDO_LABTESTS_USED_IN": {
+    "type": "STRING",
+    "value": "Used in: lab values and the OASIS score"
+  },
+  "ENDO_LABTESTS_ADD_BUTTON": {
+    "type": "STRING",
+    "value": "+ Add Lab Test"
+  },
+  "ENDO_LABTESTS_ADD_TITLE": {
+    "type": "STRING",
+    "value": "Add Lab Test"
+  },
+  "ENDO_LABTESTS_EDIT_TITLE": {
+    "type": "STRING",
+    "value": "Edit Lab Test"
+  },
+  "ENDO_LABTESTS_EMPTY": {
+    "type": "STRING",
+    "value": "No lab tests yet."
+  },
+  "ENDO_LABTESTS_COLUMN_NAME": {
+    "type": "STRING",
+    "value": "Lab test"
+  },
+  "ENDO_LABTESTS_COLUMN_UNIT": {
+    "type": "STRING",
+    "value": "Unit"
+  },
+  "ENDO_LABTESTS_COLUMN_NORMAL_RANGE": {
+    "type": "STRING",
+    "value": "Normal range"
+  },
+  "ENDO_LABTESTS_COLUMN_OASIS_FIELD": {
+    "type": "STRING",
+    "value": "OASIS field"
+  },
+  "ENDO_LABTESTS_NAME_LABEL": {
+    "type": "STRING",
+    "value": "Lab Test"
+  },
+  "ENDO_LABTESTS_NAME_REQUIRED": {
+    "type": "STRING",
+    "value": "Enter a lab test name."
+  },
+  "ENDO_LABTESTS_UNIT_LABEL": {
+    "type": "STRING",
+    "value": "Unit"
+  },
+  "ENDO_LABTESTS_UNIT_REQUIRED": {
+    "type": "STRING",
+    "value": "Enter a unit."
+  },
+  "ENDO_LABTESTS_RANGE_LABEL": {
+    "type": "STRING",
+    "value": "Normal Range"
+  },
+  "ENDO_LABTESTS_OASIS_LABEL": {
+    "type": "STRING",
+    "value": "OASIS field"
+  },
+  "ENDO_LABTESTS_OASIS_MAPPED": {
+    "type": "STRING",
+    "value": "{field} (mapped to {test})"
   }
 }

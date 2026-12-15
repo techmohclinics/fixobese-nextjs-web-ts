@@ -6,12 +6,14 @@
 | Portal | Endocrinologist |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | BACKLOG |
+| Initial status | READY FOR REVIEW |
 | Blocked by | END-002 |
 | Depends on | END-002, END-029 |
 | FRD reference | Endocrinologist.txt 9.6, 4.6 |
 
 **ERP guide update (2026-12-14, `web-portal-api-guide.md`)** — Endpoints exist: `portal.masters.lab_tests/lab_test_options/save_lab_test/delete_lab_test`. Endpoint detail: [ERP-ENDPOINTS.md](ERP-ENDPOINTS.md).
+
+**Progress (2026-12-15)** — Built `/endocrinologist/lab-tests`: list (name, unit, normal range, OASIS field, status), dialog with name, unit (typed, with the units already in use suggested; the ERP adds a new one), normal range, OASIS field (the ERP's list; a field another test uses shows as "hba1c (mapped to HbA1c)" and cannot be chosen) and Status. The ERP checks the name, the field and the unit again. **Not built:** the "changing this mapping changes how existing lab values feed the score" confirmation (AC-6), and the OASIS list does not include a "—" row: the empty choice is the placeholder "Select". Tests in `src/components/masters/records-masters.test.tsx` and `src/lib/masters/records-routes.test.ts`. Not checked in a browser or against the real ERP.
 
 **Description** — Master of lab values the clinic enters. A lab test mapped to an OASIS field feeds step 7 of the obesity score; each OASIS field can be mapped to only one lab test.
 

@@ -6,12 +6,14 @@
 | Portal | Endocrinologist (shared with Admin) |
 | Type | Feature |
 | Priority | P0 |
-| Initial status | IN PROGRESS (framework and first master built; archive, extra fields and cache invalidation open) |
+| Initial status | READY FOR REVIEW (archive and cache open questions remain) |
 | Blocked by | OD-3 (archive proposal is implemented), OD-new-1, OD-new-2 |
 | Depends on | FND-005 (list components), FND-013 (list/dialog behaviour), FND-015 (audit), END-001 |
 | FRD reference | Endocrinologist.txt 2.4, 9, 9.1, 11 |
 
 **Progress (2026-12-15)** — Built on the shared list and dialog (FND-005/013): `MasterListScreen` driven by a descriptor (`src/components/masters/`), generic routes `GET/POST /api/masters/<master>` and `POST /api/masters/<master>/delete` driven by `src/lib/masters/erp-masters.ts` (add a master there, then a descriptor). The ERP returns every record with no paging or search, so search, sort and paging run in the browser; default sort is Last updated, newest first, page sizes 20/100/500/2500 and the "N of M" footer with the "Used in" note come from the shared list. Add and edit use one dialog; an edit sends the record's `id` and the `modified` from the list (a stale edit is a 409), the actor is never sent, a duplicate name shows on the field, an empty name shows its error and sends nothing, a double click sends one request, delete asks for confirmation and a record in use says to rename it. Tests TC-END-002-01, 02, 03, 04, 06, 07, 10, 12, 13, 14. **Open:** the ERP has no archive, no "in use" flag and no inactive state for dosage forms (OD-3: "in use" means rename only; the Archive button, "Show archived" and the inUse-based Delete/Archive swap are not built); other masters need extra fields (a descriptor `renderFields` extension, with END-005 to END-007); the "Delete {name}? This can't be undone." text is the shared delete confirmation ("This cannot be undone."); other screens see a new record when they next load the masters (no shared cache to invalidate yet); the discard-confirmation on closing a changed dialog is whatever the shared dialog does. Not checked in a browser or against the real ERP.
+
+**Progress (2026-12-15)** — The framework now has two forms: `MasterListScreen` for name-only masters and `MasterPage` for masters with more fields (dosages, medications, lab tests). ERP lists are filtered in the browser; the in-use refusal and field messages are passed on. Tests in `src/components/masters/records-masters.test.tsx` and `src/lib/masters/records-routes.test.ts`. Not checked in a browser or against the real ERP.
 
 **Description** — One reusable master-list screen and add/edit dialog framework used by the five masters. Each master supplies a descriptor: title, subtitle, columns, form fields, validators, 'Used in' footer text and adapter. The framework owns search, sort, pager, row click, dialog chrome, inline validation, duplicate handling, archive/delete behaviour and audit expectations. Masters are shared across the platform: a record added here must appear immediately in every role's lists and screens that use it (cache invalidation).
 
