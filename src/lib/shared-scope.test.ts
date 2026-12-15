@@ -473,11 +473,16 @@ describe("TC-SHR-012-11 only the three allowed mutations exist", () => {
         );
       if (/export\s+(async\s+)?function\s+POST\b/.test(source)) posts.push(rel);
     }
-    expect(posts.sort()).toEqual([
-      "/consultations/[id]/attended/route.ts",
-      "/consultations/[id]/join/route.ts",
-      "/patients/[id]/comments/route.ts",
-    ]);
+    expect(posts.sort()).toEqual(
+      [
+        "/consultations/[id]/attended/route.ts",
+        "/consultations/[id]/join/route.ts",
+        "/patients/[id]/comments/route.ts",
+        // Endocrinologist prescribing (END-029): issue and the note's attachment.
+        "/patients/[id]/prescriptions/attachment/route.ts",
+        "/patients/[id]/prescriptions/issue/route.ts",
+      ].sort(),
+    );
   });
 });
 
