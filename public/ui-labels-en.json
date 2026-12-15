@@ -4194,5 +4194,61 @@
   "ADMIN_NEW_PATIENT_LINK_UNAVAILABLE_ERROR": {
     "type": "STRING",
     "value": "The app link isn't set up yet. Save without it."
+  },
+  "ADMIN_APP_LINK_SEND_BUTTON": {
+    "type": "STRING",
+    "value": "Send App Link"
+  },
+  "ADMIN_APP_LINK_RESEND_BUTTON": {
+    "type": "STRING",
+    "value": "Resend App Link"
+  },
+  "ADMIN_APP_LINK_DIALOG_TITLE": {
+    "type": "STRING",
+    "value": "Send the app link by WhatsApp"
+  },
+  "ADMIN_APP_LINK_DIALOG_SEND_BUTTON": {
+    "type": "STRING",
+    "value": "Send"
+  },
+  "ADMIN_APP_LINK_AGREED_LABEL": {
+    "type": "STRING",
+    "value": "The patient agreed to receive WhatsApp messages"
+  },
+  "ADMIN_APP_LINK_DECLINED_HELPER": {
+    "type": "STRING",
+    "value": "The patient has said no to WhatsApp messages in the app."
+  },
+  "ADMIN_APP_LINK_SENT_TOAST": {
+    "type": "STRING",
+    "value": "App link sent to {mobile}"
+  },
+  "ADMIN_APP_LINK_RATE_LIMIT_ERROR": {
+    "type": "STRING",
+    "value": "The limit of 3 links in 24 hours is reached. Try again in {time}."
+  },
+  "ADMIN_APP_LINK_TIME_MINUTES": {
+    "type": "STRING",
+    "value": "{n} minutes"
+  },
+  "ADMIN_APP_LINK_TIME_HOURS": {
+    "type": "STRING",
+    "value": "{n} hours"
+  },
+  "ADMIN_APP_LINK_CONFLICT_ERROR": {
+    "type": "STRING",
+    "value": "This patient already uses the app."
+  },
+  "ADMIN_APP_LINK_NOT_SET_UP_ERROR": {
+    "type": "STRING",
+    "value": "The app link isn't set up yet. Ask your Business Admin."
+  },
+  "ADMIN_APP_LINK_NOT_AGREED_ERROR": {
+    "type": "STRING",
+    "value": "The patient hasn't agreed to WhatsApp messages. Ask them, and tick that they agreed."
+  },
+  "ADMIN_APP_LINK_GENERIC_ERROR": {
+    "type": "STRING",
+    "value": "We could not send the link. Try again."
   }
 }

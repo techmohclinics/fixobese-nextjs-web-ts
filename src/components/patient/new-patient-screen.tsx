@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import SendAppLink from "@/components/patient/send-app-link";
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import useUiLabels from "@/hooks/use-ui-label";
@@ -111,6 +112,7 @@ export default function NewPatientScreen() {
   // What the ERP refused, as fixed codes by field; cleared when that field is edited (ADM-014).
   const [serverErrors, setServerErrors] = useState<Record<string, string>>({});
   const [retryable, setRetryable] = useState(false);
+  const [linkSent, setLinkSent] = useState(false);
   const [blockedUntil, setBlockedUntil] = useState(0);
   const [now, setNow] = useState(() => Date.now());
   const formRef = useRef<HTMLFormElement>(null);
@@ -768,12 +770,18 @@ export default function NewPatientScreen() {
                 router.push(`/onboarding/${encodeURIComponent(saved.id)}`)
               }
             />
-            {saved.appLinkRequested ? null : (
-              // Sending a link later is ADM-016: drawn, disabled until it is built.
-              <LabelButton
-                disabled
+            {saved.appLinkRequested || linkSent ? null : (
+              <SendAppLink
                 labelKey="ADMIN_NEW_PATIENT_SEND_LINK_BUTTON"
-                variant="outline"
+                onSent={() => setLinkSent(true)}
+                patientId={saved.id}
+                state={{
+                  canSend: true,
+                  mobile: saved.mobile,
+                  status: "no_app_account",
+                  // Ticked at creation = agreed; otherwise the patient was never asked.
+                  whatsapp: whatsapp ? true : null,
+                }}
               />
             )}
             <LabelButton

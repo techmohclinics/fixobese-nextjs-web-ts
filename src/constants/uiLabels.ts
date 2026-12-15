@@ -1141,6 +1141,25 @@ export const UI_LABEL = {
     "The patient hasn't agreed to WhatsApp messages. Tick that they agreed, or save without the link.",
   ADMIN_NEW_PATIENT_LINK_UNAVAILABLE_ERROR:
     "The app link isn't set up yet. Save without it.",
+  ADMIN_APP_LINK_SEND_BUTTON: "Send App Link",
+  ADMIN_APP_LINK_RESEND_BUTTON: "Resend App Link",
+  ADMIN_APP_LINK_DIALOG_TITLE: "Send the app link by WhatsApp",
+  ADMIN_APP_LINK_DIALOG_SEND_BUTTON: "Send",
+  ADMIN_APP_LINK_AGREED_LABEL:
+    "The patient agreed to receive WhatsApp messages",
+  ADMIN_APP_LINK_DECLINED_HELPER:
+    "The patient has said no to WhatsApp messages in the app.",
+  ADMIN_APP_LINK_SENT_TOAST: "App link sent to {mobile}",
+  ADMIN_APP_LINK_RATE_LIMIT_ERROR:
+    "The limit of 3 links in 24 hours is reached. Try again in {time}.",
+  ADMIN_APP_LINK_TIME_MINUTES: "{n} minutes",
+  ADMIN_APP_LINK_TIME_HOURS: "{n} hours",
+  ADMIN_APP_LINK_CONFLICT_ERROR: "This patient already uses the app.",
+  ADMIN_APP_LINK_NOT_SET_UP_ERROR:
+    "The app link isn't set up yet. Ask your Business Admin.",
+  ADMIN_APP_LINK_NOT_AGREED_ERROR:
+    "The patient hasn't agreed to WhatsApp messages. Ask them, and tick that they agreed.",
+  ADMIN_APP_LINK_GENERIC_ERROR: "We could not send the link. Try again.",
 } as const;
 
 export type UiLabelKey = keyof typeof UI_LABEL;

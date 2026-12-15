@@ -257,3 +257,69 @@ describe("ADM-014 create route failures", () => {
     expect((await res.json()).error.code).toBe("request_in_progress");
   });
 });
+
+describe("ADM-016 send app link route", () => {
+  it("TC-ADM-016-07 sends patient and patient_agreed with the key; refusals become fixed codes; out of scope is 403", async () => {
+    let sent: unknown = null;
+    let key: string | null = null;
+    server.use(
+      http.post(`${V1}portal.patient.send_app_link`, async ({ request }) => {
+        sent = await request.json();
+        key = request.headers.get("Idempotency-Key");
+        return HttpResponse.json({
+          data: {
+            id: "FXO-1",
+            status: "invited",
+            whatsapp: true,
+            can_send_link: true,
+            mobile: "9876543210",
+            app_link_sent_at: "2026-12-15T10:00:00.000Z",
+            joined: "clinic_link_sent",
+            consent: null,
+            last_active_at: null,
+            reminders: null,
+            signed_up_at: null,
+          },
+        });
+      }),
+    );
+    const { POST } = await import("@/app/api/patients/[id]/app-link/route");
+    const call = (body: object, k: string | null = "k1") =>
+      POST(
+        new Request("https://p.test/x", {
+          method: "POST",
+          headers: {
+            "content-type": "application/json",
+            ...(k ? { "Idempotency-Key": k } : {}),
+          },
+          body: JSON.stringify(body),
+        }),
+        { params: Promise.resolve({ id: "FXO-1" }) },
+      ) as Promise<Response>;
+    const ok = await call({ patientAgreed: true });
+    expect((await ok.json()).data.status).toBe("invited");
+    expect(sent).toEqual({ patient: "FXO-1", patient_agreed: true });
+    expect(key).toBe("k1");
+    expect((await call({}, null)).status).toBe(400);
+    const answer = (status: number, error: object) =>
+      server.use(
+        http.post(`${V1}portal.patient.send_app_link`, () =>
+          HttpResponse.json({ error }, { status }),
+        ),
+      );
+    answer(422, {
+      code: "VALIDATION_ERROR",
+      message: "x",
+      fields: {
+        patient_agreed: "The patient said no to WhatsApp messages in the app.",
+      },
+    });
+    const refused = await (await call({})).json();
+    expect(refused.error.details.fields).toEqual({ patientAgreed: "declined" });
+    expect(JSON.stringify(refused)).not.toContain("said no");
+    answer(403, { code: "OUT_OF_SCOPE", message: "x" });
+    expect((await call({})).status).toBe(403);
+    answer(403, { code: "FORBIDDEN", message: "x" });
+    expect((await call({})).status).toBe(403);
+  });
+});
