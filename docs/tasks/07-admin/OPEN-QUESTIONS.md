@@ -4,7 +4,7 @@ Numbers in brackets are the ADM tasks that hold the detail (each task also carri
 
 ## A. Needs the ERP team first (blocks or changes several tasks)
 
-1. **Counsellor has no capability.** No code in the appendix lists `FX Counsellor` as a default holder (not even `callback.work` or `appointment.book`), so a Counsellor-only user would get `NO_PORTAL_ACCESS`, yet the FRD and the sidebar give call-backs to the Counsellor. Which capabilities does Counsellor hold? [ADM-005, 007, 066]
+1. **Counsellor has no capability (decision 2026-12-15: give it the same as Clinic Admin; ERP to configure).** No code in the appendix lists `FX Counsellor` as a default holder (not even `callback.work` or `appointment.book`), so a Counsellor-only user would get `NO_PORTAL_ACCESS`, yet the FRD and the sidebar give call-backs to the Counsellor. Which capabilities does Counsellor hold? [ADM-005, 007, 066]
 2. **Admin views that the capability catalogue gives to Business Admin only:** Medicine slots, Medication settings, Meal slots (`masters.medicine_slots`, `settings.medication`, `settings.nutrition`), Activity settings (`settings.activity`), Terms and grievance topics, Staff and clinics (`masters.staff_clinics`), Document types (`masters.document_types`). The FRDs say Admin / Support can view some of them. Will a view capability be added? [ADM-106, 109, 137, 096, 044, 045, 125]
 3. **`package.assign` is Endocrinologist-only**, but the FRD lets Admin assign packages and change the end date. [ADM-078, 031]
 4. **No menu mapping:** no capability for "Reminders & content" or "Clinic details"; which codes gate each sidebar item? [ADM-005]
