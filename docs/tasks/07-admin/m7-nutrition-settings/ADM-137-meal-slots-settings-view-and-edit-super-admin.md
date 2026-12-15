@@ -6,10 +6,12 @@
 | Portal | Admin / Support (and Super-admin by capability) |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | WAITING EXTERNAL |
+| Initial status | CANCELLED |
 | Blocked by | ERP C12 (nutrition settings; capability `settings.nutrition` exists, no endpoint documented; exact task id to confirm) |
 | Depends on | ADM-136, FND-006, FND-012, FND-013, FND-015, FND-017 |
 | FRD reference | FRD_Fixobese_Admin_Records_Food_docx.txt Part B 13.3, 15 (audit) |
+
+**Cancelled (2026-12-15)** — The Super-admin (Business Admin) works in the ERP's own portal, not in this one, so this Super-admin-only screen is not built here. The ERP keeps enforcing its own rules. Reopen only if the decision changes.
 
 **Description** — Page 'Meal slots' for holders of `settings.nutrition` (Business Admin only per the ERP appendix; FRD 9.3 says Super-admin only, so these agree). Table with Meal name (mandatory, unique), Default time (used in the diet plan), Share of daily calories, Shown in Today (switch) and Order, seven default rows (ADM-136 lists them). The shares of active slots must add up to 100 % (validator ADM-136); the editor shows a live total. Save saves all rows together and records the change in the audit log (user, role, record, timestamp). The settings feed the diet plan and the app's Today screen, so a save affects all clinics. Whether admin roles other than Business Admin may view is Open question 5 (same as slots and medication settings). Built against a typed adapter and stub.
 

@@ -6,10 +6,12 @@
 | Portal | Admin / Support (and Super-admin by capability) |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | BACKLOG |
+| Initial status | CANCELLED |
 | Blocked by | none (`portal.records_masters.upload_settings` / `save_upload_settings` documented) |
 | Depends on | ADM-125, FND-013, FND-015, FND-017 |
 | FRD reference | FRD_Fixobese_Admin_Records_Food_docx.txt Part A 6.2 |
+
+**Cancelled (2026-12-15)** — The Super-admin (Business Admin) works in the ERP's own portal, not in this one, so this Super-admin-only screen is not built here. The ERP keeps enforcing its own rules. Reopen only if the decision changes.
 
 **Description** — Settings card (next to Document types) for holders of `masters.document_types`: Allowed formats (PDF, JPG (also .jpeg), PNG, HEIC tick boxes), Maximum file size (default 10 MB, between 1 and 25 MB, integer), Patient delete 'Keep an archived copy for the clinic' (on by default). All six values are required on save; `modified` is sent as returned (null only before the first save). Errors: `fields.max_file_size_mb` (checked first), `fields.allow_pdf` ('all formats off' is refused: at least one format must stay on; the FRD does not state this, ERP wins), `fields.modified` zoned, CONFLICT 409 (stale or concurrent). The settings feed the upload dialog (ADM-114) and the app. Audit: setting changes are audited (FRD section 7 lists record actions; settings audit expectation is assumed, Open question 19).
 

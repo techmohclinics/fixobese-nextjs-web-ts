@@ -6,10 +6,12 @@
 | Portal | Admin / Support (and Super-admin by capability) |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | WAITING EXTERNAL |
+| Initial status | CANCELLED |
 | Blocked by | ERP: no Medication settings save endpoint (no ERP task id yet); ADM-109 |
 | Depends on | ADM-109, FND-013, FND-015, FND-017 |
 | FRD reference | FRD_Fixobese_Admin_Medicines_Dose_Titration_docx.txt 5.4, 6.2 |
+
+**Cancelled (2026-12-15)** — The Super-admin (Business Admin) works in the ERP's own portal, not in this one, so this Super-admin-only screen is not built here. The ERP keeps enforcing its own rules. Reopen only if the decision changes.
 
 **Description** — Edit mode of Medication settings for the holder of `settings.medication`. Validation: Ending soon period is a whole number from 1 to 30 (FRD); Show finished medicines for is one of 3 months, 6 months, 12 months, All. 'Save settings' saves all four values at once and the change is audited (FRD 5.4 and 6.2). Open question 8: the FRD gives no range feedback message text; the proposed message below is used. Open question 9: does 'Show finished medicines for' hide older courses in the staff portal? FRD says staff always see all, so it only affects the app.
 

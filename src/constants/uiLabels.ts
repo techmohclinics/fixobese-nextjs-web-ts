@@ -979,11 +979,7 @@ export const UI_LABEL = {
   ENDO_PRESCRIBE_NOTE_PLACEHOLDER: "Add a note for the patient (optional)",
   SHOWCASE_DS_NAME_PLACEHOLDER: "Enter a name",
   SHOWCASE_DS_NOTES_PLACEHOLDER: "Add a note",
-  ADMIN_NAV_GROUP_ADMINISTRATION: "Administration",
-  ADMIN_NAV_STAFF_CLINICS: "Staff & clinics",
-  ADMIN_NAV_PRIVACY_CONSENT: "Privacy & consent",
   ADMIN_CLINIC_SELECTOR_ARIA: "Choose clinic",
-  ADMIN_CLINIC_ALL_OPTION: "All clinics",
   ADMIN_CLINIC_ALL_MINE_OPTION: "All my clinics",
   ADMIN_CLINIC_NOT_LIVE_BADGE: "Not live",
   ADMIN_CLINIC_NONE_LINKED_EMPTY:

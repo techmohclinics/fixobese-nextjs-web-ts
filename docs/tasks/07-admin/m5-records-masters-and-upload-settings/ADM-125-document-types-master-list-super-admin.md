@@ -6,10 +6,12 @@
 | Portal | Admin / Support (and Super-admin by capability) |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | BACKLOG |
+| Initial status | CANCELLED |
 | Blocked by | none (`portal.records_masters.document_types` documented) |
 | Depends on | END-002, FND-006, FND-012, FND-013 |
 | FRD reference | FRD_Fixobese_Admin_Records_Food_docx.txt Part A 6.1 |
+
+**Cancelled (2026-12-15)** — The Super-admin (Business Admin) works in the ERP's own portal, not in this one, so this Super-admin-only screen is not built here. The ERP keeps enforcing its own rules. Reopen only if the decision changes.
 
 **Description** — List of document types (Masters, Clinic area) for holders of `masters.document_types` (Business Admin only per the ERP appendix; FRD 1.3 also lists the Super-admin only, so this matches). Columns: Document type, Category (Prescriptions, Reports), Who can upload (Patient and clinic, Clinic only), Visible to patient, Status (Active / Inactive), In use, Updated. The ERP returns all types, Prescriptions first then Reports, with `in_use`, `modified` and `updated`; no paging or search, so filter in the browser. There is no delete endpoint: deactivate instead (ERP wins; the framework's Delete is not offered). The sidebar in `src/nav/admin.ts` has no entry for it (Open question 12b: where does 'Masters > Clinic > Document types' live; proposed: a tab on an 'Masters - Clinic' page or an item shown only for `masters.document_types`).
 

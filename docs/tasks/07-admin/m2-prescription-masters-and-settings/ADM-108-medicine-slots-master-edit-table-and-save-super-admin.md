@@ -6,10 +6,12 @@
 | Portal | Admin / Support (and Super-admin by capability) |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | WAITING EXTERNAL |
+| Initial status | CANCELLED |
 | Blocked by | ERP: no Medicine slots save endpoint (no ERP task id yet); ADM-106 |
 | Depends on | ADM-106, ADM-107, FND-013, FND-015, FND-017 |
 | FRD reference | FRD_Fixobese_Admin_Medicines_Dose_Titration_docx.txt 5.3, 6.2 |
+
+**Cancelled (2026-12-15)** — The Super-admin (Business Admin) works in the ERP's own portal, not in this one, so this Super-admin-only screen is not built here. The ERP keeps enforcing its own rules. Reopen only if the decision changes.
 
 **Description** — Editing of the slots table by a holder of `masters.medicine_slots` (Business Admin by default). Rows can be edited in place (Slot, From, To, Meal, Order), validated with ADM-107 before and server-side after, and saved as one set because the windows must stay consistent. The change takes effect for all clinics and is audited (FRD 6.2: changes to Medicine slots). Server error codes are mapped to labels; success is shown only after the server confirms. A guard warns that issued prescriptions keep their dose steps and only the grouping in the app changes (confirm: Open question 7).
 

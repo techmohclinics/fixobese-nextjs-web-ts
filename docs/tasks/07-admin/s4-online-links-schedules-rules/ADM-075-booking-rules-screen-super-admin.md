@@ -6,10 +6,12 @@
 | Portal | Admin / Support |
 | Type | Feature |
 | Priority | P2 |
-| Initial status | WAITING EXTERNAL |
+| Initial status | CANCELLED |
 | Blocked by | ERP: no endpoint for booking rules (capability `booking.rules`, Business Admin); ERP task id to be assigned |
 | Depends on | ADM-050, FND-006 |
 | FRD reference | FRD_Fixobese_Admin_Appointment_Booking_docx.txt 11, 3.3, 4.6 |
+
+**Cancelled (2026-12-15)** — The Super-admin (Business Admin) works in the ERP's own portal, not in this one, so this Super-admin-only screen is not built here. The ERP keeps enforcing its own rules. Reopen only if the decision changes.
 
 **Description** — New screen Super-admin > Administration > Booking rules (Admin / Support does not see it). Changes apply to new bookings and to the change windows shown in the app and the portal. Fields: Change or cancel, in-person visits (hours before the appointment until which the patient may change or cancel; default 24; app text 'Free until 24 hours before'), Change or cancel, online visits (default 1; 'Changes close 1 hour before'), Earliest booking in the app (hours ahead; default 24; same-day booking is clinic only), How far ahead patients can book (days shown in 'Pick a date and time'; default 30, minimum 1), Cancellation reasons (the four app reasons, view only), 'Save rules' (records the change in the audit trail). The old 'Dietitian trial' rule is removed (the doctor selects the trial per patient).
 

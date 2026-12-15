@@ -4,7 +4,8 @@ Source of truth: the six Admin FRDs in `D:\fixobese\BA Docs` (Admin & Super-admi
 
 ## Decisions that apply to every ADM task
 
-- **Who uses it:** staff whose roles are only `FX Clinic Admin` ("Admin / Support"), `FX Business Admin` ("Super-admin") or `FX Counsellor`, at `/admin` (navy theme, Figma "Admin home"). An Endocrinologist who also holds an admin role uses the Endocrinologist portal and gets the admin items from capabilities.
+- **No Super-admin in this portal (decision 2026-12-15):** the Super-admin (`FX Business Admin`) uses the ERP's own portal. `FX Business Admin` alone gives no access here, there is no Administration menu group, no "All clinics" context, and every Super-admin-only screen is CANCELLED (ADM-042 to 047, 075, 106 to 108, 110, 125 to 127, 136 to 138). Where a screen was shared with Admin / Support, only the Admin part is built.
+- **Who uses it:** staff whose roles are only `FX Clinic Admin` ("Admin / Support") or `FX Counsellor`, at `/admin` (navy theme, Figma "Admin home"). An Endocrinologist who also holds an admin role uses the Endocrinologist portal and gets the admin items from capabilities.
 - **Capability-driven:** menus, routes and buttons come from `me.capabilities` (65 codes, ERP guide appendix), never from role names. A missing capability hides the item and the server refuses the call.
 - **Reuse, do not rebuild:** patient list, patient details tabs, records viewer, medicines tab, consultations, masters framework come from FND-* and SHR-*. ADM tasks specify only what is different for Admin.
 - **Labels:** keys use the prefix `ADMIN_`; the UI says Dietitian and Personal trainer, never Nutritionist or Gym coach.
@@ -25,7 +26,7 @@ Source of truth: the six Admin FRDs in `D:\fixobese\BA Docs` (Admin & Super-admi
 | Epic | Tasks | Test cases | Status mix |
 | ---- | ----- | ---------- | ---------- |
 | [A1 Today and home](a1-today-and-home/README.md) | 4 | 32 | 1 BACKLOG · 3 TO DO |
-| [A10 Super-admin settings: privacy, terms, clinics, care team, staff](a10-super-admin-settings/README.md) | 6 | 51 | 2 TO DO · 4 WAITING EXTERNAL |
+| [A10 Super-admin settings: privacy, terms, clinics, care team, staff](a10-super-admin-settings/README.md) | 6 | 51 | 6 CANCELLED |
 | [A11 Admin notifications and audit](a11-notifications-and-audit/README.md) | 2 | 15 | 2 TO DO |
 | [A2 Roles, capabilities and portal access](a2-roles-and-portal-access/README.md) | 4 | 29 | 1 BACKLOG · 1 TO DO · 2 READY FOR REVIEW |
 | [A3 Patients list extras and Add patient](a3-patients-and-add-patient/README.md) | 6 | 52 | 6 TO DO |
@@ -36,17 +37,17 @@ Source of truth: the six Admin FRDs in `D:\fixobese\BA Docs` (Admin & Super-admi
 | [A8 Patient requests (data rights, grievances, deletion)](a8-patient-requests/README.md) | 3 | 24 | 3 WAITING EXTERNAL |
 | [A9 Clinic details, reminders and patient content](a9-clinic-and-content-settings/README.md) | 4 | 33 | 4 WAITING EXTERNAL |
 | [Patient medicines (Admin view)](m1-patient-medicines-admin/README.md) | 5 | 33 | 3 BACKLOG · 2 WAITING EXTERNAL |
-| [Prescription masters and medication settings](m2-prescription-masters-and-settings/README.md) | 6 | 38 | 1 BACKLOG · 1 TO DO · 4 WAITING EXTERNAL |
+| [Prescription masters and medication settings](m2-prescription-masters-and-settings/README.md) | 6 | 38 | 1 BACKLOG · 1 WAITING EXTERNAL · 4 CANCELLED |
 | [Patient records and documents (Admin)](m3-patient-records-admin/README.md) | 12 | 90 | 6 BACKLOG · 6 WAITING EXTERNAL |
 | [Lab values and body composition entry (Admin)](m4-lab-and-body-composition-entry/README.md) | 2 | 16 | 1 BACKLOG · 1 WAITING EXTERNAL |
-| [Records masters and upload settings](m5-records-masters-and-upload-settings/README.md) | 3 | 24 | 3 BACKLOG |
+| [Records masters and upload settings](m5-records-masters-and-upload-settings/README.md) | 3 | 24 | 3 CANCELLED |
 | [Food log and nutrition (Admin)](m6-food-log-and-nutrition-admin/README.md) | 9 | 66 | 2 BACKLOG · 1 TO DO · 6 WAITING EXTERNAL |
-| [Nutrition settings (meal slots and photo scan)](m7-nutrition-settings/README.md) | 3 | 25 | 1 TO DO · 2 WAITING EXTERNAL |
+| [Nutrition settings (meal slots and photo scan)](m7-nutrition-settings/README.md) | 3 | 25 | 3 CANCELLED |
 | [Diet gaps monthly view](m8-diet-gaps-monthly/README.md) | 1 | 5 | 1 BACKLOG |
 | [S1 Appointments list and details](s1-appointments-list-and-details/README.md) | 7 | 56 | 7 TO DO |
 | [S2 Book, change and cancel](s2-book-change-cancel/README.md) | 9 | 82 | 6 TO DO · 3 WAITING EXTERNAL |
 | [S3 Counselling sessions and call-backs](s3-counselling-and-call-backs/README.md) | 6 | 54 | 4 TO DO · 2 WAITING EXTERNAL |
-| [S4 Online visit links, practitioner schedules and booking rules](s4-online-links-schedules-rules/README.md) | 4 | 30 | 1 TO DO · 3 WAITING EXTERNAL |
+| [S4 Online visit links, practitioner schedules and booking rules](s4-online-links-schedules-rules/README.md) | 4 | 30 | 1 TO DO · 2 WAITING EXTERNAL · 1 CANCELLED |
 | [S5 Packages and visits left](s5-packages-and-visits-left/README.md) | 4 | 32 | 4 WAITING EXTERNAL |
 | [S6 Patient activity, trainer and plan on behalf](s6-activity-patient-and-trainer-plan/README.md) | 12 | 97 | 2 TO DO · 10 WAITING EXTERNAL |
 | [S7 Activity masters and settings](s7-activity-masters-and-settings/README.md) | 5 | 43 | 5 WAITING EXTERNAL |

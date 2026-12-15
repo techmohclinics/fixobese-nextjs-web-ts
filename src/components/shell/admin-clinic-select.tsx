@@ -2,25 +2,18 @@
 
 import { Building2, ChevronDown } from "lucide-react";
 import useUiLabels from "@/hooks/use-ui-label";
-import {
-  ALL_CLINICS,
-  offersAll,
-  type ClinicScopeKind,
-  type ContextClinic,
-} from "@/lib/clinic-context";
+import { ALL_CLINICS, type ContextClinic } from "@/lib/clinic-context";
 
 /**
  * Admin clinic context: one clinic = its name (no selector); several = a selector with
- * "All my clinics" (Admin) or "All clinics" (Super-admin). A clinic that is not live says so.
+ * "All my clinics". A clinic that is not live says so.
  */
 export default function AdminClinicSelect({
   clinics,
-  kind,
   onChange,
   value,
 }: {
   clinics: ContextClinic[];
-  kind: ClinicScopeKind;
   value: string;
   onChange: (value: string) => void;
 }) {
@@ -30,7 +23,7 @@ export default function AdminClinicSelect({
       ? c.name
       : getUiLabel("ADMIN_CLINIC_OPTION_NOT_LIVE", { clinic: c.name });
 
-  if (!offersAll(kind, clinics.length) && clinics.length === 1) {
+  if (clinics.length === 1) {
     const only = clinics[0];
     return (
       <p className="mt-1 flex items-center gap-2 rounded-lg border border-[color:var(--profile-border)] px-3 py-2 text-sm">
@@ -56,11 +49,7 @@ export default function AdminClinicSelect({
         value={value}
       >
         <option className="text-foreground" value={ALL_CLINICS}>
-          {getUiLabel(
-            kind === "all"
-              ? "ADMIN_CLINIC_ALL_OPTION"
-              : "ADMIN_CLINIC_ALL_MINE_OPTION",
-          )}
+          {getUiLabel("ADMIN_CLINIC_ALL_MINE_OPTION")}
         </option>
         {clinics.map((c) => (
           <option className="text-foreground" key={c.id} value={c.id}>

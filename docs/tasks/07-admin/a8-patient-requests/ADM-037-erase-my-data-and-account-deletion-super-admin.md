@@ -11,6 +11,8 @@
 | Depends on | ADM-036, FND-015 |
 | FRD reference | FRD_Fixobese_Admin_Home_Profile_Settings 3.1 Request Types, 3.3 (Complete: Validations), 1.4 Who Can Do What |
 
+**Scope change (2026-12-15)** — The Super-admin completes these in the ERP's portal. Here only the Admin / Support part remains: the note, In progress and notes, no Complete.
+
 **Description** — Rules on top of ADM-036. Erase my data and Account deletion can be completed by the Super-admin only (capability `request.complete_erasure`, Business Admin only). Admin / Support sees a note and can mark such requests In progress and add notes, but not Complete (Reject is not stated for Admin: Open question 1). Erase my data: erases data the clinic is not required by law to keep; the account stays open. Account deletion: closes the account and removes the patient's data from the app, keeping what the law requires. Access my data: completing means the clinic has emailed a copy to the email on file (the portal does not generate the export; Open question 2: does the ERP generate it, or is it manual?). A completed Withdraw consent of Research database sets that consent to Withdrawn. Because erasure is irreversible ('Once approved, it can't be undone'), completion needs a confirmation dialog naming the patient and the request, and the audit entry records user, role, request and time. Open question 3: what exactly the portal must show after erasure for the patient record (anonymised name?).
 
 **Scope** — In: capability gate on Complete, Admin-side note, confirmation dialog, post-completion state, audit expectations. Out: The generic request dialog (ADM-036).

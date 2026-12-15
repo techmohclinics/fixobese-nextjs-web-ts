@@ -11,6 +11,8 @@
 | Depends on | END-002, END-003, END-004, END-005, END-006, FND-006, FND-012, FND-013 |
 | FRD reference | FRD_Fixobese_Admin_Medicines_Dose_Titration_docx.txt 5, 5.1, 5.2 |
 
+**Scope change (2026-12-15)** — Admin / Support only; there is no Super-admin in this portal.
+
 **Description** — The sidebar item 'Masters - Prescriptions' (Clinic group, route /admin/masters-prescriptions) hosts the prescription masters for Admin / Support and the Super-admin. It reuses the master list framework and dialogs built for the Endocrinologist (END-002 framework; END-003 Dosage forms, END-004 Prescription duration, END-005 Prescription dosage, END-006 Medications): the field sets, validation and the new FRD fields (App label, Default When to take, Status, dosage App label, Weekly, slot per time row) are specified there and are not repeated. This task adds only the admin page: one tab per master, each shown when its capability is held (`masters.medications` for Medications, Dosage forms, Prescription dosage, Prescription duration; `masters.medicine_slots` for Medicine slots, ADM-106), the default tab, and the shared guard. ERP differences the admin UI must respect (follow the ERP guide): masters lists return everything with no paging or search (filter in the browser); edits send `id` + `modified` and a stale value gives 409 CONFLICT; deleting a record in use gives 422 (offer deactivate or rename); durations are add/delete only; dosage forms have no inactive flag, rename only.
 
 **Scope** — In: route, tab strip from capabilities, default tab, redirect when no master capability, links to END master screens, CONFLICT and in-use messages for admin. Out: the master dialogs and fields (END-003..END-006), Medicine slots (ADM-106..ADM-108).

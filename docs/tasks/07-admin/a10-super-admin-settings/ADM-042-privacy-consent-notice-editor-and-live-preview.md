@@ -6,10 +6,12 @@
 | Portal | Admin / Support (Admin, Super-admin, Counsellor) |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | TO DO |
+| Initial status | CANCELLED |
 | Blocked by | Open question 1 (first version published in Desk) does not block coding |
 | Depends on | FND-013, FND-017, SHR-011, ADM-005 |
 | FRD reference | FRD_Fixobese_Admin_Super_admin_Portal 7.2 Privacy & Consent; ERP guide portal.privacy.editor, portal.privacy.preview |
+
+**Cancelled (2026-12-15)** — The Super-admin (Business Admin) works in the ERP's own portal, not in this one, so this Super-admin-only screen is not built here. The ERP keeps enforcing its own rules. Reopen only if the decision changes.
 
 **Description** — Super-admin screen Administration > Privacy & consent (capability `settings.privacy`, Business Admin only): the content the app shows on 'Your privacy and consent' and 'Privacy notice'. Subtitle: 'What the app shows on “Your privacy and consent” and “Privacy notice”. Publishing a new version asks every patient to accept again at their next sign-in.' Current Version: 'Privacy notice vN.N' with a 'Live' badge and 'Last updated DD MMM YYYY' (`current` of `portal.privacy.editor`; null on a new site). Fields: Organisation Name Shown to Patients (mandatory; used in 'Who sees it' and 'Who can see it'), How Long We Keep Data (mandatory; fills section 5; ERP max 5000), Grievance Officer Name, Email (valid format), Phone (all mandatory; ERP max 140 each). Preview: the seven sections exactly as the app shows them (1. What we collect; 2. Why we use it; 3. Who can see it; 4. Research (only if you agree); 5. How long we keep it; 6. Your rights; 7. Questions or complaints) from `portal.privacy.preview` (saves nothing; returns `version`, `summary[]`, `sections[]`). Publishing, Discard and history are ADM-043. Open question 1: the ERP refuses to publish version 1.0 on a new site ('first version is published in Desk') although `editor` returns `next_version: '1.0'`: what does the portal show on a new site (assumed: read-only preview with an explanation). Open question 2: the FRD says Admin / Support has no access to this screen; the catalogue agrees (`settings.privacy` is Business Admin only).
 

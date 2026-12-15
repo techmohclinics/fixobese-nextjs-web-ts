@@ -6,10 +6,12 @@
 | Portal | Admin / Support (and Super-admin by capability) |
 | Type | Task (pure logic and unit tests) |
 | Priority | P1 |
-| Initial status | TO DO |
+| Initial status | CANCELLED |
 | Blocked by | none (pure logic) |
 | Depends on | none |
 | FRD reference | FRD_Fixobese_Admin_Records_Food_docx.txt Part B 13.3 |
+
+**Cancelled (2026-12-15)** — The Super-admin (Business Admin) works in the ERP's own portal, not in this one, so this Super-admin-only screen is not built here. The ERP keeps enforcing its own rules. Reopen only if the decision changes.
 
 **Description** — Dependency-free validator `validateMealSlots(slots)` returning codes: Meal name mandatory and unique (case-insensitive); Default time valid (HH:MM, 12-hour display is a UI matter); Share of daily calories a number 0 to 100 and the shares of ACTIVE slots ('Shown in Today' on) add up to exactly 100 %; Order is a unique positive integer. Defaults to test against (FRD 13.3, proposed defaults): Early morning 6:30 AM 5 %; Breakfast 8:30 AM 20 %; Mid morning 11:00 AM 10 %; Lunch 1:30 PM 25 %; Evening 5:00 PM 10 %; Dinner 8:00 PM 25 %; Bedtime 10:00 PM 5 % = 100 %. Note the FRD example elsewhere uses 'Breakfast 8:00 AM' and a meal share of 18 % (1,800 x 18 % = 324) which differ from these defaults: Open question 25 which are the real defaults? The FRD says 'All seven slots are shown on the app's Today screen' while also giving a 'Shown in Today' switch: Open question 26 can a slot be hidden, and do hidden slots count towards the 100 %? Proposed: only slots with 'Shown in Today' on count.
 

@@ -11,6 +11,8 @@
 | Depends on | FND-006, FND-012, SHR-009 |
 | FRD reference | FRD_Fixobese_Admin_Medicines_Dose_Titration_docx.txt 1.3, 5.4 |
 
+**Scope change (2026-12-15)** — Read-only view for Admin / Support only if the ERP adds a view capability (open question 2); the Super-admin edits in the ERP's portal.
+
 **Description** — Page 'Medication settings' (sidebar Clinic > Medication settings, route /admin/medication-settings) showing the settings that apply to all clinics: Next dose card (on/off, default on), Dose change notice (on/off, default on), Ending soon period (days, default 7) and Show finished medicines for (3 months, 6 months, 12 months or All, default All; staff always see all). FRD: Admin / Support can view, Super-admin edits. ERP appendix: `settings.medication` is held by the Business Admin only, so a Clinic Admin cannot read the page unless the ERP grants it (Open question 5, same as ADM-106). The menu item follows the capability. The same read model is used by SHR-009 for the Ending soon period (SHR-009 AC-13 requires an inline 'Couldn't load' state, no hard-coded default).
 
 **Scope** — In: read-only form, capability-gated sidebar item and route, loading/error, stub adapter. Out: editing (ADM-110).

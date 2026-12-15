@@ -50,15 +50,13 @@ const sidebarLinks = () =>
     .map((a) => a.textContent);
 
 describe("ADM-005 Admin menu in the shell", () => {
-  it("TC-ADM-005-09 the sidebar draws only what the capabilities allow, with the Administration group for Super-admin", () => {
+  it("TC-ADM-005-09 the sidebar draws only what the capabilities allow", () => {
     renderWithProviders(
       <PortalShell onLogout={() => undefined} user={user(ALL)}>
         <p>x</p>
       </PortalShell>,
     );
-    expect(sidebarLinks()).toContain("Staff & clinics");
     expect(sidebarLinks()).toContain("Personal trainers");
-    expect(screen.getAllByText("Administration").length).toBeGreaterThan(0);
     cleanup();
     renderWithProviders(
       <PortalShell onLogout={() => undefined} user={user(["patient.view"])}>
@@ -68,9 +66,7 @@ describe("ADM-005 Admin menu in the shell", () => {
     expect(sidebarLinks()).toEqual(
       expect.arrayContaining(["Today", "Patients"]),
     );
-    expect(sidebarLinks()).not.toContain("Staff & clinics");
     expect(sidebarLinks()).not.toContain("Appointments");
-    expect(screen.queryByText("Administration")).toBeNull();
     expect(screen.queryByText("Scheduling")).toBeNull();
   });
 

@@ -3,8 +3,10 @@ import type { PortalRole } from "@/lib/portal-role";
 /**
  * Map an ERP role (`id` from `me.roles`, for example "FX Dietitian") to a portal.
  * Confirmed by the ERP guide (2026-12-14): `FX Dietitian`, `FX Endocrinologist`,
- * `FX Gym Trainer`. `FX Clinic Admin` ("Admin / Support"), `FX Business Admin`
- * ("Super-admin") and `FX Counsellor` use the admin (front-desk) portal.
+ * `FX Gym Trainer`. `FX Clinic Admin` ("Admin / Support") and `FX Counsellor` use the admin
+ * (front-desk) portal. `FX Business Admin` ("Super-admin") has NO portal here: the
+ * Super-admin works in the ERP's own portal (decision 2026-12-15), so that role alone
+ * gives no access.
  * `FX Personal Trainer` is kept only as a harmless alias.
  */
 const ROLE_BY_ID: Record<string, PortalRole> = {
@@ -13,7 +15,6 @@ const ROLE_BY_ID: Record<string, PortalRole> = {
   "fx personal trainer": "personal_trainer",
   "fx gym trainer": "personal_trainer",
   "fx clinic admin": "admin",
-  "fx business admin": "admin",
   "fx counsellor": "admin",
 };
 

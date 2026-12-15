@@ -6,10 +6,12 @@
 | Portal | Admin / Support (and Super-admin by capability) |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | WAITING EXTERNAL |
+| Initial status | CANCELLED |
 | Blocked by | ERP: no Medicine slots endpoint in the 74 documented endpoints (capability `masters.medicine_slots` exists; no ERP task id yet) |
 | Depends on | ADM-105, END-002, END-005, SHR-009 |
 | FRD reference | FRD_Fixobese_Admin_Medicines_Dose_Titration_docx.txt 1.3, 5.3 |
+
+**Cancelled (2026-12-15)** — The Super-admin (Business Admin) works in the ERP's own portal, not in this one, so this Super-admin-only screen is not built here. The ERP keeps enforcing its own rules. Reopen only if the decision changes.
 
 **Description** — Read-only list of Medicine slots with the columns Slot, From, To, Meal and Order (defaults Morning 05:00 - 11:59, Afternoon, Evening, Night). Slots group the schedule on the patient's Medicines screen and the Next dose card and apply to all clinics. FRD 1.3 shows Admin / Support with 'View' on Medicine slots; the ERP appendix gives `masters.medicine_slots` to the Business Admin only. The capability wins: the tab and endpoint are for holders of `masters.medicine_slots`; Clinic Admin sees slot names only indirectly (slot preview in END-005). Open question 5: should Clinic Admin get read access to the slots (capability change) as the FRD says? The UI is built against a typed adapter and a stub until the ERP provides list and save endpoints.
 

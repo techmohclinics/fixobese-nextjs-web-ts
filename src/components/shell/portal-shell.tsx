@@ -21,11 +21,7 @@ import {
   ClinicContext,
   makeClinicValue,
 } from "@/components/shell/clinic-context";
-import {
-  resolveSelection,
-  type ClinicScopeKind,
-  type ContextClinic,
-} from "@/lib/clinic-context";
+import { resolveSelection, type ContextClinic } from "@/lib/clinic-context";
 import NavMenu from "@/components/shell/nav-menu";
 
 /** Roles that use the navy frame (Figma "Admin home"). */
@@ -59,11 +55,10 @@ export type ShellUser = {
   /** `null`/`undefined` = unknown (failed to load): no status text is shown. */
   clinicOpen?: boolean | null;
   /**
-   * Admin portal clinic context (ADM-006): the clinics to choose from and whether the
-   * list is the user's linked clinics (`mine`) or every clinic (`all`). Replaces the plain
+   * Admin portal clinic context (ADM-006): the clinics to choose from (the user's linked clinics). Replaces the plain
    * clinic list in the sidebar and provides `useClinicContext()` to screens.
    */
-  clinicScope?: { kind: ClinicScopeKind; clinics: ContextClinic[] };
+  clinicScope?: { clinics: ContextClinic[] };
 };
 
 type PortalShellProps = {
@@ -132,7 +127,6 @@ function SidebarContent({
           user.clinicScope.clinics.length > 0 ? (
             <AdminClinicSelect
               clinics={user.clinicScope.clinics}
-              kind={user.clinicScope.kind}
               onChange={onContextChange}
               value={contextValue}
             />
@@ -203,7 +197,7 @@ export default function PortalShell({
   );
   const scope = user.clinicScope;
   const contextValue = scope
-    ? resolveSelection(storedContext, scope.clinics, scope.kind)
+    ? resolveSelection(storedContext, scope.clinics)
     : "";
   const clinicValue = makeClinicValue(contextValue, scope?.clinics ?? []);
   const mainRef = useRef<HTMLElement>(null);

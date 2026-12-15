@@ -2,6 +2,7 @@ import type { NavItem } from "@/lib/portal-nav";
 
 // Admin / Support (front desk) menu from the Figma "Admin home" sidebar.
 // Routes are provisional until the portal URL structure is decided (OD-new-A).
+// The Super-admin works in the ERP's own portal, so there is no Administration group.
 // Each item names the capability code(s) that draw it (ADM-005); the route guard
 // uses the same table. Never compare role names here (AC-7).
 // Open question 4: "Reminders & content" and "Clinic details" have no code in the
@@ -109,19 +110,5 @@ export const adminNav: NavItem[] = [
     labelKey: "SHELL_NAV_MASTERS_PRESCRIPTIONS",
     href: "/admin/masters-prescriptions",
     groupKey: "SHELL_NAV_GROUP_CLINIC",
-  },
-  {
-    id: "staff-clinics",
-    labelKey: "ADMIN_NAV_STAFF_CLINICS",
-    href: "/admin/staff-clinics",
-    groupKey: "ADMIN_NAV_GROUP_ADMINISTRATION",
-    capability: ["masters.staff_clinics"],
-  },
-  {
-    id: "privacy-consent",
-    labelKey: "ADMIN_NAV_PRIVACY_CONSENT",
-    href: "/admin/privacy-consent",
-    groupKey: "ADMIN_NAV_GROUP_ADMINISTRATION",
-    capability: ["settings.privacy"],
   },
 ];

@@ -11,6 +11,8 @@
 | Depends on | DIE-026, DIE-027, FND-006, FND-012 |
 | FRD reference | FRD_Fixobese_Admin_Records_Food_docx.txt Part B 9.3 and 13 (no food masters; diet templates stay); capability appendix `masters.diet_templates` |
 
+**Scope change (2026-12-15)** — Admin / Support only; there is no Super-admin in this portal.
+
 **Description** — The Diet templates master (starting macro targets) is built for the Dietitian in DIE-026 (list) and DIE-027 (add/edit dialog) and is shared: records added by Admin appear for the Dietitian. This task adds only the admin access: capability `masters.diet_templates` (Business Admin, Clinic Admin, Dietitian) opens the same screens from the admin portal, a sidebar entry or tab shown only for holders (the Figma admin sidebar has none: Open question 24, proposed under Clinic or inside 'Masters - Prescriptions'), and the admin tests. The Food FRD itself has no diet-template requirement (it removes the Foods and Measures masters, 13.1 and 13.2); the template ranges (calories 800 to 4000, protein 20 to 300, carbohydrate 20 to 500, fat 10 to 200, fibre 5 to 80 whole numbers; name at most 60) are in DIE-027. Delete of a template is never refused as in use (ERP).
 
 **Scope** — In: admin route and menu entry, capability gating, reuse of DIE-026/027, cross-portal visibility test. Out: list and dialog (DIE-026, DIE-027).

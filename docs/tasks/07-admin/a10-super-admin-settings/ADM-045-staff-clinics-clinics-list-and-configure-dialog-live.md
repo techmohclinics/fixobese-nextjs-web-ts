@@ -6,10 +6,12 @@
 | Portal | Admin / Support (Admin, Super-admin, Counsellor) |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | WAITING EXTERNAL |
+| Initial status | CANCELLED |
 | Blocked by | ERP: no endpoint documented for this screen and no ERP task id stated in the guide (ask the ERP team); only the read-only `portal.patient.clinics` exists; capability `masters.staff_clinics` (Business Admin) |
 | Depends on | FND-013, FND-017, ADM-005, ADM-038 |
 | FRD reference | FRD_Fixobese_Admin_Super_admin_Portal 7.1 Clinics Shown in the App |
+
+**Cancelled (2026-12-15)** — The Super-admin (Business Admin) works in the ERP's own portal, not in this one, so this Super-admin-only screen is not built here. The ERP keeps enforcing its own rules. Reopen only if the decision changes.
 
 **Description** — Super-admin screen Administration > Staff & clinics > Clinics, with the existing Configure dialog. Onboarding effect (FRD 7.1): Clinic Phone (shown in the app; mandatory), Clinic Number (printed on prescriptions; optional), Working Hours (mandatory), 'Live — Patients Can Choose This Clinic' checkbox (only live clinics appear in the app's 'Your clinic' dropdown on 'Tell us about yourself'; at least one clinic must stay live). The dialog also has an 'Edit app contact details' button opening the Clinic details form (ADM-038), a 'Care team' sub-tab (ADM-046) and keeps its existing fields. Clinic Phone is kept in step with the Reception Phone of Clinic details. Conflict to settle: the FRD describes the dialog as 'existing', but no portal screen exists yet in this app and the ERP offers only a read-only clinic list (`id`, `code`, `name`, `is_live`). Open question 1: clinic create/edit endpoints and the clinic code rule; Open question 2: Working Hours format (free text vs structured with ADM-038 opening hours).
 

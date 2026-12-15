@@ -6,10 +6,12 @@
 | Portal | Admin / Support (Admin, Super-admin, Counsellor) |
 | Type | Feature |
 | Priority | P2 |
-| Initial status | WAITING EXTERNAL |
+| Initial status | CANCELLED |
 | Blocked by | ERP: no endpoints for listing, inviting or deactivating staff, and no ERP task id stated; the FRDs only mention 'Staff & clinics' without describing it (Open question 1) |
 | Depends on | FND-010, FND-012, ADM-005, ADM-045, FND-015 |
 | FRD reference | FRD_Fixobese_Admin_Super_admin_Portal 7.3 (Staff & clinics > Clinics), 8 (audit); ERP guide auth.invite_inspect / invite_activate, portal.me.get (ACCOUNT_DEACTIVATED), capability `masters.staff_clinics` |
+
+**Cancelled (2026-12-15)** — The Super-admin (Business Admin) works in the ERP's own portal, not in this one, so this Super-admin-only screen is not built here. The ERP keeps enforcing its own rules. Reopen only if the decision changes.
 
 **Description** — The brief asks for staff management; neither FRD specifies it. What is known: the capability `masters.staff_clinics` ('Manage staff and clinics') is Business Admin only; staff records have a status (Active, Invited, Deactivated: `portal.me.get` answers NO_PORTAL_ACCESS for Invited and ACCOUNT_DEACTIVATED 'This account has been deactivated. Contact your super-admin.' for Deactivated); the invite acceptance screen is FND-010 (`auth.invite_inspect`, `auth.invite_activate`). This task is the Super-admin side that the ERP must support first: a Staff list (name, work email, role(s), linked clinics, status Active / Invited / Deactivated), 'Invite staff' (name, work email, mobile (required on the staff record), role, clinics) that sends the invite, 'Resend invite', and 'Deactivate' / 'Reactivate' with a confirmation. Deactivation must end the person's sessions (FND-011) and remove them from clinic care teams (ADM-046; past history stays). Open questions for BA/ERP: (1) is this screen in scope and in which FRD; (2) endpoints and error codes; (3) can Clinic Admin invite staff of their own clinics (the capability says no); (4) can the last Business Admin be deactivated; (5) does deactivation need a reason; (6) are roles changed here or in Desk only. Task stays WAITING EXTERNAL until answered; no code before the contract.
 

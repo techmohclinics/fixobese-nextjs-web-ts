@@ -3,7 +3,7 @@ import type { UiLabelKey } from "@/types";
 /**
  * Staff roles and their label keys. FRD synonyms map to these names:
  * "Nutritionist" -> Dietitian; "Gym coach" / "Gym trainer" -> Personal trainer.
- * `admin` is the front-desk portal ("Admin / Support", Super-admin, Counsellor).
+ * `admin` is the front-desk portal ("Admin / Support", Counsellor; the Super-admin uses the ERP portal).
  */
 export const PORTAL_ROLES = [
   "dietitian",

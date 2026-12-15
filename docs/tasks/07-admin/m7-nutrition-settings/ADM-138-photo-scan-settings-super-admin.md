@@ -6,10 +6,12 @@
 | Portal | Admin / Support (and Super-admin by capability) |
 | Type | Feature |
 | Priority | P2 |
-| Initial status | WAITING EXTERNAL |
+| Initial status | CANCELLED |
 | Blocked by | ERP C12 (nutrition settings; capability `settings.nutrition`; no endpoint documented; exact task id to confirm) |
 | Depends on | ADM-137, FND-013, FND-015, FND-017 |
 | FRD reference | FRD_Fixobese_Admin_Records_Food_docx.txt Part B 13.4, 9.5, 15 |
+
+**Cancelled (2026-12-15)** — The Super-admin (Business Admin) works in the ERP's own portal, not in this one, so this Super-admin-only screen is not built here. The ERP keeps enforcing its own rules. Reopen only if the decision changes.
 
 **Description** — Settings card for holders of `settings.nutrition`: Scan a photo (On / Off; when off the app shows only Search food and Saved meals), Low match threshold (items below this confidence get the 'Low match · check' tag; default 70 %) and Keep meal photos (whether the photo is stored with the log so staff can see it). Changes are audited (FRD 15). Open question 27: the valid range of the threshold is not given (proposed whole number 1 to 100); what happens to photos already stored when 'Keep meal photos' is switched off (deleted or just hidden)? The Food log tab (ADM-129) honours the setting by not drawing photo thumbnails.
 

@@ -6,10 +6,12 @@
 | Portal | Admin / Support (Admin, Super-admin, Counsellor) |
 | Type | Feature |
 | Priority | P2 |
-| Initial status | WAITING EXTERNAL |
+| Initial status | CANCELLED |
 | Blocked by | ERP: no endpoint documented for this screen and no ERP task id stated in the guide (ask the ERP team) |
 | Depends on | ADM-042, ADM-043, FND-015, FND-017 |
 | FRD reference | FRD_Fixobese_Admin_Home_Profile_Settings 6 Privacy & Consent (Super-admin): 6.1 Terms and Conditions, 6.2 Grievance Topics, 6.3 Consents in the App |
+
+**Cancelled (2026-12-15)** — The Super-admin (Business Admin) works in the ERP's own portal, not in this one, so this Super-admin-only screen is not built here. The ERP keeps enforcing its own rules. Reopen only if the decision changes.
 
 **Description** — Two more cards on Administration > Privacy & consent. Terms and Conditions: shows the live version, 'Last updated <date>' and its sections as the app shows them under Help > Terms and conditions (default sections: Using the app, No medical advice, Your package, Your account, Changes to these terms). 'Edit' opens 'Edit terms and conditions' with a heading and text per section (every section needs both). 'Publish v<next>' publishes a new version, updates 'Last updated' in the app and adds a history entry with version, date and name. Publishing terms does NOT ask patients to accept again (unlike the privacy notice). Grievance Topics: the list the app shows under Raise a grievance > What is this about? (defaults: Correct my data, My data request was not answered, Consent or privacy concern, Data shared without my consent, Something else); 'Add' appends a topic (max 50 characters, unique); remove (✕) removes a topic (grievances already raised keep their topic; at least one topic must remain). Admin / Support has view access only, Super-admin edits. 6.3 (Consents in the App) is explanatory: Terms & privacy notice and Care & treatment are locked in the app ('This consent is needed to use the app, so it can't be switched off here. To stop, use Withdraw consent or Delete account.'), Research database and Push notifications are switches; nothing to build here beyond the help text. Open question: the capability (`settings.privacy` is the only related code and Admin lacks it, but the FRD gives Admin view access).
 

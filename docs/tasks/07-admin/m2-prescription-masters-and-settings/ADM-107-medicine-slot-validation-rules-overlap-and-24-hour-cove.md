@@ -6,10 +6,12 @@
 | Portal | Admin / Support (and Super-admin by capability) |
 | Type | Task (pure logic and unit tests) |
 | Priority | P1 |
-| Initial status | TO DO |
+| Initial status | CANCELLED |
 | Blocked by | none (pure logic) |
 | Depends on | none |
 | FRD reference | FRD_Fixobese_Admin_Medicines_Dose_Titration_docx.txt 5.3 (Validations) |
+
+**Cancelled (2026-12-15)** — The Super-admin (Business Admin) works in the ERP's own portal, not in this one, so this Super-admin-only screen is not built here. The ERP keeps enforcing its own rules. Reopen only if the decision changes.
 
 **Description** — A dependency-free validator `validateMedicineSlots(slots)` returning error codes (no UI text) for the Medicine slots table: Slot mandatory, maximum 20 characters, unique; From and To mandatory HH:MM; windows cannot overlap; together the windows must cover all 24 hours; Meal mandatory (breakfast, lunch, evening snack, dinner). A window may cross midnight (for example Night 20:00 - 04:59, as used in SHR-009). Used by ADM-108 and as the oracle for the slot-to-time mapping in END-005. Open question 6: the FRD gives example windows only for Morning (05:00 - 11:59); the Meal word list is closed per FRD but is it editable text or a dropdown? Treated as the four values listed.
 

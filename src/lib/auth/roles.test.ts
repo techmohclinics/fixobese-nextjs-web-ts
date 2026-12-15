@@ -6,8 +6,11 @@ describe("TC-FND-012-10 role to portal mapping (ERP guide 2026-12-14)", () => {
     expect(portalRoleOf("FX Dietitian")).toBe("dietitian");
     expect(portalRoleOf("FX Endocrinologist")).toBe("endocrinologist");
     expect(portalRoleOf("FX Gym Trainer")).toBe("personal_trainer");
-    for (const id of ["FX Clinic Admin", "FX Business Admin", "FX Counsellor"])
+    for (const id of ["FX Clinic Admin", "FX Counsellor"])
       expect(portalRoleOf(id)).toBe("admin");
+    // The Super-admin uses the ERP's own portal, not this one.
+    expect(portalRoleOf("FX Business Admin")).toBeUndefined();
+    expect(portalRolesOf(["FX Business Admin"])).toEqual([]);
     expect(portalRoleOf("Patient")).toBeUndefined();
   });
 

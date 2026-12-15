@@ -7,16 +7,13 @@ import { UI_LABEL } from "@/constants/uiLabels";
 import { routeAccess, toSections } from "@/lib/portal-nav";
 
 const ALL = [...new Set(adminNav.flatMap((i) => i.capability ?? []))];
-const CLINIC_ADMIN = ALL.filter(
-  (c) => c !== "masters.staff_clinics" && c !== "settings.privacy",
-);
 const shape = (caps: string[]) =>
   toSections(getNavigation("admin", caps)).map((s) =>
     s.type === "item" ? [s.item.id] : [s.groupKey, ...s.items.map((i) => i.id)],
   );
 
 describe("ADM-005 capability-driven Admin menu", () => {
-  it("TC-ADM-005-01 a user with every capability sees every item, Administration last, in order", () => {
+  it("TC-ADM-005-01 a user with every capability sees every item in the agreed order", () => {
     expect(shape(ALL)).toEqual([
       ["today"],
       [
@@ -42,19 +39,21 @@ describe("ADM-005 capability-driven Admin menu", () => {
         "clinic-details",
         "masters-prescriptions",
       ],
-      ["ADMIN_NAV_GROUP_ADMINISTRATION", "staff-clinics", "privacy-consent"],
     ]);
   });
 
-  it("TC-ADM-005-02 without the Super-admin capabilities those items are absent and their routes are forbidden", () => {
-    const ids = getNavigation("admin", CLINIC_ADMIN).map((i) => i.id);
+  it("TC-ADM-005-02 there are no Super-admin screens: the Super-admin works in the ERP's own portal", () => {
+    const ids = adminNav.map((i) => i.id);
     expect(ids).not.toContain("staff-clinics");
     expect(ids).not.toContain("privacy-consent");
-    for (const path of ["/admin/staff-clinics", "/admin/privacy-consent"]) {
-      const access = routeAccess(adminNav, path, CLINIC_ADMIN);
-      expect(access.item).not.toBeNull();
-      expect(access.allowed).toBe(false);
-    }
+    expect(
+      adminNav.some(
+        (i) => i.groupKey === ("ADMIN_NAV_GROUP_ADMINISTRATION" as never),
+      ),
+    ).toBe(false);
+    expect(routeAccess(adminNav, "/admin/staff-clinics", ALL).item?.id).toBe(
+      "today",
+    );
   });
 
   it("TC-ADM-005-03 a route whose capability is missing is not allowed; with it, it is; an unknown path has no item", () => {
@@ -94,13 +93,13 @@ describe("ADM-005 capability-driven Admin menu", () => {
   });
 
   it("TC-ADM-005-05 the menu follows a changed capability list without signing out", () => {
-    const before = getNavigation("admin", CLINIC_ADMIN).map((i) => i.id);
+    const before = getNavigation("admin", ["patient.view"]).map((i) => i.id);
     const after = getNavigation("admin", [
-      ...CLINIC_ADMIN,
-      "settings.privacy",
+      "patient.view",
+      "trainer.assign",
     ]).map((i) => i.id);
-    expect(before).not.toContain("privacy-consent");
-    expect(after).toContain("privacy-consent");
+    expect(before).not.toContain("gym-coaches");
+    expect(after).toContain("gym-coaches");
   });
 
   it("TC-ADM-005-06 'Gym coaches' reads 'Personal trainers'", () => {

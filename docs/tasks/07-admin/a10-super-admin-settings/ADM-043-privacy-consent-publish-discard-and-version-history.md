@@ -6,10 +6,12 @@
 | Portal | Admin / Support (Admin, Super-admin, Counsellor) |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | TO DO |
+| Initial status | CANCELLED |
 | Blocked by | none (note field and re-accept warning wording need BA confirmation) |
 | Depends on | ADM-042, FND-015, FND-017 |
 | FRD reference | FRD_Fixobese_Admin_Super_admin_Portal 7.2 Privacy & Consent (Publish, Discard, Version History); ERP guide portal.privacy.publish |
+
+**Cancelled (2026-12-15)** — The Super-admin (Business Admin) works in the ERP's own portal, not in this one, so this Super-admin-only screen is not built here. The ERP keeps enforcing its own rules. Reopen only if the decision changes.
 
 **Description** — Completes the Privacy & consent screen. 'Publish vN.N' (N.N = `next_version`) is enabled only when something changed; it calls `portal.privacy.publish` with `current` (the id from the editor, the concurrency token), the five fields and an optional `note` (max 140). Publishing creates a new version, records it in Version history and logs it; every patient is asked to accept the new version at their next sign-in (app answers 403 CONSENT_REQUIRED until then; not a portal concern). 'Discard' reverts unsaved changes. Version History: Version, note, date and who published it (`history[]`: version, note, published_on, published_by_name; newest first). Server rules to map to messages: stale `current` gives 409 CONFLICT (two simultaneous publishes: one gets 409); all fields must be filled: 'Fill every field before publishing.' (VALIDATION_ERROR with `fields`); `fields.officer_email` / `officer_phone`; '[DRAFT]' text left in a field (may name a field not on the form, so show the message at the top); 'Nothing has changed since the current version.' (no `fields`; a note-only change does not count); 'first version is published in Desk'. The FRD has no note input but the history has a note column: add an optional 'Version note' field (Open question 1). Because publishing forces every patient to re-accept, a confirmation dialog warns about it before sending (not in the FRD; Open question 2).
 

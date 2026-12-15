@@ -6,10 +6,12 @@
 | Portal | Admin / Support (and Super-admin by capability) |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | BACKLOG |
+| Initial status | CANCELLED |
 | Blocked by | none |
 | Depends on | ADM-125, FND-013, FND-015, FND-017 |
 | FRD reference | FRD_Fixobese_Admin_Records_Food_docx.txt Part A 6.1 |
+
+**Cancelled (2026-12-15)** — The Super-admin (Business Admin) works in the ERP's own portal, not in this one, so this Super-admin-only screen is not built here. The ERP keeps enforcing its own rules. Reopen only if the decision changes.
 
 **Description** — Dialog for `portal.records_masters.save_document_type`. Fields: Document type (mandatory, unique, max 60 after tidy; the FRD says 1..140 input, rule 60), Category (mandatory: Prescriptions or Reports), Who can upload (Patient and clinic | Clinic only, default Patient and clinic), Visible to patient (default on), Status Active/Inactive (default Active). Edit sends `id` + `modified` exactly as listed (no time zone); stale gives 409 CONFLICT; missing/zoned gives 422 `fields.modified`. An edit replaces all fields, so the dialog always sends all five values. Server rules to surface (first broken rule only is returned): cannot rename, including a case change (ERP rule, not in the FRD: the name field is read-only on edit; Open question 18 confirm); name duplicate; category cannot change when the type is in use; a type that is hidden from the patient cannot be patient-uploadable; a type patients have uploaded cannot be hidden. No delete: deactivate by setting Status to Inactive (inactive types are not offered for new uploads).
 
