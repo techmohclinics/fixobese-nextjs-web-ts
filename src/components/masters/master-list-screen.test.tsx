@@ -55,7 +55,7 @@ describe("END-002 master list framework", () => {
     serve();
     show();
     const cells = await screen.findAllByRole("row");
-    expect(within(cells[1]).getByText("Injection")).toBeVisible();
+    expect(within(cells[1]).getAllByText("Injection")[0]).toBeVisible();
     expect(within(cells[1]).getByText(/1 day/)).toBeVisible();
     expect(screen.getByText(/Used in: Medications\./)).toBeVisible();
     expect(request).toHaveBeenCalledWith("/api/masters/dosage-forms");
@@ -65,10 +65,10 @@ describe("END-002 master list framework", () => {
     serve();
     const u = userEvent.setup();
     show();
-    await screen.findByText("Tablet");
+    await screen.findAllByText("Tablet");
     await u.type(screen.getByRole("searchbox"), "TAB");
     await waitFor(() => expect(screen.queryByText("Injection")).toBeNull());
-    expect(screen.getByText("Tablet")).toBeVisible();
+    expect(screen.getAllByText("Tablet")[0]).toBeVisible();
   });
 
   it("TC-END-002-03 Add opens an empty dialog without Delete; an empty name shows the error and sends nothing", async () => {
@@ -134,7 +134,7 @@ describe("END-002 master list framework", () => {
     serve();
     const u = userEvent.setup();
     show();
-    await u.click(await screen.findByText("Tablet"));
+    await u.click((await screen.findAllByText("Tablet"))[0]);
     const dialog = await screen.findByRole("dialog");
     const field = within(dialog).getByLabelText(/Dosage form/);
     expect(field).toHaveValue("Tablet");
@@ -160,7 +160,7 @@ describe("END-002 master list framework", () => {
     );
     const u = userEvent.setup();
     show();
-    await u.click(await screen.findByText("Tablet"));
+    await u.click((await screen.findAllByText("Tablet"))[0]);
     const dialog = await screen.findByRole("dialog");
     await u.click(within(dialog).getByRole("button", { name: "Delete" }));
     const confirm = await screen.findAllByRole("button", { name: "Delete" });
@@ -183,6 +183,6 @@ describe("END-002 master list framework", () => {
     show();
     await screen.findByRole("alert");
     await u.click(screen.getByRole("button", { name: /try again/i }));
-    expect(await screen.findByText("Tablet")).toBeVisible();
+    expect((await screen.findAllByText("Tablet"))[0]).toBeVisible();
   });
 });

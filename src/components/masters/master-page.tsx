@@ -104,6 +104,12 @@ export default function MasterPage<Row extends Base, Draft, Options>({
 
   const listColumns = useMemo<ListColumn<Row>[]>(
     () => [
+      {
+        id: "id",
+        header: "ENDO_MASTER_COLUMN_ID" as PlainUiLabelKey,
+        cell: (row: Row) => row.id,
+        sortValue: (row: Row) => row.id.toLowerCase(),
+      },
       ...columns(options),
       {
         id: "updated",

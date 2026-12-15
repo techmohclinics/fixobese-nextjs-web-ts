@@ -3522,5 +3522,9 @@
   "ENDO_LABTESTS_OASIS_MAPPED": {
     "type": "STRING",
     "value": "{field} (mapped to {test})"
+  },
+  "ENDO_MASTER_COLUMN_ID": {
+    "type": "STRING",
+    "value": "ID"
   }
 }

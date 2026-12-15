@@ -952,6 +952,7 @@ export const UI_LABEL = {
   ENDO_LABTESTS_RANGE_LABEL: "Normal Range",
   ENDO_LABTESTS_OASIS_LABEL: "OASIS field",
   ENDO_LABTESTS_OASIS_MAPPED: "{field} (mapped to {test})",
+  ENDO_MASTER_COLUMN_ID: "ID",
 } as const;
 
 export type UiLabelKey = keyof typeof UI_LABEL;

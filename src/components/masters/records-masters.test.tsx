@@ -234,7 +234,7 @@ describe("END-005 dosage master", () => {
     serve([dosage]);
     const u = userEvent.setup();
     renderWithProviders(<DosagesMaster />);
-    await u.click(await screen.findByText("BID"));
+    await u.click((await screen.findAllByText("BID"))[0]);
     const d = await screen.findByRole("dialog");
     expect(within(d).getByText("Medicine slot: Night")).toBeVisible();
     await u.click(within(d).getByLabelText(/Weekly/));
@@ -266,7 +266,7 @@ describe("END-007 lab tests master", () => {
     serve(labData);
     const u = userEvent.setup();
     renderWithProviders(<LabTestsMaster />);
-    await u.click(await screen.findByText("ALT"));
+    await u.click((await screen.findAllByText("ALT"))[0]);
     const d = await screen.findByRole("dialog");
     const taken = within(d).getByRole("option", {
       name: "hba1c (mapped to HbA1c)",

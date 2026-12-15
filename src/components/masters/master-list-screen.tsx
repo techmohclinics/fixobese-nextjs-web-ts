@@ -69,6 +69,12 @@ export default function MasterListScreen({
   const columns = useMemo<ListColumn<MasterRow>[]>(
     () => [
       {
+        id: "id",
+        header: "ENDO_MASTER_COLUMN_ID",
+        cell: (row) => row.id,
+        sortValue: (row) => row.id.toLowerCase(),
+      },
+      {
         id: "name",
         header: descriptor.nameColumnKey,
         cell: (row) => row.name,
