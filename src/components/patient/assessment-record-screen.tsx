@@ -7,6 +7,8 @@ import useUnsavedGuard from "@/hooks/use-unsaved-guard";
 import { apiRequest } from "@/lib/api/client";
 import {
   answerText,
+  QUESTION_HELPER,
+  RATING_ENDS,
   type RecordState,
   type AssessmentRecord,
   type AssessmentSection,
@@ -243,6 +245,16 @@ export default function AssessmentRecordScreen({
   };
 
   const dash = getUiLabel("PATIENT_VALUE_NONE_LABEL");
+  const helperOf = (label: string) => {
+    const key = QUESTION_HELPER[label.trim().toLowerCase()];
+    return key ? getUiLabel(key as never) : null;
+  };
+  const endsOf = (label: string): [string, string] | undefined => {
+    const keys = RATING_ENDS[label.trim().toLowerCase()];
+    return keys
+      ? [getUiLabel(keys[0] as never), getUiLabel(keys[1] as never)]
+      : undefined;
+  };
   const sectionBody = (section: AssessmentSection) => (
     <div className="grid gap-4" key={record.expectedModified ?? "none"}>
       <div className="flex flex-wrap items-center gap-3">
@@ -254,6 +266,11 @@ export default function AssessmentRecordScreen({
         </h2>
         {badgeFor(section)}
       </div>
+      {section.number === 4 ? (
+        <p className="text-sm text-muted-foreground">
+          {getUiLabel("ADMIN_OASIS_S4_NOTE")}
+        </p>
+      ) : null}
       {section.number === 1 ? (
         <fieldset className="grid gap-1" disabled={!canEdit || !canEditSex}>
           <legend className="text-sm font-medium">
@@ -286,9 +303,15 @@ export default function AssessmentRecordScreen({
             return (
               <div className="grid gap-1" key={question.code}>
                 <dt className="text-sm font-medium">{question.label}</dt>
+                {helperOf(question.label) ? (
+                  <dd className="text-xs text-muted-foreground">
+                    {helperOf(question.label)}
+                  </dd>
+                ) : null}
                 <dd>
                   <QuestionField
                     disabled={busy}
+                    ends={endsOf(question.label)}
                     error={fieldErrors[question.code]}
                     isFemale={isFemale}
                     onChange={(v) => setAnswer(question.code, v)}

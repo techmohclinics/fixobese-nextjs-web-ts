@@ -25,6 +25,8 @@ type FieldProps = {
   yesNo?: boolean;
   /** Female-only option codes are left out unless the patient is Female. */
   isFemale: boolean;
+  /** Captions under the first and last option of a rating. */
+  ends?: [string, string];
 };
 
 const isUnit = (u: string): u is ShownUnit =>
@@ -168,7 +170,8 @@ function NumberField({
 /** One question of the assessment, drawn by its kind. */
 export default function QuestionField(props: FieldProps) {
   const { getUiLabel } = useUiLabels();
-  const { disabled, error, isFemale, onChange, question, value, yesNo } = props;
+  const { disabled, ends, error, isFemale, onChange, question, value, yesNo } =
+    props;
   const name = useId();
 
   if (question.kind === "number") return <NumberField {...props} />;
@@ -242,7 +245,33 @@ export default function QuestionField(props: FieldProps) {
     );
   }
 
-  // single choice and rating: one option
+  if (question.kind === "rating") {
+    return (
+      <div className="grid gap-1" role="radiogroup" aria-label={question.label}>
+        <div className="flex flex-wrap gap-x-6 gap-y-2">
+          {options.map((option) => (
+            <Radio
+              checked={String(value) === option.code}
+              disabled={disabled}
+              key={option.code}
+              label={option.label}
+              name={name}
+              onChange={() => onChange(option.code)}
+            />
+          ))}
+        </div>
+        {ends ? (
+          <div className="flex justify-between text-xs text-muted-foreground">
+            <span>{ends[0]}</span>
+            <span>{ends[1]}</span>
+          </div>
+        ) : null}
+        {errorLine}
+      </div>
+    );
+  }
+
+  // single choice: one option
   return (
     <div className="grid gap-2" role="radiogroup" aria-label={question.label}>
       <div className="flex flex-wrap gap-x-6 gap-y-2">

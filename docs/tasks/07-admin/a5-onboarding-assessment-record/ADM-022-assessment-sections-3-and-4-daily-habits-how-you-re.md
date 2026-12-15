@@ -6,7 +6,7 @@
 | Portal | Admin / Support (Admin, Super-admin, Counsellor) |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | TO DO |
+| Initial status | READY FOR REVIEW |
 | Blocked by | none (answer encoding for multiple-choice is Open question 1 of ADM-021) |
 | Depends on | ADM-020, ADM-027, SHR-011 |
 | FRD reference | FRD_Fixobese_Admin_Super_admin_Portal 5.4 Daily Habits, 5.5 How You're Feeling |
@@ -102,3 +102,5 @@
 | TC-ADM-022-06 | API | P1 | Mock 422 Choose one of the options. | Save | Message under question | AC-6 |
 | TC-ADM-022-07 | Authz | P0 | No assessment.edit | Open tabs | Read-only | AC-7 |
 | TC-ADM-022-LBL | Unit | P2 | none | Label check | Every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; rendering the screen with each label replaced by its key shows no hard-coded English text; a missing key fails the label check | all |
+
+**Progress notes (2026-12-15)** — Sections 3 and 4 use the question-driven editor from ADM-021, so the questions, options and their order come from the ERP list. Added here: the FRD helper lines (Mobility, Specific Eating Patterns, Stigma; weight and waist for section 1), the section 4 confidentiality note, and the 1-5 rating with 'Not at all' / 'Very confident' under its ends. Helpers and rating captions are found by the question's label because the ERP sends neither; a renamed question just loses its helper (`QUESTION_HELPER`, `RATING_ENDS` in `assessment-record.ts`). Stigma is whatever options the ERP lists for it (rendered as radio buttons); unanswered shows none selected. Assumption to confirm: a rating answer is sent as its option code. Not checked in a browser.

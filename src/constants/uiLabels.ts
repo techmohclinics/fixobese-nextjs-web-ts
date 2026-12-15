@@ -1233,6 +1233,19 @@ export const UI_LABEL = {
     "Someone else changed this assessment since you opened it. Reload it and make your changes again.",
   ADMIN_OASIS_SAVE_ERROR: "We could not save the assessment. Try again.",
   ADMIN_OASIS_NUMBER_PLACEHOLDER: "Enter a number",
+  ADMIN_OASIS_MOBILITY_HELPER: "Think about a typical day over the past month.",
+  ADMIN_OASIS_EATING_PATTERNS_HELPER:
+    "Select all that apply. If none fit, just continue.",
+  ADMIN_OASIS_STIGMA_HELPER:
+    "For example at work, in medical care, or socially.",
+  ADMIN_OASIS_WEIGHT_HELPER:
+    "Your best estimate is fine. Staff can help you measure.",
+  ADMIN_OASIS_WAIST_HELPER:
+    "Measure around your body at the level of your navel. Not sure how? Staff can measure this for you.",
+  ADMIN_OASIS_S4_NOTE:
+    "These questions are personal. The patient's answers are confidential and help the care team support them better.",
+  ADMIN_OASIS_CONFIDENCE_LOW: "Not at all",
+  ADMIN_OASIS_CONFIDENCE_HIGH: "Very confident",
 } as const;
 
 export type UiLabelKey = keyof typeof UI_LABEL;

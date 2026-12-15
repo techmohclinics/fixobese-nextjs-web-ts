@@ -4526,5 +4526,37 @@
   "ADMIN_OASIS_NUMBER_PLACEHOLDER": {
     "type": "STRING",
     "value": "Enter a number"
+  },
+  "ADMIN_OASIS_MOBILITY_HELPER": {
+    "type": "STRING",
+    "value": "Think about a typical day over the past month."
+  },
+  "ADMIN_OASIS_EATING_PATTERNS_HELPER": {
+    "type": "STRING",
+    "value": "Select all that apply. If none fit, just continue."
+  },
+  "ADMIN_OASIS_STIGMA_HELPER": {
+    "type": "STRING",
+    "value": "For example at work, in medical care, or socially."
+  },
+  "ADMIN_OASIS_WEIGHT_HELPER": {
+    "type": "STRING",
+    "value": "Your best estimate is fine. Staff can help you measure."
+  },
+  "ADMIN_OASIS_WAIST_HELPER": {
+    "type": "STRING",
+    "value": "Measure around your body at the level of your navel. Not sure how? Staff can measure this for you."
+  },
+  "ADMIN_OASIS_S4_NOTE": {
+    "type": "STRING",
+    "value": "These questions are personal. The patient's answers are confidential and help the care team support them better."
+  },
+  "ADMIN_OASIS_CONFIDENCE_LOW": {
+    "type": "STRING",
+    "value": "Not at all"
+  },
+  "ADMIN_OASIS_CONFIDENCE_HIGH": {
+    "type": "STRING",
+    "value": "Very confident"
   }
 }

@@ -234,3 +234,25 @@ export function answerText(
   }
   return String(answer);
 }
+
+/**
+ * Helper lines the FRD gives to some questions. The ERP sends no helper text, so they are
+ * found by the question's label (the ERP uses the FRD wording); a renamed question just loses
+ * its helper. Keys are lower case.
+ */
+export const QUESTION_HELPER: Record<string, string> = {
+  "mobility & physical capacity": "ADMIN_OASIS_MOBILITY_HELPER",
+  "specific eating patterns": "ADMIN_OASIS_EATING_PATTERNS_HELPER",
+  "have you experienced weight-related discrimination or stigma?":
+    "ADMIN_OASIS_STIGMA_HELPER",
+  "current weight": "ADMIN_OASIS_WEIGHT_HELPER",
+  waist: "ADMIN_OASIS_WAIST_HELPER",
+};
+
+/** Questions whose 1-5 rating has captions at its two ends. */
+export const RATING_ENDS: Record<string, [string, string]> = {
+  "how confident are you in achieving your weight goals?": [
+    "ADMIN_OASIS_CONFIDENCE_LOW",
+    "ADMIN_OASIS_CONFIDENCE_HIGH",
+  ],
+};
