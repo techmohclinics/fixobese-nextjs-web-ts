@@ -1,10 +1,22 @@
-import type { PlainUiLabelKey } from "@/types";
+import type { UiLabelKey } from "@/constants/uiLabels";
 
 /** Gender as the ERP spells it (`portal.patient.create`). */
 export const GENDERS = ["Male", "Female"] as const;
 export type Gender = (typeof GENDERS)[number];
 
-/** The "Patient details" section of Add patient (ADM-011). */
+export const BLOOD_GROUPS = [
+  "A+",
+  "A-",
+  "B+",
+  "B-",
+  "AB+",
+  "AB-",
+  "O+",
+  "O-",
+] as const;
+export const REPORT_PREFERENCES = ["App", "Email", "Print"] as const;
+
+/** The details of Add patient: ADM-011 (patient details), ADM-012 (clinic-only, medical history). */
 export type NewPatientDetails = {
   firstName: string;
   middleName: string;
@@ -16,6 +28,21 @@ export type NewPatientDetails = {
   mobile: string;
   email: string;
   clinic: string;
+  // Clinic-only details (ADM-012); every one optional.
+  bloodGroup: (typeof BLOOD_GROUPS)[number] | "";
+  uid: string;
+  reportPreference: (typeof REPORT_PREFERENCES)[number] | "";
+  alternatePhone: string;
+  referredBy: string;
+  notes: string;
+  // Medical History tab (ADM-012); every one optional.
+  medication: string;
+  medicalHistory: string;
+  surgicalHistory: string;
+  familyHistory: string;
+  allergyHistory: string;
+  occupation: string;
+  activityLevel: string;
 };
 
 export const EMPTY_NEW_PATIENT: NewPatientDetails = {
@@ -27,10 +54,35 @@ export const EMPTY_NEW_PATIENT: NewPatientDetails = {
   mobile: "",
   email: "",
   clinic: "",
+  bloodGroup: "",
+  uid: "",
+  reportPreference: "",
+  alternatePhone: "",
+  referredBy: "",
+  notes: "",
+  medication: "",
+  medicalHistory: "",
+  surgicalHistory: "",
+  familyHistory: "",
+  allergyHistory: "",
+  occupation: "",
+  activityLevel: "",
 };
 
 export type NewPatientField = keyof NewPatientDetails;
-export type FieldErrors = Partial<Record<NewPatientField, PlainUiLabelKey>>;
+/** A label key and the values its text needs. */
+export type FieldError = {
+  key: UiLabelKey;
+  params?: Record<string, string | number>;
+};
+export type FieldErrors = Partial<Record<NewPatientField, FieldError>>;
+
+/** Limits of the ERP (`portal.patient.create`). */
+export const LIMITS = {
+  longText: 5000,
+  shortText: 140,
+  alternatePhone: 20,
+} as const;
 
 const NAME_MAX = 50;
 const NAME = /^[\p{L}][\p{L} '’-]*$/u;
@@ -68,24 +120,58 @@ export const emailError = (value: string) =>
     ? null
     : ("ADMIN_NEW_PATIENT_EMAIL_ERROR" as const);
 
+/**
+ * Optional free text: at most `max` characters, and a "<" must be followed by a space
+ * (the ERP refuses markup).
+ */
+export function textError(value: string, max: number): FieldError | null {
+  if (value.length > max)
+    return { key: "ADMIN_NEW_PATIENT_TEXT_TOO_LONG_ERROR", params: { max } };
+  return /<(?!\s|$)/.test(value)
+    ? { key: "ADMIN_NEW_PATIENT_TEXT_LT_ERROR" }
+    : null;
+}
+
 /** Every field's error (client check mirroring the server's; the server stays the authority). */
 export function validateDetails(
   draft: NewPatientDetails,
   today: string,
 ): FieldErrors {
-  const required = "ADMIN_NEW_PATIENT_REQUIRED_ERROR" as const;
+  const wrap = (key: UiLabelKey | null) => (key ? { key } : undefined);
+  const required = wrap("ADMIN_NEW_PATIENT_REQUIRED_ERROR");
   const found: FieldErrors = {
-    firstName: nameError(draft.firstName, true) ?? undefined,
-    middleName: nameError(draft.middleName, false) ?? undefined,
-    lastName: nameError(draft.lastName, true) ?? undefined,
-    dateOfBirth: dobError(draft.dateOfBirth, today) ?? undefined,
+    firstName: wrap(nameError(draft.firstName, true)),
+    middleName: wrap(nameError(draft.middleName, false)),
+    lastName: wrap(nameError(draft.lastName, true)),
+    dateOfBirth: wrap(dobError(draft.dateOfBirth, today)),
     gender: draft.gender ? undefined : required,
-    mobile: mobileError(draft.mobile) ?? undefined,
-    email: emailError(draft.email) ?? undefined,
+    mobile: wrap(mobileError(draft.mobile)),
+    email: wrap(emailError(draft.email)),
     clinic: draft.clinic ? undefined : required,
+    alternatePhone:
+      draft.alternatePhone.length > LIMITS.alternatePhone
+        ? {
+            key: "ADMIN_NEW_PATIENT_TEXT_TOO_LONG_ERROR",
+            params: { max: LIMITS.alternatePhone },
+          }
+        : undefined,
+    uid: textError(draft.uid, LIMITS.shortText) ?? undefined,
+    referredBy: textError(draft.referredBy, LIMITS.shortText) ?? undefined,
+    occupation: textError(draft.occupation, LIMITS.shortText) ?? undefined,
+    activityLevel:
+      textError(draft.activityLevel, LIMITS.shortText) ?? undefined,
+    notes: textError(draft.notes, LIMITS.longText) ?? undefined,
+    medication: textError(draft.medication, LIMITS.longText) ?? undefined,
+    medicalHistory:
+      textError(draft.medicalHistory, LIMITS.longText) ?? undefined,
+    surgicalHistory:
+      textError(draft.surgicalHistory, LIMITS.longText) ?? undefined,
+    familyHistory: textError(draft.familyHistory, LIMITS.longText) ?? undefined,
+    allergyHistory:
+      textError(draft.allergyHistory, LIMITS.longText) ?? undefined,
   };
   return Object.fromEntries(
-    Object.entries(found).filter(([, key]) => key),
+    Object.entries(found).filter(([, error]) => error),
   ) as FieldErrors;
 }
 

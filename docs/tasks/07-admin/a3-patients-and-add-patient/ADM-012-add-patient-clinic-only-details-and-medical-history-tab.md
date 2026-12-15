@@ -6,10 +6,12 @@
 | Portal | Admin / Support (Admin, Super-admin, Counsellor) |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | TO DO |
+| Initial status | READY FOR REVIEW |
 | Blocked by | none (UID rule and activity-level options are open questions, not blockers) |
 | Depends on | ADM-011 |
 | FRD reference | FRD_Fixobese_Admin_Super_admin_Portal 3.2 Clinic-only Details, 3.3 Medical History Tab, 3.4 (ABDM button); ERP guide portal.patient.create |
+
+**Progress (2026-12-15)** — Built in `NewPatientScreen` and `src/lib/patient/new-patient.ts`. The Details tab now has the clinic-only section (read-only Status "Active", Blood Group, UID, Report Preference, Alternate Phone, Referred By, Patient Details notes, and the disabled ABDM button with the "Coming in Phase 2" tooltip); the Medical History tab is enabled with its seven fields. All of them are optional; the values live in the screen's state, so they survive switching tabs. Checks mirror the ERP: free text at most 5000 characters (UID, Referred By, Occupation and Activity level 140), a "<" must be followed by a space, Alternate Phone at most 20 characters. A submit with a problem only in Medical History opens that tab. Differences: (1) Activity level is free text (the ERP gives no list, open question 2); (2) UID is optional as in the ERP (open question 1); (3) the duplicate-UID message after save (`fields.uid`) is mapped by ADM-013/ADM-014. Tests: TC-ADM-012-01/02/04/05/06/07/08 in `new-patient.test.ts` and `new-patient-screen.test.tsx`. Not checked in a browser (no Admin test account).
 
 **Description** — Second section of the Details tab, 'Clinic-only details · not asked in the app', plus the Medical History tab. Fields: Status (read-only 'Active'), Blood Group (A+, A-, B+, B-, AB+, AB-, O+, O-), Identification Number (UID), Report Preference (App, Email, Print), Alternate Phone, Referred By, Patient Details (free-text notes). Medical History tab: Medication, Medical History, Surgical History, Family History, Allergy History, Occupation, Activity level; all optional. The existing ABDM button is a Phase 2 placeholder and is drawn disabled. FRD vs ERP: the FRD says UID 'will be mandatory'; the ERP treats `uid` as optional (only a duplicate check, `fields.uid`): follow the ERP now, Open question 1. Free-text fields map to `allergy_history`, `family_history`, `medical_history`, `medication`, `notes`, `surgical_history` (max 5000, and a space must follow '<', ERP rule shown as an error). Alternate phone max 20 characters (ERP gives no format). Open question 2: the allowed values of Activity level (ERP field `activity_level` has no list in the guide).
 
@@ -25,7 +27,7 @@
 - AC-7 Given the Medical History tab, When opened, Then Medication, Medical History, Surgical History, Family History, Allergy History, Occupation and Activity level are shown, all optional, and data typed there survives switching tabs.
 - AC-8 Given the ABDM button, When rendered, Then it is disabled with a 'Phase 2' tooltip and does nothing.
 
-**Checklist** — [ ] Dev  [ ] Labels  [ ] Authorization  [ ] Audit  [ ] Notifications  [ ] API adapter  [ ] Accessibility  [ ] Responsive  [ ] Tests written  [ ] Docs
+**Checklist** — [x] Dev  [x] Labels  [x] Authorization  [ ] Audit  [ ] Notifications  [ ] API adapter  [ ] Accessibility  [ ] Responsive  [x] Tests written  [ ] Docs
 
 **UI labels**
 

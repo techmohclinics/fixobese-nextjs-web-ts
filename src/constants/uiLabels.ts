@@ -1024,6 +1024,42 @@ export const UI_LABEL = {
   ADMIN_NEW_PATIENT_CLINIC_LOAD_ERROR:
     "We could not load the clinics. Reload the page to try again.",
   ADMIN_NEW_PATIENT_REQUIRED_ERROR: "This field is required.",
+  ADMIN_NEW_PATIENT_CLINIC_ONLY_SECTION_TITLE:
+    "Clinic-only details · not asked in the app",
+  ADMIN_NEW_PATIENT_STATUS_LABEL: "Status",
+  ADMIN_NEW_PATIENT_BLOOD_GROUP_LABEL: "Blood Group",
+  ADMIN_NEW_PATIENT_UID_LABEL: "Identification Number (UID)",
+  ADMIN_NEW_PATIENT_UID_PLACEHOLDER: "Enter the identification number",
+  ADMIN_NEW_PATIENT_REPORT_PREFERENCE_LABEL: "Report Preference",
+  ADMIN_NEW_PATIENT_REPORT_PREF_APP: "App",
+  ADMIN_NEW_PATIENT_REPORT_PREF_EMAIL: "Email",
+  ADMIN_NEW_PATIENT_REPORT_PREF_PRINT: "Print",
+  ADMIN_NEW_PATIENT_ALT_PHONE_LABEL: "Alternate Phone",
+  ADMIN_NEW_PATIENT_ALT_PHONE_PLACEHOLDER:
+    "Another number to reach the patient",
+  ADMIN_NEW_PATIENT_REFERRED_BY_LABEL: "Referred By",
+  ADMIN_NEW_PATIENT_REFERRED_BY_PLACEHOLDER: "Who referred the patient",
+  ADMIN_NEW_PATIENT_NOTES_LABEL: "Patient Details",
+  ADMIN_NEW_PATIENT_NOTES_PLACEHOLDER:
+    "Anything the clinic should know about the patient",
+  ADMIN_NEW_PATIENT_MEDICATION_LABEL: "Medication",
+  ADMIN_NEW_PATIENT_MEDICATION_PLACEHOLDER: "Medicines the patient takes now",
+  ADMIN_NEW_PATIENT_MEDICAL_HISTORY_LABEL: "Medical History",
+  ADMIN_NEW_PATIENT_MEDICAL_HISTORY_PLACEHOLDER: "Past and present conditions",
+  ADMIN_NEW_PATIENT_SURGICAL_HISTORY_LABEL: "Surgical History",
+  ADMIN_NEW_PATIENT_SURGICAL_HISTORY_PLACEHOLDER: "Past operations",
+  ADMIN_NEW_PATIENT_FAMILY_HISTORY_LABEL: "Family History",
+  ADMIN_NEW_PATIENT_FAMILY_HISTORY_PLACEHOLDER: "Conditions in the family",
+  ADMIN_NEW_PATIENT_ALLERGY_HISTORY_LABEL: "Allergy History",
+  ADMIN_NEW_PATIENT_ALLERGY_HISTORY_PLACEHOLDER: "Known allergies",
+  ADMIN_NEW_PATIENT_OCCUPATION_LABEL: "Occupation",
+  ADMIN_NEW_PATIENT_OCCUPATION_PLACEHOLDER: "e.g. Teacher",
+  ADMIN_NEW_PATIENT_ACTIVITY_LEVEL_LABEL: "Activity level",
+  ADMIN_NEW_PATIENT_ACTIVITY_LEVEL_PLACEHOLDER: "e.g. Lightly active",
+  ADMIN_NEW_PATIENT_TEXT_TOO_LONG_ERROR: "Use at most {max} characters.",
+  ADMIN_NEW_PATIENT_TEXT_LT_ERROR: "Put a space after the “<” character.",
+  ADMIN_NEW_PATIENT_ABDM_BUTTON: "ABDM",
+  ADMIN_NEW_PATIENT_ABDM_TOOLTIP: "Coming in Phase 2",
 } as const;
 
 export type UiLabelKey = keyof typeof UI_LABEL;

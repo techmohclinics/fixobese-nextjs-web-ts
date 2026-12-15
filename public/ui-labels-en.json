@@ -3774,5 +3774,137 @@
   "ADMIN_NEW_PATIENT_REQUIRED_ERROR": {
     "type": "STRING",
     "value": "This field is required."
+  },
+  "ADMIN_NEW_PATIENT_CLINIC_ONLY_SECTION_TITLE": {
+    "type": "STRING",
+    "value": "Clinic-only details · not asked in the app"
+  },
+  "ADMIN_NEW_PATIENT_STATUS_LABEL": {
+    "type": "STRING",
+    "value": "Status"
+  },
+  "ADMIN_NEW_PATIENT_BLOOD_GROUP_LABEL": {
+    "type": "STRING",
+    "value": "Blood Group"
+  },
+  "ADMIN_NEW_PATIENT_UID_LABEL": {
+    "type": "STRING",
+    "value": "Identification Number (UID)"
+  },
+  "ADMIN_NEW_PATIENT_UID_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "Enter the identification number"
+  },
+  "ADMIN_NEW_PATIENT_REPORT_PREFERENCE_LABEL": {
+    "type": "STRING",
+    "value": "Report Preference"
+  },
+  "ADMIN_NEW_PATIENT_REPORT_PREF_APP": {
+    "type": "STRING",
+    "value": "App"
+  },
+  "ADMIN_NEW_PATIENT_REPORT_PREF_EMAIL": {
+    "type": "STRING",
+    "value": "Email"
+  },
+  "ADMIN_NEW_PATIENT_REPORT_PREF_PRINT": {
+    "type": "STRING",
+    "value": "Print"
+  },
+  "ADMIN_NEW_PATIENT_ALT_PHONE_LABEL": {
+    "type": "STRING",
+    "value": "Alternate Phone"
+  },
+  "ADMIN_NEW_PATIENT_ALT_PHONE_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "Another number to reach the patient"
+  },
+  "ADMIN_NEW_PATIENT_REFERRED_BY_LABEL": {
+    "type": "STRING",
+    "value": "Referred By"
+  },
+  "ADMIN_NEW_PATIENT_REFERRED_BY_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "Who referred the patient"
+  },
+  "ADMIN_NEW_PATIENT_NOTES_LABEL": {
+    "type": "STRING",
+    "value": "Patient Details"
+  },
+  "ADMIN_NEW_PATIENT_NOTES_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "Anything the clinic should know about the patient"
+  },
+  "ADMIN_NEW_PATIENT_MEDICATION_LABEL": {
+    "type": "STRING",
+    "value": "Medication"
+  },
+  "ADMIN_NEW_PATIENT_MEDICATION_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "Medicines the patient takes now"
+  },
+  "ADMIN_NEW_PATIENT_MEDICAL_HISTORY_LABEL": {
+    "type": "STRING",
+    "value": "Medical History"
+  },
+  "ADMIN_NEW_PATIENT_MEDICAL_HISTORY_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "Past and present conditions"
+  },
+  "ADMIN_NEW_PATIENT_SURGICAL_HISTORY_LABEL": {
+    "type": "STRING",
+    "value": "Surgical History"
+  },
+  "ADMIN_NEW_PATIENT_SURGICAL_HISTORY_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "Past operations"
+  },
+  "ADMIN_NEW_PATIENT_FAMILY_HISTORY_LABEL": {
+    "type": "STRING",
+    "value": "Family History"
+  },
+  "ADMIN_NEW_PATIENT_FAMILY_HISTORY_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "Conditions in the family"
+  },
+  "ADMIN_NEW_PATIENT_ALLERGY_HISTORY_LABEL": {
+    "type": "STRING",
+    "value": "Allergy History"
+  },
+  "ADMIN_NEW_PATIENT_ALLERGY_HISTORY_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "Known allergies"
+  },
+  "ADMIN_NEW_PATIENT_OCCUPATION_LABEL": {
+    "type": "STRING",
+    "value": "Occupation"
+  },
+  "ADMIN_NEW_PATIENT_OCCUPATION_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "e.g. Teacher"
+  },
+  "ADMIN_NEW_PATIENT_ACTIVITY_LEVEL_LABEL": {
+    "type": "STRING",
+    "value": "Activity level"
+  },
+  "ADMIN_NEW_PATIENT_ACTIVITY_LEVEL_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "e.g. Lightly active"
+  },
+  "ADMIN_NEW_PATIENT_TEXT_TOO_LONG_ERROR": {
+    "type": "STRING",
+    "value": "Use at most {max} characters."
+  },
+  "ADMIN_NEW_PATIENT_TEXT_LT_ERROR": {
+    "type": "STRING",
+    "value": "Put a space after the “<” character."
+  },
+  "ADMIN_NEW_PATIENT_ABDM_BUTTON": {
+    "type": "STRING",
+    "value": "ABDM"
+  },
+  "ADMIN_NEW_PATIENT_ABDM_TOOLTIP": {
+    "type": "STRING",
+    "value": "Coming in Phase 2"
   }
 }

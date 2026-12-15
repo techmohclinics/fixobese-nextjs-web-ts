@@ -5,7 +5,10 @@ import useUiLabels from "@/hooks/use-ui-label";
 import useUnsavedGuard from "@/hooks/use-unsaved-guard";
 import { apiRequest } from "@/lib/api/client";
 import {
+  BLOOD_GROUPS,
   EMPTY_NEW_PATIENT,
+  LIMITS,
+  REPORT_PREFERENCES,
   GENDERS,
   localToday,
   validateDetails,
@@ -20,10 +23,29 @@ import Input from "@/components/ui/input";
 import Radio from "@/components/ui/radio";
 import SelectField from "@/components/ui/select-field";
 import Tabs from "@/components/ui/tabs";
+import Button from "@/components/ui/button";
+import TextareaField from "@/components/ui/textarea-field";
+import type { PlainUiLabelKey } from "@/types";
 import TextField from "@/components/ui/text-field";
 import UnsavedChangesDialog from "@/components/ui/unsaved-changes-dialog";
 
+const MEDICAL_FIELDS: string[] = [
+  "medication",
+  "medicalHistory",
+  "surgicalHistory",
+  "familyHistory",
+  "allergyHistory",
+  "occupation",
+  "activityLevel",
+];
+
 type ClinicOption = { id: string; name: string; isLive: boolean };
+
+const REPORT_PREFERENCE_LABEL = {
+  App: "ADMIN_NEW_PATIENT_REPORT_PREF_APP",
+  Email: "ADMIN_NEW_PATIENT_REPORT_PREF_EMAIL",
+  Print: "ADMIN_NEW_PATIENT_REPORT_PREF_PRINT",
+} as const;
 
 const GENDER_LABEL = {
   Male: "ADMIN_NEW_PATIENT_GENDER_MALE_LABEL",
@@ -49,6 +71,7 @@ export default function NewPatientScreen({
   const [clinics, setClinics] = useState<ClinicOption[] | null>(null);
   const [clinicsFailed, setClinicsFailed] = useState(false);
   const [dirty, setDirty] = useState(false);
+  const [tab, setTab] = useState("details");
   const guard = useUnsavedGuard(dirty);
 
   useEffect(() => {
@@ -74,12 +97,12 @@ export default function NewPatientScreen({
   };
 
   const errors = useMemo(() => validateDetails(draft, localToday()), [draft]);
-  const shown = (field: NewPatientField) =>
-    submitted || touched.has(field)
-      ? errors[field]
-        ? getUiLabel(errors[field])
-        : undefined
+  const shown = (field: NewPatientField) => {
+    const error = errors[field];
+    return error && (submitted || touched.has(field))
+      ? getUiLabel(error.key as never, error.params as never)
       : undefined;
+  };
 
   const set = <K extends NewPatientField>(
     field: K,
@@ -96,7 +119,11 @@ export default function NewPatientScreen({
   const submit = (event: FormEvent) => {
     event.preventDefault();
     setSubmitted(true);
-    if (noClinic || Object.keys(errors).length > 0) return;
+    const failing = Object.keys(errors);
+    // Show the tab that holds the first problem.
+    if (failing.length > 0 && failing.every((f) => MEDICAL_FIELDS.includes(f)))
+      setTab("medical-history");
+    if (noClinic || failing.length > 0) return;
     onValid?.(draft);
   };
 
@@ -125,6 +152,39 @@ export default function NewPatientScreen({
       onChange={(e) => set(field, e.target.value)}
       placeholderKey={placeholderKey}
       required={field !== "middleName"}
+      value={draft[field]}
+    />
+  );
+
+  const text = (
+    field: NewPatientField,
+    labelKey: PlainUiLabelKey,
+    placeholderKey: PlainUiLabelKey,
+    maxLength?: number,
+  ) => (
+    <TextField
+      autoComplete="off"
+      errorMessage={shown(field)}
+      labelKey={labelKey}
+      maxLength={maxLength}
+      onBlur={() => blur(field)}
+      onChange={(e) => set(field, e.target.value as never)}
+      placeholderKey={placeholderKey}
+      value={draft[field]}
+    />
+  );
+  const area = (
+    field: NewPatientField,
+    labelKey: PlainUiLabelKey,
+    placeholderKey: PlainUiLabelKey,
+  ) => (
+    <TextareaField
+      errorMessage={shown(field)}
+      labelKey={labelKey}
+      onBlur={() => blur(field)}
+      onChange={(e) => set(field, e.target.value as never)}
+      placeholderKey={placeholderKey}
+      rows={3}
       value={draft[field]}
     />
   );
@@ -262,6 +322,132 @@ export default function NewPatientScreen({
           ))}
         </SelectField>
       </div>
+      <section className="grid gap-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h2 className="text-base font-semibold">
+            {getUiLabel("ADMIN_NEW_PATIENT_CLINIC_ONLY_SECTION_TITLE")}
+          </h2>
+          {/* Phase 2 placeholder: drawn, disabled, does nothing. */}
+          <Button
+            disabled
+            title={getUiLabel("ADMIN_NEW_PATIENT_ABDM_TOOLTIP")}
+            type="button"
+            variant="outline"
+          >
+            {getUiLabel("ADMIN_NEW_PATIENT_ABDM_BUTTON")}
+          </Button>
+        </div>
+        <div className="grid gap-4 md:grid-cols-3">
+          <FormField label={getUiLabel("ADMIN_NEW_PATIENT_STATUS_LABEL")}>
+            {(control) => (
+              <Input
+                {...control}
+                placeholder={getUiLabel("PATIENT_STATUS_ACTIVE_BADGE")}
+                readOnly
+                value={getUiLabel("PATIENT_STATUS_ACTIVE_BADGE")}
+              />
+            )}
+          </FormField>
+          <SelectField
+            labelKey="ADMIN_NEW_PATIENT_BLOOD_GROUP_LABEL"
+            onChange={(e) =>
+              set(
+                "bloodGroup",
+                e.target.value as NewPatientDetails["bloodGroup"],
+              )
+            }
+            value={draft.bloodGroup}
+          >
+            {BLOOD_GROUPS.map((group) => (
+              <option key={group} value={group}>
+                {group}
+              </option>
+            ))}
+          </SelectField>
+          {text(
+            "uid",
+            "ADMIN_NEW_PATIENT_UID_LABEL",
+            "ADMIN_NEW_PATIENT_UID_PLACEHOLDER",
+            LIMITS.shortText,
+          )}
+          <SelectField
+            labelKey="ADMIN_NEW_PATIENT_REPORT_PREFERENCE_LABEL"
+            onChange={(e) =>
+              set(
+                "reportPreference",
+                e.target.value as NewPatientDetails["reportPreference"],
+              )
+            }
+            value={draft.reportPreference}
+          >
+            {REPORT_PREFERENCES.map((preference) => (
+              <option key={preference} value={preference}>
+                {getUiLabel(REPORT_PREFERENCE_LABEL[preference])}
+              </option>
+            ))}
+          </SelectField>
+          {text(
+            "alternatePhone",
+            "ADMIN_NEW_PATIENT_ALT_PHONE_LABEL",
+            "ADMIN_NEW_PATIENT_ALT_PHONE_PLACEHOLDER",
+          )}
+          {text(
+            "referredBy",
+            "ADMIN_NEW_PATIENT_REFERRED_BY_LABEL",
+            "ADMIN_NEW_PATIENT_REFERRED_BY_PLACEHOLDER",
+            LIMITS.shortText,
+          )}
+        </div>
+        {area(
+          "notes",
+          "ADMIN_NEW_PATIENT_NOTES_LABEL",
+          "ADMIN_NEW_PATIENT_NOTES_PLACEHOLDER",
+        )}
+      </section>
+    </form>
+  );
+
+  const history = (
+    <form className="grid gap-4" noValidate onSubmit={submit}>
+      {area(
+        "medication",
+        "ADMIN_NEW_PATIENT_MEDICATION_LABEL",
+        "ADMIN_NEW_PATIENT_MEDICATION_PLACEHOLDER",
+      )}
+      {area(
+        "medicalHistory",
+        "ADMIN_NEW_PATIENT_MEDICAL_HISTORY_LABEL",
+        "ADMIN_NEW_PATIENT_MEDICAL_HISTORY_PLACEHOLDER",
+      )}
+      {area(
+        "surgicalHistory",
+        "ADMIN_NEW_PATIENT_SURGICAL_HISTORY_LABEL",
+        "ADMIN_NEW_PATIENT_SURGICAL_HISTORY_PLACEHOLDER",
+      )}
+      {area(
+        "familyHistory",
+        "ADMIN_NEW_PATIENT_FAMILY_HISTORY_LABEL",
+        "ADMIN_NEW_PATIENT_FAMILY_HISTORY_PLACEHOLDER",
+      )}
+      {area(
+        "allergyHistory",
+        "ADMIN_NEW_PATIENT_ALLERGY_HISTORY_LABEL",
+        "ADMIN_NEW_PATIENT_ALLERGY_HISTORY_PLACEHOLDER",
+      )}
+      <div className="grid gap-4 md:grid-cols-2">
+        {text(
+          "occupation",
+          "ADMIN_NEW_PATIENT_OCCUPATION_LABEL",
+          "ADMIN_NEW_PATIENT_OCCUPATION_PLACEHOLDER",
+          LIMITS.shortText,
+        )}
+        {text(
+          "activityLevel",
+          "ADMIN_NEW_PATIENT_ACTIVITY_LEVEL_LABEL",
+          "ADMIN_NEW_PATIENT_ACTIVITY_LEVEL_PLACEHOLDER",
+          LIMITS.shortText,
+        )}
+      </div>
     </form>
   );
 
@@ -277,6 +463,8 @@ export default function NewPatientScreen({
       </header>
       <Tabs
         ariaLabel={getUiLabel("ADMIN_NEW_PATIENT_TABS_ARIA")}
+        onValueChange={setTab}
+        value={tab}
         tabs={[
           {
             value: "details",
@@ -284,11 +472,9 @@ export default function NewPatientScreen({
             content: details,
           },
           {
-            // Enabled by ADM-012, which builds this tab.
             value: "medical-history",
             label: getUiLabel("ADMIN_NEW_PATIENT_TAB_MEDICAL_HISTORY"),
-            content: null,
-            disabled: true,
+            content: history,
           },
         ]}
       />

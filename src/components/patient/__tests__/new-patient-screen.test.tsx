@@ -171,4 +171,84 @@ describe("ADM-011 New Patient: Patient details", () => {
     await u.click(screen.getByRole("link", { name: "Appointments" }));
     expect(screen.queryByRole("alertdialog")).toBeNull();
   });
+
+  it("TC-ADM-012-01 the clinic-only section has its title and a read-only Active status", async () => {
+    show();
+    await screen.findByRole("option", { name: "Fixobese Surat" });
+    expect(
+      screen.getByText("Clinic-only details · not asked in the app"),
+    ).toBeVisible();
+    const status = screen.getByLabelText("Status");
+    expect(status).toHaveValue("Active");
+    expect(status).toHaveAttribute("readonly");
+  });
+
+  it("TC-ADM-012-02 blood group offers exactly the eight groups; report preference App, Email, Print; both optional", async () => {
+    show();
+    await screen.findByRole("option", { name: "Fixobese Surat" });
+    const options = (name: string) =>
+      Array.from(
+        (screen.getByLabelText(name) as HTMLSelectElement).options,
+      ).map((o) => o.textContent);
+    expect(options("Blood Group")).toEqual([
+      "Select",
+      "A+",
+      "A-",
+      "B+",
+      "B-",
+      "AB+",
+      "AB-",
+      "O+",
+      "O-",
+    ]);
+    expect(options("Report Preference")).toEqual([
+      "Select",
+      "App",
+      "Email",
+      "Print",
+    ]);
+    expect(screen.getByLabelText("Blood Group")).not.toBeRequired();
+    expect(screen.getByLabelText("Report Preference")).not.toBeRequired();
+  });
+
+  it("TC-ADM-012-06 free text shows the length and '<' errors inline", async () => {
+    show();
+    const u = userEvent.setup();
+    await screen.findByRole("option", { name: "Fixobese Surat" });
+    const notes = screen.getByLabelText("Patient Details");
+    await u.click(notes);
+    await u.paste("a<b");
+    expect(
+      await screen.findByText("Put a space after the “<” character."),
+    ).toBeVisible();
+  });
+
+  it("TC-ADM-012-07 the Medical History tab has its seven optional fields and keeps typed data across tabs", async () => {
+    show();
+    const u = userEvent.setup();
+    await screen.findByRole("option", { name: "Fixobese Surat" });
+    await u.click(screen.getByRole("tab", { name: "Medical History" }));
+    for (const label of [
+      "Medication",
+      "Medical History",
+      "Surgical History",
+      "Family History",
+      "Allergy History",
+      "Occupation",
+      "Activity level",
+    ])
+      expect(screen.getByRole("textbox", { name: label })).not.toBeRequired();
+    await u.type(screen.getByLabelText("Occupation"), "Teacher");
+    await u.click(screen.getByRole("tab", { name: "Details" }));
+    await u.click(screen.getByRole("tab", { name: "Medical History" }));
+    expect(screen.getByLabelText("Occupation")).toHaveValue("Teacher");
+  });
+
+  it("TC-ADM-012-08 the ABDM button is disabled and says Phase 2", async () => {
+    show();
+    await screen.findByRole("option", { name: "Fixobese Surat" });
+    const abdm = screen.getByRole("button", { name: "ABDM" });
+    expect(abdm).toBeDisabled();
+    expect(abdm).toHaveAttribute("title", "Coming in Phase 2");
+  });
 });

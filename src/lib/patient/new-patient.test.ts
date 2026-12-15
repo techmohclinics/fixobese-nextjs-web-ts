@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
   EMPTY_NEW_PATIENT,
+  LIMITS,
+  textError,
   dobError,
   emailError,
   mobileError,
@@ -65,6 +67,7 @@ describe("ADM-011 new patient validation", () => {
     expect(
       validateDetails(
         {
+          ...EMPTY_NEW_PATIENT,
           firstName: "Rohan",
           middleName: "",
           lastName: "Desai",
@@ -77,5 +80,45 @@ describe("ADM-011 new patient validation", () => {
         today,
       ),
     ).toEqual({});
+  });
+
+  it("TC-ADM-012-05 alternate phone over 20 characters is an error; empty and 20 are fine", () => {
+    const today = "2026-12-14";
+    const base = { ...EMPTY_NEW_PATIENT, alternatePhone: "1".repeat(21) };
+    expect(validateDetails(base, today).alternatePhone?.key).toBe(
+      "ADMIN_NEW_PATIENT_TEXT_TOO_LONG_ERROR",
+    );
+    expect(
+      validateDetails({ ...base, alternatePhone: "1".repeat(20) }, today)
+        .alternatePhone,
+    ).toBeUndefined();
+    expect(
+      validateDetails({ ...base, alternatePhone: "" }, today).alternatePhone,
+    ).toBeUndefined();
+  });
+
+  it("TC-ADM-012-06 free text: 5000 characters at most, and a '<' must be followed by a space", () => {
+    expect(textError("a".repeat(5000), LIMITS.longText)).toBeNull();
+    expect(textError("a".repeat(5001), LIMITS.longText)).toEqual({
+      key: "ADMIN_NEW_PATIENT_TEXT_TOO_LONG_ERROR",
+      params: { max: 5000 },
+    });
+    expect(textError("a<b", LIMITS.longText)?.key).toBe(
+      "ADMIN_NEW_PATIENT_TEXT_LT_ERROR",
+    );
+    expect(textError("a < b, 3 <", LIMITS.longText)).toBeNull();
+    expect(textError("", LIMITS.longText)).toBeNull();
+  });
+
+  it("TC-ADM-012-04 the new optional fields never block a form without them", () => {
+    const errors = validateDetails(EMPTY_NEW_PATIENT, "2026-12-14");
+    for (const field of [
+      "uid",
+      "bloodGroup",
+      "reportPreference",
+      "notes",
+      "medication",
+    ])
+      expect(errors).not.toHaveProperty(field);
   });
 });
