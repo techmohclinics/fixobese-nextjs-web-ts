@@ -4646,5 +4646,97 @@
   "ADMIN_OASIS_LAB_DATE_LOCKED_ERROR": {
     "type": "STRING",
     "value": "This day's value can't be changed here."
+  },
+  "ADMIN_OASIS_SCORE_POINTS_LABEL": {
+    "type": "STRING",
+    "value": "{points} / {max}"
+  },
+  "ADMIN_OASIS_SCORE_ALL_DOMAINS_BADGE": {
+    "type": "STRING",
+    "value": "All 7 domains"
+  },
+  "ADMIN_OASIS_SCORE_PROVISIONAL_BADGE": {
+    "type": "STRING",
+    "value": "Provisional — 6 & 7 blank"
+  },
+  "ADMIN_OASIS_SCORE_PENDING_EMPTY": {
+    "type": "STRING",
+    "value": "The score appears when sections 1–5 are complete."
+  },
+  "ADMIN_OASIS_DERIVED_BMI_LABEL": {
+    "type": "STRING",
+    "value": "BMI"
+  },
+  "ADMIN_OASIS_DERIVED_WHTR_LABEL": {
+    "type": "STRING",
+    "value": "Waist-to-height ratio"
+  },
+  "ADMIN_OASIS_DERIVED_SMI_LABEL": {
+    "type": "STRING",
+    "value": "SMI"
+  },
+  "ADMIN_OASIS_DERIVED_HOMA_LABEL": {
+    "type": "STRING",
+    "value": "HOMA-IR"
+  },
+  "ADMIN_OASIS_DOMAIN_TABLE_ARIA": {
+    "type": "STRING",
+    "value": "Domain scores"
+  },
+  "ADMIN_OASIS_DOMAIN_COLUMN_DOMAIN": {
+    "type": "STRING",
+    "value": "Domain"
+  },
+  "ADMIN_OASIS_DOMAIN_COLUMN_SCORE": {
+    "type": "STRING",
+    "value": "Score"
+  },
+  "ADMIN_OASIS_DOMAIN_COLUMN_MAX": {
+    "type": "STRING",
+    "value": "Max"
+  },
+  "ADMIN_OASIS_DOMAIN_COLUMN_PERCENT": {
+    "type": "STRING",
+    "value": "%"
+  },
+  "ADMIN_OASIS_DOMAIN_COLUMN_SOURCE": {
+    "type": "STRING",
+    "value": "Source"
+  },
+  "ADMIN_OASIS_SOURCE_PATIENT": {
+    "type": "STRING",
+    "value": "Patient"
+  },
+  "ADMIN_OASIS_SOURCE_CLINIC": {
+    "type": "STRING",
+    "value": "Clinic"
+  },
+  "ADMIN_OASIS_REVIEW_ANSWERS_TITLE": {
+    "type": "STRING",
+    "value": "Review answers"
+  },
+  "ADMIN_OASIS_REVIEW_EDIT_BUTTON": {
+    "type": "STRING",
+    "value": "Edit"
+  },
+  "ADMIN_OASIS_REVIEW_COUNT_OF_5": {
+    "type": "STRING",
+    "value": "{n} of 5"
+  },
+  "ADMIN_OASIS_REVIEW_LIFE_AREAS": {
+    "type": "STRING",
+    "value": "Life areas"
+  },
+  "ADMIN_OASIS_REVIEW_AREAS_ANSWERED": {
+    "type": "STRING",
+    "value": "{n} of {total} answered"
+  },
+  "ADMIN_OASIS_FLAGS_TITLE": {
+    "type": "STRING",
+    "value": "Clinician flags (staff only)"
+  },
+  "ADMIN_OASIS_PATIENT_SEES_NOTE": {
+    "type": "STRING",
+    "value": "The patient sees the score, domain bars, main areas and the doctor-deferral line only — no specialists or treatment."
   }
 }

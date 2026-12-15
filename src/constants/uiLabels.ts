@@ -1276,6 +1276,31 @@ export const UI_LABEL = {
   ADMIN_OASIS_LAB_DATE_BIRTH_ERROR:
     "The date can't be before the patient was born.",
   ADMIN_OASIS_LAB_DATE_LOCKED_ERROR: "This day's value can't be changed here.",
+  ADMIN_OASIS_SCORE_POINTS_LABEL: "{points} / {max}",
+  ADMIN_OASIS_SCORE_ALL_DOMAINS_BADGE: "All 7 domains",
+  ADMIN_OASIS_SCORE_PROVISIONAL_BADGE: "Provisional — 6 & 7 blank",
+  ADMIN_OASIS_SCORE_PENDING_EMPTY:
+    "The score appears when sections 1–5 are complete.",
+  ADMIN_OASIS_DERIVED_BMI_LABEL: "BMI",
+  ADMIN_OASIS_DERIVED_WHTR_LABEL: "Waist-to-height ratio",
+  ADMIN_OASIS_DERIVED_SMI_LABEL: "SMI",
+  ADMIN_OASIS_DERIVED_HOMA_LABEL: "HOMA-IR",
+  ADMIN_OASIS_DOMAIN_TABLE_ARIA: "Domain scores",
+  ADMIN_OASIS_DOMAIN_COLUMN_DOMAIN: "Domain",
+  ADMIN_OASIS_DOMAIN_COLUMN_SCORE: "Score",
+  ADMIN_OASIS_DOMAIN_COLUMN_MAX: "Max",
+  ADMIN_OASIS_DOMAIN_COLUMN_PERCENT: "%",
+  ADMIN_OASIS_DOMAIN_COLUMN_SOURCE: "Source",
+  ADMIN_OASIS_SOURCE_PATIENT: "Patient",
+  ADMIN_OASIS_SOURCE_CLINIC: "Clinic",
+  ADMIN_OASIS_REVIEW_ANSWERS_TITLE: "Review answers",
+  ADMIN_OASIS_REVIEW_EDIT_BUTTON: "Edit",
+  ADMIN_OASIS_REVIEW_COUNT_OF_5: "{n} of 5",
+  ADMIN_OASIS_REVIEW_LIFE_AREAS: "Life areas",
+  ADMIN_OASIS_REVIEW_AREAS_ANSWERED: "{n} of {total} answered",
+  ADMIN_OASIS_FLAGS_TITLE: "Clinician flags (staff only)",
+  ADMIN_OASIS_PATIENT_SEES_NOTE:
+    "The patient sees the score, domain bars, main areas and the doctor-deferral line only — no specialists or treatment.",
 } as const;
 
 export type UiLabelKey = keyof typeof UI_LABEL;

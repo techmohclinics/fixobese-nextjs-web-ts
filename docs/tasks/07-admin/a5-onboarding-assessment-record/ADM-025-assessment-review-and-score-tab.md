@@ -6,7 +6,7 @@
 | Portal | Admin / Support (Admin, Super-admin, Counsellor) |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | TO DO |
+| Initial status | READY FOR REVIEW |
 | Blocked by | none |
 | Depends on | ADM-020, ADM-021, ADM-022, ADM-023, ADM-024, SHR-004, SHR-013 |
 | FRD reference | FRD_Fixobese_Admin_Super_admin_Portal 5.9 Review & Score; ERP guide portal.assessment.get (score, derived) |
@@ -64,3 +64,5 @@
 | TC-ADM-025-06 | Component | P1 | 3 flags | Render | Flags listed; patient note shown | AC-6 |
 | TC-ADM-025-07 | Authz | P0 | Only assessment.view_result | Render | No answers cards; score visible | AC-7 |
 | TC-ADM-025-LBL | Unit | P2 | none | Label check | Every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; rendering the screen with each label replaced by its key shows no hard-coded English text; a missing key fails the label check | all |
+
+**Progress notes (2026-12-15)** — New `AssessmentReview` replaces the placeholder tab: score ring with points, band and the provisional / all-domains line (or a dash with the explanation when `score` is null), the four `derived` values (shown as the ERP sent them, dash when null), the domain table (Domain, Score, Max, %, Source; null values as a dash; Source from the section badge, clinic for 6 and 7), five answers cards (sections 1-5, answers from the ERP question list, ratings as 'N of 5', the grid collapsed to 'N of 5 answered') each with an Edit button that opens its tab, and the clinician flags with the patient-visibility note. Nothing is scored in the browser. Without `assessment.view` (new `canViewAnswers`) only the score parts show. The cards list every question of the section as the ERP returns it, which may differ slightly from the FRD item names. The score schema now reads `domains` and `flags`. Not checked in a browser.

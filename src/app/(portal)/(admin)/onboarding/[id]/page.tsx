@@ -27,6 +27,7 @@ export default async function Page({
           canEdit={can(me, "assessment.edit")}
           canEditSex={can(me, "patient.edit_demographics")}
           canRecordLabs={can(me, "lab_value.record")}
+          canViewAnswers={can(me, "assessment.view")}
           patientId={id}
         />
       )}

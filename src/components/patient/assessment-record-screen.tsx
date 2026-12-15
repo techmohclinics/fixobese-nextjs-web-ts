@@ -21,6 +21,7 @@ import {
 import { formatClinicDate } from "@/lib/patient";
 import type { SaveFieldCode } from "@/lib/patient/assessment-save";
 import { useToast } from "@/providers/toast-provider";
+import AssessmentReview from "@/components/patient/assessment-review";
 import AssessmentLabs from "@/components/patient/assessment-labs";
 import QuestionField, {
   AnswerGrid,
@@ -43,6 +44,8 @@ type Props = {
   canEditSex?: boolean;
   /** `lab_value.record`: may type lab values (section 7). */
   canRecordLabs?: boolean;
+  /** `assessment.view`: without it only the score parts of Review & score show. */
+  canViewAnswers?: boolean;
 };
 
 /** Conditions are answered Yes / No one by one. */
@@ -58,6 +61,7 @@ export default function AssessmentRecordScreen({
   canEdit,
   canEditSex = false,
   canRecordLabs = false,
+  canViewAnswers = true,
   patientId,
 }: Props) {
   const { getUiLabel } = useUiLabels();
@@ -502,24 +506,11 @@ export default function AssessmentRecordScreen({
       value: REVIEW,
       label: getUiLabel("ADMIN_OASIS_TAB_REVIEW"),
       content: (
-        <div className="grid gap-2 text-sm">
-          <h2 className="text-base font-semibold">
-            {getUiLabel("ADMIN_OASIS_TAB_REVIEW")}
-          </h2>
-          <p>
-            <span className="text-muted-foreground">
-              {getUiLabel("ADMIN_OASIS_REVIEW_SCORE_LABEL")}:{" "}
-            </span>
-            {record.score
-              ? getUiLabel("ADMIN_OASIS_REVIEW_SCORE_VALUE", {
-                  percent: record.score.percent,
-                  band: record.score.band,
-                  points: record.score.points,
-                  max: record.score.max,
-                })
-              : getUiLabel("ADMIN_OASIS_REVIEW_NO_SCORE")}
-          </p>
-        </div>
+        <AssessmentReview
+          canViewAnswers={canViewAnswers}
+          onEdit={(n) => setTab(String(n))}
+          record={record}
+        />
       ),
     },
   ];

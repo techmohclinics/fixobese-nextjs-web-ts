@@ -266,7 +266,8 @@ describe("ADM-020 assessment record page", () => {
     const u = userEvent.setup();
     show();
     await u.click(await screen.findByRole("tab", { name: "Review & score" }));
-    expect(screen.getByText("57% · High (44/77)")).toBeVisible();
+    expect(screen.getByText("57%")).toBeVisible();
+    expect(screen.getByText(/44 \/ 77 · High/)).toBeVisible();
   });
 
   it("TC-ADM-020-11 answerText handles numbers, choices and empty values", () => {
