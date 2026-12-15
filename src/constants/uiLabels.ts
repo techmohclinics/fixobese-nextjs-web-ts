@@ -813,6 +813,21 @@ export const UI_LABEL = {
     "Select a patient to see their current prescriptions and dose history.",
   ENDO_PRESCRIBE_HISTORY_NO_SUGGESTION_NOTE:
     "History only — the system never suggests a dose.",
+  ENDO_MASTER_COLUMN_UPDATED: "Last updated",
+  ENDO_DOSAGE_FORMS_TITLE: "Dosage forms",
+  ENDO_DOSAGE_FORMS_SUBTITLE:
+    "The forms a medication comes in, such as tablet or injection.",
+  ENDO_DOSAGE_FORMS_USED_IN: "Used in: Medications.",
+  ENDO_DOSAGE_FORMS_ADD_BUTTON: "+ Add Dosage form",
+  ENDO_DOSAGE_FORMS_ADD_TITLE: "Add Dosage form",
+  ENDO_DOSAGE_FORMS_EDIT_TITLE: "Edit Dosage form",
+  ENDO_DOSAGE_FORMS_COLUMN_NAME: "Dosage form",
+  ENDO_DOSAGE_FORMS_NAME_LABEL: "Dosage form",
+  ENDO_DOSAGE_FORMS_NAME_REQUIRED: "Enter a dosage form.",
+  ENDO_DOSAGE_FORMS_EMPTY: "No dosage forms yet.",
+  ENDO_MASTER_IN_USE_ERROR:
+    "{name} is in use, so it can't be deleted. Rename it instead.",
+  ENDO_MASTER_DUPLICATE_ERROR: "A record with this name already exists.",
 } as const;
 
 export type UiLabelKey = keyof typeof UI_LABEL;

@@ -3018,5 +3018,57 @@
   "ENDO_PRESCRIBE_HISTORY_NO_SUGGESTION_NOTE": {
     "type": "STRING",
     "value": "History only — the system never suggests a dose."
+  },
+  "ENDO_MASTER_COLUMN_UPDATED": {
+    "type": "STRING",
+    "value": "Last updated"
+  },
+  "ENDO_DOSAGE_FORMS_TITLE": {
+    "type": "STRING",
+    "value": "Dosage forms"
+  },
+  "ENDO_DOSAGE_FORMS_SUBTITLE": {
+    "type": "STRING",
+    "value": "The forms a medication comes in, such as tablet or injection."
+  },
+  "ENDO_DOSAGE_FORMS_USED_IN": {
+    "type": "STRING",
+    "value": "Used in: Medications."
+  },
+  "ENDO_DOSAGE_FORMS_ADD_BUTTON": {
+    "type": "STRING",
+    "value": "+ Add Dosage form"
+  },
+  "ENDO_DOSAGE_FORMS_ADD_TITLE": {
+    "type": "STRING",
+    "value": "Add Dosage form"
+  },
+  "ENDO_DOSAGE_FORMS_EDIT_TITLE": {
+    "type": "STRING",
+    "value": "Edit Dosage form"
+  },
+  "ENDO_DOSAGE_FORMS_COLUMN_NAME": {
+    "type": "STRING",
+    "value": "Dosage form"
+  },
+  "ENDO_DOSAGE_FORMS_NAME_LABEL": {
+    "type": "STRING",
+    "value": "Dosage form"
+  },
+  "ENDO_DOSAGE_FORMS_NAME_REQUIRED": {
+    "type": "STRING",
+    "value": "Enter a dosage form."
+  },
+  "ENDO_DOSAGE_FORMS_EMPTY": {
+    "type": "STRING",
+    "value": "No dosage forms yet."
+  },
+  "ENDO_MASTER_IN_USE_ERROR": {
+    "type": "STRING",
+    "value": "{name} is in use, so it can't be deleted. Rename it instead."
+  },
+  "ENDO_MASTER_DUPLICATE_ERROR": {
+    "type": "STRING",
+    "value": "A record with this name already exists."
   }
 }
