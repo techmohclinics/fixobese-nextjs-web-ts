@@ -44,7 +44,7 @@ describe("END-010 record reading dialog", () => {
     expect(screen.queryByRole("dialog")).toBeNull();
   });
 
-  it("TC-END-010-03b an invalid value shows its error and sends nothing", async () => {
+  it("TC-END-010-12 an invalid value shows its error and sends nothing", async () => {
     const { u, dialog } = await open();
     await u.type(within(dialog).getByLabelText(/Value/), "2.9");
     await u.click(within(dialog).getByRole("button", { name: "Save" }));
