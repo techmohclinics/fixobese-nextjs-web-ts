@@ -6,10 +6,12 @@
 | Portal | Endocrinologist |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | BACKLOG |
+| Initial status | READY FOR REVIEW |
 | Blocked by | none |
 | Depends on | SHR-008 (prescriptions card), SHR-009 (medicines tab/dose history), END-013 |
 | FRD reference | Endocrinologist.txt 6.7, 4.4, 4.11 |
+
+**Progress (2026-12-15)** — Built: the Prescribe screen now mounts the existing Prescriptions card (RX chips, current medicines) and Dose history (filter chips, cards, steps) under the form, a no-patient placeholder, the note "History only — the system never suggests a dose.", and a reload of both from the server after an issue (they are remounted, nothing is added optimistically). Each section loads on its own, so a failure shows its own Try again and the form keeps working. Clicking an RX chip opens the PDF viewer. Tests TC-END-022-05, 06 (the card and history internals are tested under SHR-008 and SHR-009b; here they are stubbed). The current-step highlight, "Starts DD MMM", step labels and the Stopped line come from the ERP texts those components already show. Not checked in a browser or against the real ERP.
 
 **Description** — Below the form, show for the selected patient the same Prescriptions card (RX PDF chips, current medicines with status tags) and Dose history (one card per medicine, steps oldest first, status badge) as on Patient Details. The latest step is marked 'current' and highlighted; a later step shows 'Starts DD MMM'. This view is history only: the system never suggests a dose.
 

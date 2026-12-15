@@ -19,6 +19,19 @@ vi.mock("next/link", () => ({
     </a>
   ),
 }));
+const mounts = vi.fn();
+vi.mock("@/components/patient/prescriptions-card", () => ({
+  default: ({ patientId }: { patientId: string }) => {
+    mounts("rx", patientId);
+    return <p>prescriptions card {patientId}</p>;
+  },
+}));
+vi.mock("@/components/patient/dose-history", () => ({
+  default: ({ patientId }: { patientId: string }) => {
+    mounts("dh", patientId);
+    return <p>dose history {patientId}</p>;
+  },
+}));
 const request = vi.fn();
 vi.mock("@/lib/api/client", async (orig) => ({
   ...(await orig<object>()),
@@ -102,6 +115,60 @@ const pick = async (
   value: string,
   n = 0,
 ) => u.selectOptions(within(row(n)).getByLabelText(label), value);
+
+describe("END-022 history under the form", () => {
+  it("TC-END-022-05 no patient shows the placeholder; a patient shows the card, history and the no-suggestion note", async () => {
+    serve();
+    const u = userEvent.setup();
+    const { unmount } = show(null);
+    expect(
+      screen.getByText(
+        "Select a patient to see their current prescriptions and dose history.",
+      ),
+    ).toBeVisible();
+    unmount();
+    show();
+    expect(
+      await screen.findByText("prescriptions card FXO-0012"),
+    ).toBeVisible();
+    expect(screen.getByText("dose history FXO-0012")).toBeVisible();
+    expect(
+      screen.getByText("History only — the system never suggests a dose."),
+    ).toBeVisible();
+    void u;
+  });
+
+  it("TC-END-022-06 after an issue both sections are reloaded from the server", async () => {
+    serve();
+    const base = request.getMockImplementation()!;
+    request.mockImplementation(async (path: string, options?: unknown) =>
+      path.endsWith("/issue")
+        ? {
+            data: {
+              id: "p1",
+              rxNumber: "RX-2026-0042",
+              issuedOn: "2026-12-14",
+              fileName: "RX-2026-0042.pdf",
+            },
+          }
+        : base(path, options),
+    );
+    const u = userEvent.setup();
+    show();
+    await screen.findByText("Drug prescription");
+    await pick(u, "Medication", "Semaglutide");
+    await pick(u, "Strength", "0.25 mg");
+    const before = mounts.mock.calls.filter((c) => c[0] === "rx").length;
+    await u.click(screen.getByRole("button", { name: "Issue Prescription" }));
+    await screen.findByText("Prescription RX-2026-0042 issued.");
+    await waitFor(() =>
+      expect(
+        mounts.mock.calls.filter((c) => c[0] === "rx").length,
+      ).toBeGreaterThan(before),
+    );
+    expect(mounts.mock.calls.some((c) => c[0] === "dh")).toBe(true);
+  });
+});
 
 describe("END-013 page and patient", () => {
   it("TC-END-013-01 without a patient the form is hidden; searching and choosing shows it", async () => {

@@ -15,6 +15,8 @@ import { Card } from "@/components/ui/card";
 import Input from "@/components/ui/input";
 import LabelButton from "@/components/ui/label-button";
 import PdfViewer from "@/components/ui/pdf-viewer";
+import DoseHistory from "@/components/patient/dose-history";
+import PrescriptionsCard from "@/components/patient/prescriptions-card";
 import Textarea from "@/components/ui/textarea";
 import PrescribeRow, {
   applyRowChange,
@@ -72,6 +74,8 @@ export default function PrescribeScreen({
   const [busy, setBusy] = useState(false);
   const [issued, setIssued] = useState<IssueResult | null>(null);
   const [viewing, setViewing] = useState(false);
+  // Bumped after an issue so the history sections reload from the server (not optimistic).
+  const [historyVersion, setHistoryVersion] = useState(0);
   const [search, setSearch] = useState("");
   const [matches, setMatches] = useState<Patient[] | null>(null);
   const [confirmSwitch, setConfirmSwitch] = useState<Patient | null>(null);
@@ -306,6 +310,7 @@ export default function PrescribeScreen({
       setIssued(data);
       reset();
       void loadData(patient.id);
+      setHistoryVersion((v) => v + 1);
     } catch (failure) {
       const code = (failure as { code?: string }).code;
       const fields = (
@@ -647,6 +652,27 @@ export default function PrescribeScreen({
               </div>
             </Card>
           ) : null}
+          <section className="grid gap-4">
+            {patient ? (
+              <>
+                <p className="text-xs text-muted-foreground">
+                  {getUiLabel("ENDO_PRESCRIBE_HISTORY_NO_SUGGESTION_NOTE")}
+                </p>
+                <PrescriptionsCard
+                  key={`rx-${patient.id}-${historyVersion}`}
+                  patientId={patient.id}
+                />
+                <DoseHistory
+                  key={`dh-${patient.id}-${historyVersion}`}
+                  patientId={patient.id}
+                />
+              </>
+            ) : (
+              <p className="text-sm text-muted-foreground">
+                {getUiLabel("ENDO_PRESCRIBE_HISTORY_PLACEHOLDER")}
+              </p>
+            )}
+          </section>
         </>
       )}
       {viewing && issued ? (

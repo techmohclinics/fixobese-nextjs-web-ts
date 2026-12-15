@@ -809,6 +809,10 @@ export const UI_LABEL = {
     "This prescription is already being issued. Check the patient's Prescriptions before trying again.",
   ENDO_PRESCRIBE_UNKNOWN_FIELD_ERROR: "Check this field.",
   ENDO_PRESCRIBE_REMOVE_ROW_LABEL: "Remove",
+  ENDO_PRESCRIBE_HISTORY_PLACEHOLDER:
+    "Select a patient to see their current prescriptions and dose history.",
+  ENDO_PRESCRIBE_HISTORY_NO_SUGGESTION_NOTE:
+    "History only — the system never suggests a dose.",
 } as const;
 
 export type UiLabelKey = keyof typeof UI_LABEL;

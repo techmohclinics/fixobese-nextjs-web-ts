@@ -3010,5 +3010,13 @@
   "ENDO_PRESCRIBE_REMOVE_ROW_LABEL": {
     "type": "STRING",
     "value": "Remove"
+  },
+  "ENDO_PRESCRIBE_HISTORY_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "Select a patient to see their current prescriptions and dose history."
+  },
+  "ENDO_PRESCRIBE_HISTORY_NO_SUGGESTION_NOTE": {
+    "type": "STRING",
+    "value": "History only — the system never suggests a dose."
   }
 }

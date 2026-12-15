@@ -6,12 +6,14 @@
 | Portal | Endocrinologist |
 | Type | Feature |
 | Priority | P0 |
-| Initial status | TO DO |
+| Initial status | READY FOR REVIEW |
 | Blocked by | OD-1 (PDF generation owner, storage, Healthcare Practitioner master access) |
 | Depends on | END-019, FND-016 (PDF viewer) |
 | FRD reference | Endocrinologist.txt 6.6, 4.4 |
 
 **ERP guide update (2026-12-14, `web-portal-api-guide.md`)** — The PDF is produced by the server on issue; `issue` returns the file id and the PDF is opened through `portal.prescriptions.pdf` (needs `prescription.view`), not `files.get_url`. Signed links last 300 s: request a fresh one each time and never store them. Endpoint detail: [ERP-ENDPOINTS.md](ERP-ENDPOINTS.md).
+
+**Progress (2026-12-15)** — Built: the PDF viewer (SHR-008 `PdfViewer`) opens after an issue (View PDF) and from the RX chips on the same screen; it streams through `/api/prescriptions/<id>/pdf` after a fresh signed link (300 s, never stored), shows an error with Try again, Download and Close. **Not the portal's to build:** the PDF content (header, patient and prescriber blocks, medicines table, note, signature, footer, fonts for Gujarati and Hindi) is produced by the ERP in the issue transaction; check a sample PDF against the task's AC-1 to AC-11 and AC-13 with the ERP team and the clinic before sign-off. The viewer does not show patient and date in its header (file name only). Not checked in a browser or against the real ERP.
 
 **Description** — The prescription PDF generated automatically on issue (no template designer) and the viewer used from the issue flow and from RX chips ('RX-YYYY-NNNN.pdf'). This task defines the content contract so the PDF can be verified by extracting its text, and wires the viewer with Download PDF and Close.
 
