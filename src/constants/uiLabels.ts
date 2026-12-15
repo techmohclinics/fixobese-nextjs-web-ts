@@ -724,7 +724,7 @@ export const UI_LABEL = {
   ENDO_BREADCRUMB_PATIENT_DETAILS: "Patient details",
   ENDO_PRESCRIBE_TITLE: "Prescribe & Titrate",
   ENDO_PRESCRIBE_SUBTITLE:
-    "{patient} · pick everything from the master lists; the patient sees it in the app Prescriptions Medicines, Dose history and Records → Prescriptions)",
+    "{patient} · pick everything from the master lists; the patient sees it in the app (Medicines, Dose history and Records → Prescriptions)",
   ENDO_PRESCRIBE_SUBTITLE_NO_PATIENT:
     "Select a patient · pick everything from the master lists",
   ENDO_PRESCRIBE_PATIENT_LABEL: "Patient",
@@ -956,6 +956,8 @@ export const UI_LABEL = {
   ENDO_DOSAGE_COLUMN_SLOTS: "Medicine slots",
   ENDO_DOSAGE_SLOT_ITEM: "{time} → {slot}",
   ENDO_DOSAGE_NO_SLOT: "No slot for this time",
+  PATIENT_AGO_DAY_ONE_LABEL: "1 day ago",
+  PATIENT_AGO_WEEK_ONE_LABEL: "1 week ago",
 } as const;
 
 export type UiLabelKey = keyof typeof UI_LABEL;

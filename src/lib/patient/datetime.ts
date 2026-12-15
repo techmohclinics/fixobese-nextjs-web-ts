@@ -101,8 +101,14 @@ export function formatAgo(from: Date | string, now: Date, t: LabelTranslator) {
   const hours = Math.floor(minutes / 60);
   if (hours < 24) return t("PATIENT_AGO_HOURS_LABEL", { n: hours });
   const days = Math.floor(hours / 24);
-  if (days < 7) return t("PATIENT_AGO_DAYS_LABEL", { n: days });
-  return t("PATIENT_AGO_WEEKS_LABEL", { n: Math.floor(days / 7) });
+  if (days < 7)
+    return days === 1
+      ? t("PATIENT_AGO_DAY_ONE_LABEL")
+      : t("PATIENT_AGO_DAYS_LABEL", { n: days });
+  const weeks = Math.floor(days / 7);
+  return weeks === 1
+    ? t("PATIENT_AGO_WEEK_ONE_LABEL")
+    : t("PATIENT_AGO_WEEKS_LABEL", { n: weeks });
 }
 
 /** The clinic-local calendar date of an instant as `YYYY-MM-DD`. */

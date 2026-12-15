@@ -2713,7 +2713,7 @@
   },
   "ENDO_PRESCRIBE_SUBTITLE": {
     "type": "STRING",
-    "value": "{patient} · pick everything from the master lists; the patient sees it in the app Prescriptions Medicines, Dose history and Records → Prescriptions)"
+    "value": "{patient} · pick everything from the master lists; the patient sees it in the app (Medicines, Dose history and Records → Prescriptions)"
   },
   "ENDO_PRESCRIBE_SUBTITLE_NO_PATIENT": {
     "type": "STRING",
@@ -3538,5 +3538,13 @@
   "ENDO_DOSAGE_NO_SLOT": {
     "type": "STRING",
     "value": "No slot for this time"
+  },
+  "PATIENT_AGO_DAY_ONE_LABEL": {
+    "type": "STRING",
+    "value": "1 day ago"
+  },
+  "PATIENT_AGO_WEEK_ONE_LABEL": {
+    "type": "STRING",
+    "value": "1 week ago"
   }
 }

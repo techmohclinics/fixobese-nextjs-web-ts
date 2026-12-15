@@ -180,7 +180,7 @@ function ListScreenInner<T>(props: ListScreenProps<T>) {
   }
 
   return (
-    <section className="grid gap-3">
+    <section className="grid grid-cols-[minmax(0,1fr)] gap-3">
       <div className="flex flex-wrap items-center gap-3">
         <Input
           aria-label={getUiLabel("COMMON_SEARCH_ARIA")}

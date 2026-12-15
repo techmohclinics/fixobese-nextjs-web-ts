@@ -168,6 +168,8 @@ describe("TC-SHR-013-10 relative time", () => {
     expect(ago(3 * 3600)).toBe("3 h ago");
     expect(ago(2 * 86400)).toBe("2 days ago");
     expect(ago(15 * 86400)).toBe("2 weeks ago");
+    expect(ago(8 * 86400)).toBe("1 week ago");
+    expect(ago(86400)).toBe("1 day ago");
   });
 });
 
