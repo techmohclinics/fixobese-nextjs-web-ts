@@ -953,6 +953,9 @@ export const UI_LABEL = {
   ENDO_LABTESTS_OASIS_LABEL: "OASIS field",
   ENDO_LABTESTS_OASIS_MAPPED: "{field} (mapped to {test})",
   ENDO_MASTER_COLUMN_ID: "ID",
+  ENDO_DOSAGE_COLUMN_SLOTS: "Medicine slots",
+  ENDO_DOSAGE_SLOT_ITEM: "{time} → {slot}",
+  ENDO_DOSAGE_NO_SLOT: "No slot for this time",
 } as const;
 
 export type UiLabelKey = keyof typeof UI_LABEL;

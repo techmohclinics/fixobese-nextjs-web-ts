@@ -183,6 +183,7 @@ describe("END-005 dosage master", () => {
     renderWithProviders(<DosagesMaster />);
     expect(await screen.findByText("09:00, 21:00")).toBeVisible();
     expect(screen.getByText("Twice daily")).toBeVisible();
+    expect(screen.getByText("09:00 → Morning, 21:00 → Night")).toBeVisible();
   });
 
   it("TC-END-005-03 a new dialog has one row that cannot be removed; Add Row adds; Per day follows", async () => {

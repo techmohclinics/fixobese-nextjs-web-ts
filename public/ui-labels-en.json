@@ -3526,5 +3526,17 @@
   "ENDO_MASTER_COLUMN_ID": {
     "type": "STRING",
     "value": "ID"
+  },
+  "ENDO_DOSAGE_COLUMN_SLOTS": {
+    "type": "STRING",
+    "value": "Medicine slots"
+  },
+  "ENDO_DOSAGE_SLOT_ITEM": {
+    "type": "STRING",
+    "value": "{time} → {slot}"
+  },
+  "ENDO_DOSAGE_NO_SLOT": {
+    "type": "STRING",
+    "value": "No slot for this time"
   }
 }

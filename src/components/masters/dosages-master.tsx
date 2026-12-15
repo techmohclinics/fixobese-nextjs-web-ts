@@ -68,6 +68,19 @@ export default function DosagesMaster() {
           cell: (r) => r.times.map((x) => x.time).join(", "),
         },
         {
+          id: "slots",
+          header: "ENDO_DOSAGE_COLUMN_SLOTS",
+          cell: (r) =>
+            r.times
+              .map((x) =>
+                t("ENDO_DOSAGE_SLOT_ITEM", {
+                  time: x.time,
+                  slot: x.slot ?? t("ENDO_DOSAGE_NO_SLOT"),
+                }),
+              )
+              .join(", "),
+        },
+        {
           id: "label",
           header: "ENDO_DOSAGE_COLUMN_APP_LABEL",
           cell: (r) => r.appLabel ?? "",
