@@ -38,6 +38,8 @@ function readClinic() {
 export type ShellUser = {
   name: string;
   role: PortalRole;
+  /** `me.capabilities`; the menu shows only what these allow. */
+  capabilities?: string[];
   clinics: { name: string; city: string }[];
   /** `null`/`undefined` = unknown (failed to load): no status text is shown. */
   clinicOpen?: boolean | null;
@@ -72,7 +74,7 @@ function SidebarContent({
   onNavigate?: () => void;
 }) {
   const { getUiLabel } = useUiLabels();
-  const items = getNavigation(user.role);
+  const items = getNavigation(user.role, user.capabilities);
   return (
     <div className="flex h-full flex-col gap-4 p-4">
       <div className="grid gap-1 rounded-xl border-[0.5px] border-[color:var(--profile-border)] bg-[var(--profile-bg)] p-3 text-[var(--profile-fg)]">
@@ -162,7 +164,10 @@ export default function PortalShell({
   const activeClinic = saved < user.clinics.length ? saved : 0;
   const mainRef = useRef<HTMLElement>(null);
   const firstRender = useRef(true);
-  const crumb = buildBreadcrumb(getNavigation(user.role), pathname);
+  const crumb = buildBreadcrumb(
+    getNavigation(user.role, user.capabilities),
+    pathname,
+  );
   const initials = initialsOf(user.name);
 
   function chooseClinic(index: number) {

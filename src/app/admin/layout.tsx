@@ -11,6 +11,7 @@ export default async function Layout({ children }: { children: ReactNode }) {
       user={{
         name: me.user.full_name,
         role: portal,
+        capabilities: me.capabilities,
         clinics: me.clinics.map((c) => ({ name: c.name, city: "" })),
       }}
     >

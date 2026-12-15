@@ -979,6 +979,9 @@ export const UI_LABEL = {
   ENDO_PRESCRIBE_NOTE_PLACEHOLDER: "Add a note for the patient (optional)",
   SHOWCASE_DS_NAME_PLACEHOLDER: "Enter a name",
   SHOWCASE_DS_NOTES_PLACEHOLDER: "Add a note",
+  ADMIN_NAV_GROUP_ADMINISTRATION: "Administration",
+  ADMIN_NAV_STAFF_CLINICS: "Staff & clinics",
+  ADMIN_NAV_PRIVACY_CONSENT: "Privacy & consent",
 } as const;
 
 export type UiLabelKey = keyof typeof UI_LABEL;

@@ -14,6 +14,11 @@ export type NavItem = {
   home?: boolean;
   /** Breadcrumb child shown under this item on its `alsoActiveFor` screens (patient details). */
   detailLabelKey?: PlainUiLabelKey;
+  /**
+   * Capability codes (`me.capabilities`); the item is drawn, and its route opens,
+   * when the user holds ANY of them. Absent = no capability needed. Never a role name.
+   */
+  capability?: string[];
 };
 
 export type RoleNavigation = { role: PortalRole; items: NavItem[] };
@@ -40,6 +45,17 @@ export function toSections(items: NavItem[]): NavSection[] {
   return sections;
 }
 
+/** Items the user may use. An item that needs a capability is dropped without one (fail closed). */
+export function filterByCapability(
+  items: NavItem[],
+  capabilities: readonly string[] = [],
+) {
+  return items.filter(
+    (item) =>
+      !item.capability || item.capability.some((c) => capabilities.includes(c)),
+  );
+}
+
 const startsWithSegment = (pathname: string, prefix: string) =>
   pathname === prefix || pathname.startsWith(`${prefix}/`);
 
@@ -60,6 +76,22 @@ export function findActiveItem(items: NavItem[], pathname: string) {
     }
   }
   return best?.item ?? null;
+}
+
+/**
+ * Whether a route may open: the item that owns the path, and whether the user holds
+ * one of its capabilities. A path with no item has `item: null` (the caller shows 404).
+ * Hiding a menu item is not authorization; the server checks again on every call.
+ */
+export function routeAccess(
+  items: NavItem[],
+  pathname: string,
+  capabilities: readonly string[] = [],
+) {
+  const item = findActiveItem(items, pathname);
+  const allowed =
+    !!item && filterByCapability([item], capabilities).length === 1;
+  return { item, allowed };
 }
 
 /** Breadcrumb parts: `{ groupKey?, screenKey }`; a home or ungrouped screen has no group. */

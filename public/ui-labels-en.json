@@ -3626,5 +3626,17 @@
   "SHOWCASE_DS_NOTES_PLACEHOLDER": {
     "type": "STRING",
     "value": "Add a note"
+  },
+  "ADMIN_NAV_GROUP_ADMINISTRATION": {
+    "type": "STRING",
+    "value": "Administration"
+  },
+  "ADMIN_NAV_STAFF_CLINICS": {
+    "type": "STRING",
+    "value": "Staff & clinics"
+  },
+  "ADMIN_NAV_PRIVACY_CONSENT": {
+    "type": "STRING",
+    "value": "Privacy & consent"
   }
 }

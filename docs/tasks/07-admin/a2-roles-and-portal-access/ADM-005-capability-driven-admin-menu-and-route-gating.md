@@ -6,10 +6,12 @@
 | Portal | Admin / Support (Admin, Super-admin, Counsellor) |
 | Type | Feature |
 | Priority | P0 |
-| Initial status | TO DO |
+| Initial status | READY FOR REVIEW |
 | Blocked by | none |
 | Depends on | FND-006, FND-012, FND-018 |
 | FRD reference | FRD_Fixobese_Admin_Super_admin_Portal 1.4 Who Does What; FRD_Fixobese_Admin_Home_Profile_Settings 1.4 Who Can Do What; ERP guide portal.me.get and capability appendix |
+
+**Progress (2026-12-15)** — Built. `NavItem.capability` (any-of codes) in `src/lib/portal-nav.ts`; `getNavigation(role, capabilities)` drops items the user lacks a capability for, and a group with no item disappears; the Admin shell gets `me.capabilities` from the layout (read from the ERP on every request, so a changed list shows on the next load). Route gate: `requireRoute(portal, pathname)` in `src/lib/auth/route-access.ts`, and `src/app/admin/[...slug]/page.tsx` covers every menu route that has no screen yet (forbidden state without the capability, 404 with it). A screen that is built must call `requireRoute` first (test TC-ADM-005-08 fails otherwise). Added the Administration group with Staff & clinics (`masters.staff_clinics`) and Privacy & consent (`settings.privacy`). Open question 4 applies: "Reminders & content" and "Clinic details" have no capability code, so they are shown to every Admin-portal user for now. Tests: `src/nav/admin.test.ts`, `src/components/shell/__tests__/admin-gating.test.tsx`. Not checked in a browser: the test account is an Endocrinologist, so the Admin portal could not be opened.
 
 **Description** — Turns the Admin sidebar (src/nav/admin.ts: Today; Patients: Patients, Counselling sessions, Diet gaps monthly, Patient requests; Scheduling: Appointments, Online visit links, Practitioner schedules, Gym coaches; Clinic: Reminders & content, Flags, Activity settings, Medication settings, Clinic details, Masters - Prescriptions) from per-role into per-capability. Each item declares the capability code(s) it needs and is drawn only when `me.capabilities` holds one; the route guard applies the same rule and the server re-checks. Proposed mapping (to be confirmed, Open question 1): Patients = `patient.view`; Counselling sessions = `callback.work`; Diet gaps monthly = `food_log.view`; Patient requests = `request.work`; Appointments and Online visit links = `appointment.view`; Practitioner schedules = `masters.practitioners`; Gym coaches (label to read 'Personal trainers', PENDING.md) = `trainer.assign`; Reminders & content = no matching capability in the 65-code catalogue (Open question 2); Flags = `wellbeing_flag.escalate`; Activity settings = `settings.activity`; Medication settings = `settings.medication`; Clinic details = no matching code (Open question 3); Masters - Prescriptions = `masters.medications`. Super-admin-only items from the FRD (Staff & clinics, Privacy & consent) = `masters.staff_clinics`, `settings.privacy`. A group with no visible item is hidden. Where the FRD conflicts with the ERP, the ERP wins: the FRD talks about roles, the ERP gives capabilities.
 
@@ -24,7 +26,7 @@
 - AC-6 Given the item 'Gym coaches' from Figma, When rendered, Then the visible text is 'Personal trainers' (label catalogue rule) pending design confirmation.
 - AC-7 Given the sidebar, When rendered, Then no menu or button is chosen by comparing a role name; only capability codes are used.
 
-**Checklist** — [ ] Dev  [ ] Labels  [ ] Authorization  [ ] Audit  [ ] Notifications  [ ] API adapter  [ ] Accessibility  [ ] Responsive  [ ] Tests written  [ ] Docs
+**Checklist** — [x] Dev  [x] Labels  [x] Authorization  [ ] Audit  [ ] Notifications  [ ] API adapter  [ ] Accessibility  [ ] Responsive  [x] Tests written  [ ] Docs
 
 **UI labels**
 

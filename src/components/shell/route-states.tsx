@@ -36,3 +36,16 @@ export function RouteError({ reset }: { reset: () => void }) {
     </div>
   );
 }
+
+/** Content-area state for a route the person has no capability for (ERR_FORBIDDEN). */
+export function RouteForbidden() {
+  const { getUiLabel } = useUiLabels();
+  return (
+    <div
+      className="grid justify-items-center gap-3 rounded-xl border bg-card p-10 text-center"
+      role="alert"
+    >
+      <p className="text-sm text-destructive">{getUiLabel("ERR_FORBIDDEN")}</p>
+    </div>
+  );
+}
