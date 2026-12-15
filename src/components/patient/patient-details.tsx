@@ -9,6 +9,7 @@ import { errorToLabelKey } from "@/lib/errors/app-error";
 import { formatIdentityLine, type PatientOverview } from "@/lib/patient";
 import CareTeamCard from "@/components/patient/care-team-card";
 import AssessmentCard from "@/components/patient/assessment-card";
+import RecordReading from "@/components/patient/record-reading";
 import ValuesCard from "@/components/patient/values-card";
 import RecordsCard from "@/components/patient/records-card";
 import CommentsActivity from "@/components/patient/comments-activity";
@@ -38,6 +39,8 @@ type Props = {
   canComment?: boolean;
   /** Dietitian and trainer see "View only — so you know" on Prescriptions. */
   viewOnly?: boolean;
+  /** Shows "+ Record reading" in the labs card (`measurement.record_body_comp`). */
+  canRecordReading?: boolean;
 };
 
 const initialsOf = (name: string) =>
@@ -55,6 +58,7 @@ const initialsOf = (name: string) =>
  */
 export default function PatientDetails({
   canComment = true,
+  canRecordReading = false,
   viewOnly = false,
   listHref,
   patientId,
@@ -150,7 +154,19 @@ export default function PatientDetails({
       {overview.assessment ? (
         <AssessmentCard data={overview.assessment} />
       ) : null}
-      {overview.values ? <ValuesCard data={overview.values} /> : null}
+      {overview.values ? (
+        <ValuesCard
+          data={overview.values}
+          readingActions={
+            canRecordReading ? (
+              <RecordReading
+                onSaved={() => void load()}
+                patientId={patientId}
+              />
+            ) : undefined
+          }
+        />
+      ) : null}
       {overview.records ? <RecordsCard records={overview.records} /> : null}
       <CommentsActivity canComment={canComment} patientId={patientId} />
       <PrescriptionsCard patientId={patientId} viewOnly={viewOnly} />

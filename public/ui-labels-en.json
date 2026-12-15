@@ -4054,5 +4054,61 @@
   "ENDO_FLAGS_ACTION_ARIA": {
     "type": "STRING",
     "value": "Mark flag for {patient} as actioned"
+  },
+  "ENDO_READING_ADD_BUTTON": {
+    "type": "STRING",
+    "value": "+ Record reading"
+  },
+  "ENDO_READING_DIALOG_TITLE": {
+    "type": "STRING",
+    "value": "Record a reading"
+  },
+  "ENDO_READING_MEASUREMENT_LABEL": {
+    "type": "STRING",
+    "value": "Measurement"
+  },
+  "ENDO_READING_MEASUREMENT_BODY_FAT": {
+    "type": "STRING",
+    "value": "Body fat %"
+  },
+  "ENDO_READING_MEASUREMENT_MUSCLE_MASS": {
+    "type": "STRING",
+    "value": "Muscle mass %"
+  },
+  "ENDO_READING_VALUE_LABEL": {
+    "type": "STRING",
+    "value": "Value"
+  },
+  "ENDO_READING_VALUE_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "e.g. 32.5"
+  },
+  "ENDO_READING_SOURCE_NOTE": {
+    "type": "STRING",
+    "value": "Saved with today's date and the source 'Recorded at clinic'."
+  },
+  "ENDO_READING_NO_OASIS_NOTE": {
+    "type": "STRING",
+    "value": "These readings do not change the OASIS score."
+  },
+  "ENDO_READING_VALUE_REQUIRED_ERROR": {
+    "type": "STRING",
+    "value": "Enter a value."
+  },
+  "ENDO_READING_BODY_FAT_RANGE_ERROR": {
+    "type": "STRING",
+    "value": "Body fat must be between 3% and 70%."
+  },
+  "ENDO_READING_MUSCLE_RANGE_ERROR": {
+    "type": "STRING",
+    "value": "Muscle mass must be between 10% and 70%."
+  },
+  "ENDO_READING_DECIMAL_ERROR": {
+    "type": "STRING",
+    "value": "Use at most one decimal place."
+  },
+  "ENDO_READING_SAVED_TOAST": {
+    "type": "STRING",
+    "value": "Reading recorded."
   }
 }

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getUiLabels } from "@/lib/services/ui-labels";
 import { getUiLabelValue } from "@/lib/ui-label-messages";
 import PatientDetails from "@/components/patient/patient-details";
+import { can } from "@/lib/auth/session";
 import RouteGate from "@/components/shell/route-gate";
 import { patientViewFor } from "@/lib/patient/view";
 
@@ -19,10 +20,11 @@ export default async function Page({
   const { id } = await params;
   return (
     <RouteGate route="/patients/[id]">
-      {({ portals }) => {
+      {({ me, portals }) => {
         const view = patientViewFor(portals);
         return (
           <PatientDetails
+            canRecordReading={can(me, "measurement.record_body_comp")}
             listHref="/patients"
             patientId={id}
             tabs={view.tabs}

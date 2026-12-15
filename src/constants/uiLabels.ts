@@ -1099,6 +1099,21 @@ export const UI_LABEL = {
   ENDO_FLAGS_ALREADY_ACTIONED_ERROR: "This flag was already actioned.",
   ENDO_FLAGS_REVIEW_ARIA: "Review flag for {patient}",
   ENDO_FLAGS_ACTION_ARIA: "Mark flag for {patient} as actioned",
+  ENDO_READING_ADD_BUTTON: "+ Record reading",
+  ENDO_READING_DIALOG_TITLE: "Record a reading",
+  ENDO_READING_MEASUREMENT_LABEL: "Measurement",
+  ENDO_READING_MEASUREMENT_BODY_FAT: "Body fat %",
+  ENDO_READING_MEASUREMENT_MUSCLE_MASS: "Muscle mass %",
+  ENDO_READING_VALUE_LABEL: "Value",
+  ENDO_READING_VALUE_PLACEHOLDER: "e.g. 32.5",
+  ENDO_READING_SOURCE_NOTE:
+    "Saved with today's date and the source 'Recorded at clinic'.",
+  ENDO_READING_NO_OASIS_NOTE: "These readings do not change the OASIS score.",
+  ENDO_READING_VALUE_REQUIRED_ERROR: "Enter a value.",
+  ENDO_READING_BODY_FAT_RANGE_ERROR: "Body fat must be between 3% and 70%.",
+  ENDO_READING_MUSCLE_RANGE_ERROR: "Muscle mass must be between 10% and 70%.",
+  ENDO_READING_DECIMAL_ERROR: "Use at most one decimal place.",
+  ENDO_READING_SAVED_TOAST: "Reading recorded.",
 } as const;
 
 export type UiLabelKey = keyof typeof UI_LABEL;

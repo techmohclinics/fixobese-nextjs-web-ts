@@ -142,3 +142,38 @@ describe("SHR-002 patient details shell", () => {
     ).toBeVisible();
   });
 });
+
+describe("END-010 record reading button", () => {
+  const withValues = {
+    ...overview,
+    values: {
+      months: ["2026-10", "2026-11", "2026-12"],
+      labs: [],
+      body: [
+        { id: "bf", type: "body_fat", latest: null, values: [] },
+        { id: "mm", type: "muscle_mass", latest: null, values: [] },
+      ],
+    },
+  };
+  it("TC-END-010-01 the button shows only when the person may record readings", async () => {
+    request.mockResolvedValue({ data: withValues });
+    renderWithProviders(
+      <PatientDetails
+        canRecordReading
+        listHref="/list"
+        patientId="FXO-0012"
+        tabs={["overview"]}
+      />,
+    );
+    expect(
+      await screen.findByRole("button", { name: "+ Record reading" }),
+    ).toBeVisible();
+    cleanup();
+    request.mockResolvedValue({ data: withValues });
+    show(["overview"]);
+    await screen.findByText("Rohan Desai");
+    expect(
+      screen.queryByRole("button", { name: "+ Record reading" }),
+    ).toBeNull();
+  });
+});

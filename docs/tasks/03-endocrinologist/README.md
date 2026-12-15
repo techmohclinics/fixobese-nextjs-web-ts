@@ -88,7 +88,7 @@ Order: END-001 first; END-002 builds the shared list/dialog framework; END-003, 
 | Epic | Tasks | Test cases | Status mix |
 | ---- | ----- | ---------- | ---------- |
 | [E1 Endocrinologist shell and masters](e1-endocrinologist-shell-and-masters/README.md) | 7 | 79 | 7 READY FOR REVIEW |
-| [E2 Patient details endocrinologist actions](e2-patient-details-endocrinologist-actions/README.md) | 5 | 61 | 2 BACKLOG · 2 TO DO · 1 WAITING EXTERNAL |
+| [E2 Patient details endocrinologist actions](e2-patient-details-endocrinologist-actions/README.md) | 5 | 61 | 2 BACKLOG · 1 TO DO · 1 WAITING EXTERNAL · 1 READY FOR REVIEW |
 | [E3 Prescribe & Titrate](e3-prescribe-titrate/README.md) | 11 | 145 | 1 TO DO · 1 WAITING EXTERNAL · 2 IN PROGRESS · 7 READY FOR REVIEW |
 | [E4 Clinical workflows](e4-clinical-workflows/README.md) | 8 | 92 | 3 BACKLOG · 2 WAITING EXTERNAL · 1 IN PROGRESS · 2 READY FOR REVIEW |
 <!-- EPIC_TABLE:END -->

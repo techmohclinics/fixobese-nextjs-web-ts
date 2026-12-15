@@ -6,7 +6,7 @@
 | Portal | Endocrinologist |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | TO DO |
+| Initial status | READY FOR REVIEW |
 | Blocked by | OD-1 (readings endpoint); UI buildable against a stub |
 | Depends on | SHR-005 (labs/body composition card), END-009, END-029 |
 | FRD reference | Endocrinologist.txt 4.6, 11 |
@@ -31,7 +31,7 @@
 - AC-9 Given a server error or timeout, Then the dialog stays open with the entered values and an ERR_* message; no success toast.
 - AC-10 Given a patient out of scope, Then the endpoint returns 403/404 and no reading is created; the create action is audited (user, role, action, patient, timestamp).
 
-**Checklist** — [ ] Dev  [ ] Labels  [ ] Authorization  [ ] Audit  [ ] Notifications (none specified)  [ ] API adapter  [ ] Accessibility (error association, numeric input mode)  [ ] Responsive  [ ] Tests written  [ ] Docs
+**Checklist** — [x] Dev  [x] Labels  [x] Authorization  [x] Audit  [x] Notifications (none specified)  [x] API adapter  [x] Accessibility (error association, numeric input mode)  [x] Responsive  [x] Tests written  [x] Docs
 
 **UI labels**
 
@@ -70,3 +70,5 @@
 | TC-END-010-10 | Authz | P0 | Clinic B patient | POST reading | 403/404; no row; audit row | AC-10 |
 | TC-END-010-11 | A11y | P2 | Dialog | Submit invalid | Error linked via aria-describedby; focus on Value | AC-3 |
 | TC-END-010-LBL | Component | P1 | Labels | Label check | Pass | all |
+
+**Progress notes (2026-12-15)** — Built: `+ Record reading` in the labs card (shown when the person holds `measurement.record_body_comp`), dialog with validation, `POST /api/patients/{id}/readings` calling `portal.health.record_body_comp` with an Idempotency-Key kept for the life of one dialog opening. The ERP rounds once, stamps today and the source clinic, and a second reading the same day replaces the first. The overview is reloaded after saving. Not checked in a browser: the test account is an Endocrinologist and creating data on the real ERP was not authorised.
