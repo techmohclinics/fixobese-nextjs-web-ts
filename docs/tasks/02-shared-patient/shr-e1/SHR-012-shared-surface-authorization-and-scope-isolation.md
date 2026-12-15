@@ -6,10 +6,12 @@
 | Portal | Shared (test suite) |
 | Type | Task |
 | Priority | P0 |
-| Initial status | BACKLOG |
+| Initial status | IN PROGRESS (API-level suite done; browser, timing and CI parts open) |
 | Blocked by | OD-1 for the final sandbox run (fixture-based suite can start earlier) |
 | Depends on | SHR-001..SHR-011 |
 | FRD reference | Endo §3.2, §11; Dietitian §4.2, §12; Gym Trainer §1.2 ('assigned to them at the signed-in clinic'), §3; DEVELOPMENT_PLAN §2, §6, §8 |
+
+**Progress (2026-12-15)** — Built `src/lib/shared-scope.test.ts` (16 tests): a fake ERP applies the documented scope rules to the task's universe (E1, E2, D1, D2, T1; patients FXO-0001..0005, FXO-0999, missing FXO-7777; prescriptions; visits) and the portal's own routes are called as each user. It proves: the role matrix on all five patient read routes (AC-1 to AC-3); "not yours" and "does not exist" give identical status, body and headers on every read route, even if the ERP answers them differently (AC-5); search for an out-of-scope name or id gives total 0 (AC-11); 50 enumerated ids give one uniform answer (AC-12); an ended session returns 401 with cookies cleared and no data (AC-8); `clinic`, `role`, `userId`, `X-Role` and a body/query patient id are never forwarded and the path id is the only one used (AC-9); another practitioner's PDF, join and mark-attended answer the same 404 as a missing one and leak no link (AC-14, AC-15); a source scan proves no patient, prescription or consultation route exports PUT, PATCH or DELETE and POST exists only for comment, join and attended (AC-10); logs hold no names, foreign ids or tokens and reads are no-store (AC-17). A deliberate break of the 404 mapping was caught by the suite. **Not done:** Playwright direct-URL tests and scope-change-while-open (AC-4, AC-6, AC-7, no browser test tooling in the repo yet), the p95 timing test (AC-5, TC-012-06), page-size and cursor tampering (AC-13, the ERP handles paging), denied-write audit entries (AC-16, ERP side), the CI job and matrix report (AC-18), and the run against the real ERP sandbox. Scope itself is the ERP's, so this suite checks the portal's behaviour, not the ERP's rules.
 
 **Description.** An automated, deterministic test suite that proves role, clinic, care-team and trainer-assignment isolation across every shared read and mutation, including direct URLs, replayed requests, scope changes while a page is open, and non-disclosure of out-of-scope patients. It runs in CI on every change touching shared surfaces and is a release gate (plan §8).
 
