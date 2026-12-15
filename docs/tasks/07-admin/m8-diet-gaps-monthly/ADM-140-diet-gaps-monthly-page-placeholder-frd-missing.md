@@ -9,14 +9,14 @@
 | Initial status | BACKLOG |
 | Blocked by | BA: no FRD section describes the 'Diet gaps monthly' page (Open question 29); ERP: nothing documented |
 | Depends on | FND-006, FND-012, DIE-002 |
-| FRD reference | Not described in FRD_Fixobese_Admin_Medicines_Dose_Titration or FRD_Fixobese_Admin_Records_Food. Only evidence: the Figma Admin sidebar (src/nav/admin.ts, item 'Diet gaps' under Patients, route /admin/diet-gaps) and DIE-002 (the Dietitian task lists 'counsellor diet-gaps view' as out of the Dietitian portal). Related FRD wording: Food FRD 15 (optional alert when a patient has not logged food for 3 days). |
+| FRD reference | Not described in FRD_Fixobese_Admin_Medicines_Dose_Titration or FRD_Fixobese_Admin_Records_Food. Only evidence: the Figma Admin sidebar (src/nav/admin.ts, item 'Diet gaps' under Patients, route /diet-gaps) and DIE-002 (the Dietitian task lists 'counsellor diet-gaps view' as out of the Dietitian portal). Related FRD wording: Food FRD 15 (optional alert when a patient has not logged food for 3 days). |
 
 **Description** — The sidebar item 'Diet gaps monthly' exists in the Figma Admin sidebar and the nav (labelled 'Diet gaps'), but no requirement was found in the two FRDs assigned to this task list (nor a monthly view of days without food logs). This is a placeholder so the route is not forgotten. It must NOT be built until the BA supplies: what a 'gap' is (days with no food logged? days outside 90 to 110 % of target? missing meals?), who uses it (Counsellor, Admin), the month picker behaviour, columns, filters, export and the data source (the ERP has no nutrition endpoints; C15 to C22). Open questions 29 and 30. The route today shows the standard placeholder of the portal shell.
 
 **Scope** — In: route, capability gating and the placeholder state until the BA specification exists. Out: everything else (no business rules are invented).
 
 **Acceptance criteria**
-- AC-1 Given the route /admin/diet-gaps, When a user without the capability that will be chosen (Open question 30; proposed `food_log.view`) opens it, Then they are redirected to Today and the sidebar item is not drawn.
+- AC-1 Given the route /diet-gaps, When a user without the capability that will be chosen (Open question 30; proposed `food_log.view`) opens it, Then they are redirected to Today and the sidebar item is not drawn.
 - AC-2 Given a user with the capability opens the route before the specification exists, Then the shell's 'coming soon' placeholder (FND-006) is shown and no data call is made.
 - AC-3 Given the BA specification arrives, Then this task is replaced by real tasks (list, filters, month navigation, adapters) and its status becomes CANCELLED.
 - AC-4 Given the page title, Then it uses the label 'Diet gaps monthly' (Figma wording) and not a hard-coded string.
@@ -34,7 +34,7 @@
 
 | TC ID | Type | Pri | Preconditions | Steps | Expected result | Covers |
 | ----- | ---- | --- | ------------- | ----- | --------------- | ------ |
-| TC-ADM-140-01 | Authz | P1 | User without the capability | Open /admin/diet-gaps | Redirect; no menu item | AC-1 |
+| TC-ADM-140-01 | Authz | P1 | User without the capability | Open /diet-gaps | Redirect; no menu item | AC-1 |
 | TC-ADM-140-02 | Component | P2 | User with capability | Open route | Placeholder; no network request | AC-2 |
 | TC-ADM-140-03 | Manual | P3 | BA specification received | Review this task | Task cancelled and replaced | AC-3 |
 | TC-ADM-140-04 | Component | P2 | Page open | Inspect text | Title from label key | AC-4 |

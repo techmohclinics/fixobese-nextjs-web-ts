@@ -14,10 +14,13 @@ describe("TC-FND-012-10 role to portal mapping (ERP guide 2026-12-14)", () => {
     expect(portalRoleOf("Patient")).toBeUndefined();
   });
 
-  it("TC-FND-012-11 an Endocrinologist who is also an admin uses the Endocrinologist portal only", () => {
-    expect(portalRolesOf(["FX Clinic Admin", "FX Endocrinologist"])).toEqual([
-      "endocrinologist",
-    ]);
+  it("TC-FND-012-11 an Endocrinologist who is also an admin holds both portals, the Endocrinologist one first", () => {
+    for (const second of ["FX Clinic Admin", "FX Counsellor"])
+      expect(portalRolesOf([second, "FX Endocrinologist"])).toEqual([
+        "endocrinologist",
+        "admin",
+      ]);
+    // The Super-admin role adds nothing here (the Super-admin uses the ERP's portal).
     expect(portalRolesOf(["FX Business Admin", "FX Endocrinologist"])).toEqual([
       "endocrinologist",
     ]);

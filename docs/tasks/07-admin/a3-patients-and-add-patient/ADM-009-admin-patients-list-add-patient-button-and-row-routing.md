@@ -39,7 +39,7 @@
 
 | TC ID | Type | Pri | Preconditions | Steps | Expected result | Covers |
 | ----- | ---- | --- | ------------- | ----- | --------------- | ------ |
-| TC-ADM-009-01 | Authz | P0 | User with patient.create / without | Open /admin/patients | Button present / absent; POST create without capability is 403 | AC-1 |
+| TC-ADM-009-01 | Authz | P0 | User with patient.create / without | Open /patients | Button present / absent; POST create without capability is 403 | AC-1 |
 | TC-ADM-009-02 | E2E | P0 | Patient with Pending clinic · 6–7 | Click row | Assessment record opens | AC-2 |
 | TC-ADM-009-03 | E2E | P1 | Patient with Onboarding complete | Click row | Patient details opens | AC-3 |
 | TC-ADM-009-04 | Authz | P0 | Admin of clinic A | Load list | Only clinic A patients (server scope) | AC-4 |

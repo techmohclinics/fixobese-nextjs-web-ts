@@ -73,7 +73,7 @@ Tasks: FND-017.
 
 ## Open questions raised in this file (proposed new decisions)
 
-- OD-new-A Portal entry URLs: one sign-in route per role (for example `/dietitian/sign-in`) or a single host per portal. The sign-in screen is role-parameterised, so the role must be known before the account is submitted. Needed by FND-007, FND-011, FND-012.
+- OD-new-A Portal entry URLs: one sign-in route per role (for example `/sign-in`) or a single host per portal. The sign-in screen is role-parameterised, so the role must be known before the account is submitted. Needed by FND-007, FND-011, FND-012.
 - OD-new-B Idle-timeout warning: FRD only specifies the sign-out message at 30 minutes; no "you will be signed out" warning is specified. Proposal: none (do not invent). Needed by FND-011.
 - OD-new-C Exact copy for states the FRDs do not word (WhatsApp delivery failure, forbidden page, offline banner, conflict messages). Those are marked "(proposed)" in label tables and need BA/product sign-off.
 - OD-new-D Singular grammar for "N attempts left." (FRD wording is used verbatim, so N=1 reads "1 attempts left.").

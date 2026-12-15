@@ -5,7 +5,7 @@ Source of truth: the six Admin FRDs in `D:\fixobese\BA Docs` (Admin & Super-admi
 ## Decisions that apply to every ADM task
 
 - **No Super-admin in this portal (decision 2026-12-15):** the Super-admin (`FX Business Admin`) uses the ERP's own portal. `FX Business Admin` alone gives no access here, there is no Administration menu group, no "All clinics" context, and every Super-admin-only screen is CANCELLED (ADM-042 to 047, 075, 106 to 108, 110, 125 to 127, 136 to 138). Where a screen was shared with Admin / Support, only the Admin part is built.
-- **Who uses it:** staff whose roles are only `FX Clinic Admin` ("Admin / Support") or `FX Counsellor`, at `/admin` (navy theme, Figma "Admin home"). An Endocrinologist who also holds an admin role uses the Endocrinologist portal and gets the admin items from capabilities.
+- **Who uses it:** staff whose roles are only `FX Clinic Admin` ("Admin / Support") or `FX Counsellor`, (navy theme, Figma "Admin home"; start page `/home`). An Endocrinologist who also holds an admin role gets ONE menu: the Endocrinologist items first, then the admin items their capabilities allow (decision 2026-12-15, option B) and gets the admin items from capabilities.
 - **Capability-driven:** menus, routes and buttons come from `me.capabilities` (65 codes, ERP guide appendix), never from role names. A missing capability hides the item and the server refuses the call.
 - **Reuse, do not rebuild:** patient list, patient details tabs, records viewer, medicines tab, consultations, masters framework come from FND-* and SHR-*. ADM tasks specify only what is different for Admin.
 - **Labels:** keys use the prefix `ADMIN_`; the UI says Dietitian and Personal trainer, never Nutritionist or Gym coach.

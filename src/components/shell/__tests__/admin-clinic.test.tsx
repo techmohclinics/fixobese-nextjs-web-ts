@@ -26,7 +26,7 @@ vi.mock("@/lib/notifications-client", () => ({
 beforeEach(() => window.localStorage.clear());
 afterEach(() => {
   cleanup();
-  navigation.reset("/admin");
+  navigation.reset("/home");
   vi.clearAllMocks();
 });
 

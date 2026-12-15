@@ -147,7 +147,7 @@ describe("TC-FND-008 verify screen", () => {
     await user.click(digit(1));
     await user.keyboard("048213");
     await user.click(screen.getByRole("button", { name: "Verify" }));
-    await waitFor(() => expect(navigation.url).toBe("/trainer"));
+    await waitFor(() => expect(navigation.url).toBe("/home"));
   });
 
   it("TC-FND-008-08 resend is disabled until the countdown ends, then restarts it", async () => {

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import LabelButton from "@/components/ui/label-button";
@@ -158,18 +159,18 @@ export default function SignInForm({ portal }: { portal?: PortalRole }) {
         type="submit"
       />
       <div className="flex flex-wrap justify-between gap-3 text-sm">
-        <a
+        <Link
           className="font-medium text-primary hover:underline"
           href="/forgot-password"
         >
           {getUiLabel("AUTH_FORGOT_PASSWORD")}
-        </a>
-        <a
+        </Link>
+        <Link
           className="font-medium text-primary hover:underline"
           href="/activate"
         >
           {getUiLabel("AUTH_ACTIVATE_INVITE")}
-        </a>
+        </Link>
       </div>
     </form>
   );

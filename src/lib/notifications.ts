@@ -40,13 +40,13 @@ export const NOTIFICATION_TARGETS: Record<string, TargetBuilder | undefined> = {
   plan: (id) => `/plans/${encodeURIComponent(id)}`,
   appointment: (id, role) =>
     ({
-      admin: `/admin/appointments/${encodeURIComponent(id)}`,
-      endocrinologist: "/endocrinologist/consultations",
-      dietitian: "/dietitian/consultations",
+      admin: `/appointments/${encodeURIComponent(id)}`,
+      endocrinologist: "/consultations",
+      dietitian: "/consultations",
       personal_trainer: null,
     })[role],
   counselling_sessions: (_id, role) =>
-    role === "admin" ? "/admin/counselling-sessions" : null,
+    role === "admin" ? "/counselling-sessions" : null,
 };
 
 /** Route for a notification, or `null` when the type is unknown or has no target. */

@@ -291,6 +291,8 @@ function GuardedForm({ dirty }: { dirty: boolean }) {
   const guard = useUnsavedGuard(dirty);
   return (
     <>
+      {/* A plain link on purpose: the guard intercepts same-origin anchors. */}
+      {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
       <a href="/elsewhere">Elsewhere</a>
       <button onClick={() => guard.requestLeave(() => navigation.back())}>
         Cancel

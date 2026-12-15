@@ -37,7 +37,7 @@ const user = {
 
 describe("TC-FND-014-15 bell and panel wired in the portal frame", () => {
   it("TC-FND-014-15 shows the unread dot, opens the panel, opens the visit and marks it read", async () => {
-    navigation.reset("/admin");
+    navigation.reset("/home");
     list.mockResolvedValue({
       hasMore: false,
       items: [
@@ -62,6 +62,6 @@ describe("TC-FND-014-15 bell and panel wired in the portal frame", () => {
     await u.click(screen.getByRole("button", { name: /notifications/i }));
     await u.click(await screen.findByRole("button", { name: /Visit moved/ }));
     expect(markRead).toHaveBeenCalledWith("N2");
-    expect(navigation.url).toContain("/admin/appointments/APT-7");
+    expect(navigation.url).toContain("/appointments/APT-7");
   });
 });

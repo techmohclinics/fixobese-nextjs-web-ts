@@ -19,7 +19,7 @@ vi.mock("next/navigation", async () => await import("@/test/mock-navigation"));
 const ORIGIN = "http://localhost:3000";
 const minutesAgo = (m: number) => Date.now() - m * 60_000;
 
-beforeEach(() => navigation.reset("/dietitian"));
+beforeEach(() => navigation.reset("/home"));
 afterEach(() => {
   cleanup();
   vi.useRealTimers();

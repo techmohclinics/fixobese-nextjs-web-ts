@@ -13,12 +13,11 @@ export function proxy(request: NextRequest) {
   return NextResponse.redirect(new URL("/", request.url));
 }
 
+// Every page except the public ones (sign-in at "/", verify, password reset, invite
+// activation), the API, framework files and the component showcase. There is no role
+// prefix in the URLs, so the list is "everything but these".
 export const config = {
   matcher: [
-    "/admin/:path*",
-    "/dietitian/:path*",
-    "/endocrinologist/:path*",
-    "/trainer/:path*",
-    "/settings/:path*",
+    "/((?!api/|_next/|verify|forgot-password|reset-password|activate|components|favicon|icon|manifest|robots|sitemap).+)",
   ],
 };

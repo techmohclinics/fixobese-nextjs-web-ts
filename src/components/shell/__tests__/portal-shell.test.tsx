@@ -50,7 +50,7 @@ const shell = (
 const sidebar = () =>
   screen.getAllByRole("navigation", { name: "Main navigation" })[0];
 
-beforeEach(() => navigation.reset("/dietitian"));
+beforeEach(() => navigation.reset("/home"));
 afterEach(cleanup);
 
 describe("TC-FND-006-01 dietitian shell", () => {
@@ -79,7 +79,7 @@ describe("TC-FND-006-01 dietitian shell", () => {
 
 describe("TC-FND-006-02 other roles", () => {
   it("TC-FND-006-02 matches the table per role with no other role's items", () => {
-    navigation.reset("/endocrinologist");
+    navigation.reset("/home");
     shell({ name: "Dr Rao", role: "endocrinologist", clinics });
     expect(
       within(sidebar())
@@ -100,7 +100,7 @@ describe("TC-FND-006-02 other roles", () => {
     expect(screen.getAllByText("Endocrinologist").length).toBeGreaterThan(0);
     expect(screen.queryByText("Diet plans")).toBeNull();
     cleanup();
-    navigation.reset("/trainer");
+    navigation.reset("/home");
     shell({ name: "Asha", role: "personal_trainer", clinics: [] });
     expect(
       within(sidebar())
@@ -117,11 +117,13 @@ describe("TC-FND-006-02 other roles", () => {
     expect(screen.getAllByText("Personal trainer").length).toBeGreaterThan(0);
   });
 
-  it("TC-FND-006-02 navigation configs never share a route prefix across roles", () => {
+  it("TC-FND-006-02 two roles share a URL only for the pages they really share", () => {
+    const shared = new Set(["/home", "/patients", "/consultations"]);
     for (const role of PORTAL_ROLES) {
       for (const other of PORTAL_ROLES.filter((r) => r !== role)) {
         const mine = new Set(getNavigation(role).map((i) => i.href));
-        expect(getNavigation(other).some((i) => mine.has(i.href))).toBe(false);
+        for (const item of getNavigation(other))
+          if (mine.has(item.href)) expect(shared.has(item.href)).toBe(true);
       }
     }
   });
@@ -138,7 +140,7 @@ describe("TC-FND-006-03 active item", () => {
   });
 
   it("TC-FND-006-03 highlights a nested route's item", () => {
-    navigation.reset("/dietitian/macro-targets/edit");
+    navigation.reset("/macro-targets/edit");
     shell(priya);
     expect(
       within(sidebar()).getByRole("link", { name: "Macro targets" }),
@@ -186,20 +188,20 @@ describe("TC-FND-006-05 breadcrumb", () => {
         ? `${UI_LABEL[crumb.groupKey as keyof typeof UI_LABEL]} / ${UI_LABEL[crumb.screenKey as keyof typeof UI_LABEL]}`
         : UI_LABEL[crumb.screenKey as keyof typeof UI_LABEL];
     };
-    expect(text("dietitian", "/dietitian/macro-targets")).toBe(
+    expect(text("dietitian", "/macro-targets")).toBe(
       "Nutrition / Macro targets",
     );
-    expect(text("endocrinologist", "/endocrinologist/prescribe")).toBe(
+    expect(text("endocrinologist", "/prescribe")).toBe(
       "Clinical / Prescribe & titrate",
     );
-    expect(text("dietitian", "/dietitian")).toBe("Diet tracking");
+    expect(text("dietitian", "/home")).toBe("Diet tracking");
     expect(
       buildBreadcrumb(getNavigation("dietitian"), "/elsewhere"),
     ).toBeNull();
   });
 
   it("TC-FND-006-05 renders it in the top bar", () => {
-    navigation.reset("/dietitian/macro-targets");
+    navigation.reset("/macro-targets");
     shell(priya);
     expect(
       within(screen.getByRole("navigation", { name: "Breadcrumb" })).getByText(
@@ -332,7 +334,7 @@ describe("TC-FND-006-11 keyboard and axe", () => {
     shell(priya);
     const main = screen.getByRole("main");
     expect(main).not.toHaveFocus();
-    act(() => navigation.reset("/dietitian/diet-plans"));
+    act(() => navigation.reset("/diet-plans"));
     await waitFor(() => expect(main).toHaveFocus());
   });
 });

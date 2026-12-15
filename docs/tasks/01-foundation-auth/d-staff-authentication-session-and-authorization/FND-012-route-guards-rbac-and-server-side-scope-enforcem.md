@@ -68,7 +68,7 @@
 
 Update 2026-12-09 (built on the ERP v1 API):
 - Decision: authorization uses `me.capabilities` from `portal.me.get` ("build the menu and buttons from capabilities, never from role names", ERP docs). The role x action matrix in the scope is therefore replaced by `can(me, capability)` and per-endpoint capability names from the ERP; HRD-001 tests should assert capabilities, not role names.
-- `src/proxy.ts`: first gate for `/dietitian`, `/endocrinologist`, `/trainer`; no token cookie means redirect to sign-in before any content.
+- `src/proxy.ts`: first gate for every page except sign-in, verify, password reset and invite activation (no role prefix in URLs); no token cookie means redirect to sign-in before any content.
 - `src/lib/auth/guard.ts` `requireSession(portal)`: reads the ERP session on every request (no cross-request cache, so role, clinic or deactivation changes apply on the next request), wrong portal goes to the user's own home, unknown or non-portal roles are refused. Stale access token goes through `/api/auth/refresh?next=` (server components cannot set cookies); return paths are same-origin and in-portal only.
 - `src/lib/auth/api-guard.ts` `guardApi({ portal, capability })`: 401 / 403 from the session only; client-supplied role, clinic or user id is never read. `OUT_OF_SCOPE` and `NOT_FOUND` from the ERP both become the same 404 (`isScopeDenied`, `notFoundResponse`).
 - Layouts for the three portals wrap pages in the shell (with logout and cross-tab sign-out); each has a placeholder home page. The sign-in page redirects signed-in users to their home (FND-007 AC-14).

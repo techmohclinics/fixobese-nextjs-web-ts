@@ -45,8 +45,8 @@
 | TC ID | Type | Pri | Preconditions | Steps | Expected result | Covers |
 | ----- | ---- | --- | ------------- | ----- | --------------- | ------ |
 | TC-ADM-005-01 | Component | P0 | me with all 65 caps | Render nav | All items + Administration group in order | AC-1 |
-| TC-ADM-005-02 | Authz | P0 | Clinic Admin caps | Render nav; open /admin/staff-clinics | Super-admin items absent; forbidden state | AC-2 |
-| TC-ADM-005-03 | Authz | P0 | User without patient.view | Open /admin/patients directly | Guard blocks; no data call; API 403 | AC-3 |
+| TC-ADM-005-02 | Authz | P0 | Clinic Admin caps | Render nav; open /staff-clinics | Super-admin items absent; forbidden state | AC-2 |
+| TC-ADM-005-03 | Authz | P0 | User without patient.view | Open /patients directly | Guard blocks; no data call; API 403 | AC-3 |
 | TC-ADM-005-04 | Component | P1 | Caps only for Today and Clinic group | Render nav | Empty groups hidden | AC-4 |
 | TC-ADM-005-05 | Component | P1 | Mock me refresh adds settings.privacy | Refresh me | Privacy item appears without re-login | AC-5 |
 | TC-ADM-005-06 | Component | P2 | Default nav | Render | Text 'Personal trainers', not 'Gym coaches' | AC-6 |

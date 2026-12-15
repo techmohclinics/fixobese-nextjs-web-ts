@@ -13,7 +13,7 @@
 
 **ERP guide update (2026-12-14, `web-portal-api-guide.md`)** — Endpoints exist: `portal.masters.dosage_forms/save_dosage_form/delete_dosage_form`. No paging or search (filter in the browser); no `active` flag, so a form in use can be renamed but not retired; delete of an in-use record gives 422. Endpoint detail: [ERP-ENDPOINTS.md](ERP-ENDPOINTS.md).
 
-**Progress (2026-12-15)** — Built as the first master on the framework: `/endocrinologist/dosage-forms` (list of the ERP's dosage forms, add, rename, delete; the name is the id, so editing renames it). Labels `ENDO_DOSAGE_FORMS_*`, `ENDO_MASTER_*`. The task's extra rules (case-insensitive duplicate check, 140 characters) are the ERP's; the portal shows the ERP's duplicate message on the name field. The "last updated" column shows the age ("5 min ago"). Not checked in a browser or against the real ERP.
+**Progress (2026-12-15)** — Built as the first master on the framework: `/dosage-forms` (list of the ERP's dosage forms, add, rename, delete; the name is the id, so editing renames it). Labels `ENDO_DOSAGE_FORMS_*`, `ENDO_MASTER_*`. The task's extra rules (case-insensitive duplicate check, 140 characters) are the ERP's; the portal shows the ERP's duplicate message on the name field. The "last updated" column shows the age ("5 min ago"). Not checked in a browser or against the real ERP.
 
 **Description** — Master of dosage forms (Tablet, Capsule, Injection, Syrup, Cream, Sachet, Drops) used by Medications and the prescription table.
 

@@ -11,7 +11,7 @@
 | Depends on | TRN-002, TRN-027, TRN-030 |
 | FRD reference | Gym_Trainer.txt 6, 6.1; m1.txt 4 |
 
-**Description** — The responsive marking screen `/trainer/patients/{id}/mark?date=` opened from Today, My patients or the workout page. Lists today's trainer exercises first, then the patient's personal exercises. Each exercise expands to a set table.
+**Description** — The responsive marking screen `/patients/{id}/mark?date=` opened from Today, My patients or the workout page. Lists today's trainer exercises first, then the patient's personal exercises. Each exercise expands to a set table.
 
 **Scope** — In: layout for phone, tablet and laptop, exercise list, expand/collapse, set table fields and validation, "Extra" label, Add set, Done tick with green highlight, unsaved-change guard. Out: saving (TRN-024), undo (TRN-025), other dates (TRN-026).
 

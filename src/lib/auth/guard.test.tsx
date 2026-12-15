@@ -51,13 +51,11 @@ const meReturns = (body: JsonBodyType, status = 200) =>
 describe("TC-FND-012-01 unauthenticated requests", () => {
   it("TC-FND-012-01 the proxy redirects portal pages to sign-in when there is no token cookie", async () => {
     const { proxy } = await import("@/proxy");
-    const res = proxy(
-      new NextRequest("https://portal.test/dietitian/patients"),
-    );
+    const res = proxy(new NextRequest("https://portal.test/patients"));
     expect(res.status).toBe(307);
     expect(res.headers.get("location")).toBe("https://portal.test/");
     const withCookie = proxy(
-      new NextRequest("https://portal.test/dietitian", {
+      new NextRequest("https://portal.test/home", {
         headers: { cookie: "fixobese_access=x" },
       }),
     );
@@ -78,7 +76,7 @@ describe("TC-FND-012-01 unauthenticated requests", () => {
     meReturns({ error: { code: "UNAUTHENTICATED" } }, 401);
     const { requireSession } = await import("@/lib/auth/guard");
     await expect(requireSession("dietitian")).rejects.toThrow(
-      "REDIRECT:/api/auth/refresh?next=%2Fdietitian",
+      "REDIRECT:/api/auth/refresh?next=%2Fhome",
     );
   });
 });
@@ -89,7 +87,7 @@ describe("TC-FND-012-02 cross-portal access", () => {
     meReturns({ data: me("FX Dietitian") });
     const { requireSession } = await import("@/lib/auth/guard");
     await expect(requireSession("endocrinologist")).rejects.toThrow(
-      "REDIRECT:/dietitian",
+      "REDIRECT:/home",
     );
     const { guardApi } = await import("@/lib/auth/api-guard");
     const wrongPortal = await guardApi({ portal: "personal_trainer" });
@@ -142,13 +140,17 @@ describe("TC-FND-012-03 out-of-scope looks like not found", () => {
 describe("TC-FND-012-09 return paths", () => {
   it("TC-FND-012-09 only same-origin in-portal paths are accepted", async () => {
     const { safeReturnPath } = await import("@/lib/auth/guard");
-    expect(safeReturnPath("/dietitian/patients")).toBe("/dietitian/patients");
+    expect(safeReturnPath("/patients/FXO-1")).toBe("/patients/FXO-1");
+    expect(safeReturnPath("/prescribe?patient=FXO-1")).toBe(
+      "/prescribe?patient=FXO-1",
+    );
     for (const bad of [
       "https://evil.test",
       "//evil.test",
       "/\\evil",
-      "/unknown",
-      "/dietitianx",
+      "/api/auth/logout",
+      "/verify",
+      "/",
       null,
       "",
     ]) {
@@ -174,11 +176,9 @@ describe("TC-FND-011-08 refresh route", () => {
     );
     const { GET } = await import("@/app/api/auth/refresh/route");
     const ok = await GET(
-      new Request(
-        "https://portal.test/api/auth/refresh?next=/dietitian/patients",
-      ),
+      new Request("https://portal.test/api/auth/refresh?next=/patients"),
     );
-    expect(ok.headers.get("location")).toMatch(/\/dietitian\/patients$/);
+    expect(ok.headers.get("location")).toMatch(/\/patients$/);
     expect(ok.headers.getSetCookie().join("\n")).toMatch(/fixobese_refresh=r2/);
 
     server.use(

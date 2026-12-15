@@ -29,7 +29,7 @@
 - AC-4 Given a patient has had no exercise marked (by patient or trainer) for the inactivity count of planned days, Then "{patient} hasn't marked any exercise for {days} planned days" appears; rest days do not count.
 - AC-5 Given a patient taps "Book a gym trainer session" in the app, Then a request alert appears with the button "Add session date" which opens Session dates (TRN-028) in the same tab.
 - AC-6 Given Admin edits a plan on the trainer's behalf, Then the alert "Edited by {name}" appears (see TRN-022).
-- AC-7 Each alert body links to `/trainer/patients/{id}`; keyboard Enter on the alert activates it.
+- AC-7 Each alert body links to `/patients/{id}`; keyboard Enter on the alert activates it.
 - AC-8 Given an alert is dismissed, Then it leaves the panel after server confirmation, the count decreases and the alert appears in that patient's history with dismiss date and who dismissed. Dismissing is per trainer.
 - AC-9 Given no alerts, Then the panel shows "No alerts right now."
 - AC-10 Given the alert's patient is no longer assigned, Then the alert is not shown.

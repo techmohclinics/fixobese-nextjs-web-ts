@@ -4,7 +4,7 @@ Module: Personal Trainer Portal
 
 
 **Goal:** the trainer creates, previews, publishes, edits, ends and extends a multi-week plan exactly as the patient will see it ("Check your exercise plan"). A plan is weeks x seven days; each day is a rest day or a focus plus exercises.
-**Order:** TRN-014 → TRN-015 → TRN-016 → TRN-017 → TRN-018 → TRN-019 → TRN-020 → TRN-021 → TRN-022. The builder is one page `/trainer/plans/{planId|new}` made of these tasks; shared state lives in one plan-draft store with autosave-to-draft disabled (drafts are saved only by Save draft; leaving with unsaved changes asks for confirmation).
+**Order:** TRN-014 → TRN-015 → TRN-016 → TRN-017 → TRN-018 → TRN-019 → TRN-020 → TRN-021 → TRN-022. The builder is one page `/plans/{planId|new}` made of these tasks; shared state lives in one plan-draft store with autosave-to-draft disabled (drafts are saved only by Save draft; leaving with unsaved changes asks for confirmation).
 
 <!-- TASK_TABLE:START -->
 ## Tasks

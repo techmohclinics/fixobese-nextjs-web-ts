@@ -13,7 +13,7 @@
 
 **Description** — FRD 6.1 says a feed entry for the care team when a prescription is issued or a medicine is stopped, and 'Ending soon' on the Medicines tab (display only, SHR-009). The notification panel (FND-014) reads `portal.notifications.list`, whose feed has 11 fixed titles and a `link`; it is not confirmed that these two events are among them. Patient pushes (new prescription, dose change, stopped) are server/mobile concerns (END-021, OD-9) and not built here. Audit (6.2) is written by the server; this task verifies it. Open question 4: which feed titles cover prescription issued and medicine stopped, and does `link` open the patient's Medicines tab?
 
-**Scope** — In: rendering the two events in the panel if the feed delivers them, link target `/admin/patients/<id>?tab=medicines`, verification of server audit entries (issue, stop with reason, PDF opened, master and settings changes). Out: patient push content, scheduled dose-change pushes (OD-9), Ending soon computation.
+**Scope** — In: rendering the two events in the panel if the feed delivers them, link target `/patients/<id>?tab=medicines`, verification of server audit entries (issue, stop with reason, PDF opened, master and settings changes). Out: patient push content, scheduled dose-change pushes (OD-9), Ending soon computation.
 
 **Acceptance criteria**
 - AC-1 Given the feed returns an entry for a prescription issued for a patient in the user's scope, Then the panel shows its `title` and `description` and clicking opens that patient's Medicines tab.

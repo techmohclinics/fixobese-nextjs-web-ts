@@ -21,8 +21,8 @@
 - AC-3 Given a Super-admin with a clinic selected in ADM-006, When the timeline loads, Then only that clinic's visits are requested (`clinic` filter); with 'All clinics' no filter is sent.
 - AC-4 Given no visits today, When the timeline renders, Then it shows 'No appointments today.'
 - AC-5 Given the request fails with 403 OUT_OF_SCOPE or 5xx, When the timeline renders, Then a generic error with retry is shown, never the raw backend message and never partial data.
-- AC-6 Given the user lacks `appointment.view`, When `/admin` renders, Then the timeline panel is not drawn and no schedule request is made.
-- AC-7 Given a row is clicked, When activated, Then the appointment detail route `/admin/appointments/<id>` opens.
+- AC-6 Given the user lacks `appointment.view`, When `/home` renders, Then the timeline panel is not drawn and no schedule request is made.
+- AC-7 Given a row is clicked, When activated, Then the appointment detail route `/appointments/<id>` opens.
 
 **Checklist** — [ ] Dev  [ ] Labels  [ ] Authorization  [ ] Audit  [ ] Notifications  [ ] API adapter  [ ] Accessibility  [ ] Responsive  [ ] Tests written  [ ] Docs
 
@@ -47,6 +47,6 @@
 | TC-ADM-003-03 | API | P1 | Super-admin, two clinics | Select clinic B; then All | Request has clinic=B; then none | AC-3 |
 | TC-ADM-003-04 | Component | P1 | day_view returns empty | Load page | 'No appointments today.' | AC-4 |
 | TC-ADM-003-05 | Component | P1 | day_view 403 then 503 | Load page | Generic error + retry; no raw text | AC-5 |
-| TC-ADM-003-06 | Authz | P0 | User without appointment.view | Open /admin | Panel absent; no request; direct API call is 403 | AC-6 |
+| TC-ADM-003-06 | Authz | P0 | User without appointment.view | Open /home | Panel absent; no request; direct API call is 403 | AC-6 |
 | TC-ADM-003-07 | E2E | P2 | Visit row | Click row | Navigates to appointment detail | AC-7 |
 | TC-ADM-003-LBL | Unit | P2 | none | Label check | Every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; rendering the screen with each label replaced by its key shows no hard-coded English text; a missing key fails the label check | all |

@@ -35,7 +35,7 @@ none introduced.
 | ----- | ---- | --- | ------------- | ----- | --------------- | ------ |
 | TC-ADM-008-01 | Authz | P0 | Admin of clinic A; patient in B | GET overview of B patient | Same body/status as unknown id; no data | AC-1 |
 | TC-ADM-008-02 | Authz | P0 | Super-admin | GET overview for patients of A and B | Both returned | AC-2 |
-| TC-ADM-008-03 | Authz | P0 | Dietitian session | Call /admin pages and /api/admin routes | 403; zero ERP calls | AC-3 |
+| TC-ADM-008-03 | Authz | P0 | Dietitian session | Call /home pages and /api/admin routes | 403; zero ERP calls | AC-3 |
 | TC-ADM-008-04 | Authz | P0 | Clinic Admin | POST privacy publish via BFF | 403 before ERP | AC-4 |
 | TC-ADM-008-05 | Authz | P0 | No/expired session | Call each mutation route | 401 | AC-5 |
 | TC-ADM-008-06 | Component | P1 | ERP mock delays 3 s | Submit any admin form | No success state until response | AC-6 |

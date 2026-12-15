@@ -20,20 +20,11 @@ vi.mock("next/link", () => ({
     </a>
   ),
 }));
-const requireRoute = vi.fn();
-vi.mock("@/lib/auth/route-access", () => ({
-  requireRoute: (...a: unknown[]) => requireRoute(...a),
-}));
-vi.mock("next/navigation", async () => ({
-  ...(await import("@/test/mock-navigation")),
-  notFound: () => {
-    throw new Error("NEXT_NOT_FOUND");
-  },
-}));
+vi.mock("next/navigation", async () => await import("@/test/mock-navigation"));
 
 afterEach(() => {
   cleanup();
-  navigation.reset("/admin");
+  navigation.reset("/home");
   vi.clearAllMocks();
 });
 
@@ -75,22 +66,5 @@ describe("ADM-005 Admin menu in the shell", () => {
     expect(screen.getByRole("alert")).toHaveTextContent(
       "You don't have access to this.",
     );
-  });
-
-  it("TC-ADM-005-11 the catch-all route answers forbidden before anything else, 404 for a built-later screen the user may open", async () => {
-    const { default: AdminRoute } = await import("@/app/admin/[...slug]/page");
-    const item = adminNav.find((i) => i.id === "patients");
-    requireRoute.mockResolvedValue({ me: {}, item, allowed: false });
-    const out = await AdminRoute({
-      params: Promise.resolve({ slug: ["patients"] }),
-    });
-    expect(requireRoute).toHaveBeenCalledWith("admin", "/admin/patients");
-    renderWithProviders(out as React.ReactElement);
-    expect(screen.getByRole("alert")).toBeVisible();
-    cleanup();
-    requireRoute.mockResolvedValue({ me: {}, item, allowed: true });
-    await expect(
-      AdminRoute({ params: Promise.resolve({ slug: ["patients"] }) }),
-    ).rejects.toThrow("NEXT_NOT_FOUND");
   });
 });

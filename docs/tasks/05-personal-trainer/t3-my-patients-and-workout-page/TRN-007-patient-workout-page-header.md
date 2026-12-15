@@ -11,7 +11,7 @@
 | Depends on | TRN-002, SHR-003 (care team), SHR-008 (prescriptions view-only card), TRN-004 (badges) |
 | FRD reference | Gym_Trainer.txt 4, 4.1 |
 
-**Description** — The shell of `/trainer/patients/{id}`: header and four tabs (Today, Plan, Personal Plan, Progress). Header shows patient, clinic, care team (view-only), Health notes (reuse SHR-008 card, view-only, no actions), current plan badge, Create plan / Edit plan and Mark exercises.
+**Description** — The shell of `/patients/{id}`: header and four tabs (Today, Plan, Personal Plan, Progress). Header shows patient, clinic, care team (view-only), Health notes (reuse SHR-008 card, view-only, no actions), current plan badge, Create plan / Edit plan and Mark exercises.
 
 **Scope**
 - In: header, tab routing with deep links (`?tab=plan`), buttons, loading/error, link to Alert history (TRN-005).

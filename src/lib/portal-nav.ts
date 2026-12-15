@@ -100,9 +100,10 @@ export function buildBreadcrumb(items: NavItem[], pathname: string) {
   if (!item) return null;
   const onDetail =
     item.detailLabelKey &&
-    (item.alsoActiveFor ?? []).some((prefix) =>
-      startsWithSegment(pathname, prefix),
-    );
+    ((pathname !== item.href && startsWithSegment(pathname, item.href)) ||
+      (item.alsoActiveFor ?? []).some((prefix) =>
+        startsWithSegment(pathname, prefix),
+      ));
   if (item.detailLabelKey && onDetail)
     return { groupKey: item.labelKey, screenKey: item.detailLabelKey };
   return {

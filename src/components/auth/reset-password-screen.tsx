@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import AuthCard from "@/components/auth/auth-card";
@@ -44,12 +45,12 @@ export default function ResetPasswordScreen() {
         >
           {getUiLabel("AUTH_RESET_LINK_INVALID")}
         </p>
-        <a
+        <Link
           className="mt-4 inline-block text-sm font-medium text-primary hover:underline"
           href="/forgot-password"
         >
           {getUiLabel("AUTH_REQUEST_NEW_LINK")}
-        </a>
+        </Link>
       </AuthCard>
     );
   }

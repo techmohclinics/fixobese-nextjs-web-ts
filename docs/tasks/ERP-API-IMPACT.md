@@ -41,7 +41,7 @@ See PENDING.md section 1 (capability catalogue, multi-role users, admin-only rol
 
 ## Update 2026-12-14 (answers from the team and the revised guide)
 
-- **Admin / Support portal is in this build.** Staff whose roles are only `FX Clinic Admin`, `FX Business Admin` or `FX Counsellor` open `/admin` (navy theme, menu from the Figma "Admin home"). Foundation done: role mapping, `admin` portal role, shell menu, guard, proxy, placeholder home. The screens need an ADM epic written from the six Admin FRDs in `D:ixobese\BA Docs`.
+- **Admin / Support portal is in this build.** Staff whose roles are only `FX Clinic Admin`, or `FX Counsellor` open the admin menu (start page `/home`; the Super-admin has no access here) (navy theme, menu from the Figma "Admin home"). Foundation done: role mapping, `admin` portal role, shell menu, guard, proxy, placeholder home. The screens need an ADM epic written from the six Admin FRDs in `D:ixobese\BA Docs`.
 - **Endocrinologist with admin rights** uses the Endocrinologist portal; `portalRolesOf` drops `admin` in that case. The extra admin menu items must come from `me.capabilities` (tracked in PENDING.md).
 - **Several roles:** the most specific portal opens first (Endocrinologist, then Admin, then Dietitian, then Personal trainer).
 - **One shared sign-in page:** the portal is now chosen from the person's roles. Before, the page assumed Endocrinologist, so a Dietitian or Gym Trainer would have been refused. Fixed.

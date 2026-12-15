@@ -31,23 +31,25 @@ export function portalRoleOf(roleId: string): PortalRole | undefined {
 }
 
 /**
- * Portals this user may open, most specific first. An Endocrinologist who also
- * holds an admin role uses the Endocrinologist portal (the admin menu items come
- * from their capabilities), so `admin` is dropped in that case.
+ * Portals this user may open, most specific first. A person may hold several roles
+ * (for example Endocrinologist and Clinic Admin): they get every portal they hold, the
+ * first is the primary one (theme, landing) and the menu shows the items of all of them.
  * Unknown roles give none (fail closed).
  */
 export function portalRolesOf(roleIds: string[]): PortalRole[] {
   const found = new Set(
     roleIds.map(portalRoleOf).filter((r): r is PortalRole => !!r),
   );
-  if (found.has("endocrinologist")) found.delete("admin");
   return PRIORITY.filter((r) => found.has(r));
 }
 
-/** Where each portal lands after sign-in (provisional until OD-new-A fixes the URLs). */
+/**
+ * Where every portal lands after sign-in. There is no per-role URL prefix: one set of
+ * routes, and access is decided by the roles and capabilities in the ERP session.
+ */
 export const PORTAL_HOME: Record<PortalRole, string> = {
-  dietitian: "/dietitian",
-  endocrinologist: "/endocrinologist",
-  personal_trainer: "/trainer",
-  admin: "/admin",
+  dietitian: "/home",
+  endocrinologist: "/home",
+  personal_trainer: "/home",
+  admin: "/home",
 };

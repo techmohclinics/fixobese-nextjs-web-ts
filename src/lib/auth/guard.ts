@@ -14,10 +14,18 @@ export function safeReturnPath(path: string | null | undefined) {
     path.includes("\\")
   )
     return null;
-  const allowed = [...Object.values(PORTAL_HOME), "/settings"];
-  return allowed.some((home) => path === home || path.startsWith(`${home}/`))
-    ? path
-    : null;
+  // Pages are not prefixed by role, so any in-app page may be returned to; the public
+  // sign-in pages and the API are not return targets.
+  const first = path.split(/[/?#]/)[1] ?? "";
+  const notPages = [
+    "",
+    "api",
+    "verify",
+    "forgot-password",
+    "reset-password",
+    "activate",
+  ];
+  return notPages.includes(first) ? null : path;
 }
 
 /**
@@ -49,7 +57,7 @@ export async function requireAnySession(returnPath: string) {
   if (session.status === "none") redirect("/");
   const portal = session.portals[0];
   if (!portal) redirect("/?reason=session");
-  return { me: session.me, portal };
+  return { me: session.me, portal, portals: session.portals };
 }
 
 /** For the sign-in page: signed-in users go to their own home (FND-007 AC-14). */

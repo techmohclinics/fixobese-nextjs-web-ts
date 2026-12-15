@@ -17,7 +17,7 @@
 
 **Acceptance criteria**
 - AC-1 Given the user holds `appointment.view`, When the strip loads, Then 'Appointments today' shows the count of today's visits in clinic time for the user's scope.
-- AC-2 Given the user holds `callback.work`, When the strip loads, Then 'First-consult requests' shows the `new` count from `portal.scheduling.callbacks_list` and links to Counselling sessions (/admin/counselling-sessions).
+- AC-2 Given the user holds `callback.work`, When the strip loads, Then 'First-consult requests' shows the `new` count from `portal.scheduling.callbacks_list` and links to Counselling sessions (/counselling-sessions).
 - AC-3 Given the ERP returns `flag: null` for every patient (feature not built), When the strip loads, Then 'Red flags open' shows '—' and is not a link.
 - AC-4 Given the user lacks the capability behind a tile, When the strip renders, Then that tile is not drawn and no request for its data is made.
 - AC-5 Given one tile's request fails, When the strip renders, Then only that tile shows an error state with a retry control; the other tiles stay usable.

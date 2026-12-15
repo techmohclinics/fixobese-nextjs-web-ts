@@ -16,7 +16,7 @@
 **Scope** — In: routes, guards, embedding or linking, return navigation, shortcut from alert. Out: slot entry, session date upload, booking logic (E1/E2/E3 specs, OD-10).
 
 **Acceptance criteria**
-- AC-1 Sidebar items open `/trainer/availability` and `/trainer/session-dates`, guarded for the trainer role.
+- AC-1 Sidebar items open `/availability` and `/session-dates`, guarded for the trainer role.
 - AC-2 The trainer can act on their own availability and session dates only (or the clinic on their behalf, per E1/E2 spec); another trainer's data is not reachable.
 - AC-3 The "Add session date" shortcut (TRN-005) opens Session dates; after saving, return is possible with browser back.
 - AC-4 Until OD-10 provides the screens, each route shows "This screen isn't available yet." and no fake data; it is not hidden from the menu.

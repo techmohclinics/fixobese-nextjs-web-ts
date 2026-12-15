@@ -175,10 +175,10 @@ describe("TC-FND-014-13 link to target", () => {
       ...targetFromErpLink("/appointments/APT-7"),
     } as never;
     expect(resolveNotificationTarget(visit, "admin")).toBe(
-      "/admin/appointments/APT-7",
+      "/appointments/APT-7",
     );
     expect(resolveNotificationTarget(visit, "endocrinologist")).toBe(
-      "/endocrinologist/consultations",
+      "/consultations",
     );
     expect(resolveNotificationTarget(visit, "personal_trainer")).toBeNull();
   });

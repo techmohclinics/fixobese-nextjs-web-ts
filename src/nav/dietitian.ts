@@ -5,37 +5,36 @@ export const dietitianNav: NavItem[] = [
   {
     id: "diet-tracking",
     labelKey: "SHELL_NAV_DIET_TRACKING",
-    href: "/dietitian",
+    href: "/home",
     home: true,
   },
   {
     id: "my-patients",
     labelKey: "SHELL_NAV_MY_PATIENTS",
-    href: "/dietitian/patients",
-    alsoActiveFor: ["/patients"],
+    href: "/patients",
   },
   {
     id: "consultations",
     labelKey: "SHELL_NAV_CONSULTATIONS",
-    href: "/dietitian/consultations",
+    href: "/consultations",
     groupKey: "SHELL_NAV_GROUP_NUTRITION",
   },
   {
     id: "macro-targets",
     labelKey: "SHELL_NAV_MACRO_TARGETS",
-    href: "/dietitian/macro-targets",
+    href: "/macro-targets",
     groupKey: "SHELL_NAV_GROUP_NUTRITION",
   },
   {
     id: "diet-plans",
     labelKey: "SHELL_NAV_DIET_PLANS",
-    href: "/dietitian/diet-plans",
+    href: "/diet-plans",
     groupKey: "SHELL_NAV_GROUP_NUTRITION",
   },
   {
     id: "diet-templates",
     labelKey: "SHELL_NAV_DIET_TEMPLATES",
-    href: "/dietitian/diet-templates",
+    href: "/diet-templates",
     groupKey: "SHELL_NAV_GROUP_MASTERS",
   },
 ];

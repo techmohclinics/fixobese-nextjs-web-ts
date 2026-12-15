@@ -11,7 +11,7 @@
 | Depends on | FND-003, FND-004, FND-012 |
 | FRD reference | Dietitian 2.1-2.2; Endocrinologist 2.1-2.2; Trainer 2.1; DEVELOPMENT_PLAN.md 3.1, 5.A.7, 5.B.1, 5.C.9 |
 
-**Admin / Support portal (decision 2026-12-14).** A fourth portal role `admin` ("Admin / Support", also Business Admin and Counsellor) now exists with the Figma "Admin home" menu (Today; Patients, Scheduling, Clinic groups), route `/admin` and the navy theme shared with the Endocrinologist. Menus must move to `me.capabilities` (open item in PENDING.md). TC-FND-006-02 still holds: no route prefix is shared between roles.
+**Admin / Support portal (decision 2026-12-14).** A fourth portal role `admin` ("Admin / Support", also Business Admin and Counsellor) now exists with the Figma "Admin home" menu (Today; Patients, Scheduling, Clinic groups), route `/home` and the navy theme shared with the Endocrinologist. Menus must move to `me.capabilities` (open item in PENDING.md). TC-FND-006-02 still holds: no route prefix is shared between roles.
 
 **Description** — One shell component driven by a per-role navigation config. Sidebar: profile card (name, role, clinic open/closed status, assigned clinics), grouped menu, active highlight (patient details keep "My patients" highlighted), Log out at the bottom. Always visible on desktop; collapses behind a menu icon on smaller screens. Top bar: breadcrumb "{group} / {screen}", notifications bell with red unread dot (panel in FND-014), role chip, avatar with initials. Route-level loading, error and empty states. No role/clinic/workspace picker. Light mode only.
 
@@ -35,7 +35,7 @@
 - AC-2 Given a signed-in Endocrinologist or Personal trainer, then the menu matches the table for that role and the role chip reads "Endocrinologist" / "Personal trainer".
 - AC-3 Given the user opens a patient details route, then "My patients" stays highlighted; given a nested route under a group, then that item is highlighted and the group header is not a link.
 - AC-4 Given viewport width < 1024 px, then the sidebar is hidden and a menu icon (44 px target) opens it as a drawer with focus trap, Escape to close, and closes on navigation; at >= 1024 px it is always visible.
-- AC-5 Given route "/dietitian/macro-targets" under group Nutrition, then the breadcrumb reads "Nutrition / Macro targets"; for the Endocrinologist Prescribe screen it reads "Clinical / Prescribe & titrate"; a home screen shows only its own name.
+- AC-5 Given route "/macro-targets" under group Nutrition, then the breadcrumb reads "Nutrition / Macro targets"; for the Endocrinologist Prescribe screen it reads "Clinical / Prescribe & titrate"; a home screen shows only its own name.
 - AC-6 Given unread notifications exist, then the bell shows a red dot with an `aria-label` that says unread; with none, no dot (panel behaviour in FND-014).
 - AC-7 Given the avatar, then it shows initials from the name ("Priya Shah" -> "PS"; single name "Priya" -> "P"), with accessible name "Account: Priya Shah".
 - AC-8 Given a slow route, then a loading skeleton shows within 100 ms of navigation; given a thrown error, then the route error state with "Try again" renders inside the shell (sidebar stays); given an empty-data route, then the shared `EmptyState` is used.

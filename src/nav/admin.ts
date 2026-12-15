@@ -1,7 +1,7 @@
 import type { NavItem } from "@/lib/portal-nav";
 
 // Admin / Support (front desk) menu from the Figma "Admin home" sidebar.
-// Routes are provisional until the portal URL structure is decided (OD-new-A).
+// URLs have no role prefix: one set of routes for every portal, access by role and capability.
 // The Super-admin works in the ERP's own portal, so there is no Administration group.
 // Each item names the capability code(s) that draw it (ADM-005); the route guard
 // uses the same table. Never compare role names here (AC-7).
@@ -11,104 +11,103 @@ export const adminNav: NavItem[] = [
   {
     id: "today",
     labelKey: "SHELL_NAV_TODAY",
-    href: "/admin",
+    href: "/home",
     home: true,
   },
   {
     id: "patients",
     capability: ["patient.view"],
     labelKey: "SHELL_NAV_PATIENTS",
-    href: "/admin/patients",
-    alsoActiveFor: ["/patients"],
+    href: "/patients",
     groupKey: "SHELL_NAV_GROUP_PATIENTS",
   },
   {
     id: "counselling-sessions",
     capability: ["callback.work"],
     labelKey: "SHELL_NAV_COUNSELLING_SESSIONS",
-    href: "/admin/counselling-sessions",
+    href: "/counselling-sessions",
     groupKey: "SHELL_NAV_GROUP_PATIENTS",
   },
   {
     id: "diet-gaps",
     capability: ["food_log.view"],
     labelKey: "SHELL_NAV_DIET_GAPS",
-    href: "/admin/diet-gaps",
+    href: "/diet-gaps",
     groupKey: "SHELL_NAV_GROUP_PATIENTS",
   },
   {
     id: "patient-requests",
     capability: ["request.work"],
     labelKey: "SHELL_NAV_PATIENT_REQUESTS",
-    href: "/admin/patient-requests",
+    href: "/patient-requests",
     groupKey: "SHELL_NAV_GROUP_PATIENTS",
   },
   {
     id: "appointments",
     capability: ["appointment.view"],
     labelKey: "SHELL_NAV_APPOINTMENTS",
-    href: "/admin/appointments",
+    href: "/appointments",
     groupKey: "SHELL_NAV_GROUP_SCHEDULING",
   },
   {
     id: "online-visit-links",
     capability: ["appointment.view"],
     labelKey: "SHELL_NAV_ONLINE_VISIT_LINKS",
-    href: "/admin/online-visit-links",
+    href: "/online-visit-links",
     groupKey: "SHELL_NAV_GROUP_SCHEDULING",
   },
   {
     id: "practitioner-schedules",
     capability: ["masters.practitioners"],
     labelKey: "SHELL_NAV_PRACTITIONER_SCHEDULES",
-    href: "/admin/practitioner-schedules",
+    href: "/practitioner-schedules",
     groupKey: "SHELL_NAV_GROUP_SCHEDULING",
   },
   {
     id: "gym-coaches",
     capability: ["trainer.assign"],
     labelKey: "SHELL_NAV_GYM_COACHES",
-    href: "/admin/gym-coaches",
+    href: "/personal-trainers",
     groupKey: "SHELL_NAV_GROUP_SCHEDULING",
   },
   {
     id: "reminders-content",
     labelKey: "SHELL_NAV_REMINDERS_CONTENT",
-    href: "/admin/reminders-content",
+    href: "/reminders-content",
     groupKey: "SHELL_NAV_GROUP_CLINIC",
   },
   {
     id: "flags",
     capability: ["wellbeing_flag.escalate"],
     labelKey: "SHELL_NAV_FLAGS",
-    href: "/admin/flags",
+    href: "/flags",
     groupKey: "SHELL_NAV_GROUP_CLINIC",
   },
   {
     id: "activity-settings",
     capability: ["settings.activity"],
     labelKey: "SHELL_NAV_ACTIVITY_SETTINGS",
-    href: "/admin/activity-settings",
+    href: "/activity-settings",
     groupKey: "SHELL_NAV_GROUP_CLINIC",
   },
   {
     id: "medication-settings",
     capability: ["settings.medication"],
     labelKey: "SHELL_NAV_MEDICATION_SETTINGS",
-    href: "/admin/medication-settings",
+    href: "/medication-settings",
     groupKey: "SHELL_NAV_GROUP_CLINIC",
   },
   {
     id: "clinic-details",
     labelKey: "SHELL_NAV_CLINIC_DETAILS",
-    href: "/admin/clinic-details",
+    href: "/clinic-details",
     groupKey: "SHELL_NAV_GROUP_CLINIC",
   },
   {
     id: "masters-prescriptions",
     capability: ["masters.medications"],
     labelKey: "SHELL_NAV_MASTERS_PRESCRIPTIONS",
-    href: "/admin/masters-prescriptions",
+    href: "/masters-prescriptions",
     groupKey: "SHELL_NAV_GROUP_CLINIC",
   },
 ];

@@ -49,6 +49,8 @@ function readClinic() {
 export type ShellUser = {
   name: string;
   role: PortalRole;
+  /** Every portal the person holds (roles), primary first; the menu shows the items of all of them. */
+  portals?: PortalRole[];
   /** `me.capabilities`; the menu shows only what these allow. */
   capabilities?: string[];
   clinics: { name: string; city: string }[];
@@ -94,7 +96,7 @@ function SidebarContent({
   onNavigate?: () => void;
 }) {
   const { getUiLabel } = useUiLabels();
-  const items = getNavigation(user.role, user.capabilities);
+  const items = getNavigation(user.portals ?? user.role, user.capabilities);
   return (
     <div className="flex h-full flex-col gap-4 p-4">
       <div className="grid gap-1 rounded-xl border-[0.5px] border-[color:var(--profile-border)] bg-[var(--profile-bg)] p-3 text-[var(--profile-fg)]">
@@ -203,7 +205,7 @@ export default function PortalShell({
   const mainRef = useRef<HTMLElement>(null);
   const firstRender = useRef(true);
   const crumb = buildBreadcrumb(
-    getNavigation(user.role, user.capabilities),
+    getNavigation(user.portals ?? user.role, user.capabilities),
     pathname,
   );
   const initials = initialsOf(user.name);

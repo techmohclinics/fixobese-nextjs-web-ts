@@ -17,7 +17,7 @@ ERP guide vs FRD: `uses` is always null (packages not built, ERP B15-B18), so th
 
 UI wording: the FRD (copied from the app) says Nutritionist and Gym trainer; the project decision (00-README) is that staff screens say Dietitian and Personal trainer, so all label values below use those names. ERP codes (`nutritionist_type`, `NO_NUTRITIONIST`, service key `nutritionist`) are unchanged.
 
-**Scope** — In: Dialog layout, action visibility rules by status and time, history list, call-the-patient reveal of the mobile number, deep link `/admin/appointments?appointment=<id>`. Out: The action dialogs themselves: ADM-056 outcome, ADM-064 change, ADM-065 cancel, ADM-072 link, ADM-063 'Book another time' re-uses booking steps.
+**Scope** — In: Dialog layout, action visibility rules by status and time, history list, call-the-patient reveal of the mobile number, deep link `/appointments?appointment=<id>`. Out: The action dialogs themselves: ADM-056 outcome, ADM-064 change, ADM-065 cancel, ADM-072 link, ADM-063 'Book another time' re-uses booking steps.
 
 **Acceptance criteria**
 - AC-1 Given a booked future appointment, Then actions 'Change date or time' and 'Cancel appointment' are shown with the subtext 'The patient can also do this until <date · time>' or 'Only the clinic can change it now', and 'The visit goes back to the package' for cancel.

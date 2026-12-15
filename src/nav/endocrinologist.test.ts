@@ -34,35 +34,28 @@ describe("END-001 endocrinologist navigation", () => {
   });
 
   it("TC-END-001-05 patient details keep My Patients active; Prescribe highlights its own item", () => {
-    expect(
-      findActiveItem(endocrinologistNav, "/endocrinologist/patients/FXO-0012")
-        ?.id,
-    ).toBe("my-patients");
-    expect(
-      findActiveItem(endocrinologistNav, "/endocrinologist/prescribe")?.id,
-    ).toBe("prescribe");
+    expect(findActiveItem(endocrinologistNav, "/patients/FXO-0012")?.id).toBe(
+      "my-patients",
+    );
+    expect(findActiveItem(endocrinologistNav, "/prescribe")?.id).toBe(
+      "prescribe",
+    );
   });
 
   it("TC-END-001-06 breadcrumbs: group / screen, and My Patients / Patient details", () => {
-    expect(
-      buildBreadcrumb(endocrinologistNav, "/endocrinologist/prescribe"),
-    ).toEqual({
+    expect(buildBreadcrumb(endocrinologistNav, "/prescribe")).toEqual({
       groupKey: "SHELL_NAV_GROUP_CLINICAL",
       screenKey: "SHELL_NAV_PRESCRIBE",
     });
-    expect(
-      buildBreadcrumb(endocrinologistNav, "/endocrinologist/lab-tests"),
-    ).toEqual({
+    expect(buildBreadcrumb(endocrinologistNav, "/lab-tests")).toEqual({
       groupKey: "SHELL_NAV_GROUP_MASTERS",
       screenKey: "SHELL_NAV_LAB_TESTS",
     });
-    expect(
-      buildBreadcrumb(endocrinologistNav, "/endocrinologist/patients/FXO-0012"),
-    ).toEqual({
+    expect(buildBreadcrumb(endocrinologistNav, "/patients/FXO-0012")).toEqual({
       groupKey: "SHELL_NAV_MY_PATIENTS",
       screenKey: "ENDO_BREADCRUMB_PATIENT_DETAILS",
     });
-    expect(buildBreadcrumb(endocrinologistNav, "/endocrinologist")).toEqual({
+    expect(buildBreadcrumb(endocrinologistNav, "/patients")).toEqual({
       groupKey: undefined,
       screenKey: "SHELL_NAV_MY_PATIENTS",
     });
@@ -73,7 +66,7 @@ describe("END-001 endocrinologist navigation", () => {
       endocrinologistNav.some((item) => item.href.includes("practitioners")),
     ).toBe(false);
     expect(
-      existsSync(join(process.cwd(), "src/app/endocrinologist/practitioners")),
+      existsSync(join(process.cwd(), "src/app/(portal)/practitioners")),
     ).toBe(false);
   });
 });

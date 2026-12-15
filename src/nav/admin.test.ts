@@ -1,10 +1,10 @@
-import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { adminNav } from "@/nav/admin";
-import { getNavigation } from "@/nav";
+import { getNavigation, routeAccessFor } from "@/nav";
 import { UI_LABEL } from "@/constants/uiLabels";
-import { routeAccess, toSections } from "@/lib/portal-nav";
+import { toSections } from "@/lib/portal-nav";
 
 const ALL = [...new Set(adminNav.flatMap((i) => i.capability ?? []))];
 const shape = (caps: string[]) =>
@@ -46,31 +46,25 @@ describe("ADM-005 capability-driven Admin menu", () => {
     const ids = adminNav.map((i) => i.id);
     expect(ids).not.toContain("staff-clinics");
     expect(ids).not.toContain("privacy-consent");
-    expect(
-      adminNav.some(
-        (i) => i.groupKey === ("ADMIN_NAV_GROUP_ADMINISTRATION" as never),
-      ),
-    ).toBe(false);
-    expect(routeAccess(adminNav, "/admin/staff-clinics", ALL).item?.id).toBe(
-      "today",
-    );
+    expect(routeAccessFor("/staff-clinics", ["admin"], ALL).exists).toBe(false);
   });
 
-  it("TC-ADM-005-03 a route whose capability is missing is not allowed; with it, it is; an unknown path has no item", () => {
-    const without = ALL.filter((c) => c !== "patient.view");
-    expect(routeAccess(adminNav, "/admin/patients", without).allowed).toBe(
-      false,
-    );
+  it("TC-ADM-005-03 a route whose capability is missing is not allowed; with it, it is; an unknown path is not found", () => {
+    const without = ALL.filter((c) => c !== "appointment.view");
+    expect(routeAccessFor("/appointments", ["admin"], without)).toEqual({
+      exists: true,
+      allowed: false,
+    });
     expect(
-      routeAccess(adminNav, "/admin/patients/FXO-1", without).allowed,
+      routeAccessFor("/appointments/APT-1", ["admin"], without).allowed,
     ).toBe(false);
     expect(
-      routeAccess(adminNav, "/admin/patients", ["patient.view"]).allowed,
+      routeAccessFor("/appointments", ["admin"], ["appointment.view"]).allowed,
     ).toBe(true);
-    // An unknown path falls under the home item (no capability); the catch-all page then answers 404.
-    expect(routeAccess(adminNav, "/admin/nothing-here", []).item?.id).toBe(
-      "today",
-    );
+    expect(routeAccessFor("/nothing-here", ["admin"], ALL)).toEqual({
+      exists: false,
+      allowed: false,
+    });
     // No capabilities at all (fail closed): only items that need none are open.
     expect(getNavigation("admin").map((i) => i.id)).toEqual([
       "today",
@@ -102,11 +96,11 @@ describe("ADM-005 capability-driven Admin menu", () => {
     expect(after).toContain("gym-coaches");
   });
 
-  it("TC-ADM-005-06 'Gym coaches' reads 'Personal trainers'", () => {
+  it("TC-ADM-005-06 'Gym coaches' reads 'Personal trainers' and lives at /personal-trainers", () => {
     expect(UI_LABEL.SHELL_NAV_GYM_COACHES).toBe("Personal trainers");
-    expect(adminNav.find((i) => i.id === "gym-coaches")?.labelKey).toBe(
-      "SHELL_NAV_GYM_COACHES",
-    );
+    const item = adminNav.find((i) => i.id === "gym-coaches");
+    expect(item?.labelKey).toBe("SHELL_NAV_GYM_COACHES");
+    expect(item?.href).toBe("/personal-trainers");
   });
 
   it("TC-ADM-005-07 no menu or guard compares a role name", () => {
@@ -115,7 +109,8 @@ describe("ADM-005 capability-driven Admin menu", () => {
       "src/nav/index.ts",
       "src/lib/portal-nav.ts",
       "src/lib/auth/route-access.ts",
-      "src/app/admin/[...slug]/page.tsx",
+      "src/components/shell/route-gate.tsx",
+      "src/app/(portal)/[...slug]/page.tsx",
     ];
     for (const file of files) {
       const source = readFileSync(join(process.cwd(), file), "utf8");
@@ -123,23 +118,5 @@ describe("ADM-005 capability-driven Admin menu", () => {
         /FX [A-Z][a-z]+|business[ _-]?admin|clinic[ _-]?admin|\.roles\b|role\s*===/i,
       );
     }
-  });
-
-  it("TC-ADM-005-08 every Admin page except the home calls the route gate", () => {
-    const root = join(process.cwd(), "src/app/admin");
-    const pages: string[] = [];
-    const walk = (dir: string) => {
-      for (const name of readdirSync(dir)) {
-        const path = join(dir, name);
-        if (statSync(path).isDirectory()) walk(path);
-        else if (name === "page.tsx") pages.push(path);
-      }
-    };
-    walk(root);
-    for (const page of pages) {
-      if (page === join(root, "page.tsx")) continue;
-      expect(readFileSync(page, "utf8"), page).toContain("requireRoute(");
-    }
-    expect(existsSync(join(root, "[...slug]", "page.tsx"))).toBe(true);
   });
 });
