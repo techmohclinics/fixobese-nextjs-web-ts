@@ -7,7 +7,7 @@ Module: Admin / Support Portal
 
 | ID | Task | Pri | Status | Blocked by | Depends on | AC | TC |
 | -- | ---- | --- | ------ | ---------- | ---------- | -- | -- |
-| [ADM-009](ADM-009-admin-patients-list-add-patient-button-and-row-routing.md) | Admin Patients list: Add patient button and row routing | P1 | TO DO | none | SHR-001, SHR-002, SHR-011, ADM-005, ADM-011, ADM-020 | 7 | 8 |
+| [ADM-009](ADM-009-admin-patients-list-add-patient-button-and-row-routing.md) | Admin Patients list: Add patient button and row routing | P1 | READY FOR REVIEW | none | SHR-001, SHR-002, SHR-011, ADM-005, ADM-011, ADM-020 | 7 | 8 |
 | [ADM-010](ADM-010-mark-a-patient-active-or-inactive.md) | Mark a patient active or inactive | P2 | TO DO | Business rule for what deactivation changes (Open question 1) | SHR-002, SHR-011, ADM-005 | 6 | 7 |
 | [ADM-011](ADM-011-add-patient-patient-details-section.md) | Add patient: patient details section | P0 | TO DO | none | FND-004, FND-013, FND-017, SHR-011, ADM-005, ADM-006 | 8 | 10 |
 | [ADM-012](ADM-012-add-patient-clinic-only-details-and-medical-history-tab.md) | Add patient: clinic-only details and Medical History tab | P1 | TO DO | none (UID rule and activity-level options are open questions, not blockers) | ADM-011 | 8 | 9 |

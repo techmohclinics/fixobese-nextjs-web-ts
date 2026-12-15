@@ -1,15 +1,19 @@
 import PatientList from "@/components/patient/patient-list";
 import RouteGate from "@/components/shell/route-gate";
+import { can } from "@/lib/auth/session";
 
 // My patients (SHR-001) for every role that has the list: the server returns only the
 // patients this person may see (care team, assigned or clinic scope).
 export default function Page() {
   return (
     <RouteGate route="/patients">
-      {({ me }) => (
+      {({ me, portals }) => (
         <PatientList
+          addHref={can(me, "patient.create") ? "/patients/new" : undefined}
           clinicLabel={me.clinics.map((c) => c.name).join(", ")}
           detailsBase="/patients"
+          // The clinic finishes onboarding steps 6-7 in the assessment record (ADM-020).
+          pendingBase={portals.includes("admin") ? "/onboarding" : undefined}
         />
       )}
     </RouteGate>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import useUiLabels from "@/hooks/use-ui-label";
@@ -18,6 +18,7 @@ import {
 import type { ListParams } from "@/lib/list-state";
 import { cn } from "@/lib/utils";
 import Badge from "@/components/ui/badge";
+import LabelButton from "@/components/ui/label-button";
 import ListScreen, { type ListColumn } from "@/components/ui/list-screen";
 
 const CHIP_LABEL = {
@@ -47,15 +48,27 @@ type PatientListProps = {
   detailsBase: string;
   /** Clinic name(s) for the subtitle and footer. */
   clinicLabel: string;
+  /** Where "+ Add patient" goes; the button is drawn only when this is given (ADM-009 AC-1). */
+  addHref?: string;
+  /**
+   * Route prefix for a patient whose onboarding is not complete (steps 6-7 are done by the
+   * clinic); without it every row opens Patient details (ADM-009 AC-2, AC-3).
+   */
+  pendingBase?: string;
 };
+
+/** A tab hidden at least this long refetches when it is shown again (ADM-009 AC-5). */
+export const REFETCH_AFTER_HIDDEN_MS = 30_000;
 
 /**
  * Scoped patient list (SHR-001): chips, search, paging and the seven columns.
  * Scope is the server's; this component sends no clinic or care-team parameter.
  */
 export default function PatientList({
+  addHref,
   clinicLabel,
   detailsBase,
+  pendingBase,
 }: PatientListProps) {
   const { getUiLabel } = useUiLabels();
   const router = useRouter();
@@ -106,6 +119,23 @@ export default function PatientList({
     [chip],
   );
 
+  // Patients who sign up in the app show up without a manual refresh.
+  useEffect(() => {
+    let hiddenAt: number | null = null;
+    const onVisibility = () => {
+      if (document.visibilityState === "hidden") {
+        hiddenAt = Date.now();
+        return;
+      }
+      const away = hiddenAt === null ? 0 : Date.now() - hiddenAt;
+      hiddenAt = null;
+      if (away >= REFETCH_AFTER_HIDDEN_MS && last.current)
+        void load(last.current);
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => document.removeEventListener("visibilitychange", onVisibility);
+  }, [load]);
+
   const onParamsChange = useCallback(
     (params: ListParams) => void load(params),
     [load],
@@ -130,7 +160,11 @@ export default function PatientList({
             name: row.name,
           })}
           className="grid font-medium hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
-          href={`${detailsBase}/${encodeURIComponent(row.id)}`}
+          href={`${
+            pendingBase && row.onboarding.status !== "COMPLETE"
+              ? pendingBase
+              : detailsBase
+          }/${encodeURIComponent(row.id)}`}
         >
           {row.name}
           <span className="text-xs font-normal text-muted-foreground">
@@ -214,16 +248,24 @@ export default function PatientList({
 
   return (
     <div className="grid gap-4">
-      <header className="grid gap-1">
-        <h1 className="text-2xl font-semibold">
-          {getUiLabel("PATIENT_LIST_TITLE")}
-        </h1>
-        <p className="text-sm text-muted-foreground">
-          {getUiLabel("PATIENT_LIST_SUBTITLE", {
-            clinic: clinicLabel,
-            pending: pendingText,
-          })}
-        </p>
+      <header className="flex flex-wrap items-start justify-between gap-3">
+        <div className="grid gap-1">
+          <h1 className="text-2xl font-semibold">
+            {getUiLabel("PATIENT_LIST_TITLE")}
+          </h1>
+          <p className="text-sm text-muted-foreground">
+            {getUiLabel("PATIENT_LIST_SUBTITLE", {
+              clinic: clinicLabel,
+              pending: pendingText,
+            })}
+          </p>
+        </div>
+        {addHref ? (
+          <LabelButton
+            labelKey="ADMIN_PATIENTS_ADD_BUTTON"
+            onClick={() => router.push(addHref)}
+          />
+        ) : null}
       </header>
       <ListScreen
         columns={columns}

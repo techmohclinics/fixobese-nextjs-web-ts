@@ -985,6 +985,7 @@ export const UI_LABEL = {
   ADMIN_CLINIC_NONE_LINKED_EMPTY:
     "No clinic is linked to your account. Ask your Super-admin.",
   ADMIN_CLINIC_OPTION_NOT_LIVE: "{clinic} · Not live",
+  ADMIN_PATIENTS_ADD_BUTTON: "+ Add patient",
 } as const;
 
 export type UiLabelKey = keyof typeof UI_LABEL;

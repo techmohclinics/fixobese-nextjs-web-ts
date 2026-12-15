@@ -160,3 +160,112 @@ describe("SHR-001 patient list", () => {
     expect(screen.queryByText("Stale Result")).toBeNull();
   });
 });
+
+describe("ADM-009 admin extras on the patient list", () => {
+  const showAdmin = (props: object = {}) =>
+    renderWithProviders(
+      <PatientList
+        addHref="/patients/new"
+        clinicLabel="Clinic A · Surat"
+        detailsBase="/patients"
+        pendingBase="/onboarding"
+        {...props}
+      />,
+    );
+
+  it("TC-ADM-009-01 the Add patient button is drawn only when the page gives an address, and opens it", async () => {
+    navigation.reset("/patients");
+    request.mockResolvedValue(result([row()]));
+    const u = userEvent.setup();
+    showAdmin();
+    await screen.findByText("Rohan Desai");
+    await u.click(screen.getByRole("button", { name: "+ Add patient" }));
+    expect(navigation.url).toBe("/patients/new");
+    cleanup();
+    show();
+    await screen.findByText("Rohan Desai");
+    expect(screen.queryByRole("button", { name: "+ Add patient" })).toBeNull();
+  });
+
+  it("TC-ADM-009-02 a patient whose onboarding is not complete opens the assessment record; a complete one opens Patient details", async () => {
+    navigation.reset("/patients");
+    request.mockResolvedValue(
+      result([
+        row({ id: "FXO-1", name: "Pending Clinic" }),
+        row({
+          id: "FXO-2",
+          name: "Awaiting Patient",
+          onboarding: { status: "AWAITING_PATIENT", done: 2 },
+        }),
+        row({
+          id: "FXO-3",
+          name: "All Done",
+          onboarding: { status: "COMPLETE", done: 5 },
+        }),
+      ]),
+    );
+    showAdmin();
+    const href = async (name: RegExp) =>
+      (await screen.findByRole("link", { name })).getAttribute("href");
+    expect(await href(/Pending Clinic/)).toBe("/onboarding/FXO-1");
+    expect(await href(/Awaiting Patient/)).toBe("/onboarding/FXO-2");
+    expect(await href(/All Done/)).toBe("/patients/FXO-3");
+  });
+
+  it("TC-ADM-009-03 without a pending address (other roles) every row opens Patient details", async () => {
+    navigation.reset("/patients");
+    request.mockResolvedValue(result([row()]));
+    show();
+    expect(
+      (await screen.findByRole("link", { name: /Rohan Desai/ })).getAttribute(
+        "href",
+      ),
+    ).toBe("/patients/FXO-0012");
+  });
+
+  it("TC-ADM-009-05 showing the page again after 30 s or more hidden refetches; a short absence does not", async () => {
+    navigation.reset("/patients");
+    request.mockResolvedValue(result([row()]));
+    const now = vi.spyOn(Date, "now");
+    now.mockReturnValue(1_000_000);
+    showAdmin();
+    await screen.findByText("Rohan Desai");
+    const calls = request.mock.calls.length;
+    const visibility = (state: "hidden" | "visible") => {
+      Object.defineProperty(document, "visibilityState", {
+        configurable: true,
+        value: state,
+      });
+      document.dispatchEvent(new Event("visibilitychange"));
+    };
+    visibility("hidden");
+    now.mockReturnValue(1_010_000);
+    visibility("visible");
+    expect(request.mock.calls.length).toBe(calls);
+    visibility("hidden");
+    now.mockReturnValue(1_050_000);
+    visibility("visible");
+    await waitFor(() => expect(request.mock.calls.length).toBe(calls + 1));
+    now.mockRestore();
+  });
+
+  it("TC-ADM-009-06 a failed load shows an error with retry and the Add button still works", async () => {
+    navigation.reset("/patients");
+    request.mockRejectedValue(new Error("boom"));
+    const u = userEvent.setup();
+    showAdmin();
+    expect(await screen.findByRole("alert")).toBeVisible();
+    expect(screen.queryByText(/boom/)).toBeNull();
+    await u.click(screen.getByRole("button", { name: "+ Add patient" }));
+    expect(navigation.url).toBe("/patients/new");
+  });
+
+  it("TC-ADM-009-07 the Flag column shows a dash while the ERP sends no flags", async () => {
+    navigation.reset("/patients");
+    request.mockResolvedValue(result([row()]));
+    showAdmin();
+    await screen.findByText("Rohan Desai");
+    const body = screen.getAllByRole("row")[1];
+    expect(within(body).getAllByText("—").length).toBeGreaterThan(0);
+  });
+});

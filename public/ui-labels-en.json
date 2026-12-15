@@ -3646,5 +3646,9 @@
   "ADMIN_CLINIC_OPTION_NOT_LIVE": {
     "type": "STRING",
     "value": "{clinic} · Not live"
+  },
+  "ADMIN_PATIENTS_ADD_BUTTON": {
+    "type": "STRING",
+    "value": "+ Add patient"
   }
 }
