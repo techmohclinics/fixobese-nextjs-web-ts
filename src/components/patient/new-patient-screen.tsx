@@ -1,9 +1,14 @@
 "use client";
 
-import { useEffect, useMemo, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import { useRouter } from "next/navigation";
 import useUiLabels from "@/hooks/use-ui-label";
 import useUnsavedGuard from "@/hooks/use-unsaved-guard";
 import { apiRequest } from "@/lib/api/client";
+import { errorToLabelKey } from "@/lib/errors/app-error";
+import type { CreatedPatient } from "@/lib/patient/erp-new-patient";
+import { onboardingBadgeText } from "@/lib/patient/onboarding";
+import { useToast } from "@/providers/toast-provider";
 import {
   BLOOD_GROUPS,
   EMPTY_NEW_PATIENT,
@@ -24,10 +29,37 @@ import Radio from "@/components/ui/radio";
 import SelectField from "@/components/ui/select-field";
 import Tabs from "@/components/ui/tabs";
 import Button from "@/components/ui/button";
+import Checkbox from "@/components/ui/checkbox";
+import LabelButton from "@/components/ui/label-button";
 import TextareaField from "@/components/ui/textarea-field";
 import type { PlainUiLabelKey } from "@/types";
 import TextField from "@/components/ui/text-field";
 import UnsavedChangesDialog from "@/components/ui/unsaved-changes-dialog";
+
+/** Names shown in "Missing or invalid: ...". */
+const FIELD_LABEL: Record<NewPatientField, PlainUiLabelKey> = {
+  firstName: "ADMIN_NEW_PATIENT_FIRST_NAME_LABEL",
+  middleName: "ADMIN_NEW_PATIENT_MIDDLE_NAME_LABEL",
+  lastName: "ADMIN_NEW_PATIENT_LAST_NAME_LABEL",
+  dateOfBirth: "ADMIN_NEW_PATIENT_DOB_LABEL",
+  gender: "ADMIN_NEW_PATIENT_GENDER_LABEL",
+  mobile: "ADMIN_NEW_PATIENT_MOBILE_LABEL",
+  email: "ADMIN_NEW_PATIENT_EMAIL_LABEL",
+  clinic: "ADMIN_NEW_PATIENT_CLINIC_LABEL",
+  bloodGroup: "ADMIN_NEW_PATIENT_BLOOD_GROUP_LABEL",
+  uid: "ADMIN_NEW_PATIENT_UID_LABEL",
+  reportPreference: "ADMIN_NEW_PATIENT_REPORT_PREFERENCE_LABEL",
+  alternatePhone: "ADMIN_NEW_PATIENT_ALT_PHONE_LABEL",
+  referredBy: "ADMIN_NEW_PATIENT_REFERRED_BY_LABEL",
+  notes: "ADMIN_NEW_PATIENT_NOTES_LABEL",
+  medication: "ADMIN_NEW_PATIENT_MEDICATION_LABEL",
+  medicalHistory: "ADMIN_NEW_PATIENT_MEDICAL_HISTORY_LABEL",
+  surgicalHistory: "ADMIN_NEW_PATIENT_SURGICAL_HISTORY_LABEL",
+  familyHistory: "ADMIN_NEW_PATIENT_FAMILY_HISTORY_LABEL",
+  allergyHistory: "ADMIN_NEW_PATIENT_ALLERGY_HISTORY_LABEL",
+  occupation: "ADMIN_NEW_PATIENT_OCCUPATION_LABEL",
+  activityLevel: "ADMIN_NEW_PATIENT_ACTIVITY_LEVEL_LABEL",
+};
 
 const MEDICAL_FIELDS: string[] = [
   "medication",
@@ -55,14 +87,9 @@ const GENDER_LABEL = {
 /**
  * New Patient (ADM-011): the "Patient details" section, the same fields the patient fills
  * in the app. Saving (ADM-013) and the Medical History tab (ADM-012) are built on top: they
- * receive the valid details through `onValid` and enable the second tab.
+ * add the next-step actions of the onboarding assessment.
  */
-export default function NewPatientScreen({
-  onValid,
-}: {
-  /** Called with the details when the form is submitted and every field is valid. */
-  onValid?: (details: NewPatientDetails) => void;
-}) {
+export default function NewPatientScreen() {
   const { getUiLabel } = useUiLabels();
   const context = useClinicContext();
   const [stored, setDraft] = useState<NewPatientDetails>(EMPTY_NEW_PATIENT);
@@ -73,6 +100,16 @@ export default function NewPatientScreen({
   const [dirty, setDirty] = useState(false);
   const [tab, setTab] = useState("details");
   const guard = useUnsavedGuard(dirty);
+  const router = useRouter();
+  const { toast } = useToast();
+  const [whatsapp, setWhatsapp] = useState(false);
+  const [sendLink, setSendLink] = useState(true);
+  const [busy, setBusy] = useState(false);
+  const [saved, setSaved] = useState<CreatedPatient | null>(null);
+  const [formError, setFormError] = useState<string | null>(null);
+  // One key per form: a retry after a lost answer returns the same patient (ADM-013 AC-8).
+  const idempotencyKey = useRef<string | null>(null);
+  const linkTicked = whatsapp && sendLink;
 
   useEffect(() => {
     let live = true;
@@ -118,13 +155,70 @@ export default function NewPatientScreen({
   const noClinic = clinics !== null && clinics.length === 0;
   const submit = (event: FormEvent) => {
     event.preventDefault();
+    attempt();
+  };
+  const attempt = () => {
     setSubmitted(true);
     const failing = Object.keys(errors);
     // Show the tab that holds the first problem.
     if (failing.length > 0 && failing.every((f) => MEDICAL_FIELDS.includes(f)))
       setTab("medical-history");
-    if (noClinic || failing.length > 0) return;
-    onValid?.(draft);
+    if (noClinic || failing.length > 0) {
+      setFormError(
+        failing.length > 0
+          ? getUiLabel("ADMIN_NEW_PATIENT_MISSING_FIELDS_ERROR", {
+              fields: failing
+                .map((f) => getUiLabel(FIELD_LABEL[f as NewPatientField]))
+                .join(", "),
+            })
+          : null,
+      );
+      return;
+    }
+    void save();
+  };
+
+  const save = async () => {
+    if (busy || saved) return;
+    setBusy(true);
+    setFormError(null);
+    idempotencyKey.current ??= crypto.randomUUID();
+    try {
+      const { data } = await apiRequest<CreatedPatient>("/api/patients", {
+        method: "POST",
+        headers: { "Idempotency-Key": idempotencyKey.current },
+        body: {
+          ...draft,
+          bloodGroup: draft.bloodGroup || null,
+          reportPreference: draft.reportPreference || null,
+          whatsapp,
+          sendAppLink: linkTicked,
+        },
+      });
+      setSaved(data);
+      setDirty(false);
+      toast({
+        message: data.appLinkRequested
+          ? getUiLabel("ADMIN_NEW_PATIENT_SAVED_LINK_TOAST", {
+              mobile: data.mobile,
+            })
+          : getUiLabel("ADMIN_NEW_PATIENT_SAVED_TOAST"),
+        tone: "success",
+      });
+    } catch (failure) {
+      const code = (failure as { code?: string }).code;
+      const fields = (failure as { details?: { fields?: unknown } }).details
+        ?.fields;
+      // The ERP refused it, so nothing was created and a fresh key is safe.
+      if (fields || code === "out_of_scope") idempotencyKey.current = null;
+      setFormError(
+        code === "idempotency_key_reused" || code === "request_in_progress"
+          ? getUiLabel("ADMIN_NEW_PATIENT_IN_PROGRESS_ERROR")
+          : getUiLabel(errorToLabelKey(failure)),
+      );
+    } finally {
+      setBusy(false);
+    }
   };
 
   const clinicError = clinicsFailed
@@ -190,264 +284,301 @@ export default function NewPatientScreen({
   );
 
   const details = (
-    <form className="grid gap-6" noValidate onSubmit={submit}>
-      <h2 className="text-base font-semibold">
-        {getUiLabel("ADMIN_NEW_PATIENT_DETAILS_SECTION_TITLE")}
-      </h2>
-      <div className="grid gap-4 md:grid-cols-3">
-        {nameField(
-          "firstName",
-          "ADMIN_NEW_PATIENT_FIRST_NAME_LABEL",
-          "ADMIN_NEW_PATIENT_FIRST_NAME_PLACEHOLDER",
-        )}
-        {nameField(
-          "middleName",
-          "ADMIN_NEW_PATIENT_MIDDLE_NAME_LABEL",
-          "ADMIN_NEW_PATIENT_MIDDLE_NAME_PLACEHOLDER",
-        )}
-        {nameField(
-          "lastName",
-          "ADMIN_NEW_PATIENT_LAST_NAME_LABEL",
-          "ADMIN_NEW_PATIENT_LAST_NAME_PLACEHOLDER",
-        )}
-      </div>
-      <div className="grid gap-4 md:grid-cols-2">
-        <DateField
-          errorMessage={shown("dateOfBirth")}
-          label={getUiLabel("ADMIN_NEW_PATIENT_DOB_LABEL")}
-          max={localToday()}
-          onChange={(iso) => set("dateOfBirth", iso)}
-          required
-          value={draft.dateOfBirth}
-        />
-        <fieldset
-          aria-describedby={shown("gender") ? "gender-error" : undefined}
-          className="grid content-start gap-2"
-        >
-          <legend className="mb-2 text-sm font-medium">
-            {getUiLabel("ADMIN_NEW_PATIENT_GENDER_LABEL")}
-            <span aria-hidden="true" className="ml-0.5 text-destructive">
-              *
-            </span>
-          </legend>
-          <div className="flex gap-6">
-            {GENDERS.map((gender) => (
-              <Radio
-                checked={draft.gender === gender}
-                key={gender}
-                label={getUiLabel(GENDER_LABEL[gender])}
-                name="gender"
-                onChange={() => set("gender", gender)}
-                value={gender}
-              />
-            ))}
-          </div>
-          {shown("gender") ? (
-            <p
-              className="text-sm text-destructive"
-              id="gender-error"
-              role="alert"
-            >
-              {shown("gender")}
-            </p>
-          ) : null}
-        </fieldset>
-      </div>
-      <div className="grid gap-4 md:grid-cols-2">
-        <FormField
-          error={shown("mobile")}
-          hint={getUiLabel("ADMIN_NEW_PATIENT_MOBILE_HELPER")}
-          label={getUiLabel("ADMIN_NEW_PATIENT_MOBILE_LABEL")}
-          required
-        >
-          {(control) => (
-            <div className="flex items-center gap-2">
-              <span
-                aria-hidden="true"
-                className="flex h-10 items-center rounded-lg border border-input bg-muted px-3 text-sm"
-              >
-                +91
-              </span>
-              <Input
-                {...control}
-                autoComplete="off"
-                inputMode="numeric"
-                maxLength={10}
-                onBlur={() => blur("mobile")}
-                onChange={(e) =>
-                  set("mobile", e.target.value.replace(/\D/g, "").slice(0, 10))
-                }
-                placeholder={getUiLabel("ADMIN_NEW_PATIENT_MOBILE_PLACEHOLDER")}
-                value={draft.mobile}
-              />
-            </div>
-          )}
-        </FormField>
-        <FormField
-          error={shown("email")}
-          hint={getUiLabel("ADMIN_NEW_PATIENT_EMAIL_HELPER")}
-          label={getUiLabel("ADMIN_NEW_PATIENT_EMAIL_LABEL")}
-        >
-          {(control) => (
-            <Input
-              {...control}
-              autoComplete="off"
-              onBlur={() => blur("email")}
-              onChange={(e) => set("email", e.target.value)}
-              placeholder={getUiLabel("ADMIN_NEW_PATIENT_EMAIL_PLACEHOLDER")}
-              type="email"
-              value={draft.email}
-            />
-          )}
-        </FormField>
-      </div>
-      <div className="grid gap-4 md:grid-cols-2">
-        <SelectField
-          disabled={clinics === null && !clinicsFailed}
-          errorMessage={clinicError}
-          labelKey="ADMIN_NEW_PATIENT_CLINIC_LABEL"
-          onBlur={() => blur("clinic")}
-          onChange={(e) => set("clinic", e.target.value)}
-          required
-          value={draft.clinic}
-        >
-          {(clinics ?? []).map((clinic) => (
-            <option key={clinic.id} value={clinic.id}>
-              {clinic.isLive
-                ? clinic.name
-                : getUiLabel("ADMIN_CLINIC_OPTION_NOT_LIVE", {
-                    clinic: clinic.name,
-                  })}
-            </option>
-          ))}
-        </SelectField>
-      </div>
-      <section className="grid gap-4">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="text-base font-semibold">
-            {getUiLabel("ADMIN_NEW_PATIENT_CLINIC_ONLY_SECTION_TITLE")}
-          </h2>
-          {/* Phase 2 placeholder: drawn, disabled, does nothing. */}
-          <Button
-            disabled
-            title={getUiLabel("ADMIN_NEW_PATIENT_ABDM_TOOLTIP")}
-            type="button"
-            variant="outline"
-          >
-            {getUiLabel("ADMIN_NEW_PATIENT_ABDM_BUTTON")}
-          </Button>
-        </div>
+    <form noValidate onSubmit={submit}>
+      <fieldset
+        className="grid min-w-0 gap-6 border-0 p-0"
+        disabled={Boolean(saved)}
+      >
+        <h2 className="text-base font-semibold">
+          {getUiLabel("ADMIN_NEW_PATIENT_DETAILS_SECTION_TITLE")}
+        </h2>
         <div className="grid gap-4 md:grid-cols-3">
-          <FormField label={getUiLabel("ADMIN_NEW_PATIENT_STATUS_LABEL")}>
+          {nameField(
+            "firstName",
+            "ADMIN_NEW_PATIENT_FIRST_NAME_LABEL",
+            "ADMIN_NEW_PATIENT_FIRST_NAME_PLACEHOLDER",
+          )}
+          {nameField(
+            "middleName",
+            "ADMIN_NEW_PATIENT_MIDDLE_NAME_LABEL",
+            "ADMIN_NEW_PATIENT_MIDDLE_NAME_PLACEHOLDER",
+          )}
+          {nameField(
+            "lastName",
+            "ADMIN_NEW_PATIENT_LAST_NAME_LABEL",
+            "ADMIN_NEW_PATIENT_LAST_NAME_PLACEHOLDER",
+          )}
+        </div>
+        <div className="grid gap-4 md:grid-cols-2">
+          <DateField
+            errorMessage={shown("dateOfBirth")}
+            label={getUiLabel("ADMIN_NEW_PATIENT_DOB_LABEL")}
+            max={localToday()}
+            onChange={(iso) => set("dateOfBirth", iso)}
+            required
+            value={draft.dateOfBirth}
+          />
+          <fieldset
+            aria-describedby={shown("gender") ? "gender-error" : undefined}
+            className="grid content-start gap-2"
+          >
+            <legend className="mb-2 text-sm font-medium">
+              {getUiLabel("ADMIN_NEW_PATIENT_GENDER_LABEL")}
+              <span aria-hidden="true" className="ml-0.5 text-destructive">
+                *
+              </span>
+            </legend>
+            <div className="flex gap-6">
+              {GENDERS.map((gender) => (
+                <Radio
+                  checked={draft.gender === gender}
+                  key={gender}
+                  label={getUiLabel(GENDER_LABEL[gender])}
+                  name="gender"
+                  onChange={() => set("gender", gender)}
+                  value={gender}
+                />
+              ))}
+            </div>
+            {shown("gender") ? (
+              <p
+                className="text-sm text-destructive"
+                id="gender-error"
+                role="alert"
+              >
+                {shown("gender")}
+              </p>
+            ) : null}
+          </fieldset>
+        </div>
+        <div className="grid gap-4 md:grid-cols-2">
+          <FormField
+            error={shown("mobile")}
+            hint={getUiLabel("ADMIN_NEW_PATIENT_MOBILE_HELPER")}
+            label={getUiLabel("ADMIN_NEW_PATIENT_MOBILE_LABEL")}
+            required
+          >
+            {(control) => (
+              <div className="flex items-center gap-2">
+                <span
+                  aria-hidden="true"
+                  className="flex h-10 items-center rounded-lg border border-input bg-muted px-3 text-sm"
+                >
+                  +91
+                </span>
+                <Input
+                  {...control}
+                  autoComplete="off"
+                  inputMode="numeric"
+                  maxLength={10}
+                  onBlur={() => blur("mobile")}
+                  onChange={(e) =>
+                    set(
+                      "mobile",
+                      e.target.value.replace(/\D/g, "").slice(0, 10),
+                    )
+                  }
+                  placeholder={getUiLabel(
+                    "ADMIN_NEW_PATIENT_MOBILE_PLACEHOLDER",
+                  )}
+                  value={draft.mobile}
+                />
+              </div>
+            )}
+          </FormField>
+          <FormField
+            error={shown("email")}
+            hint={getUiLabel("ADMIN_NEW_PATIENT_EMAIL_HELPER")}
+            label={getUiLabel("ADMIN_NEW_PATIENT_EMAIL_LABEL")}
+          >
             {(control) => (
               <Input
                 {...control}
-                placeholder={getUiLabel("PATIENT_STATUS_ACTIVE_BADGE")}
-                readOnly
-                value={getUiLabel("PATIENT_STATUS_ACTIVE_BADGE")}
+                autoComplete="off"
+                onBlur={() => blur("email")}
+                onChange={(e) => set("email", e.target.value)}
+                placeholder={getUiLabel("ADMIN_NEW_PATIENT_EMAIL_PLACEHOLDER")}
+                type="email"
+                value={draft.email}
               />
             )}
           </FormField>
-          <SelectField
-            labelKey="ADMIN_NEW_PATIENT_BLOOD_GROUP_LABEL"
-            onChange={(e) =>
-              set(
-                "bloodGroup",
-                e.target.value as NewPatientDetails["bloodGroup"],
-              )
-            }
-            value={draft.bloodGroup}
-          >
-            {BLOOD_GROUPS.map((group) => (
-              <option key={group} value={group}>
-                {group}
-              </option>
-            ))}
-          </SelectField>
-          {text(
-            "uid",
-            "ADMIN_NEW_PATIENT_UID_LABEL",
-            "ADMIN_NEW_PATIENT_UID_PLACEHOLDER",
-            LIMITS.shortText,
-          )}
-          <SelectField
-            labelKey="ADMIN_NEW_PATIENT_REPORT_PREFERENCE_LABEL"
-            onChange={(e) =>
-              set(
-                "reportPreference",
-                e.target.value as NewPatientDetails["reportPreference"],
-              )
-            }
-            value={draft.reportPreference}
-          >
-            {REPORT_PREFERENCES.map((preference) => (
-              <option key={preference} value={preference}>
-                {getUiLabel(REPORT_PREFERENCE_LABEL[preference])}
-              </option>
-            ))}
-          </SelectField>
-          {text(
-            "alternatePhone",
-            "ADMIN_NEW_PATIENT_ALT_PHONE_LABEL",
-            "ADMIN_NEW_PATIENT_ALT_PHONE_PLACEHOLDER",
-          )}
-          {text(
-            "referredBy",
-            "ADMIN_NEW_PATIENT_REFERRED_BY_LABEL",
-            "ADMIN_NEW_PATIENT_REFERRED_BY_PLACEHOLDER",
-            LIMITS.shortText,
-          )}
         </div>
-        {area(
-          "notes",
-          "ADMIN_NEW_PATIENT_NOTES_LABEL",
-          "ADMIN_NEW_PATIENT_NOTES_PLACEHOLDER",
-        )}
-      </section>
+        <div className="grid gap-4 md:grid-cols-2">
+          <SelectField
+            disabled={clinics === null && !clinicsFailed}
+            errorMessage={clinicError}
+            labelKey="ADMIN_NEW_PATIENT_CLINIC_LABEL"
+            onBlur={() => blur("clinic")}
+            onChange={(e) => set("clinic", e.target.value)}
+            required
+            value={draft.clinic}
+          >
+            {(clinics ?? []).map((clinic) => (
+              <option key={clinic.id} value={clinic.id}>
+                {clinic.isLive
+                  ? clinic.name
+                  : getUiLabel("ADMIN_CLINIC_OPTION_NOT_LIVE", {
+                      clinic: clinic.name,
+                    })}
+              </option>
+            ))}
+          </SelectField>
+        </div>
+        <section className="grid gap-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h2 className="text-base font-semibold">
+              {getUiLabel("ADMIN_NEW_PATIENT_CLINIC_ONLY_SECTION_TITLE")}
+            </h2>
+            {/* Phase 2 placeholder: drawn, disabled, does nothing. */}
+            <Button
+              disabled
+              title={getUiLabel("ADMIN_NEW_PATIENT_ABDM_TOOLTIP")}
+              type="button"
+              variant="outline"
+            >
+              {getUiLabel("ADMIN_NEW_PATIENT_ABDM_BUTTON")}
+            </Button>
+          </div>
+          <div className="grid gap-4 md:grid-cols-3">
+            <FormField label={getUiLabel("ADMIN_NEW_PATIENT_STATUS_LABEL")}>
+              {(control) => (
+                <Input
+                  {...control}
+                  placeholder={getUiLabel("PATIENT_STATUS_ACTIVE_BADGE")}
+                  readOnly
+                  value={getUiLabel("PATIENT_STATUS_ACTIVE_BADGE")}
+                />
+              )}
+            </FormField>
+            <SelectField
+              labelKey="ADMIN_NEW_PATIENT_BLOOD_GROUP_LABEL"
+              onChange={(e) =>
+                set(
+                  "bloodGroup",
+                  e.target.value as NewPatientDetails["bloodGroup"],
+                )
+              }
+              value={draft.bloodGroup}
+            >
+              {BLOOD_GROUPS.map((group) => (
+                <option key={group} value={group}>
+                  {group}
+                </option>
+              ))}
+            </SelectField>
+            {text(
+              "uid",
+              "ADMIN_NEW_PATIENT_UID_LABEL",
+              "ADMIN_NEW_PATIENT_UID_PLACEHOLDER",
+              LIMITS.shortText,
+            )}
+            <SelectField
+              labelKey="ADMIN_NEW_PATIENT_REPORT_PREFERENCE_LABEL"
+              onChange={(e) =>
+                set(
+                  "reportPreference",
+                  e.target.value as NewPatientDetails["reportPreference"],
+                )
+              }
+              value={draft.reportPreference}
+            >
+              {REPORT_PREFERENCES.map((preference) => (
+                <option key={preference} value={preference}>
+                  {getUiLabel(REPORT_PREFERENCE_LABEL[preference])}
+                </option>
+              ))}
+            </SelectField>
+            {text(
+              "alternatePhone",
+              "ADMIN_NEW_PATIENT_ALT_PHONE_LABEL",
+              "ADMIN_NEW_PATIENT_ALT_PHONE_PLACEHOLDER",
+            )}
+            {text(
+              "referredBy",
+              "ADMIN_NEW_PATIENT_REFERRED_BY_LABEL",
+              "ADMIN_NEW_PATIENT_REFERRED_BY_PLACEHOLDER",
+              LIMITS.shortText,
+            )}
+          </div>
+          {area(
+            "notes",
+            "ADMIN_NEW_PATIENT_NOTES_LABEL",
+            "ADMIN_NEW_PATIENT_NOTES_PLACEHOLDER",
+          )}
+        </section>
+        <section className="grid gap-2">
+          <Checkbox
+            checked={whatsapp}
+            label={getUiLabel("ADMIN_NEW_PATIENT_WHATSAPP_AGREED_LABEL")}
+            onChange={(e) => {
+              setWhatsapp(e.target.checked);
+              setDirty(true);
+            }}
+          />
+          <Checkbox
+            checked={linkTicked}
+            disabled={!whatsapp}
+            label={getUiLabel("ADMIN_NEW_PATIENT_SEND_LINK_LABEL")}
+            onChange={(e) => {
+              setSendLink(e.target.checked);
+              setDirty(true);
+            }}
+          />
+          <p className="text-sm text-muted-foreground">
+            {getUiLabel("ADMIN_NEW_PATIENT_SEND_LINK_HELPER")}
+          </p>
+        </section>
+      </fieldset>
     </form>
   );
 
   const history = (
-    <form className="grid gap-4" noValidate onSubmit={submit}>
-      {area(
-        "medication",
-        "ADMIN_NEW_PATIENT_MEDICATION_LABEL",
-        "ADMIN_NEW_PATIENT_MEDICATION_PLACEHOLDER",
-      )}
-      {area(
-        "medicalHistory",
-        "ADMIN_NEW_PATIENT_MEDICAL_HISTORY_LABEL",
-        "ADMIN_NEW_PATIENT_MEDICAL_HISTORY_PLACEHOLDER",
-      )}
-      {area(
-        "surgicalHistory",
-        "ADMIN_NEW_PATIENT_SURGICAL_HISTORY_LABEL",
-        "ADMIN_NEW_PATIENT_SURGICAL_HISTORY_PLACEHOLDER",
-      )}
-      {area(
-        "familyHistory",
-        "ADMIN_NEW_PATIENT_FAMILY_HISTORY_LABEL",
-        "ADMIN_NEW_PATIENT_FAMILY_HISTORY_PLACEHOLDER",
-      )}
-      {area(
-        "allergyHistory",
-        "ADMIN_NEW_PATIENT_ALLERGY_HISTORY_LABEL",
-        "ADMIN_NEW_PATIENT_ALLERGY_HISTORY_PLACEHOLDER",
-      )}
-      <div className="grid gap-4 md:grid-cols-2">
-        {text(
-          "occupation",
-          "ADMIN_NEW_PATIENT_OCCUPATION_LABEL",
-          "ADMIN_NEW_PATIENT_OCCUPATION_PLACEHOLDER",
-          LIMITS.shortText,
+    <form noValidate onSubmit={submit}>
+      <fieldset
+        className="grid min-w-0 gap-4 border-0 p-0"
+        disabled={Boolean(saved)}
+      >
+        {area(
+          "medication",
+          "ADMIN_NEW_PATIENT_MEDICATION_LABEL",
+          "ADMIN_NEW_PATIENT_MEDICATION_PLACEHOLDER",
         )}
-        {text(
-          "activityLevel",
-          "ADMIN_NEW_PATIENT_ACTIVITY_LEVEL_LABEL",
-          "ADMIN_NEW_PATIENT_ACTIVITY_LEVEL_PLACEHOLDER",
-          LIMITS.shortText,
+        {area(
+          "medicalHistory",
+          "ADMIN_NEW_PATIENT_MEDICAL_HISTORY_LABEL",
+          "ADMIN_NEW_PATIENT_MEDICAL_HISTORY_PLACEHOLDER",
         )}
-      </div>
+        {area(
+          "surgicalHistory",
+          "ADMIN_NEW_PATIENT_SURGICAL_HISTORY_LABEL",
+          "ADMIN_NEW_PATIENT_SURGICAL_HISTORY_PLACEHOLDER",
+        )}
+        {area(
+          "familyHistory",
+          "ADMIN_NEW_PATIENT_FAMILY_HISTORY_LABEL",
+          "ADMIN_NEW_PATIENT_FAMILY_HISTORY_PLACEHOLDER",
+        )}
+        {area(
+          "allergyHistory",
+          "ADMIN_NEW_PATIENT_ALLERGY_HISTORY_LABEL",
+          "ADMIN_NEW_PATIENT_ALLERGY_HISTORY_PLACEHOLDER",
+        )}
+        <div className="grid gap-4 md:grid-cols-2">
+          {text(
+            "occupation",
+            "ADMIN_NEW_PATIENT_OCCUPATION_LABEL",
+            "ADMIN_NEW_PATIENT_OCCUPATION_PLACEHOLDER",
+            LIMITS.shortText,
+          )}
+          {text(
+            "activityLevel",
+            "ADMIN_NEW_PATIENT_ACTIVITY_LEVEL_LABEL",
+            "ADMIN_NEW_PATIENT_ACTIVITY_LEVEL_PLACEHOLDER",
+            LIMITS.shortText,
+          )}
+        </div>
+      </fieldset>
     </form>
   );
 
@@ -457,10 +588,74 @@ export default function NewPatientScreen({
         <h1 className="text-2xl font-semibold">
           {getUiLabel("ADMIN_NEW_PATIENT_TITLE")}
         </h1>
-        <Badge variant="warning">
-          {getUiLabel("ADMIN_NEW_PATIENT_NOT_SAVED_BADGE")}
-        </Badge>
+        {saved ? (
+          <>
+            <Badge variant="success">
+              {getUiLabel("ADMIN_NEW_PATIENT_SAVED_BADGE")}
+            </Badge>
+            <Badge variant="neutral">{saved.id}</Badge>
+            <Badge variant="neutral">
+              {onboardingBadgeText(
+                { status: "AWAITING_PATIENT", done: 0, tone: "neutral" },
+                getUiLabel,
+              )}
+            </Badge>
+          </>
+        ) : (
+          <Badge variant="warning">
+            {getUiLabel("ADMIN_NEW_PATIENT_NOT_SAVED_BADGE")}
+          </Badge>
+        )}
+        {saved ? null : (
+          <LabelButton
+            className="ml-auto"
+            disabled={clinics === null && !clinicsFailed}
+            isLoading={busy}
+            labelKey="COMMON_BUTTON_SAVE"
+            onClick={attempt}
+          />
+        )}
       </header>
+      {formError ? (
+        <p
+          className="rounded-lg bg-destructive/10 p-3 text-sm text-destructive"
+          role="alert"
+        >
+          {formError}
+        </p>
+      ) : null}
+      {saved ? (
+        <section
+          aria-label={getUiLabel("ADMIN_NEW_PATIENT_NEXT_STEP_TITLE")}
+          className="grid gap-3 rounded-lg border bg-card p-4"
+        >
+          <h2 className="text-base font-semibold">
+            {getUiLabel("ADMIN_NEW_PATIENT_NEXT_STEP_TITLE")}
+          </h2>
+          <div className="flex flex-wrap gap-2">
+            {/* The assessment record is ADM-020. */}
+            <LabelButton
+              labelKey="ADMIN_NEW_PATIENT_FILL_ASSESSMENT_BUTTON"
+              onClick={() =>
+                router.push(`/onboarding/${encodeURIComponent(saved.id)}`)
+              }
+            />
+            {saved.appLinkRequested ? null : (
+              // Sending a link later is ADM-016: drawn, disabled until it is built.
+              <LabelButton
+                disabled
+                labelKey="ADMIN_NEW_PATIENT_SEND_LINK_BUTTON"
+                variant="outline"
+              />
+            )}
+            <LabelButton
+              labelKey="ADMIN_NEW_PATIENT_BACK_BUTTON"
+              onClick={() => router.push("/patients")}
+              variant="outline"
+            />
+          </div>
+        </section>
+      ) : null}
       <Tabs
         ariaLabel={getUiLabel("ADMIN_NEW_PATIENT_TABS_ARIA")}
         onValueChange={setTab}

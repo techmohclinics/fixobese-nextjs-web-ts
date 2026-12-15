@@ -1,0 +1,190 @@
+// @vitest-environment node
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { http, HttpResponse } from "msw";
+import { setupServer } from "msw/node";
+
+const BASE = "https://erp.fixobese.test";
+const V1 = `${BASE}/api/method/fixobese.api.v1.`;
+const jar = new Map<string, string>();
+vi.mock("next/headers", () => ({
+  cookies: async () => ({
+    get: (n: string) => (jar.has(n) ? { value: jar.get(n) } : undefined),
+  }),
+}));
+vi.mock("server-only", () => ({}));
+const server = setupServer();
+beforeEach(() => {
+  server.listen();
+  vi.resetModules();
+  vi.stubEnv("ERPNEXT_BASE_URL", BASE);
+  jar.set("fixobese_access", "fxa_1");
+  jar.set("fixobese_refresh", "fxr_1");
+});
+afterEach(() => {
+  server.resetHandlers();
+  server.close();
+  vi.unstubAllEnvs();
+});
+
+describe("ADM-011 clinics route", () => {
+  it("TC-ADM-011-11 returns the clinics the server allows, with the not-live flag, uncached", async () => {
+    server.use(
+      http.get(`${V1}portal.patient.clinics`, () =>
+        HttpResponse.json({
+          data: {
+            clinics: [
+              { id: "SUR", name: "Surat", code: "SUR", is_live: true },
+              { id: "AMD", name: "Ahmedabad", code: null, is_live: false },
+            ],
+          },
+        }),
+      ),
+    );
+    const { GET } = await import("@/app/api/patients/clinics/route");
+    const res = (await GET()) as Response;
+    expect(res.headers.get("Cache-Control")).toBe("no-store");
+    expect((await res.json()).data.clinics).toEqual([
+      { id: "SUR", name: "Surat", isLive: true },
+      { id: "AMD", name: "Ahmedabad", isLive: false },
+    ]);
+  });
+
+  it("TC-ADM-011-12 a refusal from the server is passed on, an odd answer is 503", async () => {
+    server.use(
+      http.get(`${V1}portal.patient.clinics`, () =>
+        HttpResponse.json(
+          { error: { code: "FORBIDDEN", message: "No" } },
+          { status: 403 },
+        ),
+      ),
+    );
+    const { GET } = await import("@/app/api/patients/clinics/route");
+    expect(((await GET()) as Response).status).toBe(403);
+    server.use(
+      http.get(`${V1}portal.patient.clinics`, () =>
+        HttpResponse.json({ data: { nope: 1 } }),
+      ),
+    );
+    expect(((await GET()) as Response).status).toBe(503);
+  });
+});
+
+const body = {
+  firstName: "Rohan",
+  middleName: "",
+  lastName: "Desai",
+  dateOfBirth: "1990-02-03",
+  gender: "Male",
+  mobile: "9876543210",
+  email: "",
+  clinic: "SUR",
+  bloodGroup: null,
+  reportPreference: null,
+  whatsapp: false,
+  sendAppLink: true,
+};
+const post = (key: string | null, payload: unknown = body) =>
+  new Request("https://p.test/api/patients", {
+    method: "POST",
+    headers: {
+      "content-type": "application/json",
+      ...(key ? { "Idempotency-Key": key } : {}),
+    },
+    body: JSON.stringify(payload),
+  });
+const erpCreated = {
+  id: "FXO-0042",
+  full_name: "Rohan Desai",
+  mobile: "9876543210",
+  clinic: "SUR",
+  is_active: true,
+  joined_via: "Clinic",
+  onboarding_status: "Awaiting patient",
+  app_link_requested: false,
+};
+
+describe("ADM-013 create patient route", () => {
+  it("TC-ADM-013-01 sends the ERP body with the key, never asks for the link without consent, and maps the answer", async () => {
+    let sent: Record<string, unknown> = {};
+    let key: string | null = null;
+    server.use(
+      http.post(`${V1}portal.patient.create`, async ({ request }) => {
+        sent = (await request.json()) as Record<string, unknown>;
+        key = request.headers.get("Idempotency-Key");
+        return HttpResponse.json({ data: erpCreated });
+      }),
+    );
+    const { POST } = await import("@/app/api/patients/route");
+    const res = (await POST(post("key-1"))) as Response;
+    expect(key).toBe("key-1");
+    expect(sent).toMatchObject({
+      first_name: "Rohan",
+      middle_name: null,
+      date_of_birth: "1990-02-03",
+      clinic: "SUR",
+      whatsapp: false,
+      send_app_link: false,
+    });
+    expect((await res.json()).data).toEqual({
+      id: "FXO-0042",
+      name: "Rohan Desai",
+      mobile: "9876543210",
+      active: true,
+      onboardingStatus: "Awaiting patient",
+      appLinkRequested: false,
+    });
+  });
+
+  it("TC-ADM-013-07 the link is asked for only when consent is given too", async () => {
+    let sent: Record<string, unknown> = {};
+    server.use(
+      http.post(`${V1}portal.patient.create`, async ({ request }) => {
+        sent = (await request.json()) as Record<string, unknown>;
+        return HttpResponse.json({ data: erpCreated });
+      }),
+    );
+    const { POST } = await import("@/app/api/patients/route");
+    await POST(post("k", { ...body, whatsapp: true }));
+    expect(sent.send_app_link).toBe(true);
+  });
+
+  it("TC-ADM-013-08 a call without a key or with a bad body never reaches the ERP", async () => {
+    let calls = 0;
+    server.use(
+      http.post(`${V1}portal.patient.create`, () => {
+        calls += 1;
+        return HttpResponse.json({ data: erpCreated });
+      }),
+    );
+    const { POST } = await import("@/app/api/patients/route");
+    expect(((await POST(post(null))) as Response).status).toBe(400);
+    expect(
+      ((await POST(post("k", { ...body, mobile: "123" }))) as Response).status,
+    ).toBe(400);
+    expect(calls).toBe(0);
+  });
+
+  it("TC-ADM-013-09 a user without patient.create gets the ERP's 403; a clinic that is not theirs is out_of_scope", async () => {
+    server.use(
+      http.post(`${V1}portal.patient.create`, () =>
+        HttpResponse.json(
+          { error: { code: "FORBIDDEN", message: "No" } },
+          { status: 403 },
+        ),
+      ),
+    );
+    const { POST } = await import("@/app/api/patients/route");
+    expect(((await POST(post("k"))) as Response).status).toBe(403);
+    server.use(
+      http.post(`${V1}portal.patient.create`, () =>
+        HttpResponse.json(
+          { error: { code: "OUT_OF_SCOPE", message: "Not yours" } },
+          { status: 403 },
+        ),
+      ),
+    );
+    const res = (await POST(post("k2"))) as Response;
+    expect(res.status).toBe(403);
+    expect((await res.json()).error.code).toBe("out_of_scope");
+  });
+});

@@ -1060,6 +1060,21 @@ export const UI_LABEL = {
   ADMIN_NEW_PATIENT_TEXT_LT_ERROR: "Put a space after the “<” character.",
   ADMIN_NEW_PATIENT_ABDM_BUTTON: "ABDM",
   ADMIN_NEW_PATIENT_ABDM_TOOLTIP: "Coming in Phase 2",
+  ADMIN_NEW_PATIENT_SAVED_BADGE: "Active",
+  ADMIN_NEW_PATIENT_WHATSAPP_AGREED_LABEL:
+    "Patient agreed to WhatsApp messages",
+  ADMIN_NEW_PATIENT_SEND_LINK_LABEL: "Send the app link by WhatsApp",
+  ADMIN_NEW_PATIENT_SEND_LINK_HELPER:
+    "The patient signs in with this mobile number and sees “Welcome back”.",
+  ADMIN_NEW_PATIENT_SAVED_LINK_TOAST: "Saved · sign-up link sent to {mobile}",
+  ADMIN_NEW_PATIENT_SAVED_TOAST: "Saved",
+  ADMIN_NEW_PATIENT_MISSING_FIELDS_ERROR: "Missing or invalid: {fields}",
+  ADMIN_NEW_PATIENT_NEXT_STEP_TITLE: "Next: complete onboarding.",
+  ADMIN_NEW_PATIENT_FILL_ASSESSMENT_BUTTON: "Fill the assessment now",
+  ADMIN_NEW_PATIENT_SEND_LINK_BUTTON: "Ask them to use the app (send link)",
+  ADMIN_NEW_PATIENT_BACK_BUTTON: "Back to patients",
+  ADMIN_NEW_PATIENT_IN_PROGRESS_ERROR:
+    "Still saving. Check the patient list before trying again.",
 } as const;
 
 export type UiLabelKey = keyof typeof UI_LABEL;

@@ -1,5 +1,11 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { cleanup, fireEvent, screen } from "@testing-library/react";
+import {
+  cleanup,
+  fireEvent,
+  screen,
+  waitFor,
+  within,
+} from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { renderWithProviders } from "@/test/render";
 import { navigation } from "@/test/mock-navigation";
@@ -21,6 +27,32 @@ vi.mock("next/link", () => ({
     </a>
   ),
 }));
+// The calendar is tested on its own; here the date is a plain input (ISO value).
+vi.mock("@/components/ui/date-field", () => ({
+  default: ({
+    label,
+    value,
+    onChange,
+    errorMessage,
+  }: {
+    label: string;
+    value: string;
+    onChange: (iso: string) => void;
+    errorMessage?: string;
+  }) => (
+    <div>
+      <label>
+        {label}
+        <input
+          onChange={(e) => onChange(e.target.value)}
+          placeholder="date"
+          value={value}
+        />
+      </label>
+      {errorMessage ? <p role="alert">{errorMessage}</p> : null}
+    </div>
+  ),
+}));
 const request = vi.fn();
 vi.mock("@/lib/api/client", async (orig) => ({
   ...(await orig<object>()),
@@ -35,21 +67,35 @@ afterEach(() => {
 const SUR = { id: "SUR", name: "Fixobese Surat", isLive: true };
 const AMD = { id: "AMD", name: "Fixobese Ahmedabad", isLive: false };
 
+const created = (over: object = {}) => ({
+  id: "FXO-0042",
+  name: "Rohan Desai",
+  mobile: "9876543210",
+  active: true,
+  onboardingStatus: "Awaiting patient",
+  appLinkRequested: false,
+  ...over,
+});
+
+/** Mock the server: clinics on GET, the create answer on POST. */
 const show = (
   clinics: object[] = [SUR],
   clinicId: string | null = null,
-  onValid = vi.fn(),
+  answer: () => unknown = () => ({ data: created() }),
 ) => {
   navigation.reset("/patients/new");
-  request.mockResolvedValue({ data: { clinics } });
+  request.mockImplementation(
+    async (path: string, options?: { method?: string }) =>
+      options?.method === "POST" ? answer() : { data: { clinics } },
+  );
   renderWithProviders(
     <ClinicContext.Provider value={{ clinicId, clinics: [], noClinic: false }}>
       {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
       <a href="/appointments">Appointments</a>
-      <NewPatientScreen onValid={onValid} />
+      <NewPatientScreen />
     </ClinicContext.Provider>,
   );
-  return onValid;
+  return () => request.mock.calls.filter((c) => c[1]?.method === "POST");
 };
 
 describe("ADM-011 New Patient: Patient details", () => {
@@ -70,7 +116,7 @@ describe("ADM-011 New Patient: Patient details", () => {
   });
 
   it("TC-ADM-011-04 submitting an empty form shows required errors; only Male and Female are offered", async () => {
-    const onValid = show();
+    const posts = show();
     const u = userEvent.setup();
     await screen.findByRole("option", { name: "Fixobese Surat" });
     expect(
@@ -80,7 +126,7 @@ describe("ADM-011 New Patient: Patient details", () => {
     expect(
       (await screen.findAllByText("This field is required.")).length,
     ).toBeGreaterThanOrEqual(4);
-    expect(onValid).not.toHaveBeenCalled();
+    expect(posts()).toHaveLength(0);
   });
 
   it("TC-ADM-011-05 the mobile keeps digits only, at most 10, after a fixed +91; the helper text shows", async () => {
@@ -123,18 +169,18 @@ describe("ADM-011 New Patient: Patient details", () => {
   });
 
   it("TC-ADM-011-09 no clinic returned: an error line and the form cannot be accepted", async () => {
-    const onValid = show([]);
+    const posts = show([]);
     expect(
       await screen.findByText(/No clinic is available to add patients to/),
     ).toBeVisible();
     const u = userEvent.setup();
     await u.type(screen.getByLabelText(/First Name/), "Rohan");
     fireEvent.submit(screen.getByLabelText(/First Name/).closest("form")!);
-    expect(onValid).not.toHaveBeenCalled();
+    expect(posts()).toHaveLength(0);
   });
 
   it("TC-ADM-011-10 everything filled but the date: the date error shows and nothing is passed on", async () => {
-    const onValid = show([SUR], "SUR");
+    const posts = show([SUR], "SUR");
     const u = userEvent.setup();
     await screen.findByRole("option", { name: "Fixobese Surat" });
     await u.type(screen.getByLabelText(/First Name/), "Rohan");
@@ -145,7 +191,7 @@ describe("ADM-011 New Patient: Patient details", () => {
     expect(await screen.findAllByText("This field is required.")).toHaveLength(
       1,
     );
-    expect(onValid).not.toHaveBeenCalled();
+    expect(posts()).toHaveLength(0);
   });
 
   it("TC-ADM-011-08 leaving with changes asks first, and Keep editing keeps the data", async () => {
@@ -250,5 +296,199 @@ describe("ADM-011 New Patient: Patient details", () => {
     const abdm = screen.getByRole("button", { name: "ABDM" });
     expect(abdm).toBeDisabled();
     expect(abdm).toHaveAttribute("title", "Coming in Phase 2");
+  });
+});
+
+const postBody = (posts: () => unknown[][]) =>
+  (posts()[0][1] as { body: Record<string, unknown> }).body;
+
+async function fillValid(u: ReturnType<typeof userEvent.setup>) {
+  await screen.findByRole("option", { name: "Fixobese Surat" });
+  await u.type(screen.getByLabelText(/First Name/), "Rohan");
+  await u.type(screen.getByLabelText(/Last Name/), "Desai");
+  await u.click(screen.getByRole("radio", { name: "Male" }));
+  await u.type(screen.getByLabelText(/Mobile Number/), "9876543210");
+  fireEvent.change(screen.getByLabelText(/Date of Birth/), {
+    target: { value: "1990-02-03" },
+  });
+}
+
+describe("ADM-013 Add patient: save and next step", () => {
+  it("TC-ADM-013-01 Save sends one create call with an Idempotency-Key and shows a saving state; nothing is marked saved before the answer", async () => {
+    let release: (v: unknown) => void = () => {};
+    const posts = show([SUR], "SUR", () => new Promise((r) => (release = r)));
+    const u = userEvent.setup();
+    await fillValid(u);
+    await u.click(screen.getByRole("button", { name: "Save" }));
+    await waitFor(() => expect(posts()).toHaveLength(1));
+    const [path, options] = posts()[0] as [
+      string,
+      { headers: Record<string, string> },
+    ];
+    expect(path).toBe("/api/patients");
+    expect(options.headers["Idempotency-Key"]).toMatch(/[0-9a-f-]{36}/);
+    expect(screen.getByText("Not Saved")).toBeVisible();
+    expect(screen.queryByText("FXO-0042")).toBeNull();
+    release({ data: created() });
+    expect(await screen.findByText("FXO-0042")).toBeVisible();
+  });
+
+  it("TC-ADM-013-02 after the answer the badge is Active, the id and 'Awaiting patient (0/5)' show, and the form is locked", async () => {
+    show([SUR], "SUR");
+    const u = userEvent.setup();
+    await fillValid(u);
+    await u.click(screen.getByRole("button", { name: "Save" }));
+    expect(await screen.findByText("FXO-0042")).toBeVisible();
+    const header =
+      screen.getByRole("banner", { hidden: true }).parentElement ??
+      document.body;
+    expect(within(header).getAllByText("Active").length).toBeGreaterThan(0);
+    expect(screen.getByText("Awaiting patient (0/5)")).toBeVisible();
+    expect(screen.queryByText("Not Saved")).toBeNull();
+    expect(screen.getByLabelText(/First Name/)).toBeDisabled();
+    expect(screen.queryByRole("button", { name: "Save" })).toBeNull();
+  });
+
+  it("TC-ADM-013-03 with consent and the link ticked, the toast names the mobile; without, it just says Saved", async () => {
+    show([SUR], "SUR", () => ({ data: created({ appLinkRequested: true }) }));
+    const u = userEvent.setup();
+    await fillValid(u);
+    await u.click(screen.getByLabelText("Patient agreed to WhatsApp messages"));
+    await u.click(screen.getByRole("button", { name: "Save" }));
+    expect(
+      await screen.findByText("Saved · sign-up link sent to 9876543210"),
+    ).toBeVisible();
+    cleanup();
+    show([SUR], "SUR");
+    await fillValid(u);
+    await u.click(screen.getByRole("button", { name: "Save" }));
+    expect(await screen.findByText("Saved")).toBeVisible();
+  });
+
+  it("TC-ADM-013-04 the next step offers three options when the link was not sent, two when it was", async () => {
+    show([SUR], "SUR");
+    const u = userEvent.setup();
+    await fillValid(u);
+    await u.click(screen.getByRole("button", { name: "Save" }));
+    const next = await screen.findByRole("region", {
+      name: "Next: complete onboarding.",
+    });
+    expect(
+      within(next)
+        .getAllByRole("button")
+        .map((b) => b.textContent),
+    ).toEqual([
+      "Fill the assessment now",
+      "Ask them to use the app (send link)",
+      "Back to patients",
+    ]);
+    cleanup();
+    show([SUR], "SUR", () => ({ data: created({ appLinkRequested: true }) }));
+    await fillValid(u);
+    await u.click(screen.getByLabelText("Patient agreed to WhatsApp messages"));
+    await u.click(screen.getByRole("button", { name: "Save" }));
+    const sent = await screen.findByRole("region", {
+      name: "Next: complete onboarding.",
+    });
+    expect(within(sent).getAllByRole("button")).toHaveLength(2);
+  });
+
+  it("TC-ADM-013-05 'Fill the assessment now' opens the new patient's assessment record; 'Back to patients' returns to the list", async () => {
+    show([SUR], "SUR");
+    const u = userEvent.setup();
+    await fillValid(u);
+    await u.click(screen.getByRole("button", { name: "Save" }));
+    await u.click(
+      await screen.findByRole("button", { name: "Fill the assessment now" }),
+    );
+    expect(navigation.url).toBe("/onboarding/FXO-0042");
+    await u.click(screen.getByRole("button", { name: "Back to patients" }));
+    expect(navigation.url).toBe("/patients");
+  });
+
+  it("TC-ADM-013-06 with a mandatory field missing, no request is sent and the problem fields are named", async () => {
+    const posts = show([SUR], "SUR");
+    const u = userEvent.setup();
+    await screen.findByRole("option", { name: "Fixobese Surat" });
+    await u.type(screen.getByLabelText(/First Name/), "Rohan");
+    await u.click(screen.getByRole("radio", { name: "Male" }));
+    await u.type(screen.getByLabelText(/Mobile Number/), "5123456789");
+    fireEvent.change(screen.getByLabelText(/Date of Birth/), {
+      target: { value: "1990-02-03" },
+    });
+    await u.click(screen.getByRole("button", { name: "Save" }));
+    expect(
+      await screen.findByText("Missing or invalid: Last Name, Mobile Number"),
+    ).toBeVisible();
+    expect(posts()).toHaveLength(0);
+    expect(
+      screen.getByRole("tab", { name: "Details", selected: true }),
+    ).toBeVisible();
+  });
+
+  it("TC-ADM-013-07 without consent the link checkbox is disabled and unticked, and the link is never asked for", async () => {
+    const posts = show([SUR], "SUR");
+    const u = userEvent.setup();
+    const link = () => screen.getByLabelText("Send the app link by WhatsApp");
+    await fillValid(u);
+    expect(link()).toBeDisabled();
+    expect(link()).not.toBeChecked();
+    await u.click(screen.getByRole("button", { name: "Save" }));
+    await waitFor(() => expect(posts()).toHaveLength(1));
+    expect(postBody(posts)).toMatchObject({
+      whatsapp: false,
+      sendAppLink: false,
+    });
+  });
+
+  it("TC-ADM-013-07 with consent the link checkbox is on by default and can be unticked", async () => {
+    const posts = show([SUR], "SUR");
+    const u = userEvent.setup();
+    await fillValid(u);
+    await u.click(screen.getByLabelText("Patient agreed to WhatsApp messages"));
+    const link = screen.getByLabelText("Send the app link by WhatsApp");
+    expect(link).toBeEnabled();
+    expect(link).toBeChecked();
+    await u.click(link);
+    await u.click(screen.getByRole("button", { name: "Save" }));
+    await waitFor(() => expect(posts()).toHaveLength(1));
+    expect(postBody(posts)).toMatchObject({
+      whatsapp: true,
+      sendAppLink: false,
+    });
+  });
+
+  it("TC-ADM-013-08 a failed save keeps the data and the same key is used on the retry", async () => {
+    let attempt = 0;
+    const posts = show([SUR], "SUR", () => {
+      attempt += 1;
+      if (attempt === 1) throw new Error("network");
+      return { data: created() };
+    });
+    const u = userEvent.setup();
+    await fillValid(u);
+    await u.click(screen.getByRole("button", { name: "Save" }));
+    expect(await screen.findByRole("alert")).toBeVisible();
+    expect(screen.getByLabelText(/First Name/)).toHaveValue("Rohan");
+    await u.click(screen.getByRole("button", { name: "Save" }));
+    expect(await screen.findByText("FXO-0042")).toBeVisible();
+    const keys = posts().map(
+      (c) =>
+        (c[1] as { headers: Record<string, string> }).headers[
+          "Idempotency-Key"
+        ],
+    );
+    expect(keys).toHaveLength(2);
+    expect(keys[0]).toBe(keys[1]);
+  });
+
+  it("TC-ADM-013-10 the saved form does not ask before leaving", async () => {
+    show([SUR], "SUR");
+    const u = userEvent.setup();
+    await fillValid(u);
+    await u.click(screen.getByRole("button", { name: "Save" }));
+    await screen.findByText("FXO-0042");
+    await u.click(screen.getByRole("link", { name: "Appointments" }));
+    expect(screen.queryByRole("alertdialog")).toBeNull();
   });
 });

@@ -2,6 +2,12 @@ import { z } from "zod";
 import { apiFailure, apiSuccess } from "@/lib/api/response";
 import { staffCall } from "@/lib/auth/staff-call";
 import { failFromError } from "@/lib/auth/route-helpers";
+import { isV1Error } from "@/lib/erp/v1-client";
+import {
+  mapCreatedPatient,
+  newPatientInputSchema,
+  toErpNewPatient,
+} from "@/lib/patient/erp-new-patient";
 import {
   mapPatientList,
   patientListQuerySchema,
@@ -41,6 +47,36 @@ export async function GET(request: Request) {
   } catch (error) {
     if (error instanceof Response) return error;
     if (error instanceof z.ZodError) return apiFailure("unavailable", 503);
+    return failFromError(error);
+  }
+}
+
+/**
+ * POST /api/patients (portal.patient.create): add a walk-in patient. Needs an
+ * Idempotency-Key so a retry after a lost answer returns the same patient and sends no
+ * second link. The ERP checks the capability and that the clinic is the user's own.
+ */
+export async function POST(request: Request) {
+  const key = request.headers.get("Idempotency-Key");
+  if (!key) return apiFailure("idempotency_key_required", 400);
+  const parsed = newPatientInputSchema.safeParse(
+    await request.json().catch(() => null),
+  );
+  if (!parsed.success) return apiFailure("invalid_request", 400);
+  try {
+    const { data, finish } = await staffCall<unknown>(
+      "portal.patient.create",
+      toErpNewPatient(parsed.data),
+      { idempotencyKey: key },
+    );
+    const res = apiSuccess(mapCreatedPatient(data));
+    res.headers.set("Cache-Control", "no-store");
+    return finish(res);
+  } catch (error) {
+    if (error instanceof Response) return error;
+    if (error instanceof z.ZodError) return apiFailure("unavailable", 503);
+    if (isV1Error(error) && error.code === "OUT_OF_SCOPE")
+      return apiFailure("out_of_scope", 403);
     return failFromError(error);
   }
 }

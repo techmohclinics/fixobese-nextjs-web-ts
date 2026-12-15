@@ -3906,5 +3906,53 @@
   "ADMIN_NEW_PATIENT_ABDM_TOOLTIP": {
     "type": "STRING",
     "value": "Coming in Phase 2"
+  },
+  "ADMIN_NEW_PATIENT_SAVED_BADGE": {
+    "type": "STRING",
+    "value": "Active"
+  },
+  "ADMIN_NEW_PATIENT_WHATSAPP_AGREED_LABEL": {
+    "type": "STRING",
+    "value": "Patient agreed to WhatsApp messages"
+  },
+  "ADMIN_NEW_PATIENT_SEND_LINK_LABEL": {
+    "type": "STRING",
+    "value": "Send the app link by WhatsApp"
+  },
+  "ADMIN_NEW_PATIENT_SEND_LINK_HELPER": {
+    "type": "STRING",
+    "value": "The patient signs in with this mobile number and sees “Welcome back”."
+  },
+  "ADMIN_NEW_PATIENT_SAVED_LINK_TOAST": {
+    "type": "STRING",
+    "value": "Saved · sign-up link sent to {mobile}"
+  },
+  "ADMIN_NEW_PATIENT_SAVED_TOAST": {
+    "type": "STRING",
+    "value": "Saved"
+  },
+  "ADMIN_NEW_PATIENT_MISSING_FIELDS_ERROR": {
+    "type": "STRING",
+    "value": "Missing or invalid: {fields}"
+  },
+  "ADMIN_NEW_PATIENT_NEXT_STEP_TITLE": {
+    "type": "STRING",
+    "value": "Next: complete onboarding."
+  },
+  "ADMIN_NEW_PATIENT_FILL_ASSESSMENT_BUTTON": {
+    "type": "STRING",
+    "value": "Fill the assessment now"
+  },
+  "ADMIN_NEW_PATIENT_SEND_LINK_BUTTON": {
+    "type": "STRING",
+    "value": "Ask them to use the app (send link)"
+  },
+  "ADMIN_NEW_PATIENT_BACK_BUTTON": {
+    "type": "STRING",
+    "value": "Back to patients"
+  },
+  "ADMIN_NEW_PATIENT_IN_PROGRESS_ERROR": {
+    "type": "STRING",
+    "value": "Still saving. Check the patient list before trying again."
   }
 }

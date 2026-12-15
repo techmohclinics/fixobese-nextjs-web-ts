@@ -6,10 +6,12 @@
 | Portal | Admin / Support (Admin, Super-admin, Counsellor) |
 | Type | Feature |
 | Priority | P0 |
-| Initial status | TO DO |
+| Initial status | READY FOR REVIEW |
 | Blocked by | none (WhatsApp consent control needs BA confirmation, Open question 1) |
 | Depends on | ADM-011, ADM-012, ADM-020, ADM-016, FND-017, SHR-011 |
 | FRD reference | FRD_Fixobese_Admin_Super_admin_Portal 3.4 Save & Next Step, 1.2 Two Ways a Patient Starts; ERP guide portal.patient.create, patient.send_app_link |
+
+**Progress (2026-12-15)** — Built. `POST /api/patients` (`portal.patient.create`) needs an `Idempotency-Key`, validates the body, and asks for the app link only when the patient agreed to WhatsApp too; `NewPatientScreen` has the Save button (saving state), the two checkboxes ("Patient agreed to WhatsApp messages", default off; "Send the app link by WhatsApp", disabled and unticked without consent, ticked by default with it), the "Missing or invalid: ..." message naming the fields, the success toast, the header badges after the save (Active, the patient id, "Awaiting patient (0/5)"), the locked form, and the "Next: complete onboarding." panel. One key per form: a retry after a failure re-sends the same key, and a fresh key is used only after the ERP refused the call. Differences: (1) the consent checkbox is the proposal from open question 1, not yet confirmed by the BA; (2) "Ask them to use the app (send link)" is drawn disabled until ADM-016 builds sending a link later; (3) "Fill the assessment now" goes to `/onboarding/{id}`, which ADM-020 builds (not found until then); (4) the capability is checked by the ERP, which answers 403 (the BFF makes no extra pre-check, so TC-ADM-013-09 checks that the 403 is passed on); (5) server refusals show the generic error until ADM-014 maps each one to its field (duplicate mobile, UID, rate limit). Tests: `new-patient-screen.test.tsx` (TC-ADM-013-01 to 08, 10) and `new-patient-routes.test.ts` (create route). Not checked in a browser or against the real ERP (no Admin test account; creating patients was not authorised).
 
 **Description** — Save button of New Patient. Validates the FRD 3.1 fields, calls `portal.patient.create` (capability `patient.create`; 60 per hour) with an Idempotency-Key per form instance, creates the patient with onboarding status 'Awaiting patient (0/5)', and the badge changes from 'Not Saved' to 'Active'. If 'Send the app link by WhatsApp' is ticked (default ticked in the FRD) the link is sent by the server (`send_app_link: true`) and the toast reads 'Saved · sign-up link sent to <mobile>'. Then the note 'Next: complete onboarding.' offers: 'Fill the assessment now' (opens ADM-020), 'Ask them to use the app (send link)' (shown only if the link was not sent, uses ADM-016), 'Back to patients'. FRD vs ERP: (a) the FRD says SMS in 1.2 and section 8 but also WhatsApp in 3.1/3.4; follow the WhatsApp decision and the ERP; (b) the ERP requires `whatsapp` (boolean) and refuses `send_app_link: true` when `whatsapp` is false ('not asked'), but the FRD has no WhatsApp-consent control: proposal, a checkbox 'Patient agreed to WhatsApp messages' (maps to `whatsapp: true`) that must be ticked for the link checkbox to be enabled. Open question 1: confirm that, and whether the link checkbox stays default-ticked. Never show success before the server confirms.
 
@@ -25,7 +27,7 @@
 - AC-7 Given the patient has not agreed to WhatsApp messages, When the form renders, Then the 'Send the app link by WhatsApp' checkbox is disabled and unticked and `send_app_link` is never sent as true.
 - AC-8 Given a retry after a lost response, When Save is pressed again with the same Idempotency-Key, Then the first result is shown and no second link is sent.
 
-**Checklist** — [ ] Dev  [ ] Labels  [ ] Authorization  [ ] Audit  [ ] Notifications  [ ] API adapter  [ ] Accessibility  [ ] Responsive  [ ] Tests written  [ ] Docs
+**Checklist** — [x] Dev  [x] Labels  [x] Authorization  [ ] Audit  [ ] Notifications  [x] API adapter  [ ] Accessibility  [ ] Responsive  [x] Tests written  [ ] Docs
 
 **UI labels**
 
