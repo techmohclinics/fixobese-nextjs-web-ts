@@ -6,12 +6,14 @@
 | Portal | Endocrinologist |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | BACKLOG |
+| Initial status | READY FOR REVIEW |
 | Blocked by | END-002 |
 | Depends on | END-002, END-029 |
 | FRD reference | Endocrinologist.txt 9.5 |
 
 **ERP guide update (2026-12-14, `web-portal-api-guide.md`)** — Endpoints exist: `portal.masters.durations/add_duration/delete_duration`. Endpoint detail: [ERP-ENDPOINTS.md](ERP-ENDPOINTS.md).
+
+**Progress (2026-12-15)** — Built `/endocrinologist/prescription-duration` (`DurationMasterScreen`, routes `GET/POST /api/masters/durations` and `POST /api/masters/durations/delete`). Subtitle, columns ID, Number, Period and Last updated, "+ Add Prescription Duration"; the number must be a whole number from 1 to 10000 (the ERP's limit; the task says 1 or more) and Period is Hour, Day, Week or Month, both required with inline errors and nothing sent when wrong; the ID preview ("ID: 3 Day") shows before saving; a duplicate shows on the Number field (the ERP decides, so "03 Day" counts as "3 Day" because the number is sent as 3). **Differences:** the ERP cannot edit a duration at all, so an existing row opens read only with Delete and the note "A duration can't be changed. Delete it and add a new one." (the task's "edit unused, archive used" is not possible; Save on that dialog just closes it); a duration in use cannot be deleted and the message says so (no archive exists). Tests TC-END-004-01 to 08. Not checked in a browser or against the real ERP.
 
 **Description** — Master of prescription durations. ID is generated as '<Number> <Period>' (for example '3 Day'). Used for Default duration and the Duration dropdown, and by end-date calculation (END-016).
 

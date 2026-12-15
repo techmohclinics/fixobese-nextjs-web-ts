@@ -828,6 +828,30 @@ export const UI_LABEL = {
   ENDO_MASTER_IN_USE_ERROR:
     "{name} is in use, so it can't be deleted. Rename it instead.",
   ENDO_MASTER_DUPLICATE_ERROR: "A record with this name already exists.",
+  ENDO_DURATION_TITLE: "Prescription duration",
+  ENDO_DURATION_SUBTITLE: "How long — number + period",
+  ENDO_DURATION_ADD_BUTTON: "+ Add Prescription Duration",
+  ENDO_DURATION_ADD_TITLE: "Add Prescription Duration",
+  ENDO_DURATION_VIEW_TITLE: "Prescription Duration",
+  ENDO_DURATION_COLUMN_ID: "ID",
+  ENDO_DURATION_COLUMN_NUMBER: "Number",
+  ENDO_DURATION_COLUMN_PERIOD: "Period",
+  ENDO_DURATION_NUMBER_LABEL: "Number",
+  ENDO_DURATION_PERIOD_LABEL: "Period",
+  ENDO_DURATION_PERIOD_PLACEHOLDER: "Select a period",
+  ENDO_DURATION_PERIOD_HOUR: "Hour",
+  ENDO_DURATION_PERIOD_DAY: "Day",
+  ENDO_DURATION_PERIOD_WEEK: "Week",
+  ENDO_DURATION_PERIOD_MONTH: "Month",
+  ENDO_DURATION_ID_PREVIEW: "ID: {id}",
+  ENDO_DURATION_NUMBER_ERROR: "Enter a whole number, 1 or more.",
+  ENDO_DURATION_PERIOD_REQUIRED_ERROR: "Choose a period.",
+  ENDO_DURATION_FIXED_NOTE:
+    "A duration can't be changed. Delete it and add a new one.",
+  ENDO_DURATION_USED_IN_NOTE:
+    "Used in prescription durations and default durations",
+  ENDO_DURATION_EMPTY: "No prescription durations yet.",
+  ENDO_DURATION_IN_USE_ERROR: "{name} is in use, so it can't be deleted.",
 } as const;
 
 export type UiLabelKey = keyof typeof UI_LABEL;

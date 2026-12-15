@@ -3070,5 +3070,93 @@
   "ENDO_MASTER_DUPLICATE_ERROR": {
     "type": "STRING",
     "value": "A record with this name already exists."
+  },
+  "ENDO_DURATION_TITLE": {
+    "type": "STRING",
+    "value": "Prescription duration"
+  },
+  "ENDO_DURATION_SUBTITLE": {
+    "type": "STRING",
+    "value": "How long — number + period"
+  },
+  "ENDO_DURATION_ADD_BUTTON": {
+    "type": "STRING",
+    "value": "+ Add Prescription Duration"
+  },
+  "ENDO_DURATION_ADD_TITLE": {
+    "type": "STRING",
+    "value": "Add Prescription Duration"
+  },
+  "ENDO_DURATION_VIEW_TITLE": {
+    "type": "STRING",
+    "value": "Prescription Duration"
+  },
+  "ENDO_DURATION_COLUMN_ID": {
+    "type": "STRING",
+    "value": "ID"
+  },
+  "ENDO_DURATION_COLUMN_NUMBER": {
+    "type": "STRING",
+    "value": "Number"
+  },
+  "ENDO_DURATION_COLUMN_PERIOD": {
+    "type": "STRING",
+    "value": "Period"
+  },
+  "ENDO_DURATION_NUMBER_LABEL": {
+    "type": "STRING",
+    "value": "Number"
+  },
+  "ENDO_DURATION_PERIOD_LABEL": {
+    "type": "STRING",
+    "value": "Period"
+  },
+  "ENDO_DURATION_PERIOD_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "Select a period"
+  },
+  "ENDO_DURATION_PERIOD_HOUR": {
+    "type": "STRING",
+    "value": "Hour"
+  },
+  "ENDO_DURATION_PERIOD_DAY": {
+    "type": "STRING",
+    "value": "Day"
+  },
+  "ENDO_DURATION_PERIOD_WEEK": {
+    "type": "STRING",
+    "value": "Week"
+  },
+  "ENDO_DURATION_PERIOD_MONTH": {
+    "type": "STRING",
+    "value": "Month"
+  },
+  "ENDO_DURATION_ID_PREVIEW": {
+    "type": "STRING",
+    "value": "ID: {id}"
+  },
+  "ENDO_DURATION_NUMBER_ERROR": {
+    "type": "STRING",
+    "value": "Enter a whole number, 1 or more."
+  },
+  "ENDO_DURATION_PERIOD_REQUIRED_ERROR": {
+    "type": "STRING",
+    "value": "Choose a period."
+  },
+  "ENDO_DURATION_FIXED_NOTE": {
+    "type": "STRING",
+    "value": "A duration can't be changed. Delete it and add a new one."
+  },
+  "ENDO_DURATION_USED_IN_NOTE": {
+    "type": "STRING",
+    "value": "Used in prescription durations and default durations"
+  },
+  "ENDO_DURATION_EMPTY": {
+    "type": "STRING",
+    "value": "No prescription durations yet."
+  },
+  "ENDO_DURATION_IN_USE_ERROR": {
+    "type": "STRING",
+    "value": "{name} is in use, so it can't be deleted."
   }
 }
