@@ -5,6 +5,7 @@ import { failFromError } from "@/lib/auth/route-helpers";
 import { isV1Error } from "@/lib/erp/v1-client";
 import {
   mapCreatedPatient,
+  mapCreateFieldErrors,
   newPatientInputSchema,
   toErpNewPatient,
 } from "@/lib/patient/erp-new-patient";
@@ -75,8 +76,13 @@ export async function POST(request: Request) {
   } catch (error) {
     if (error instanceof Response) return error;
     if (error instanceof z.ZodError) return apiFailure("unavailable", 503);
-    if (isV1Error(error) && error.code === "OUT_OF_SCOPE")
-      return apiFailure("out_of_scope", 403);
+    if (isV1Error(error)) {
+      if (error.code === "OUT_OF_SCOPE") return apiFailure("out_of_scope", 403);
+      if (error.code === "VALIDATION_ERROR" && error.fields)
+        return apiFailure("validation_error", 422, {
+          details: { fields: mapCreateFieldErrors(error.fields) },
+        });
+    }
     return failFromError(error);
   }
 }

@@ -188,3 +188,72 @@ describe("ADM-013 create patient route", () => {
     expect((await res.json()).error.code).toBe("out_of_scope");
   });
 });
+
+describe("ADM-014 create error mapping", () => {
+  it("TC-ADM-014-09 the ERP's field messages become fixed codes and no ERP text is sent on", async () => {
+    const { mapCreateFieldErrors } =
+      await import("@/lib/patient/erp-new-patient");
+    expect(
+      mapCreateFieldErrors({
+        mobile:
+          "A patient with this mobile number already exists. Open their record from Patients instead.",
+        uid: "Another patient already has this identification number.",
+        send_app_link: "The patient hasn't agreed to WhatsApp messages.",
+        date_of_birth: "Patients must be 18 or older.",
+      }),
+    ).toEqual({
+      mobile: "duplicate",
+      uid: "duplicate",
+      sendAppLink: "whatsapp_not_agreed",
+      dateOfBirth: "invalid",
+    });
+    expect(
+      mapCreateFieldErrors({
+        mobile:
+          "This number belongs to a patient of another clinic. You can book a visit for them with this number.",
+        send_app_link: "The app link isn't set up yet. Save without it.",
+        clinic: "Choose a clinic from the list.",
+      }),
+    ).toEqual({
+      mobile: "other_clinic",
+      sendAppLink: "link_not_configured",
+      clinic: "invalid",
+    });
+  });
+});
+
+describe("ADM-014 create route failures", () => {
+  it("TC-ADM-014-10 a 422 sends field codes only; a 429 sends retryIn; a 409 keeps its code", async () => {
+    const { POST } = await import("@/app/api/patients/route");
+    const answer = (status: number, error: object) =>
+      server.use(
+        http.post(`${V1}portal.patient.create`, () =>
+          HttpResponse.json({ error }, { status }),
+        ),
+      );
+    answer(422, {
+      code: "VALIDATION_ERROR",
+      message: "x",
+      fields: { mobile: "This number belongs to a patient of another clinic." },
+    });
+    let res = (await POST(post("a"))) as Response;
+    let body = await res.json();
+    expect(res.status).toBe(422);
+    expect(body.error.details.fields).toEqual({ mobile: "other_clinic" });
+    expect(JSON.stringify(body)).not.toContain("belongs");
+    answer(429, {
+      code: "RATE_LIMITED",
+      message: "x",
+      details: { retry_in: 600 },
+    });
+    res = (await POST(post("b"))) as Response;
+    body = await res.json();
+    expect(res.status).toBe(429);
+    expect(body.error.code).toBe("rate_limited");
+    expect(body.error.details.retryIn).toBe(600);
+    answer(409, { code: "REQUEST_IN_PROGRESS", message: "x" });
+    res = (await POST(post("c"))) as Response;
+    expect(res.status).toBe(409);
+    expect((await res.json()).error.code).toBe("request_in_progress");
+  });
+});

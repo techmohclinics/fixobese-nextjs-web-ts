@@ -1126,6 +1126,21 @@ export const UI_LABEL = {
   PATIENT_WELLBEING_NO_SIDE_EFFECTS_LABEL: "No side effects",
   PATIENT_WELLBEING_ENTRY_LABEL: "{date} · {text}",
   PATIENT_WELLBEING_EMPTY: "Nothing logged yet.",
+  ADMIN_NEW_PATIENT_MOBILE_DUPLICATE_ERROR:
+    "A patient with this mobile number already exists. Open their record from Patients instead.",
+  ADMIN_NEW_PATIENT_MOBILE_REGISTERED_ERROR:
+    "This mobile number is already registered.",
+  ADMIN_NEW_PATIENT_MOBILE_OPEN_LINK: "Find them in Patients",
+  ADMIN_NEW_PATIENT_UID_DUPLICATE_ERROR:
+    "This identification number is already used.",
+  ADMIN_NEW_PATIENT_RATE_LIMIT_ERROR:
+    "Too many patients added. Try again in {minutes} minutes.",
+  ADMIN_NEW_PATIENT_CLINIC_ERROR: "Choose a clinic from the list.",
+  ADMIN_NEW_PATIENT_GENERIC_ERROR: "We could not save the patient. Try again.",
+  ADMIN_NEW_PATIENT_LINK_WHATSAPP_ERROR:
+    "The patient hasn't agreed to WhatsApp messages. Tick that they agreed, or save without the link.",
+  ADMIN_NEW_PATIENT_LINK_UNAVAILABLE_ERROR:
+    "The app link isn't set up yet. Save without it.",
 } as const;
 
 export type UiLabelKey = keyof typeof UI_LABEL;

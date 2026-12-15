@@ -492,3 +492,130 @@ describe("ADM-013 Add patient: save and next step", () => {
     expect(screen.queryByRole("alertdialog")).toBeNull();
   });
 });
+
+const refuse = (code: string, details?: object) => () => {
+  throw Object.assign(new Error(code), { code, details });
+};
+const saveIt = async (answer: () => unknown, clinics: object[] = [SUR]) => {
+  const posts = show(clinics, "SUR", answer);
+  const u = userEvent.setup();
+  await fillValid(u);
+  await u.click(screen.getByRole("button", { name: "Save" }));
+  return { posts, u };
+};
+
+describe("ADM-014 Add patient: server errors", () => {
+  it("TC-ADM-014-01 a same-clinic duplicate mobile shows the message and a link to Patients", async () => {
+    await saveIt(
+      refuse("validation_error", { fields: { mobile: "duplicate" } }),
+    );
+    expect(
+      await screen.findByText(
+        "A patient with this mobile number already exists. Open their record from Patients instead.",
+      ),
+    ).toBeVisible();
+    expect(
+      screen.getByRole("link", { name: "Find them in Patients" }),
+    ).toHaveAttribute("href", "/patients?q=9876543210");
+    expect(screen.getByLabelText(/Mobile Number/)).toHaveFocus();
+  });
+
+  it("TC-ADM-014-02 another clinic's mobile shows the neutral message and no link", async () => {
+    await saveIt(
+      refuse("validation_error", { fields: { mobile: "other_clinic" } }),
+    );
+    expect(
+      await screen.findByText("This mobile number is already registered."),
+    ).toBeVisible();
+    expect(
+      screen.queryByRole("link", { name: "Find them in Patients" }),
+    ).toBeNull();
+  });
+
+  it("TC-ADM-014-03 a duplicate identification number is shown on its field and takes focus; editing clears it", async () => {
+    const { u } = await saveIt(
+      refuse("validation_error", { fields: { uid: "duplicate" } }),
+    );
+    expect(
+      await screen.findByText("This identification number is already used."),
+    ).toBeVisible();
+    const uid = screen.getByLabelText(/Identification/);
+    expect(uid).toHaveFocus();
+    await u.type(uid, "1");
+    expect(
+      screen.queryByText("This identification number is already used."),
+    ).toBeNull();
+  });
+
+  it("TC-ADM-014-04 a rate limit says how many minutes and keeps Save off", async () => {
+    await saveIt(refuse("rate_limited", { retryIn: 600 }));
+    expect(
+      await screen.findByText(
+        "Too many patients added. Try again in 10 minutes.",
+      ),
+    ).toBeVisible();
+    expect(screen.getByRole("button", { name: "Save" })).toBeDisabled();
+  });
+
+  it("TC-ADM-014-05 an out-of-scope clinic shows the clinic error and loads the clinics again", async () => {
+    const { posts } = await saveIt(refuse("out_of_scope"));
+    expect(
+      await screen.findByText("Choose a clinic from the list."),
+    ).toBeVisible();
+    await waitFor(() =>
+      expect(
+        request.mock.calls.filter((c) => c[0] === "/api/patients/clinics")
+          .length,
+      ).toBeGreaterThan(1),
+    );
+    expect(posts()).toHaveLength(1);
+  });
+
+  it("TC-ADM-014-06 a request in progress shows the check-the-list message and keeps the key", async () => {
+    const { posts, u } = await saveIt(refuse("request_in_progress"));
+    expect(
+      await screen.findByText(
+        "Still saving. Check the patient list before trying again.",
+      ),
+    ).toBeVisible();
+    await u.click(screen.getByRole("button", { name: "Save" }));
+    await waitFor(() => expect(posts()).toHaveLength(2));
+    const key = (i: number) =>
+      (posts()[i][1] as { headers: Record<string, string> }).headers[
+        "Idempotency-Key"
+      ];
+    expect(key(0)).toBe(key(1));
+  });
+
+  it("TC-ADM-014-07 a server failure shows a generic banner with Try again, keeps the data and never shows raw text", async () => {
+    let n = 0;
+    const { u } = await saveIt(() => {
+      n += 1;
+      if (n === 1)
+        throw Object.assign(new Error("boom: stack trace"), {
+          code: "unavailable",
+        });
+      return { data: created() };
+    });
+    expect(
+      await screen.findByText("We could not save the patient. Try again."),
+    ).toBeVisible();
+    expect(screen.queryByText(/boom/)).toBeNull();
+    expect(screen.getByLabelText(/First Name/)).toHaveValue("Rohan");
+    await u.click(screen.getByRole("button", { name: "Try again" }));
+    expect(await screen.findByText("FXO-0042")).toBeVisible();
+  });
+
+  it("TC-ADM-014-08 a refused link names the reason", async () => {
+    await saveIt(
+      refuse("validation_error", {
+        fields: { sendAppLink: "whatsapp_not_agreed" },
+      }),
+    );
+    expect(
+      await screen.findByText(
+        "The patient hasn't agreed to WhatsApp messages. Tick that they agreed, or save without the link.",
+      ),
+    ).toBeVisible();
+  });
+});

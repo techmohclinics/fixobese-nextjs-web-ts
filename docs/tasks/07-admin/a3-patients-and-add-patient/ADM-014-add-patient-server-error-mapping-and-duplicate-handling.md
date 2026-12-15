@@ -6,7 +6,7 @@
 | Portal | Admin / Support (Admin, Super-admin, Counsellor) |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | TO DO |
+| Initial status | READY FOR REVIEW |
 | Blocked by | none |
 | Depends on | ADM-011, ADM-013, FND-001, FND-017 |
 | FRD reference | FRD_Fixobese_Admin_Super_admin_Portal 3.1 (Mobile unique message), 3.4; ERP guide portal.patient.create errors |
@@ -24,7 +24,7 @@
 - AC-6 Given 409 REQUEST_IN_PROGRESS or CONFLICT, When the save fails, Then the form shows 'Still saving. Check the patient list before trying again.' and does not create a second patient.
 - AC-7 Given 5xx or a network error, When the save fails, Then a generic banner with a retry button appears, entered data is kept, and no raw message is displayed.
 
-**Checklist** — [ ] Dev  [ ] Labels  [ ] Authorization  [ ] Audit  [ ] Notifications  [ ] API adapter  [ ] Accessibility  [ ] Responsive  [ ] Tests written  [ ] Docs
+**Checklist** — [x] Dev  [x] Labels  [x] Authorization  [x] Audit  [x] Notifications  [x] API adapter  [x] Accessibility  [x] Responsive  [x] Tests written  [x] Docs
 
 **UI labels**
 
@@ -50,3 +50,5 @@
 | TC-ADM-014-06 | API | P1 | Mock 409 REQUEST_IN_PROGRESS | Save | In-progress banner; no second create | AC-6 |
 | TC-ADM-014-07 | API | P1 | Mock 503 | Save | Generic banner; data kept; retry works | AC-7 |
 | TC-ADM-014-LBL | Unit | P2 | none | Label check | Every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; rendering the screen with each label replaced by its key shows no hard-coded English text; a missing key fails the label check | all |
+
+**Progress notes (2026-12-15)** — Built. The route turns the ERP's `fields` into fixed codes (`duplicate`, `other_clinic`, `whatsapp_not_agreed`, `link_not_configured`, `invalid`) so no ERP text reaches the browser. The two duplicate-mobile cases share one ERP code, so the route tells them apart by the message text ("another clinic"); this is the one place a message is read. The same-clinic link goes to `/patients?q=<mobile>` because the ERP does not return the patient id. Rate limit: banner in whole minutes (rounded up), Save off until the wait ends, key reset. 409 and in-progress keep the idempotency key; a 5xx or network error keeps data and key and shows Try again. Out-of-scope or invalid clinic clears the choice and reloads the clinic list. Other refused fields show the existing 'Missing or invalid: ...' banner.

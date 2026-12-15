@@ -98,3 +98,40 @@ export function mapCreatedPatient(data: unknown): CreatedPatient {
     appLinkRequested: c.app_link_requested,
   };
 }
+
+/** What the portal tells the browser about a refused field; never the ERP's own text. */
+export type CreateFieldCode =
+  | "duplicate"
+  | "other_clinic"
+  | "whatsapp_not_agreed"
+  | "link_not_configured"
+  | "invalid";
+
+/**
+ * Turn the ERP's `fields` (field -> message) into fixed codes. The ERP gives the two
+ * duplicate-mobile cases the same error code, so the message is the only thing that
+ * tells them apart; it is read here and never sent on (ADM-014 AC-1, AC-2).
+ */
+export function mapCreateFieldErrors(
+  fields: Record<string, string>,
+): Record<string, CreateFieldCode> {
+  const out: Record<string, CreateFieldCode> = {};
+  for (const [name, message] of Object.entries(fields)) {
+    if (name === "mobile")
+      out.mobile = /another clinic/i.test(message)
+        ? "other_clinic"
+        : /already exists/i.test(message)
+          ? "duplicate"
+          : "invalid";
+    else if (name === "uid") out.uid = "duplicate";
+    else if (name === "send_app_link")
+      out.sendAppLink = /whatsapp/i.test(message)
+        ? "whatsapp_not_agreed"
+        : "link_not_configured";
+    else if (name === "clinic") out.clinic = "invalid";
+    else
+      out[name.replace(/_([a-z])/g, (_, c: string) => c.toUpperCase())] =
+        "invalid";
+  }
+  return out;
+}

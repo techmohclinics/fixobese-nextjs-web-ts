@@ -1,11 +1,12 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import useUiLabels from "@/hooks/use-ui-label";
 import useUnsavedGuard from "@/hooks/use-unsaved-guard";
 import { apiRequest } from "@/lib/api/client";
-import { errorToLabelKey } from "@/lib/errors/app-error";
+import { focusFirstInvalid } from "@/lib/focus-invalid";
 import type { CreatedPatient } from "@/lib/patient/erp-new-patient";
 import { onboardingBadgeText } from "@/lib/patient/onboarding";
 import { useToast } from "@/providers/toast-provider";
@@ -107,6 +108,12 @@ export default function NewPatientScreen() {
   const [busy, setBusy] = useState(false);
   const [saved, setSaved] = useState<CreatedPatient | null>(null);
   const [formError, setFormError] = useState<string | null>(null);
+  // What the ERP refused, as fixed codes by field; cleared when that field is edited (ADM-014).
+  const [serverErrors, setServerErrors] = useState<Record<string, string>>({});
+  const [retryable, setRetryable] = useState(false);
+  const [blockedUntil, setBlockedUntil] = useState(0);
+  const [now, setNow] = useState(() => Date.now());
+  const formRef = useRef<HTMLFormElement>(null);
   // One key per form: a retry after a lost answer returns the same patient (ADM-013 AC-8).
   const idempotencyKey = useRef<string | null>(null);
   const linkTicked = whatsapp && sendLink;
@@ -121,6 +128,19 @@ export default function NewPatientScreen() {
     };
   }, []);
 
+  useEffect(() => {
+    if (Object.keys(serverErrors).length > 0)
+      focusFirstInvalid(formRef.current);
+  }, [serverErrors]);
+
+  // Save stays off until the rate-limit wait is over.
+  useEffect(() => {
+    if (blockedUntil <= Date.now()) return;
+    const tick = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(tick);
+  }, [blockedUntil]);
+  const waitSeconds = Math.max(0, Math.ceil((blockedUntil - now) / 1000));
+
   // The clinic is the person's choice when the server offers it, else the sidebar clinic,
   // else the only clinic; a stale id is never used.
   const defaultClinic =
@@ -134,7 +154,15 @@ export default function NewPatientScreen() {
   };
 
   const errors = useMemo(() => validateDetails(draft, localToday()), [draft]);
+  const SERVER_KEY: Record<string, PlainUiLabelKey> = {
+    "mobile:duplicate": "ADMIN_NEW_PATIENT_MOBILE_DUPLICATE_ERROR",
+    "mobile:other_clinic": "ADMIN_NEW_PATIENT_MOBILE_REGISTERED_ERROR",
+    "uid:duplicate": "ADMIN_NEW_PATIENT_UID_DUPLICATE_ERROR",
+    "clinic:invalid": "ADMIN_NEW_PATIENT_CLINIC_ERROR",
+  };
   const shown = (field: NewPatientField) => {
+    const serverKey = SERVER_KEY[`${field}:${serverErrors[field]}`];
+    if (serverKey) return getUiLabel(serverKey);
     const error = errors[field];
     return error && (submitted || touched.has(field))
       ? getUiLabel(error.key as never, error.params as never)
@@ -146,6 +174,12 @@ export default function NewPatientScreen() {
     value: NewPatientDetails[K],
   ) => {
     setDraft((current) => ({ ...current, [field]: value }));
+    setServerErrors((current) => {
+      if (!(field in current)) return current;
+      const rest = { ...current };
+      delete rest[field];
+      return rest;
+    });
     setTouched((current) => new Set(current).add(field));
     setDirty(true);
   };
@@ -178,10 +212,84 @@ export default function NewPatientScreen() {
     void save();
   };
 
+  const loadClinics = () =>
+    apiRequest<{ clinics: ClinicOption[] }>("/api/patients/clinics")
+      .then(({ data }) => setClinics(data.clinics))
+      .catch(() => setClinicsFailed(true));
+
+  /** Every failure of the create call, as a field error or a banner (ADM-014). */
+  const handleFailure = (failure: unknown) => {
+    const { code, details, retryAfterSeconds } = failure as {
+      code?: string;
+      details?: { fields?: Record<string, string>; retryIn?: number };
+      retryAfterSeconds?: number;
+    };
+    setRetryable(false);
+    // The ERP refused it, so nothing was created and a fresh key is safe.
+    const refused = Boolean(details?.fields) || code === "out_of_scope";
+    if (refused) idempotencyKey.current = null;
+    if (code === "out_of_scope") {
+      setServerErrors({ clinic: "invalid" });
+      setDraft((c) => ({ ...c, clinic: "" }));
+      void loadClinics();
+      return;
+    }
+    if (details?.fields) {
+      const fields = details.fields;
+      setServerErrors(fields);
+      if (fields.clinic) {
+        setDraft((c) => ({ ...c, clinic: "" }));
+        void loadClinics();
+      }
+      if (fields.sendAppLink) {
+        setFormError(
+          getUiLabel(
+            fields.sendAppLink === "whatsapp_not_agreed"
+              ? "ADMIN_NEW_PATIENT_LINK_WHATSAPP_ERROR"
+              : "ADMIN_NEW_PATIENT_LINK_UNAVAILABLE_ERROR",
+          ),
+        );
+        return;
+      }
+      const loose = Object.keys(fields).filter(
+        (f) => fields[f] === "invalid" && f in FIELD_LABEL,
+      );
+      if (loose.length > 0)
+        setFormError(
+          getUiLabel("ADMIN_NEW_PATIENT_MISSING_FIELDS_ERROR", {
+            fields: loose
+              .map((f) => getUiLabel(FIELD_LABEL[f as NewPatientField]))
+              .join(", "),
+          }),
+        );
+      return;
+    }
+    if (code === "rate_limited") {
+      const seconds = details?.retryIn ?? retryAfterSeconds ?? 60;
+      setNow(Date.now());
+      setBlockedUntil(Date.now() + seconds * 1000);
+      idempotencyKey.current = null;
+      return;
+    }
+    if (
+      code === "idempotency_key_reused" ||
+      code === "request_in_progress" ||
+      code === "conflict"
+    ) {
+      setFormError(getUiLabel("ADMIN_NEW_PATIENT_IN_PROGRESS_ERROR"));
+      return;
+    }
+    // 5xx or network: keep the data and the key so Try again cannot double-create.
+    setFormError(getUiLabel("ADMIN_NEW_PATIENT_GENERIC_ERROR"));
+    setRetryable(true);
+  };
+
   const save = async () => {
     if (busy || saved) return;
     setBusy(true);
     setFormError(null);
+    setServerErrors({});
+    setRetryable(false);
     idempotencyKey.current ??= crypto.randomUUID();
     try {
       const { data } = await apiRequest<CreatedPatient>("/api/patients", {
@@ -206,16 +314,7 @@ export default function NewPatientScreen() {
         tone: "success",
       });
     } catch (failure) {
-      const code = (failure as { code?: string }).code;
-      const fields = (failure as { details?: { fields?: unknown } }).details
-        ?.fields;
-      // The ERP refused it, so nothing was created and a fresh key is safe.
-      if (fields || code === "out_of_scope") idempotencyKey.current = null;
-      setFormError(
-        code === "idempotency_key_reused" || code === "request_in_progress"
-          ? getUiLabel("ADMIN_NEW_PATIENT_IN_PROGRESS_ERROR")
-          : getUiLabel(errorToLabelKey(failure)),
-      );
+      handleFailure(failure);
     } finally {
       setBusy(false);
     }
@@ -284,7 +383,7 @@ export default function NewPatientScreen() {
   );
 
   const details = (
-    <form noValidate onSubmit={submit}>
+    <form noValidate onSubmit={submit} ref={formRef}>
       <fieldset
         className="grid min-w-0 gap-6 border-0 p-0"
         disabled={Boolean(saved)}
@@ -354,7 +453,18 @@ export default function NewPatientScreen() {
         <div className="grid gap-4 md:grid-cols-2">
           <FormField
             error={shown("mobile")}
-            hint={getUiLabel("ADMIN_NEW_PATIENT_MOBILE_HELPER")}
+            hint={
+              serverErrors.mobile === "duplicate" ? (
+                <Link
+                  className="underline"
+                  href={`/patients?q=${encodeURIComponent(draft.mobile)}`}
+                >
+                  {getUiLabel("ADMIN_NEW_PATIENT_MOBILE_OPEN_LINK")}
+                </Link>
+              ) : (
+                getUiLabel("ADMIN_NEW_PATIENT_MOBILE_HELPER")
+              )
+            }
             label={getUiLabel("ADMIN_NEW_PATIENT_MOBILE_LABEL")}
             required
           >
@@ -609,20 +719,38 @@ export default function NewPatientScreen() {
         {saved ? null : (
           <LabelButton
             className="ml-auto"
-            disabled={clinics === null && !clinicsFailed}
+            disabled={(clinics === null && !clinicsFailed) || waitSeconds > 0}
             isLoading={busy}
             labelKey="COMMON_BUTTON_SAVE"
             onClick={attempt}
           />
         )}
       </header>
-      {formError ? (
+      {waitSeconds > 0 ? (
         <p
           className="rounded-lg bg-destructive/10 p-3 text-sm text-destructive"
           role="alert"
         >
-          {formError}
+          {getUiLabel("ADMIN_NEW_PATIENT_RATE_LIMIT_ERROR", {
+            minutes: Math.ceil(waitSeconds / 60),
+          } as never)}
         </p>
+      ) : null}
+      {formError ? (
+        <div
+          className="flex flex-wrap items-center gap-3 rounded-lg bg-destructive/10 p-3 text-sm text-destructive"
+          role="alert"
+        >
+          <span>{formError}</span>
+          {retryable ? (
+            <LabelButton
+              disabled={busy}
+              labelKey="COMMON_BUTTON_TRY_AGAIN"
+              onClick={attempt}
+              variant="outline"
+            />
+          ) : null}
+        </div>
       ) : null}
       {saved ? (
         <section
