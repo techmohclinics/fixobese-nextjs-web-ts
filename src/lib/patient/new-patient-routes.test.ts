@@ -379,3 +379,60 @@ describe("ADM-015 app account and consent routes", () => {
     ).toBe(404);
   });
 });
+
+describe("ADM-020 assessment route", () => {
+  it("TC-ADM-020-13 joins the questions and the record; out of scope is 404", async () => {
+    server.use(
+      http.get(`${V1}portal.assessment.questions`, () =>
+        HttpResponse.json({
+          data: {
+            version: 1,
+            sections: [
+              {
+                number: 1,
+                name: "About you",
+                domain: "Body",
+                questions: [],
+                labs: [],
+              },
+            ],
+          },
+        }),
+      ),
+      http.get(`${V1}portal.assessment.get`, () =>
+        HttpResponse.json({
+          data: {
+            patient: "FXO-1",
+            patient_name: "Rohan",
+            status: "Pending clinic",
+            sections_done: 5,
+            sex: null,
+            answers: {},
+            answers_modified: null,
+            complete: {},
+            badges: {},
+            labs: {},
+            score: null,
+          },
+        }),
+      ),
+    );
+    const { GET } = await import("@/app/api/patients/[id]/assessment/route");
+    const ctx = { params: Promise.resolve({ id: "FXO-1" }) };
+    const res = (await GET(new Request("https://p.test/x"), ctx)) as Response;
+    const data = (await res.json()).data;
+    expect(data.status).toBe("PENDING_CLINIC");
+    expect(data.sections[0].name).toBe("About you");
+    server.use(
+      http.get(`${V1}portal.assessment.get`, () =>
+        HttpResponse.json(
+          { error: { code: "OUT_OF_SCOPE", message: "x" } },
+          { status: 403 },
+        ),
+      ),
+    );
+    expect(
+      ((await GET(new Request("https://p.test/x"), ctx)) as Response).status,
+    ).toBe(404);
+  });
+});

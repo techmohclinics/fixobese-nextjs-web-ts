@@ -153,3 +153,17 @@ describe("every page is behind the route gate", () => {
       expect(() => statSync(join(process.cwd(), "src/app", dir))).toThrow();
   });
 });
+
+describe("assessment record route", () => {
+  it("TC-ADM-020-12 /onboarding/{id} is owned by Patients: Admin may open it, other roles may not", () => {
+    expect(routeAccessFor("/onboarding/FXO-1", ["admin"], ADMIN).allowed).toBe(
+      true,
+    );
+    expect(
+      routeAccessFor("/onboarding/FXO-1", ["dietitian"], ADMIN).allowed,
+    ).toBe(false);
+    expect(routeAccessFor("/onboarding/FXO-1", ["admin"], []).allowed).toBe(
+      false,
+    );
+  });
+});

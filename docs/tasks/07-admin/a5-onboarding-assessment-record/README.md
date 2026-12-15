@@ -7,7 +7,7 @@ Module: Admin / Support Portal
 
 | ID | Task | Pri | Status | Blocked by | Depends on | AC | TC |
 | -- | ---- | --- | ------ | ---------- | ---------- | -- | -- |
-| [ADM-020](ADM-020-assessment-record-page-title-tabs-source-badges-and.md) | Assessment record page: title, tabs, source badges and entry routes | P0 | TO DO | Comments & Activity panel needs ERP B34 (comments and activity panel); the rest  | FND-004, FND-013, SHR-002, SHR-004, SHR-007, SHR-011, ADM-00 | 8 | 9 |
+| [ADM-020](ADM-020-assessment-record-page-title-tabs-source-badges-and.md) | Assessment record page: title, tabs, source badges and entry routes | P0 | IN PROGRESS | Comments & Activity panel needs ERP B34 (comments and activity panel); the rest  | FND-004, FND-013, SHR-002, SHR-004, SHR-007, SHR-011, ADM-00 | 8 | 9 |
 | [ADM-021](ADM-021-assessment-sections-1-and-2-about-you-your-health.md) | Assessment sections 1 and 2: About you, Your health | P0 | TO DO | Encoding of multiple-choice and unit-object answers is not given by the ERP guid | ADM-020, ADM-027, SHR-011 | 8 | 9 |
 | [ADM-022](ADM-022-assessment-sections-3-and-4-daily-habits-how-you-re.md) | Assessment sections 3 and 4: Daily habits, How you're feeling | P1 | TO DO | none (answer encoding for multiple-choice is Open question 1 of ADM-021) | ADM-020, ADM-027, SHR-011 | 7 | 8 |
 | [ADM-023](ADM-023-assessment-section-5-daily-life-grid.md) | Assessment section 5: Daily life grid | P1 | TO DO | none | ADM-020, ADM-027, SHR-011 | 6 | 7 |

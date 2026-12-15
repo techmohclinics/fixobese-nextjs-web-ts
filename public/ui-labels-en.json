@@ -4362,5 +4362,85 @@
   "ADMIN_APP_ACCOUNT_LOAD_ERROR": {
     "type": "STRING",
     "value": "We could not load the app account."
+  },
+  "ADMIN_OASIS_RECORD_PAGE_TITLE": {
+    "type": "STRING",
+    "value": "Onboarding assessment"
+  },
+  "ADMIN_OASIS_RECORD_TITLE": {
+    "type": "STRING",
+    "value": "{patient} · Onboarding assessment"
+  },
+  "ADMIN_OASIS_RECORD_NOT_SAVED_BADGE": {
+    "type": "STRING",
+    "value": "Not Saved"
+  },
+  "ADMIN_OASIS_RECORD_BACK_BUTTON": {
+    "type": "STRING",
+    "value": "← Patients"
+  },
+  "ADMIN_OASIS_RECORD_SAVE_BUTTON": {
+    "type": "STRING",
+    "value": "Save"
+  },
+  "ADMIN_OASIS_SOURCE_PATIENT_BADGE": {
+    "type": "STRING",
+    "value": "Entered by patient · {date}"
+  },
+  "ADMIN_OASIS_SOURCE_CLINIC_BADGE": {
+    "type": "STRING",
+    "value": "Updated by clinic · {staff} · {date}"
+  },
+  "ADMIN_OASIS_SOURCE_CLINIC_NO_NAME_BADGE": {
+    "type": "STRING",
+    "value": "Updated by clinic · {date}"
+  },
+  "ADMIN_OASIS_SOURCE_NONE_BADGE": {
+    "type": "STRING",
+    "value": "Not entered yet"
+  },
+  "ADMIN_OASIS_SECTION_HEADER": {
+    "type": "STRING",
+    "value": "{section} · {domain}"
+  },
+  "ADMIN_OASIS_SECTION_COMPLETE_ARIA": {
+    "type": "STRING",
+    "value": "{tab}, complete"
+  },
+  "ADMIN_OASIS_TAB_REVIEW": {
+    "type": "STRING",
+    "value": "Review & score"
+  },
+  "ADMIN_OASIS_NOT_ANSWERED": {
+    "type": "STRING",
+    "value": "Not answered"
+  },
+  "ADMIN_OASIS_LABS_NOT_SET_UP": {
+    "type": "STRING",
+    "value": "Not set up"
+  },
+  "ADMIN_OASIS_READ_ONLY_NOTE": {
+    "type": "STRING",
+    "value": "You can view this assessment but not change it."
+  },
+  "ADMIN_OASIS_REVIEW_SCORE_LABEL": {
+    "type": "STRING",
+    "value": "Score"
+  },
+  "ADMIN_OASIS_REVIEW_SCORE_VALUE": {
+    "type": "STRING",
+    "value": "{percent}% · {band} ({points}/{max})"
+  },
+  "ADMIN_OASIS_REVIEW_NO_SCORE": {
+    "type": "STRING",
+    "value": "No score yet."
+  },
+  "ADMIN_OASIS_RECORD_LOAD_ERROR": {
+    "type": "STRING",
+    "value": "We could not load the assessment."
+  },
+  "ADMIN_OASIS_TABS_ARIA": {
+    "type": "STRING",
+    "value": "Assessment sections"
   }
 }

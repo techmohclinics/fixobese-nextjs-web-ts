@@ -19,6 +19,8 @@ export const adminNav: NavItem[] = [
     capability: ["patient.view"],
     labelKey: "SHELL_NAV_PATIENTS",
     href: "/patients",
+    // The assessment record opens from a patient row, so Patients stays highlighted.
+    alsoActiveFor: ["/onboarding"],
     groupKey: "SHELL_NAV_GROUP_PATIENTS",
   },
   {

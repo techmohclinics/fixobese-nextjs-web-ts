@@ -1,0 +1,226 @@
+import { z } from "zod";
+import type { OnboardingStatus } from "@/lib/patient/onboarding";
+
+const erpQuestions = z.object({
+  version: z.number(),
+  sections: z.array(
+    z.object({
+      number: z.number().int(),
+      name: z.string(),
+      domain: z.string(),
+      questions: z.array(
+        z.object({
+          code: z.string(),
+          label: z.string(),
+          kind: z.enum(["number", "single", "multiple", "rating"]),
+          unit: z.string().nullable(),
+          units: z.array(z.string()),
+          low: z.number().nullable(),
+          high: z.number().nullable(),
+          female_only: z.array(z.string()),
+          options: z.array(z.object({ code: z.string(), label: z.string() })),
+        }),
+      ),
+      labs: z.array(
+        z.object({
+          code: z.string(),
+          label: z.string().nullable(),
+          unit: z.string().nullable(),
+          normal_range: z.string().nullable(),
+          active: z.boolean(),
+        }),
+      ),
+    }),
+  ),
+});
+
+const erpRecord = z.object({
+  patient: z.string(),
+  patient_name: z.string(),
+  status: z.enum([
+    "Awaiting patient",
+    "Skipped by patient",
+    "Pending clinic",
+    "Onboarding complete",
+  ]),
+  sections_done: z.number().int(),
+  sex: z.string().nullable(),
+  answers: z.record(z.string(), z.unknown()),
+  answers_modified: z.string().nullable(),
+  complete: z.record(z.string(), z.boolean()),
+  sections: z.record(z.string(), z.string()).optional(),
+  badges: z.record(
+    z.string(),
+    z
+      .object({
+        at: z.string(),
+        by_name: z.string().nullable(),
+        source: z.enum(["Patient", "Clinic"]),
+      })
+      .nullable(),
+  ),
+  labs: z.record(
+    z.string(),
+    z.object({ value: z.number(), measured_on: z.string() }).nullable(),
+  ),
+  score: z
+    .object({
+      percent: z.number(),
+      points: z.number(),
+      max: z.number(),
+      band: z.string(),
+      provisional: z.boolean(),
+    })
+    .nullable(),
+});
+
+export type AssessmentQuestion = {
+  code: string;
+  label: string;
+  kind: "number" | "single" | "multiple" | "rating";
+  unit: string | null;
+  units: string[];
+  low: number | null;
+  high: number | null;
+  femaleOnly: string[];
+  options: { code: string; label: string }[];
+};
+export type AssessmentSection = {
+  number: number;
+  name: string;
+  domain: string;
+  questions: AssessmentQuestion[];
+  labs: {
+    code: string;
+    label: string | null;
+    unit: string | null;
+    normalRange: string | null;
+    active: boolean;
+  }[];
+};
+export type SectionBadge = {
+  source: "patient" | "clinic";
+  at: string;
+  by: string | null;
+};
+export type AssessmentRecord = {
+  patientId: string;
+  patientName: string;
+  status: OnboardingStatus;
+  done: number;
+  sex: string | null;
+  sections: AssessmentSection[];
+  /** Section number -> green dot. */
+  complete: Record<number, boolean>;
+  badges: Record<number, SectionBadge | null>;
+  answers: Record<string, unknown>;
+  labs: Record<string, { value: number; measuredOn: string } | null>;
+  /** Send back exactly as received with the next save (never parse it). */
+  expectedModified: string | null;
+  score: {
+    percent: number;
+    points: number;
+    max: number;
+    band: string;
+    provisional: boolean;
+  } | null;
+};
+
+const STATUS: Record<string, OnboardingStatus> = {
+  "Awaiting patient": "AWAITING_PATIENT",
+  "Skipped by patient": "SKIPPED_BY_PATIENT",
+  "Pending clinic": "PENDING_CLINIC",
+  "Onboarding complete": "COMPLETE",
+};
+
+/** Joins `portal.assessment.questions` and `portal.assessment.get` into what the page needs. */
+export function mapAssessmentRecord(
+  questionsInput: unknown,
+  recordInput: unknown,
+): AssessmentRecord {
+  const q = erpQuestions.parse(questionsInput);
+  const r = erpRecord.parse(recordInput);
+  const byNumber = <T>(source: Record<string, T>) =>
+    Object.fromEntries(
+      Object.entries(source).map(([k, v]) => [Number(k), v]),
+    ) as Record<number, T>;
+  return {
+    patientId: r.patient,
+    patientName: r.patient_name,
+    status: STATUS[r.status],
+    done: r.sections_done,
+    sex: r.sex,
+    sections: q.sections
+      .map((s) => ({
+        number: s.number,
+        name: s.name,
+        domain: s.domain,
+        questions: s.questions.map((x) => ({
+          code: x.code,
+          label: x.label,
+          kind: x.kind,
+          unit: x.unit,
+          units: x.units,
+          low: x.low,
+          high: x.high,
+          femaleOnly: x.female_only,
+          options: x.options,
+        })),
+        labs: s.labs.map((l) => ({
+          code: l.code,
+          label: l.label,
+          unit: l.unit,
+          normalRange: l.normal_range,
+          active: l.active,
+        })),
+      }))
+      .sort((a, b) => a.number - b.number),
+    complete: byNumber(r.complete),
+    badges: byNumber(
+      Object.fromEntries(
+        Object.entries(r.badges).map(([k, b]) => [
+          k,
+          b
+            ? {
+                source: b.source === "Clinic" ? "clinic" : "patient",
+                at: b.at,
+                by: b.by_name,
+              }
+            : null,
+        ]),
+      ),
+    ) as Record<number, SectionBadge | null>,
+    answers: r.answers,
+    labs: Object.fromEntries(
+      Object.entries(r.labs).map(([k, v]) => [
+        k,
+        v ? { value: v.value, measuredOn: v.measured_on } : null,
+      ]),
+    ),
+    expectedModified: r.answers_modified,
+    score: r.score,
+  };
+}
+
+/** A stored answer as text, or null when there is none ("not answered"). */
+export function answerText(
+  question: AssessmentQuestion,
+  answer: unknown,
+): string | null {
+  if (answer === null || answer === undefined) return null;
+  const label = (code: unknown) =>
+    question.options.find((o) => o.code === code)?.label ?? String(code);
+  if (question.kind === "multiple")
+    return Array.isArray(answer) ? answer.map(label).join(", ") : null;
+  if (question.kind === "single") return label(answer);
+  if (typeof answer === "number")
+    return question.unit ? `${answer} ${question.unit}` : String(answer);
+  if (typeof answer === "object") {
+    // A number sent with a unit: { value, unit }.
+    const a = answer as { value?: unknown; unit?: unknown };
+    if (typeof a.value === "number")
+      return `${a.value}${typeof a.unit === "string" ? ` ${a.unit}` : ""}`;
+    return null;
+  }
+  return String(answer);
+}
