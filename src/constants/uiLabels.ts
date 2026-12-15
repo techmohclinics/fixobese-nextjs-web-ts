@@ -986,6 +986,44 @@ export const UI_LABEL = {
     "No clinic is linked to your account. Ask your Super-admin.",
   ADMIN_CLINIC_OPTION_NOT_LIVE: "{clinic} · Not live",
   ADMIN_PATIENTS_ADD_BUTTON: "+ Add patient",
+  ADMIN_NEW_PATIENT_TITLE: "New Patient",
+  ADMIN_NEW_PATIENT_NOT_SAVED_BADGE: "Not Saved",
+  ADMIN_NEW_PATIENT_TABS_ARIA: "New patient sections",
+  ADMIN_NEW_PATIENT_TAB_DETAILS: "Details",
+  ADMIN_NEW_PATIENT_TAB_MEDICAL_HISTORY: "Medical History",
+  ADMIN_NEW_PATIENT_DETAILS_SECTION_TITLE:
+    "Patient details · same fields the patient fills in the app (“Tell us about yourself”)",
+  ADMIN_NEW_PATIENT_FIRST_NAME_LABEL: "First Name",
+  ADMIN_NEW_PATIENT_FIRST_NAME_PLACEHOLDER: "e.g. Rohan",
+  ADMIN_NEW_PATIENT_MIDDLE_NAME_LABEL: "Middle Name",
+  ADMIN_NEW_PATIENT_MIDDLE_NAME_PLACEHOLDER: "Optional",
+  ADMIN_NEW_PATIENT_LAST_NAME_LABEL: "Last Name",
+  ADMIN_NEW_PATIENT_LAST_NAME_PLACEHOLDER: "e.g. Desai",
+  ADMIN_NEW_PATIENT_NAME_ERROR:
+    "Use letters, spaces, hyphen and apostrophe only, up to 50 characters.",
+  ADMIN_NEW_PATIENT_DOB_LABEL: "Date of Birth",
+  ADMIN_NEW_PATIENT_DOB_FUTURE_ERROR: "Date of birth cannot be in the future.",
+  ADMIN_NEW_PATIENT_DOB_UNDER_18_ERROR: "Patients must be 18 or older.",
+  ADMIN_NEW_PATIENT_GENDER_LABEL: "Gender",
+  ADMIN_NEW_PATIENT_GENDER_MALE_LABEL: "Male",
+  ADMIN_NEW_PATIENT_GENDER_FEMALE_LABEL: "Female",
+  ADMIN_NEW_PATIENT_MOBILE_LABEL: "Mobile Number",
+  ADMIN_NEW_PATIENT_MOBILE_PLACEHOLDER: "10-digit mobile number",
+  ADMIN_NEW_PATIENT_MOBILE_HELPER:
+    "The patient signs in to the app with this number. If they already have the app link, they see “Welcome back”.",
+  ADMIN_NEW_PATIENT_MOBILE_ERROR:
+    "Enter a 10-digit mobile number starting with 6, 7, 8 or 9.",
+  ADMIN_NEW_PATIENT_EMAIL_LABEL: "Email (optional)",
+  ADMIN_NEW_PATIENT_EMAIL_PLACEHOLDER: "name@example.com",
+  ADMIN_NEW_PATIENT_EMAIL_HELPER:
+    "Used to add appointments to the patient's calendar.",
+  ADMIN_NEW_PATIENT_EMAIL_ERROR: "Enter a valid email address.",
+  ADMIN_NEW_PATIENT_CLINIC_LABEL: "Clinic",
+  ADMIN_NEW_PATIENT_CLINIC_NONE_ERROR:
+    "No clinic is available to add patients to. Ask your Super-admin.",
+  ADMIN_NEW_PATIENT_CLINIC_LOAD_ERROR:
+    "We could not load the clinics. Reload the page to try again.",
+  ADMIN_NEW_PATIENT_REQUIRED_ERROR: "This field is required.",
 } as const;
 
 export type UiLabelKey = keyof typeof UI_LABEL;

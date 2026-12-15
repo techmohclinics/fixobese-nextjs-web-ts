@@ -3650,5 +3650,129 @@
   "ADMIN_PATIENTS_ADD_BUTTON": {
     "type": "STRING",
     "value": "+ Add patient"
+  },
+  "ADMIN_NEW_PATIENT_TITLE": {
+    "type": "STRING",
+    "value": "New Patient"
+  },
+  "ADMIN_NEW_PATIENT_NOT_SAVED_BADGE": {
+    "type": "STRING",
+    "value": "Not Saved"
+  },
+  "ADMIN_NEW_PATIENT_TABS_ARIA": {
+    "type": "STRING",
+    "value": "New patient sections"
+  },
+  "ADMIN_NEW_PATIENT_TAB_DETAILS": {
+    "type": "STRING",
+    "value": "Details"
+  },
+  "ADMIN_NEW_PATIENT_TAB_MEDICAL_HISTORY": {
+    "type": "STRING",
+    "value": "Medical History"
+  },
+  "ADMIN_NEW_PATIENT_DETAILS_SECTION_TITLE": {
+    "type": "STRING",
+    "value": "Patient details · same fields the patient fills in the app (“Tell us about yourself”)"
+  },
+  "ADMIN_NEW_PATIENT_FIRST_NAME_LABEL": {
+    "type": "STRING",
+    "value": "First Name"
+  },
+  "ADMIN_NEW_PATIENT_FIRST_NAME_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "e.g. Rohan"
+  },
+  "ADMIN_NEW_PATIENT_MIDDLE_NAME_LABEL": {
+    "type": "STRING",
+    "value": "Middle Name"
+  },
+  "ADMIN_NEW_PATIENT_MIDDLE_NAME_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "Optional"
+  },
+  "ADMIN_NEW_PATIENT_LAST_NAME_LABEL": {
+    "type": "STRING",
+    "value": "Last Name"
+  },
+  "ADMIN_NEW_PATIENT_LAST_NAME_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "e.g. Desai"
+  },
+  "ADMIN_NEW_PATIENT_NAME_ERROR": {
+    "type": "STRING",
+    "value": "Use letters, spaces, hyphen and apostrophe only, up to 50 characters."
+  },
+  "ADMIN_NEW_PATIENT_DOB_LABEL": {
+    "type": "STRING",
+    "value": "Date of Birth"
+  },
+  "ADMIN_NEW_PATIENT_DOB_FUTURE_ERROR": {
+    "type": "STRING",
+    "value": "Date of birth cannot be in the future."
+  },
+  "ADMIN_NEW_PATIENT_DOB_UNDER_18_ERROR": {
+    "type": "STRING",
+    "value": "Patients must be 18 or older."
+  },
+  "ADMIN_NEW_PATIENT_GENDER_LABEL": {
+    "type": "STRING",
+    "value": "Gender"
+  },
+  "ADMIN_NEW_PATIENT_GENDER_MALE_LABEL": {
+    "type": "STRING",
+    "value": "Male"
+  },
+  "ADMIN_NEW_PATIENT_GENDER_FEMALE_LABEL": {
+    "type": "STRING",
+    "value": "Female"
+  },
+  "ADMIN_NEW_PATIENT_MOBILE_LABEL": {
+    "type": "STRING",
+    "value": "Mobile Number"
+  },
+  "ADMIN_NEW_PATIENT_MOBILE_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "10-digit mobile number"
+  },
+  "ADMIN_NEW_PATIENT_MOBILE_HELPER": {
+    "type": "STRING",
+    "value": "The patient signs in to the app with this number. If they already have the app link, they see “Welcome back”."
+  },
+  "ADMIN_NEW_PATIENT_MOBILE_ERROR": {
+    "type": "STRING",
+    "value": "Enter a 10-digit mobile number starting with 6, 7, 8 or 9."
+  },
+  "ADMIN_NEW_PATIENT_EMAIL_LABEL": {
+    "type": "STRING",
+    "value": "Email (optional)"
+  },
+  "ADMIN_NEW_PATIENT_EMAIL_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "name@example.com"
+  },
+  "ADMIN_NEW_PATIENT_EMAIL_HELPER": {
+    "type": "STRING",
+    "value": "Used to add appointments to the patient's calendar."
+  },
+  "ADMIN_NEW_PATIENT_EMAIL_ERROR": {
+    "type": "STRING",
+    "value": "Enter a valid email address."
+  },
+  "ADMIN_NEW_PATIENT_CLINIC_LABEL": {
+    "type": "STRING",
+    "value": "Clinic"
+  },
+  "ADMIN_NEW_PATIENT_CLINIC_NONE_ERROR": {
+    "type": "STRING",
+    "value": "No clinic is available to add patients to. Ask your Super-admin."
+  },
+  "ADMIN_NEW_PATIENT_CLINIC_LOAD_ERROR": {
+    "type": "STRING",
+    "value": "We could not load the clinics. Reload the page to try again."
+  },
+  "ADMIN_NEW_PATIENT_REQUIRED_ERROR": {
+    "type": "STRING",
+    "value": "This field is required."
   }
 }
