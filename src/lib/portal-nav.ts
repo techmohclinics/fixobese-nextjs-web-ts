@@ -12,6 +12,8 @@ export type NavItem = {
   alsoActiveFor?: string[];
   /** The role's landing screen. */
   home?: boolean;
+  /** Breadcrumb child shown under this item on its `alsoActiveFor` screens (patient details). */
+  detailLabelKey?: PlainUiLabelKey;
 };
 
 export type RoleNavigation = { role: PortalRole; items: NavItem[] };
@@ -64,6 +66,13 @@ export function findActiveItem(items: NavItem[], pathname: string) {
 export function buildBreadcrumb(items: NavItem[], pathname: string) {
   const item = findActiveItem(items, pathname);
   if (!item) return null;
+  const onDetail =
+    item.detailLabelKey &&
+    (item.alsoActiveFor ?? []).some((prefix) =>
+      startsWithSegment(pathname, prefix),
+    );
+  if (item.detailLabelKey && onDetail)
+    return { groupKey: item.labelKey, screenKey: item.detailLabelKey };
   return {
     groupKey: item.home ? undefined : item.groupKey,
     screenKey: item.labelKey,

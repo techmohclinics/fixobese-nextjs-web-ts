@@ -721,6 +721,7 @@ export const UI_LABEL = {
   CONSULT_STATUS_DIDNT_ATTEND_LABEL: "Didn't attend",
   CONSULT_TODAY_EMPTY: "No consultations today.",
   CONSULT_UPCOMING_EMPTY: "No upcoming consultations.",
+  ENDO_BREADCRUMB_PATIENT_DETAILS: "Patient details",
 } as const;
 
 export type UiLabelKey = keyof typeof UI_LABEL;

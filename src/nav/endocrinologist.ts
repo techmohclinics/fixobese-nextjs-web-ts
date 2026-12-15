@@ -1,12 +1,28 @@
 import type { NavItem } from "@/lib/portal-nav";
 
-// Route paths are provisional until the portal URL structure is decided (OD-new-A).
+/**
+ * Endocrinologist portal configuration (END-001).
+ *
+ * Route table (all behind `requireSession("endocrinologist")` in the layout; any
+ * other path under /endocrinologist is the not-found page):
+ *   /endocrinologist                      My Patients (home)
+ *   /endocrinologist/patients/[id]        Patient details (keeps My Patients active)
+ *   /endocrinologist/consultations        Clinical / Consultations
+ *   /endocrinologist/prescribe            Clinical / Prescribe & titrate
+ *   /endocrinologist/wellbeing-flags      Clinical / Wellbeing flags
+ *   /endocrinologist/referrals            Clinical / Referrals
+ *   /endocrinologist/{medications,dosage-forms,prescription-dosage,
+ *     prescription-duration,lab-tests}    Masters
+ * Sign-in is the shared page; the account's role decides the portal (no picker).
+ * Route paths are provisional until the portal URL structure is decided (OD-new-A).
+ */
 export const endocrinologistNav: NavItem[] = [
   {
     id: "my-patients",
     labelKey: "SHELL_NAV_MY_PATIENTS",
     href: "/endocrinologist",
     alsoActiveFor: ["/endocrinologist/patients", "/patients"],
+    detailLabelKey: "ENDO_BREADCRUMB_PATIENT_DETAILS",
     home: true,
   },
   {

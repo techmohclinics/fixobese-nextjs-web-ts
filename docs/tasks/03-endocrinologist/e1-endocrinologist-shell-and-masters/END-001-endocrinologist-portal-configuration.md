@@ -6,10 +6,12 @@
 | Portal | Endocrinologist |
 | Type | Feature |
 | Priority | P0 |
-| Initial status | TO DO |
+| Initial status | READY FOR REVIEW |
 | Blocked by | none |
 | Depends on | FND-004 (shell), FND-007 (sign-in), FND-011 (session), FND-012 (route guards) |
 | FRD reference | Endocrinologist.txt 1.1, 1.5, 2.1, 2.2; DEVELOPMENT_PLAN 4, 5.B.1 |
+
+**Progress (2026-12-15)** — The shell, sidebar, role chip, avatar, clinic switcher, route guard and home route already existed from FND-004/006/007/012; this task completed the rest. Added the breadcrumb child "My Patients / Patient details" (`detailLabelKey` on a nav item), the Endocrinologist document title ("Endocrinologist | Fixobese" through the root template), the route table and nav tree in the header of `src/nav/endocrinologist.ts`, and a test file (TC-END-001-04, 05, 06, 10). **Differences:** sign-in is one shared page for all roles, so there is no portal-specific subtitle or wrong-role message (AC-2, AC-3; the existing `AUTH_ROLE_FORBIDDEN` applies); another role opening an Endocrinologist URL is redirected to its own home (FND-012) instead of a forbidden page (AC-8); the nav keeps the shared `SHELL_NAV_*` labels, so the `ENDO_NAV_*` / `ENDO_BREADCRUMB_*` duplicates were not added; the clinic list shows as the switcher, without open/closed status because the session profile does not carry it (AC-7); unknown paths are Next's not-found page. Not checked in a browser.
 
 **Description** — Provide the typed portal configuration that plugs the Endocrinologist into the shared shell: sidebar groups and items, breadcrumb mapping, role chip text, sign-in subtitle, wrong-role message, home route and post-login routing. No role, workspace or clinic picker exists. The profile card lists the clinics assigned to the user and the clinic open/closed status (rendering owned by FND-004; data wired here).
 

@@ -193,7 +193,7 @@
   },
   "AUTH_ACCOUNT_LOCKED": {
     "type": "STRING",
-    "value": "Too many attempts \u2014 this account is locked for 15 minutes. Reset your password to unlock it now."
+    "value": "Too many attempts — this account is locked for 15 minutes. Reset your password to unlock it now."
   },
   "AUTH_ACCOUNT_DEACTIVATED": {
     "type": "STRING",
@@ -241,7 +241,7 @@
   },
   "SHOWCASE_EYEBROW": {
     "type": "STRING",
-    "value": "FIXOBESE \u00b7 UI"
+    "value": "FIXOBESE · UI"
   },
   "SHOWCASE_SECTION_TYPOGRAPHY": {
     "type": "STRING",
@@ -281,7 +281,7 @@
   },
   "SHOWCASE_TYPO_MONO": {
     "type": "STRING",
-    "value": "Patient ID \u00b7 FBC-1042"
+    "value": "Patient ID · FBC-1042"
   },
   "SHOWCASE_SECTION_BUTTONS": {
     "type": "STRING",
@@ -461,7 +461,7 @@
   },
   "SHOWCASE_CARD_TITLE": {
     "type": "STRING",
-    "value": "Today\u2019s appointments"
+    "value": "Today’s appointments"
   },
   "SHOWCASE_CARD_DESCRIPTION": {
     "type": "STRING",
@@ -577,15 +577,15 @@
   },
   "SHOWCASE_TIMELINE_TIME_ONE": {
     "type": "STRING",
-    "value": "Today \u00b7 10:42 AM"
+    "value": "Today · 10:42 AM"
   },
   "SHOWCASE_TIMELINE_TIME_TWO": {
     "type": "STRING",
-    "value": "Today \u00b7 9:15 AM"
+    "value": "Today · 9:15 AM"
   },
   "SHOWCASE_TIMELINE_TIME_THREE": {
     "type": "STRING",
-    "value": "Yesterday \u00b7 4:15 PM"
+    "value": "Yesterday · 4:15 PM"
   },
   "SHOWCASE_SECTION_CHARTS": {
     "type": "STRING",
@@ -789,7 +789,7 @@
   },
   "COMMON_PAGER_FOOTER_WITH_CONTEXT": {
     "type": "STRING",
-    "value": "{count} of {total} \u00b7 {context}"
+    "value": "{count} of {total} · {context}"
   },
   "COMMON_PAGER_PREVIOUS": {
     "type": "STRING",
@@ -961,7 +961,7 @@
   },
   "COMMON_CHART_GAP_MARKER": {
     "type": "STRING",
-    "value": "\u00b7"
+    "value": "·"
   },
   "COMMON_CHART_TOOLTIP": {
     "type": "STRING",
@@ -1121,7 +1121,7 @@
   },
   "SHELL_CLINIC_ITEM": {
     "type": "STRING",
-    "value": "{clinic} \u00b7 {city}"
+    "value": "{clinic} · {city}"
   },
   "SHELL_CLINICS_ARIA": {
     "type": "STRING",
@@ -1253,7 +1253,7 @@
   },
   "COMMON_ACTIVITY_ACTOR_ROLE": {
     "type": "STRING",
-    "value": "{actor} \u00b7 {role}"
+    "value": "{actor} · {role}"
   },
   "COMMON_ACTIVITY_LOAD_MORE": {
     "type": "STRING",
@@ -1265,7 +1265,7 @@
   },
   "COMMON_ACTIVITY_TIME_FORMAT": {
     "type": "STRING",
-    "value": "{date} \u00b7 {time}"
+    "value": "{date} · {time}"
   },
   "NOTIF_PANEL_TITLE": {
     "type": "STRING",
@@ -1305,7 +1305,7 @@
   },
   "AUTH_VERIFY_NOTE": {
     "type": "STRING",
-    "value": "One-time code \u00b7 expires in 10 min"
+    "value": "One-time code · expires in 10 min"
   },
   "AUTH_OTP_GROUP_ARIA": {
     "type": "STRING",
@@ -1405,7 +1405,7 @@
   },
   "AUTH_RESET_SUCCESS": {
     "type": "STRING",
-    "value": "Password updated \u2014 sign in with your new password."
+    "value": "Password updated — sign in with your new password."
   },
   "AUTH_RESET_LINK_INVALID": {
     "type": "STRING",
@@ -1449,7 +1449,7 @@
   },
   "AUTH_CHECKING_LINK": {
     "type": "STRING",
-    "value": "Checking your link\u2026"
+    "value": "Checking your link…"
   },
   "AUTH_IDLE_TIMEOUT": {
     "type": "STRING",
@@ -1645,7 +1645,7 @@
   },
   "PATIENT_ONBOARDING_PENDING_CLINIC_BADGE": {
     "type": "STRING",
-    "value": "Pending clinic \u00b7 6\u20137"
+    "value": "Pending clinic · 6–7"
   },
   "PATIENT_ONBOARDING_AWAITING_PATIENT_BADGE": {
     "type": "STRING",
@@ -1677,7 +1677,7 @@
   },
   "PATIENT_VALUE_NONE_LABEL": {
     "type": "STRING",
-    "value": "\u2014"
+    "value": "—"
   },
   "PATIENT_STATUS_ACTIVE_BADGE": {
     "type": "STRING",
@@ -1697,11 +1697,11 @@
   },
   "PATIENT_IDENTITY_LINE_LABEL": {
     "type": "STRING",
-    "value": "{id} \u00b7 {sex} \u00b7 {age} yrs \u00b7 {clinic}"
+    "value": "{id} · {sex} · {age} yrs · {clinic}"
   },
   "PATIENT_IDENTITY_LINE_NO_SEX_LABEL": {
     "type": "STRING",
-    "value": "{id} \u00b7 {age} yrs \u00b7 {clinic}"
+    "value": "{id} · {age} yrs · {clinic}"
   },
   "PATIENT_VISIT_MODE_IN_PERSON_LABEL": {
     "type": "STRING",
@@ -1713,15 +1713,15 @@
   },
   "PATIENT_NEXT_VISIT_LABEL": {
     "type": "STRING",
-    "value": "{date} \u00b7 {time} \u00b7 {mode}"
+    "value": "{date} · {time} · {mode}"
   },
   "PATIENT_VISIT_TODAY_LABEL": {
     "type": "STRING",
-    "value": "Today \u00b7 {time}"
+    "value": "Today · {time}"
   },
   "PATIENT_VISIT_DAY_LABEL": {
     "type": "STRING",
-    "value": "{date} \u00b7 {time}"
+    "value": "{date} · {time}"
   },
   "PATIENT_ROLE_COUNSELLOR_LABEL": {
     "type": "STRING",
@@ -1801,7 +1801,7 @@
   },
   "MEDICINE_STEP_RANGE_LABEL": {
     "type": "STRING",
-    "value": "{range} \u00b7 {length}"
+    "value": "{range} · {length}"
   },
   "MEDICINE_STEP_STARTS_LABEL": {
     "type": "STRING",
@@ -1849,11 +1849,11 @@
   },
   "MEDICINE_SLOT_HEADING_LABEL": {
     "type": "STRING",
-    "value": "{slot} \u00b7 {when}"
+    "value": "{slot} · {when}"
   },
   "MEDICINE_SLOT_HEADING_WINDOW_LABEL": {
     "type": "STRING",
-    "value": "{heading} ({from} \u2013 {to})"
+    "value": "{heading} ({from} – {to})"
   },
   "MEDICINE_SLOT_OTHER_LABEL": {
     "type": "STRING",
@@ -1861,15 +1861,15 @@
   },
   "MEDICINE_NEXT_DOSE_LABEL": {
     "type": "STRING",
-    "value": "{slotHeading} \u00b7 {medicine}"
+    "value": "{slotHeading} · {medicine}"
   },
   "MEDICINE_NEXT_DOSE_MORE_LABEL": {
     "type": "STRING",
-    "value": "{slotHeading} \u00b7 {medicine} +{n} more"
+    "value": "{slotHeading} · {medicine} +{n} more"
   },
   "MEDICINE_NEXT_DOSE_TOMORROW_LABEL": {
     "type": "STRING",
-    "value": "Tomorrow \u00b7 {slotHeading} \u00b7 {medicine}"
+    "value": "Tomorrow · {slotHeading} · {medicine}"
   },
   "MEDICINE_ERROR_RULE": {
     "type": "STRING",
@@ -1945,7 +1945,7 @@
   },
   "SHELL_NAV_DIET_GAPS": {
     "type": "STRING",
-    "value": "Diet gaps \u00b7 monthly"
+    "value": "Diet gaps · monthly"
   },
   "SHELL_NAV_PATIENT_REQUESTS": {
     "type": "STRING",
@@ -1997,6 +1997,714 @@
   },
   "SHELL_NAV_MASTERS_PRESCRIPTIONS": {
     "type": "STRING",
-    "value": "Masters \u00b7 Prescriptions"
+    "value": "Masters · Prescriptions"
+  },
+  "PATIENT_LIST_TITLE": {
+    "type": "STRING",
+    "value": "My Patients"
+  },
+  "PATIENT_LIST_SUBTITLE": {
+    "type": "STRING",
+    "value": "Patients assigned to you · {clinic}. Onboarding is the 7-step assessment: steps 1–5 by the patient in the app (or filled here with them), 6–7 by the clinic. It's complete only when all 7 are done. {pending}"
+  },
+  "PATIENT_LIST_PENDING_COUNT_LABEL": {
+    "type": "STRING",
+    "value": "{count} patients still pending."
+  },
+  "PATIENT_LIST_PENDING_COUNT_ONE_LABEL": {
+    "type": "STRING",
+    "value": "1 patient still pending."
+  },
+  "PATIENT_LIST_COLUMN_NAME": {
+    "type": "STRING",
+    "value": "Full Name"
+  },
+  "PATIENT_LIST_COLUMN_ONBOARDING": {
+    "type": "STRING",
+    "value": "Onboarding"
+  },
+  "PATIENT_LIST_COLUMN_SCORE": {
+    "type": "STRING",
+    "value": "Score"
+  },
+  "PATIENT_LIST_COLUMN_STATUS": {
+    "type": "STRING",
+    "value": "Status"
+  },
+  "PATIENT_LIST_COLUMN_NEXT_VISIT": {
+    "type": "STRING",
+    "value": "Next Visit"
+  },
+  "PATIENT_LIST_COLUMN_FLAG": {
+    "type": "STRING",
+    "value": "Flag"
+  },
+  "PATIENT_LIST_FILTER_ALL_CHIP": {
+    "type": "STRING",
+    "value": "All"
+  },
+  "PATIENT_LIST_FILTER_ONBOARDING_PENDING_CHIP": {
+    "type": "STRING",
+    "value": "Onboarding pending"
+  },
+  "PATIENT_LIST_FILTER_ONBOARDING_COMPLETE_CHIP": {
+    "type": "STRING",
+    "value": "Onboarding complete"
+  },
+  "PATIENT_LIST_FILTER_ACTIVE_CHIP": {
+    "type": "STRING",
+    "value": "Active"
+  },
+  "PATIENT_LIST_FILTER_INACTIVE_CHIP": {
+    "type": "STRING",
+    "value": "Inactive"
+  },
+  "PATIENT_LIST_FILTER_FLAGGED_CHIP": {
+    "type": "STRING",
+    "value": "Flagged"
+  },
+  "PATIENT_LIST_EMPTY": {
+    "type": "STRING",
+    "value": "No patients match these filters."
+  },
+  "PATIENT_LIST_TABLE_ARIA": {
+    "type": "STRING",
+    "value": "Patients"
+  },
+  "PATIENT_LIST_FILTERS_ARIA": {
+    "type": "STRING",
+    "value": "Filter patients"
+  },
+  "PATIENT_LIST_ROW_OPEN_ARIA": {
+    "type": "STRING",
+    "value": "Open details for {name}"
+  },
+  "PATIENT_DETAIL_PAGE_TITLE": {
+    "type": "STRING",
+    "value": "Patient details"
+  },
+  "PATIENT_DETAIL_SUBTITLE": {
+    "type": "STRING",
+    "value": "The same view for every role — actions depend on who you are."
+  },
+  "PATIENT_DETAIL_BACK_BUTTON": {
+    "type": "STRING",
+    "value": "← Patients"
+  },
+  "PATIENT_DETAIL_BACK_ARIA": {
+    "type": "STRING",
+    "value": "Back to patients"
+  },
+  "PATIENT_DETAIL_AVATAR_ARIA": {
+    "type": "STRING",
+    "value": "Initials of {name}"
+  },
+  "PATIENT_DETAIL_TAB_OVERVIEW": {
+    "type": "STRING",
+    "value": "Overview"
+  },
+  "PATIENT_DETAIL_TAB_ACTIVITY": {
+    "type": "STRING",
+    "value": "Activity"
+  },
+  "PATIENT_DETAIL_TAB_MEDICINES": {
+    "type": "STRING",
+    "value": "Medicines"
+  },
+  "PATIENT_DETAIL_TABS_ARIA": {
+    "type": "STRING",
+    "value": "Patient details sections"
+  },
+  "PATIENT_CARE_TEAM_TITLE": {
+    "type": "STRING",
+    "value": "Care team"
+  },
+  "PATIENT_VISITS_TITLE": {
+    "type": "STRING",
+    "value": "Upcoming visits"
+  },
+  "PATIENT_VISITS_EMPTY": {
+    "type": "STRING",
+    "value": "No upcoming visits."
+  },
+  "PATIENT_VISITS_ROW_LABEL": {
+    "type": "STRING",
+    "value": "{when} · {role} · {mode}"
+  },
+  "PATIENT_OASIS_TITLE": {
+    "type": "STRING",
+    "value": "Onboarding assessment (OASIS)"
+  },
+  "PATIENT_OASIS_NOTE": {
+    "type": "STRING",
+    "value": "Steps 1–5 are filled by the patient in the app and they can update them any time. Steps 6–7 (body composition, labs) are entered by the clinic. Admin and super-admin can edit all 7."
+  },
+  "PATIENT_OASIS_SCORE_LABEL": {
+    "type": "STRING",
+    "value": "Obesity Score"
+  },
+  "PATIENT_OASIS_ONBOARDED_ONLY_LABEL": {
+    "type": "STRING",
+    "value": "Onboarded {onboarded}"
+  },
+  "PATIENT_OASIS_DOMAINS_TITLE": {
+    "type": "STRING",
+    "value": "Domains"
+  },
+  "PATIENT_OASIS_DOMAIN_BODY_WEIGHT_LABEL": {
+    "type": "STRING",
+    "value": "Body & weight history"
+  },
+  "PATIENT_OASIS_DOMAIN_COMORBIDITIES_LABEL": {
+    "type": "STRING",
+    "value": "Comorbidities"
+  },
+  "PATIENT_OASIS_DOMAIN_LIFESTYLE_LABEL": {
+    "type": "STRING",
+    "value": "Lifestyle & eating"
+  },
+  "PATIENT_OASIS_DOMAIN_MENTAL_HEALTH_LABEL": {
+    "type": "STRING",
+    "value": "Mental health"
+  },
+  "PATIENT_OASIS_DOMAIN_QUALITY_OF_LIFE_LABEL": {
+    "type": "STRING",
+    "value": "Quality of life"
+  },
+  "PATIENT_OASIS_DOMAIN_BODY_COMPOSITION_LABEL": {
+    "type": "STRING",
+    "value": "Body composition"
+  },
+  "PATIENT_OASIS_DOMAIN_METABOLIC_LABS_LABEL": {
+    "type": "STRING",
+    "value": "Metabolic labs"
+  },
+  "PATIENT_OASIS_DOMAIN_VALUE_LABEL": {
+    "type": "STRING",
+    "value": "{score} / {max} · {percent}%"
+  },
+  "PATIENT_OASIS_DOMAIN_NOT_ENTERED_LABEL": {
+    "type": "STRING",
+    "value": "Not entered"
+  },
+  "PATIENT_OASIS_BAR_ARIA": {
+    "type": "STRING",
+    "value": "{domain}: {score} of {max} points"
+  },
+  "PATIENT_OASIS_EMPTY": {
+    "type": "STRING",
+    "value": "No assessment submitted yet."
+  },
+  "PATIENT_OASIS_DATES_LABEL": {
+    "type": "STRING",
+    "value": "Onboarded {onboarded} · Last re-take {retake}"
+  },
+  "PATIENT_OASIS_NEXT_RETAKE_LABEL": {
+    "type": "STRING",
+    "value": "Next mandatory re-take: {date}"
+  },
+  "PATIENT_OASIS_HISTORY_TITLE": {
+    "type": "STRING",
+    "value": "Score over time"
+  },
+  "PATIENT_OASIS_HISTORY_COLUMN_DATE": {
+    "type": "STRING",
+    "value": "Date"
+  },
+  "PATIENT_OASIS_HISTORY_COLUMN_POINTS": {
+    "type": "STRING",
+    "value": "Points"
+  },
+  "PATIENT_OASIS_HISTORY_COLUMN_PERCENT": {
+    "type": "STRING",
+    "value": "Percentage"
+  },
+  "PATIENT_OASIS_HISTORY_COLUMN_BAND": {
+    "type": "STRING",
+    "value": "Band"
+  },
+  "PATIENT_OASIS_HISTORY_COLUMN_CHANGE": {
+    "type": "STRING",
+    "value": "Change"
+  },
+  "PATIENT_OASIS_POINTS_LABEL": {
+    "type": "STRING",
+    "value": "{points} / {max}"
+  },
+  "PATIENT_OASIS_CHANGE_DOWN_LABEL": {
+    "type": "STRING",
+    "value": "↓ {n} points"
+  },
+  "PATIENT_OASIS_CHANGE_UP_LABEL": {
+    "type": "STRING",
+    "value": "↑ {n} points"
+  },
+  "PATIENT_OASIS_CHANGE_SAME_LABEL": {
+    "type": "STRING",
+    "value": "No change"
+  },
+  "PATIENT_OASIS_CHART_ARIA": {
+    "type": "STRING",
+    "value": "Obesity score percentage over time"
+  },
+  "PATIENT_LABS_TITLE": {
+    "type": "STRING",
+    "value": "Lab & body-composition values"
+  },
+  "PATIENT_LABS_TAG": {
+    "type": "STRING",
+    "value": "Manual entry · Phase 1"
+  },
+  "PATIENT_LABS_COLUMN_PARAMETER": {
+    "type": "STRING",
+    "value": "Parameter"
+  },
+  "PATIENT_LABS_COLUMN_TREND": {
+    "type": "STRING",
+    "value": "Trend"
+  },
+  "PATIENT_LABS_PARAMETER_LABEL": {
+    "type": "STRING",
+    "value": "{name} {unit}"
+  },
+  "PATIENT_LABS_HELPER": {
+    "type": "STRING",
+    "value": "Values are entered by Admin / Super-admin in Records entry; uploaded PDFs are not read automatically. Lab values mapped to an OASIS field update step 7 of the score."
+  },
+  "PATIENT_LABS_EMPTY": {
+    "type": "STRING",
+    "value": "No values entered yet."
+  },
+  "PATIENT_LABS_SPARKLINE_ARIA": {
+    "type": "STRING",
+    "value": "{name}: {values}"
+  },
+  "PATIENT_LABS_BODY_TITLE": {
+    "type": "STRING",
+    "value": "Body fat and muscle mass"
+  },
+  "PATIENT_LABS_BODY_FAT_LABEL": {
+    "type": "STRING",
+    "value": "Body fat %"
+  },
+  "PATIENT_LABS_MUSCLE_MASS_LABEL": {
+    "type": "STRING",
+    "value": "Muscle mass %"
+  },
+  "PATIENT_LABS_SOURCE_PATIENT_LABEL": {
+    "type": "STRING",
+    "value": "Added by patient"
+  },
+  "PATIENT_LABS_SOURCE_CLINIC_LABEL": {
+    "type": "STRING",
+    "value": "Recorded at clinic"
+  },
+  "PATIENT_LABS_SOURCE_ASSESSMENT_LABEL": {
+    "type": "STRING",
+    "value": "From assessment"
+  },
+  "PATIENT_LABS_BODY_COLUMN_LATEST": {
+    "type": "STRING",
+    "value": "Latest"
+  },
+  "PATIENT_LABS_BODY_COLUMN_SOURCE": {
+    "type": "STRING",
+    "value": "Source"
+  },
+  "PATIENT_LABS_OASIS_NOTE": {
+    "type": "STRING",
+    "value": "These readings do not change the OASIS score; the Fittr values entered by Admin in step 6 do."
+  },
+  "PATIENT_RECORDS_TITLE": {
+    "type": "STRING",
+    "value": "Records"
+  },
+  "PATIENT_RECORDS_EMPTY": {
+    "type": "STRING",
+    "value": "No records yet."
+  },
+  "PATIENT_RECORDS_ADDED_BY_CLINIC_LABEL": {
+    "type": "STRING",
+    "value": "Uploaded by clinic"
+  },
+  "PATIENT_RECORDS_ADDED_BY_PATIENT_LABEL": {
+    "type": "STRING",
+    "value": "Uploaded by patient"
+  },
+  "PATIENT_RECORDS_ROW_LABEL": {
+    "type": "STRING",
+    "value": "{name} · {date} · {addedBy}"
+  },
+  "PATIENT_RECORDS_NOTE": {
+    "type": "STRING",
+    "value": "Files are shown as uploaded — values are not read automatically."
+  },
+  "PATIENT_COMMENTS_TITLE": {
+    "type": "STRING",
+    "value": "Comments & Activity"
+  },
+  "PATIENT_COMMENTS_INPUT_LABEL": {
+    "type": "STRING",
+    "value": "Comment"
+  },
+  "PATIENT_COMMENTS_INPUT_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "Write a comment"
+  },
+  "PATIENT_COMMENTS_SUBMIT_BUTTON": {
+    "type": "STRING",
+    "value": "Comment"
+  },
+  "PATIENT_COMMENTS_EMPTY_ERROR": {
+    "type": "STRING",
+    "value": "Type a comment first"
+  },
+  "PATIENT_COMMENTS_LIST_EMPTY": {
+    "type": "STRING",
+    "value": "No comments yet."
+  },
+  "PATIENT_COMMENTS_ENTRY_LABEL": {
+    "type": "STRING",
+    "value": "{author} · {time}"
+  },
+  "PATIENT_COMMENTS_SAVE_ERROR": {
+    "type": "STRING",
+    "value": "Your comment wasn't saved. Try again."
+  },
+  "PATIENT_ACTIVITY_TITLE": {
+    "type": "STRING",
+    "value": "Activity"
+  },
+  "PATIENT_ACTIVITY_EMPTY": {
+    "type": "STRING",
+    "value": "No activity yet."
+  },
+  "PATIENT_ACTIVITY_EVENT_RECORD_CREATED": {
+    "type": "STRING",
+    "value": "Record created"
+  },
+  "PATIENT_ACTIVITY_EVENT_PRESCRIPTION_ISSUED": {
+    "type": "STRING",
+    "value": "Issued a prescription for {patient}: {medicines}"
+  },
+  "PATIENT_ACTIVITY_EVENT_CONSULT_JOINED": {
+    "type": "STRING",
+    "value": "Joined the online consult with {patient}"
+  },
+  "PATIENT_ACTIVITY_EVENT_CONSULT_ATTENDED": {
+    "type": "STRING",
+    "value": "Marked the consultation with {patient} attended"
+  },
+  "PATIENT_ACTIVITY_EVENT_UNKNOWN": {
+    "type": "STRING",
+    "value": "Activity recorded"
+  },
+  "PATIENT_ACTIVITY_ENTRY_LABEL": {
+    "type": "STRING",
+    "value": "{event} · {when}"
+  },
+  "PATIENT_RX_TITLE": {
+    "type": "STRING",
+    "value": "Prescriptions"
+  },
+  "PATIENT_RX_PDF_CHIP": {
+    "type": "STRING",
+    "value": "{rxId}.pdf"
+  },
+  "PATIENT_RX_PDF_CHIP_ARIA": {
+    "type": "STRING",
+    "value": "Open prescription {rxId}"
+  },
+  "PATIENT_RX_CURRENT_MEDICINES_TITLE": {
+    "type": "STRING",
+    "value": "Current medicines"
+  },
+  "PATIENT_RX_ROW_LABEL": {
+    "type": "STRING",
+    "value": "{medicine} · {dose}"
+  },
+  "PATIENT_RX_ISSUED_LABEL": {
+    "type": "STRING",
+    "value": "Issued {date}"
+  },
+  "PATIENT_RX_CURRENT_BADGE": {
+    "type": "STRING",
+    "value": "Current"
+  },
+  "PATIENT_RX_VIEW_ONLY_NOTE": {
+    "type": "STRING",
+    "value": "View only — so you know"
+  },
+  "PATIENT_RX_EMPTY": {
+    "type": "STRING",
+    "value": "No prescriptions yet."
+  },
+  "MEDICINE_TAB_TITLE": {
+    "type": "STRING",
+    "value": "Medicines"
+  },
+  "MEDICINE_SUMMARY_TITLE": {
+    "type": "STRING",
+    "value": "Summary"
+  },
+  "MEDICINE_SUMMARY_ONGOING_LABEL": {
+    "type": "STRING",
+    "value": "Ongoing medicines"
+  },
+  "MEDICINE_SUMMARY_ONGOING_VALUE_LABEL": {
+    "type": "STRING",
+    "value": "{count} · {names}"
+  },
+  "MEDICINE_SUMMARY_NONE_LABEL": {
+    "type": "STRING",
+    "value": "None"
+  },
+  "MEDICINE_SUMMARY_NEXT_DOSE_LABEL": {
+    "type": "STRING",
+    "value": "Next dose"
+  },
+  "MEDICINE_SUMMARY_LAST_RX_LABEL": {
+    "type": "STRING",
+    "value": "Last prescription"
+  },
+  "MEDICINE_SUMMARY_LAST_RX_VALUE_LABEL": {
+    "type": "STRING",
+    "value": "{rxId} · {date} · {prescriber}"
+  },
+  "MEDICINE_SUMMARY_ENDING_SOON_LABEL": {
+    "type": "STRING",
+    "value": "Ending soon"
+  },
+  "MEDICINE_SUMMARY_ENDING_SOON_VALUE_LABEL": {
+    "type": "STRING",
+    "value": "{medicine} · ends {date}"
+  },
+  "MEDICINE_SCHEDULE_TITLE": {
+    "type": "STRING",
+    "value": "Schedule"
+  },
+  "MEDICINE_SCHEDULE_PREVIOUS_ARIA": {
+    "type": "STRING",
+    "value": "Previous day"
+  },
+  "MEDICINE_SCHEDULE_NEXT_ARIA": {
+    "type": "STRING",
+    "value": "Next day"
+  },
+  "MEDICINE_SCHEDULE_TODAY_BUTTON": {
+    "type": "STRING",
+    "value": "Today"
+  },
+  "MEDICINE_SCHEDULE_DATE_ARIA": {
+    "type": "STRING",
+    "value": "Select date"
+  },
+  "MEDICINE_SCHEDULE_ROW_LABEL": {
+    "type": "STRING",
+    "value": "{medicine} · {strength} · {frequency}"
+  },
+  "MEDICINE_SCHEDULE_EMPTY": {
+    "type": "STRING",
+    "value": "No medicines are due on this date."
+  },
+  "MEDICINE_SCHEDULE_ANNOUNCE_ARIA": {
+    "type": "STRING",
+    "value": "{count} medicines due on {date}"
+  },
+  "MEDICINE_EMPTY": {
+    "type": "STRING",
+    "value": "No medicines have been prescribed for this patient yet."
+  },
+  "MEDICINE_HISTORY_TITLE": {
+    "type": "STRING",
+    "value": "Dose history"
+  },
+  "MEDICINE_HISTORY_FILTER_ALL_CHIP": {
+    "type": "STRING",
+    "value": "All"
+  },
+  "MEDICINE_HISTORY_FILTER_ONGOING_CHIP": {
+    "type": "STRING",
+    "value": "Ongoing"
+  },
+  "MEDICINE_HISTORY_FILTER_FINISHED_CHIP": {
+    "type": "STRING",
+    "value": "Finished"
+  },
+  "MEDICINE_HISTORY_FILTER_STOPPED_CHIP": {
+    "type": "STRING",
+    "value": "Stopped"
+  },
+  "MEDICINE_HISTORY_FILTERS_ARIA": {
+    "type": "STRING",
+    "value": "Filter dose history"
+  },
+  "MEDICINE_HISTORY_MEDICINE_LABEL": {
+    "type": "STRING",
+    "value": "{medicine} · {form}"
+  },
+  "MEDICINE_HISTORY_PRESCRIBER_LABEL": {
+    "type": "STRING",
+    "value": "Prescribed by {prescriber}"
+  },
+  "MEDICINE_HISTORY_CURRENT_ARIA": {
+    "type": "STRING",
+    "value": "Current step"
+  },
+  "MEDICINE_HISTORY_EMPTY_ONGOING": {
+    "type": "STRING",
+    "value": "No ongoing medicines"
+  },
+  "MEDICINE_HISTORY_EMPTY_FINISHED": {
+    "type": "STRING",
+    "value": "No finished medicines"
+  },
+  "MEDICINE_HISTORY_EMPTY_STOPPED": {
+    "type": "STRING",
+    "value": "No stopped medicines"
+  },
+  "MEDICINE_HISTORY_EMPTY_HINT": {
+    "type": "STRING",
+    "value": "Prescriptions from your clinic show here."
+  },
+  "CONSULT_PAGE_TITLE": {
+    "type": "STRING",
+    "value": "Consultations"
+  },
+  "CONSULT_SUBTITLE_ENDOCRINOLOGIST": {
+    "type": "STRING",
+    "value": "Your endocrinologist visits — join online ones with the link the front desk added, open the patient, and mark them attended."
+  },
+  "CONSULT_SUBTITLE_DIETITIAN": {
+    "type": "STRING",
+    "value": "Your dietitian visits — join online ones with the link the front desk added, open the patient, and mark them attended."
+  },
+  "CONSULT_INFO_NOTE": {
+    "type": "STRING",
+    "value": "Online meetings are created in Google Meet / Zoom by the front desk; the link appears here and in your email / calendar. The call itself runs in Meet or Zoom."
+  },
+  "CONSULT_TODAY_TITLE": {
+    "type": "STRING",
+    "value": "Today"
+  },
+  "CONSULT_UPCOMING_TITLE": {
+    "type": "STRING",
+    "value": "Upcoming"
+  },
+  "CONSULT_COUNT_ARIA": {
+    "type": "STRING",
+    "value": "{count} consultations"
+  },
+  "CONSULT_COLUMN_WHEN": {
+    "type": "STRING",
+    "value": "When"
+  },
+  "CONSULT_COLUMN_PATIENT": {
+    "type": "STRING",
+    "value": "Patient"
+  },
+  "CONSULT_COLUMN_MODE": {
+    "type": "STRING",
+    "value": "Mode · Join"
+  },
+  "CONSULT_COLUMN_STATUS": {
+    "type": "STRING",
+    "value": "Status"
+  },
+  "CONSULT_COLUMN_ACTIONS": {
+    "type": "STRING",
+    "value": "Actions"
+  },
+  "CONSULT_DURATION_LABEL": {
+    "type": "STRING",
+    "value": "{n} min"
+  },
+  "CONSULT_MODE_IN_CLINIC_LABEL": {
+    "type": "STRING",
+    "value": "In clinic"
+  },
+  "CONSULT_MODE_JOIN_MEET_LABEL": {
+    "type": "STRING",
+    "value": "Join · Google Meet"
+  },
+  "CONSULT_MODE_JOIN_ZOOM_LABEL": {
+    "type": "STRING",
+    "value": "Join · Zoom"
+  },
+  "CONSULT_MODE_LINK_PENDING_LABEL": {
+    "type": "STRING",
+    "value": "Link pending"
+  },
+  "CONSULT_JOIN_ARIA": {
+    "type": "STRING",
+    "value": "Join online consultation with {patient} (opens in a new tab)"
+  },
+  "CONSULT_JOIN_RECORD_ERROR": {
+    "type": "STRING",
+    "value": "The join couldn't be recorded in the activity log."
+  },
+  "CONSULT_OPEN_BUTTON": {
+    "type": "STRING",
+    "value": "Open"
+  },
+  "CONSULT_OPEN_ARIA": {
+    "type": "STRING",
+    "value": "Open {patient}"
+  },
+  "CONSULT_MARK_ATTENDED_BUTTON": {
+    "type": "STRING",
+    "value": "Mark attended"
+  },
+  "CONSULT_MARK_ATTENDED_ARIA": {
+    "type": "STRING",
+    "value": "Mark consultation with {patient} as attended"
+  },
+  "CONSULT_MARK_ATTENDED_ERROR": {
+    "type": "STRING",
+    "value": "You can only mark today's or past visits as attended."
+  },
+  "CONSULT_STATUS_ATTENDED_BADGE": {
+    "type": "STRING",
+    "value": "Attended"
+  },
+  "CONSULT_STATUS_DUE_NOW_LABEL": {
+    "type": "STRING",
+    "value": "Due now"
+  },
+  "CONSULT_STATUS_IN_MINUTES_LABEL": {
+    "type": "STRING",
+    "value": "in {m} min"
+  },
+  "CONSULT_STATUS_IN_HOURS_LABEL": {
+    "type": "STRING",
+    "value": "in {h} h {m} min"
+  },
+  "CONSULT_STATUS_IN_DAYS_LABEL": {
+    "type": "STRING",
+    "value": "in {n} days"
+  },
+  "CONSULT_STATUS_IN_ONE_DAY_LABEL": {
+    "type": "STRING",
+    "value": "in 1 day"
+  },
+  "CONSULT_STATUS_AWAITING_OUTCOME_LABEL": {
+    "type": "STRING",
+    "value": "Awaiting outcome"
+  },
+  "CONSULT_STATUS_DIDNT_ATTEND_LABEL": {
+    "type": "STRING",
+    "value": "Didn't attend"
+  },
+  "CONSULT_TODAY_EMPTY": {
+    "type": "STRING",
+    "value": "No consultations today."
+  },
+  "CONSULT_UPCOMING_EMPTY": {
+    "type": "STRING",
+    "value": "No upcoming consultations."
+  },
+  "ENDO_BREADCRUMB_PATIENT_DETAILS": {
+    "type": "STRING",
+    "value": "Patient details"
   }
 }
