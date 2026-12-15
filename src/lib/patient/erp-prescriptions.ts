@@ -5,6 +5,7 @@ const cardSchema = z.object({
   medicines: z.array(
     z.object({
       name: z.string(),
+      medication: z.string().optional(),
       dose: z.string(),
       issued_on: z.string().nullable(),
       prescriber: z.string().nullable(),
@@ -41,6 +42,8 @@ export type PrescriptionsCardData = {
   }[];
   medicines: {
     name: string;
+    /** The medication master name this course is for (used to match a Prescribe row). */
+    medication: string;
     dose: string;
     issuedOn: string | null;
     prescriber: string | null;
@@ -66,6 +69,7 @@ export function mapPrescriptionsCard(input: unknown): PrescriptionsCardData {
       .sort((a, b) => b.issuedOn.localeCompare(a.issuedOn)),
     medicines: card.medicines.map((m) => ({
       name: m.name,
+      medication: m.medication ?? m.name,
       dose: m.dose,
       issuedOn: m.issued_on,
       prescriber: m.prescriber,

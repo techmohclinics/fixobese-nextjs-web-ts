@@ -6,10 +6,12 @@
 | Portal | Endocrinologist |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | BACKLOG |
+| Initial status | READY FOR REVIEW |
 | Blocked by | OD-1 (upload/storage contract) for the real upload; stub allowed |
 | Depends on | END-013, FND-016 (file upload and safe links) |
 | FRD reference | Endocrinologist.txt 6.4 |
+
+**Progress (2026-12-15)** — Built: note (1,000 characters, counter), one attachment (PDF, JPG, PNG, up to 10 MB; wrong type and size refused before upload), the 3-step upload (ticket, PUT with the exact headers, ticket sent with the issue), remove, "Upload failed. Please try again.", Issue disabled while uploading. **Not built:** upload progress percentage, a retry button on failure (choose the file again), the content check beyond the extension (the ERP checks the stored file). Tests: `src/components/prescribe/__tests__/prescribe-screen.test.tsx`, `src/lib/prescribing/calc.test.ts`, `src/lib/prescribing/prescribing-routes.test.ts`. Not checked in a browser or against the real ERP.
 
 **Description** — 'Note for the Patient' (shown on the PDF under 'Note from the doctor' and in the patient app) and one optional attachment (PDF, JPG or PNG up to 10 MB) uploaded from the computer. The portal has no camera capture. The note survives attaching or removing a file.
 

@@ -6,10 +6,12 @@
 | Portal | Endocrinologist |
 | Type | Feature |
 | Priority | P0 |
-| Initial status | BACKLOG |
+| Initial status | IN PROGRESS |
 | Blocked by | Clinical sign-off on proposed wording for messages the FRD does not quote |
 | Depends on | END-014, END-015, END-016, END-023 |
 | FRD reference | Endocrinologist.txt 6.2, 6.3, 6.5 (Validations); DEVELOPMENT_PLAN 6 |
+
+**Progress (2026-12-15)** — Partly built: the ERP is the authority; its field messages (`lines.<i>.<field>` or `rows.<i>.<field>`) are shown on the matching row with a "{count} problems to fix" line, and entered values are kept. The form only checks the start date range, the 200-character instruction limit and the 1,000-character note. **Not built:** client-side copies of the ERP rules (duplicate medicine, Start for an ongoing medicine, and so on; the ERP answers them), focus on the first invalid field, aria-live summary, stale-course refresh of the Current lines after a conflict (the ERP has no such code in its guide). Tests: `src/components/prescribe/__tests__/prescribe-screen.test.tsx`, `src/lib/prescribing/calc.test.ts`, `src/lib/prescribing/prescribing-routes.test.ts`. Not checked in a browser or against the real ERP.
 
 **Description** — One validator module (client for UX, mirrored server-side as the authority) that enforces every prescription rule and maps each failure to a label key. Rules use the freshly loaded dose history; the server re-validates inside the issue transaction because history can change while the form is open.
 

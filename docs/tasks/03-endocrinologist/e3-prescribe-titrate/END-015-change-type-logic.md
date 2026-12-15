@@ -6,10 +6,12 @@
 | Portal | Endocrinologist |
 | Type | Feature |
 | Priority | P0 |
-| Initial status | BACKLOG |
+| Initial status | READY FOR REVIEW |
 | Blocked by | Clinical sign-off on strength comparison and unit handling |
 | Depends on | END-014, END-023 |
 | FRD reference | Endocrinologist.txt 6.2 (Change), 6.3 (Change Type) |
+
+**Progress (2026-12-15)** — Built: `suggestChange` and `compareStrength` in `src/lib/prescribing/calc.ts` (numeric with mcg/mg/g conversion; mg, ml and IU are never mixed; unparseable gives no suggestion), preselection, manual choice sticks while "suggested change" follows the strength, Stop with Reason and an "Other" text, "Patient sees: …" helper. The current strength is read from the ERP dose text (e.g. "0.5 mg · once a week"); this assumes the ERP text starts with the strength (confirm with the ERP). Tests: `src/components/prescribe/__tests__/prescribe-screen.test.tsx`, `src/lib/prescribing/calc.test.ts`, `src/lib/prescribing/prescribing-routes.test.ts`. Not checked in a browser or against the real ERP.
 
 **Description** — Per row 'Change' dropdown: Start, Step-up, Maintain, Step-down, Stop. It is pre-selected by comparing the newly chosen strength with the current step: higher -> Step-up, lower -> Step-down, equal -> Maintain, no ongoing course -> Start. The doctor can override. When Stop is selected a Reason dropdown appears. The patient-facing label of each type: Start 'Starting dose', Step-up 'Dose increased', Step-down 'Dose decreased', Maintain 'Same dose', Stop (no dose; 'Stopped on <date>').
 

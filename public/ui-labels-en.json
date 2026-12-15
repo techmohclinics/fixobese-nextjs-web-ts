@@ -2706,5 +2706,309 @@
   "ENDO_BREADCRUMB_PATIENT_DETAILS": {
     "type": "STRING",
     "value": "Patient details"
+  },
+  "ENDO_PRESCRIBE_TITLE": {
+    "type": "STRING",
+    "value": "Prescribe & Titrate"
+  },
+  "ENDO_PRESCRIBE_SUBTITLE": {
+    "type": "STRING",
+    "value": "{patient} · pick everything from the master lists; the patient sees it in the app Prescriptions Medicines, Dose history and Records → Prescriptions)"
+  },
+  "ENDO_PRESCRIBE_SUBTITLE_NO_PATIENT": {
+    "type": "STRING",
+    "value": "Select a patient · pick everything from the master lists"
+  },
+  "ENDO_PRESCRIBE_PATIENT_LABEL": {
+    "type": "STRING",
+    "value": "Patient"
+  },
+  "ENDO_PRESCRIBE_PATIENT_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "Search by name or ID"
+  },
+  "ENDO_PRESCRIBE_PATIENT_NO_MATCH": {
+    "type": "STRING",
+    "value": "No patients match."
+  },
+  "ENDO_PRESCRIBE_PATIENT_REQUIRED_ERROR": {
+    "type": "STRING",
+    "value": "A patient must be selected."
+  },
+  "ENDO_PRESCRIBE_CHANGE_PATIENT_BUTTON": {
+    "type": "STRING",
+    "value": "Change patient"
+  },
+  "ENDO_PRESCRIBE_CHANGE_PATIENT_CONFIRM": {
+    "type": "STRING",
+    "value": "Change patient? Rows entered for {patient} will be cleared."
+  },
+  "ENDO_PRESCRIBE_BACK_LINK": {
+    "type": "STRING",
+    "value": "← Patient Details"
+  },
+  "ENDO_PRESCRIBE_CANNOT_PRESCRIBE": {
+    "type": "STRING",
+    "value": "This account can't issue prescriptions."
+  },
+  "ENDO_PRESCRIBE_TABLE_TITLE": {
+    "type": "STRING",
+    "value": "Drug prescription"
+  },
+  "ENDO_PRESCRIBE_TABLE_HELPER": {
+    "type": "STRING",
+    "value": "Lists come from Masters (Medications, Dosage forms, Prescription dosage, Prescription duration)."
+  },
+  "ENDO_PRESCRIBE_ROW_ARIA": {
+    "type": "STRING",
+    "value": "Medicine {n}"
+  },
+  "ENDO_PRESCRIBE_COLUMN_MEDICATION": {
+    "type": "STRING",
+    "value": "Medication"
+  },
+  "ENDO_PRESCRIBE_COLUMN_DOSAGE_FORM": {
+    "type": "STRING",
+    "value": "Dosage form"
+  },
+  "ENDO_PRESCRIBE_COLUMN_STRENGTH": {
+    "type": "STRING",
+    "value": "Strength"
+  },
+  "ENDO_PRESCRIBE_COLUMN_DOSAGE": {
+    "type": "STRING",
+    "value": "Dosage"
+  },
+  "ENDO_PRESCRIBE_COLUMN_DURATION": {
+    "type": "STRING",
+    "value": "Duration"
+  },
+  "ENDO_PRESCRIBE_COLUMN_WHEN": {
+    "type": "STRING",
+    "value": "When to take"
+  },
+  "ENDO_PRESCRIBE_COLUMN_WEEKLY_DAY": {
+    "type": "STRING",
+    "value": "Weekly day"
+  },
+  "ENDO_PRESCRIBE_COLUMN_CHANGE": {
+    "type": "STRING",
+    "value": "Change"
+  },
+  "ENDO_PRESCRIBE_COLUMN_INSTRUCTIONS": {
+    "type": "STRING",
+    "value": "Instructions"
+  },
+  "ENDO_PRESCRIBE_COLUMN_STOP_REASON": {
+    "type": "STRING",
+    "value": "Reason for stopping"
+  },
+  "ENDO_PRESCRIBE_COLUMN_STOP_OTHER": {
+    "type": "STRING",
+    "value": "Write the reason"
+  },
+  "ENDO_PRESCRIBE_SELECT_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "Select"
+  },
+  "ENDO_PRESCRIBE_ALREADY_ADDED": {
+    "type": "STRING",
+    "value": "{medicine} (already added)"
+  },
+  "ENDO_PRESCRIBE_WEEKLY_DAY_OPTION": {
+    "type": "STRING",
+    "value": "Every {day}"
+  },
+  "ENDO_PRESCRIBE_INSTRUCTIONS_COUNTER": {
+    "type": "STRING",
+    "value": "{n} / 200"
+  },
+  "ENDO_PRESCRIBE_INSTRUCTIONS_TOO_LONG": {
+    "type": "STRING",
+    "value": "Instructions can have at most 200 characters."
+  },
+  "ENDO_PRESCRIBE_ADD_ROW": {
+    "type": "STRING",
+    "value": "+ Add row"
+  },
+  "ENDO_PRESCRIBE_REMOVE_ROW_ARIA": {
+    "type": "STRING",
+    "value": "Remove medicine {n}"
+  },
+  "ENDO_PRESCRIBE_CURRENT_LINE": {
+    "type": "STRING",
+    "value": "Current: {dose}"
+  },
+  "ENDO_PRESCRIBE_CURRENT_SUGGESTED": {
+    "type": "STRING",
+    "value": " — suggested change: {change}"
+  },
+  "ENDO_PRESCRIBE_CURRENT_NONE": {
+    "type": "STRING",
+    "value": "No ongoing course of {medicine} — this starts one."
+  },
+  "ENDO_PRESCRIBE_CHANGE_START": {
+    "type": "STRING",
+    "value": "Start"
+  },
+  "ENDO_PRESCRIBE_CHANGE_STEP_UP": {
+    "type": "STRING",
+    "value": "Step-up"
+  },
+  "ENDO_PRESCRIBE_CHANGE_MAINTAIN": {
+    "type": "STRING",
+    "value": "Maintain"
+  },
+  "ENDO_PRESCRIBE_CHANGE_STEP_DOWN": {
+    "type": "STRING",
+    "value": "Step-down"
+  },
+  "ENDO_PRESCRIBE_CHANGE_STOP": {
+    "type": "STRING",
+    "value": "Stop"
+  },
+  "ENDO_PRESCRIBE_PATIENT_SEES": {
+    "type": "STRING",
+    "value": "Patient sees: {text}"
+  },
+  "ENDO_PRESCRIBE_SEES_START": {
+    "type": "STRING",
+    "value": "Starting dose"
+  },
+  "ENDO_PRESCRIBE_SEES_STEP_UP": {
+    "type": "STRING",
+    "value": "Dose increased"
+  },
+  "ENDO_PRESCRIBE_SEES_STEP_DOWN": {
+    "type": "STRING",
+    "value": "Dose decreased"
+  },
+  "ENDO_PRESCRIBE_SEES_MAINTAIN": {
+    "type": "STRING",
+    "value": "Same dose"
+  },
+  "ENDO_PRESCRIBE_SEES_STOP": {
+    "type": "STRING",
+    "value": "Stopped on {date}"
+  },
+  "ENDO_PRESCRIBE_STOP_REASON_COMPLETED": {
+    "type": "STRING",
+    "value": "Course completed"
+  },
+  "ENDO_PRESCRIBE_STOP_REASON_SIDE_EFFECTS": {
+    "type": "STRING",
+    "value": "Side effects"
+  },
+  "ENDO_PRESCRIBE_STOP_REASON_NOT_EFFECTIVE": {
+    "type": "STRING",
+    "value": "Not effective"
+  },
+  "ENDO_PRESCRIBE_STOP_REASON_PATIENT_REQUEST": {
+    "type": "STRING",
+    "value": "Patient request"
+  },
+  "ENDO_PRESCRIBE_STOP_REASON_OTHER": {
+    "type": "STRING",
+    "value": "Other"
+  },
+  "ENDO_PRESCRIBE_ENDS": {
+    "type": "STRING",
+    "value": "Ends {date}"
+  },
+  "ENDO_PRESCRIBE_ENDED_WARNING": {
+    "type": "STRING",
+    "value": "This course has already ended."
+  },
+  "ENDO_PRESCRIBE_START_DATE_LABEL": {
+    "type": "STRING",
+    "value": "Start date"
+  },
+  "ENDO_PRESCRIBE_START_DATE_HELPER": {
+    "type": "STRING",
+    "value": "Each line's end date = start date + duration. The patient's Medicines and Dose history update when you issue."
+  },
+  "ENDO_PRESCRIBE_START_DATE_REQUIRED": {
+    "type": "STRING",
+    "value": "Choose a start date."
+  },
+  "ENDO_PRESCRIBE_START_DATE_RANGE": {
+    "type": "STRING",
+    "value": "Start date can be at most 7 days before or 60 days after today."
+  },
+  "ENDO_PRESCRIBE_NOTE_LABEL": {
+    "type": "STRING",
+    "value": "Note for the patient"
+  },
+  "ENDO_PRESCRIBE_NOTE_COUNTER": {
+    "type": "STRING",
+    "value": "{n} / 1000"
+  },
+  "ENDO_PRESCRIBE_NOTE_TOO_LONG": {
+    "type": "STRING",
+    "value": "The note can be at most 1,000 characters."
+  },
+  "ENDO_PRESCRIBE_ATTACH_CHOOSE": {
+    "type": "STRING",
+    "value": "Choose file"
+  },
+  "ENDO_PRESCRIBE_ATTACH_REMOVE_ARIA": {
+    "type": "STRING",
+    "value": "Remove attachment {name}"
+  },
+  "ENDO_PRESCRIBE_ATTACH_HELPER": {
+    "type": "STRING",
+    "value": "The web portal has no camera capture — scan or photograph on another device, then upload the file."
+  },
+  "ENDO_PRESCRIBE_ATTACH_TYPE_ERROR": {
+    "type": "STRING",
+    "value": "Please choose a PDF, JPG or PNG file."
+  },
+  "ENDO_PRESCRIBE_ATTACH_SIZE_ERROR": {
+    "type": "STRING",
+    "value": "This file is too large (max 10 MB)."
+  },
+  "ENDO_PRESCRIBE_ATTACH_UPLOADING": {
+    "type": "STRING",
+    "value": "Uploading…"
+  },
+  "ENDO_PRESCRIBE_ATTACH_FAILED": {
+    "type": "STRING",
+    "value": "Upload failed. Please try again."
+  },
+  "ENDO_PRESCRIBE_ISSUE_BUTTON": {
+    "type": "STRING",
+    "value": "Issue Prescription"
+  },
+  "ENDO_PRESCRIBE_ISSUE_HELPER": {
+    "type": "STRING",
+    "value": "Visible in the patient's app, and to the dietitian and personal trainer on Patient details (view only)."
+  },
+  "ENDO_PRESCRIBE_ISSUED": {
+    "type": "STRING",
+    "value": "Prescription {rx} issued."
+  },
+  "ENDO_PRESCRIBE_VIEW_PDF": {
+    "type": "STRING",
+    "value": "View PDF"
+  },
+  "ENDO_PRESCRIBE_ERROR_SUMMARY": {
+    "type": "STRING",
+    "value": "{count} problems to fix"
+  },
+  "ENDO_PRESCRIBE_NOT_DOCTOR_ERROR": {
+    "type": "STRING",
+    "value": "Only a doctor can issue a prescription."
+  },
+  "ENDO_PRESCRIBE_IN_PROGRESS_ERROR": {
+    "type": "STRING",
+    "value": "This prescription is already being issued. Check the patient's Prescriptions before trying again."
+  },
+  "ENDO_PRESCRIBE_UNKNOWN_FIELD_ERROR": {
+    "type": "STRING",
+    "value": "Check this field."
+  },
+  "ENDO_PRESCRIBE_REMOVE_ROW_LABEL": {
+    "type": "STRING",
+    "value": "Remove"
   }
 }

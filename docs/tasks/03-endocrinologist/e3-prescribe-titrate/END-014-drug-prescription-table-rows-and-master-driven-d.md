@@ -6,10 +6,12 @@
 | Portal | Endocrinologist |
 | Type | Feature |
 | Priority | P0 |
-| Initial status | BACKLOG |
+| Initial status | READY FOR REVIEW |
 | Blocked by | END-003, END-004, END-005, END-006 (master data); SHR-011 (dose-history read) |
 | Depends on | END-013, END-023 |
 | FRD reference | Endocrinologist.txt 6.2 |
+
+**Progress (2026-12-15)** — Built: rows with Medication (active only, a used medicine shows "(already added)"), Dosage form, Strength (that medicine's own list, preselected when there is one), Dosage, Duration, When to take, Weekly day (for weekly dosages, from the start date until chosen), Instructions with a counter, Add and Remove (the last row cannot be removed), the Current line from the patient's ongoing medicine. Masters come from `GET /api/prescribe/masters` (ERP lists, inactive medications dropped). **Differences:** cards stack instead of a table; instruction limit is 200 in the form (the ERP input allows 500); dosage and duration lists are not searchable (native select); no retry per row (one load error with Try again). Tests: `src/components/prescribe/__tests__/prescribe-screen.test.tsx`, `src/lib/prescribing/calc.test.ts`, `src/lib/prescribing/prescribing-routes.test.ts`. Not checked in a browser or against the real ERP.
 
 **Description** — The child table titled 'Drug prescription'. Each row is one medicine with No., Medication, Dosage Form, Strength, Dosage, Duration, When to take (+ weekly day), Change (END-015), Instructions, and delete. A read-only 'Current:' line under each row shows the medicine's current dose step. All dropdowns are fed by the masters; only active records are offered.
 

@@ -18,13 +18,13 @@ Shared conventions for E3 (apply to every task here):
 
 | ID | Task | Pri | Status | Blocked by | Depends on | AC | TC |
 | -- | ---- | --- | ------ | ---------- | ---------- | -- | -- |
-| [END-013](END-013-prescribe-screen-shell-and-patient-selection.md) | Prescribe screen shell and patient selection | P0 | BACKLOG | none | END-001, END-009, FND-013, FND-017 | 9 | 11 |
-| [END-014](END-014-drug-prescription-table-rows-and-master-driven-d.md) | Drug prescription table rows and master-driven dropdowns | P0 | BACKLOG | END-003, END-004, END-005, END-006 (master data); SHR-011 (dose-history read) | END-013, END-023 | 11 | 13 |
-| [END-015](END-015-change-type-logic.md) | Change type logic | P0 | BACKLOG | Clinical sign-off on strength comparison and unit handling | END-014, END-023 | 9 | 11 |
-| [END-016](END-016-start-date-and-end-date-calculation.md) | Start date and end-date calculation | P0 | BACKLOG | OD-6 (clinic timezone), OD-new-15 (end-date convention sign-off) | END-013, END-023 | 8 | 12 |
-| [END-017](END-017-prescription-validations-and-exact-error-message.md) | Prescription validations and exact error messages | P0 | BACKLOG | Clinical sign-off on proposed wording for messages the FRD does not quote | END-014, END-015, END-016, END-023 | 12 | 14 |
-| [END-018](END-018-note-and-attachment.md) | Note and attachment | P1 | BACKLOG | OD-1 (upload/storage contract) for the real upload; stub allowed | END-013, FND-016 (file upload and safe links) | 10 | 11 |
-| [END-019](END-019-issue-prescription-transaction.md) | Issue prescription transaction | P0 | TO DO | OD-1 (ERPNext issue/numbering/atomicity contract), clinical sign-off | END-017, END-018, END-023, END-029 | 17 | 18 |
+| [END-013](END-013-prescribe-screen-shell-and-patient-selection.md) | Prescribe screen shell and patient selection | P0 | IN PROGRESS | none | END-001, END-009, FND-013, FND-017 | 9 | 11 |
+| [END-014](END-014-drug-prescription-table-rows-and-master-driven-d.md) | Drug prescription table rows and master-driven dropdowns | P0 | READY FOR REVIEW | END-003, END-004, END-005, END-006 (master data); SHR-011 (dose-history read) | END-013, END-023 | 11 | 13 |
+| [END-015](END-015-change-type-logic.md) | Change type logic | P0 | READY FOR REVIEW | Clinical sign-off on strength comparison and unit handling | END-014, END-023 | 9 | 11 |
+| [END-016](END-016-start-date-and-end-date-calculation.md) | Start date and end-date calculation | P0 | READY FOR REVIEW | OD-6 (clinic timezone), OD-new-15 (end-date convention sign-off) | END-013, END-023 | 8 | 12 |
+| [END-017](END-017-prescription-validations-and-exact-error-message.md) | Prescription validations and exact error messages | P0 | IN PROGRESS | Clinical sign-off on proposed wording for messages the FRD does not quote | END-014, END-015, END-016, END-023 | 12 | 14 |
+| [END-018](END-018-note-and-attachment.md) | Note and attachment | P1 | READY FOR REVIEW | OD-1 (upload/storage contract) for the real upload; stub allowed | END-013, FND-016 (file upload and safe links) | 10 | 11 |
+| [END-019](END-019-issue-prescription-transaction.md) | Issue prescription transaction | P0 | READY FOR REVIEW | OD-1 (ERPNext issue/numbering/atomicity contract), clinical sign-off | END-017, END-018, END-023, END-029 | 17 | 18 |
 | [END-020](END-020-prescription-pdf-generation-and-viewer.md) | Prescription PDF generation and viewer | P0 | TO DO | OD-1 (PDF generation owner, storage, Healthcare Practitioner master access) | END-019, FND-016 (PDF viewer) | 14 | 15 |
 | [END-021](END-021-patient-notifications-on-issue-step-and-stop.md) | Patient notifications on issue, step and stop | P1 | WAITING EXTERNAL | OD-9 (owner and timing of scheduled pushes), OD-11 (patient push contract), OD-1 | END-019, END-020 | 11 | 12 |
 | [END-022](END-022-current-prescriptions-and-dose-history-below-the.md) | Current prescriptions and dose history below the form | P1 | BACKLOG | none | SHR-008 (prescriptions card), SHR-009 (medicines tab/dose hi | 8 | 9 |

@@ -6,10 +6,12 @@
 | Portal | Endocrinologist |
 | Type | Feature |
 | Priority | P0 |
-| Initial status | BACKLOG |
+| Initial status | READY FOR REVIEW |
 | Blocked by | OD-6 (clinic timezone), OD-new-15 (end-date convention sign-off) |
 | Depends on | END-013, END-023 |
 | FRD reference | Endocrinologist.txt 6.3 |
+
+**Progress (2026-12-15)** — Built: start date (default today in the clinic zone, min -7 days, max +60 days), required and range messages, per-line "Ends {date}" (start + duration - 1 day; weeks and days exact; months calendar; hours one day) and "This course has already ended." The task says 7 Feb 2027 for 8 Dec 2026; "60 days after today" is 6 Feb 2027, which is what the ERP and these tests use. Tests: `src/components/prescribe/__tests__/prescribe-screen.test.tsx`, `src/lib/prescribing/calc.test.ts`, `src/lib/prescribing/prescribing-routes.test.ts`. Not checked in a browser or against the real ERP.
 
 **Description** — The Start date input below the table (default today) and the per-line end-date calculation. Each line's end date derives from start date + Duration; months are calendar months; an hour-based duration counts as one day. The date range is today minus 7 days to today plus 60 days.
 
