@@ -73,6 +73,14 @@ export async function POST(
         answers: parsed.data.answers,
         expected_modified: parsed.data.expectedModified,
         ...(parsed.data.sex ? { sex: parsed.data.sex } : {}),
+        ...(parsed.data.labs && Object.keys(parsed.data.labs).length
+          ? {
+              labs: parsed.data.labs,
+              ...(parsed.data.labsMeasuredOn
+                ? { labs_measured_on: parsed.data.labsMeasuredOn }
+                : {}),
+            }
+          : {}),
       },
     );
     const changed = (data as { changed_sections?: number[] }).changed_sections;

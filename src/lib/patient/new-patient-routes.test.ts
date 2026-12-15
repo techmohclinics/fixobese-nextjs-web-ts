@@ -516,3 +516,82 @@ describe("ADM-021 assessment save route", () => {
     expect((await call({ nonsense: 1 })).status).toBe(422);
   });
 });
+
+describe("ADM-024 labs in the assessment save", () => {
+  it("TC-ADM-024-07 labs and the measured-on day go to the ERP; its lab field messages become codes", async () => {
+    let sent: Record<string, unknown> = {};
+    server.use(
+      http.post(`${V1}portal.assessment.save`, async ({ request }) => {
+        sent = (await request.json()) as Record<string, unknown>;
+        return HttpResponse.json({
+          data: {
+            patient: "FXO-1",
+            patient_name: "R",
+            status: "Pending clinic",
+            sections_done: 5,
+            sex: null,
+            answers: {},
+            answers_modified: "t",
+            complete: {},
+            badges: {},
+            labs: {},
+            score: null,
+            changed_sections: [7],
+          },
+        });
+      }),
+    );
+    const { POST } = await import("@/app/api/patients/[id]/assessment/route");
+    const ctx = { params: Promise.resolve({ id: "FXO-1" }) };
+    const call = (body: unknown) =>
+      POST(
+        new Request("https://p.test/x", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify(body),
+        }),
+        ctx,
+      ) as Promise<Response>;
+    await call({
+      answers: {},
+      labs: { hba1c: 6.1, old: null },
+      labsMeasuredOn: "2026-12-01",
+      expectedModified: "t",
+    });
+    expect(sent).toMatchObject({
+      labs: { hba1c: 6.1, old: null },
+      labs_measured_on: "2026-12-01",
+    });
+    await call({ answers: {}, labs: {}, expectedModified: "t" });
+    expect(sent.labs).toBeUndefined();
+    server.use(
+      http.post(`${V1}portal.assessment.save`, () =>
+        HttpResponse.json(
+          {
+            error: {
+              code: "VALIDATION_ERROR",
+              message: "x",
+              fields: {
+                labs_measured_on:
+                  "The date can't be before the patient was born.",
+                ghost: "This lab test isn't set up. Ask your Business Admin.",
+                old: "This lab test is no longer used.",
+                glucose: "Enter a number, zero or higher.",
+              },
+            },
+          },
+          { status: 422 },
+        ),
+      ),
+    );
+    const bad = await (
+      await call({ answers: {}, labs: { glucose: "x" }, expectedModified: "t" })
+    ).json();
+    expect(bad.error.details.fields).toEqual({
+      labs_measured_on: "before_birth",
+      ghost: "not_set_up",
+      old: "inactive",
+      glucose: "number",
+    });
+  });
+});

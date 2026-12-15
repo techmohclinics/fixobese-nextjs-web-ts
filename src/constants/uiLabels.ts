@@ -1254,6 +1254,28 @@ export const UI_LABEL = {
   ADMIN_OASIS_QOL_CELL_ARIA: "{area}: {answer}",
   ADMIN_OASIS_QOL_OVERALL_LOW: "Very poor",
   ADMIN_OASIS_QOL_OVERALL_HIGH: "Excellent",
+  ADMIN_OASIS_S6_HELPER:
+    "Entered by the clinic from the patient's Fittr report. All fields are optional. Leave blank if the test was not done.",
+  ADMIN_OASIS_S7_HELPER:
+    "Entered by the clinic from the patient's lab report. All fields are optional. Values are typed in by staff; uploaded report PDFs are not read automatically.",
+  ADMIN_OASIS_SMI_LABEL: "SMI (calculated from height)",
+  ADMIN_OASIS_HOMA_IR_LABEL: "HOMA-IR (calculated)",
+  ADMIN_OASIS_LABS_MEASURED_ON_LABEL: "Measured on",
+  ADMIN_OASIS_LABS_MEASURED_ON_HELPER: "Leave empty to use today.",
+  ADMIN_OASIS_LABS_READ_ONLY_HELPER:
+    "You do not have permission to enter lab values.",
+  ADMIN_OASIS_LAB_CLEAR_BUTTON: "Clear value",
+  ADMIN_OASIS_LAB_INACTIVE_HELPER:
+    "This lab is no longer in use. You can only clear its value.",
+  ADMIN_OASIS_LAB_NORMAL_RANGE: "Normal: {range}",
+  ADMIN_OASIS_LAB_NOT_SET_UP_ERROR:
+    "This lab test isn't set up. Ask your Business Admin.",
+  ADMIN_OASIS_LAB_INACTIVE_ERROR: "This lab test is no longer used.",
+  ADMIN_OASIS_LAB_NUMBER_ERROR: "Enter a number, zero or higher.",
+  ADMIN_OASIS_LAB_DATE_FUTURE_ERROR: "The date can't be in the future.",
+  ADMIN_OASIS_LAB_DATE_BIRTH_ERROR:
+    "The date can't be before the patient was born.",
+  ADMIN_OASIS_LAB_DATE_LOCKED_ERROR: "This day's value can't be changed here.",
 } as const;
 
 export type UiLabelKey = keyof typeof UI_LABEL;

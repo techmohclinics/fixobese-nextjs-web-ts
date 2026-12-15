@@ -6,7 +6,7 @@
 | Portal | Admin / Support (Admin, Super-admin, Counsellor) |
 | Type | Feature |
 | Priority | P0 |
-| Initial status | TO DO |
+| Initial status | READY FOR REVIEW |
 | Blocked by | none (the 'Measured on' date and lab ranges are Open questions, not blockers) |
 | Depends on | ADM-020, ADM-027, SHR-005, SHR-011 |
 | FRD reference | FRD_Fixobese_Admin_Super_admin_Portal 5.7 Body Composition, 5.8 Lab Results; ERP guide 'Body composition and lab values' (portal.assessment.save) |
@@ -75,3 +75,5 @@
 | TC-ADM-024-06 | E2E | P1 | Enter HbA1c only | Save, reload | Section counts toward score; dot per `complete` | AC-6 |
 | TC-ADM-024-07 | API | P1 | Mock 422 on one value | Save with other edits | Field error; nothing saved (all-or-nothing); entries kept | AC-7 |
 | TC-ADM-024-LBL | Unit | P2 | none | Label check | Every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; rendering the screen with each label replaced by its key shows no hard-coded English text; a missing key fails the label check | all |
+
+**Progress notes (2026-12-15)** — Section 6 uses the question-driven editor (seven number fields from the ERP list) with the section helper and the SMI the ERP works out (`derived.smi`), read only. Section 7 is the new `AssessmentLabs`: one box per lab with its unit and normal range from `assessment.questions`, HOMA-IR from `derived.homa_ir`, a 'Measured on' date (empty = today, not after today), a lab with no test set up is hidden, an inactive lab is read only with a Clear button, and without `lab_value.record` the boxes are read only and the date is not drawn. The save sends `labs` (only changed boxes; empty = clear) and `labs_measured_on` only when a lab changed, and the ERP's field messages come back as fixed codes (not set up, no longer used, number, future date, before birth, day locked). The green dots come from the ERP's `complete`. AC-6 (counts toward the score) is the ERP's rule. ADM-123 and ADM-124 can reuse the same save route. Not checked in a browser.

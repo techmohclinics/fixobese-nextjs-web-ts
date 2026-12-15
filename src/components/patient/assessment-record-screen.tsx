@@ -21,6 +21,7 @@ import {
 import { formatClinicDate } from "@/lib/patient";
 import type { SaveFieldCode } from "@/lib/patient/assessment-save";
 import { useToast } from "@/providers/toast-provider";
+import AssessmentLabs from "@/components/patient/assessment-labs";
 import QuestionField, {
   AnswerGrid,
   gridRows,
@@ -40,6 +41,8 @@ type Props = {
   canEdit: boolean;
   /** `patient.edit_demographics`: may change Biological Sex (it changes the profile Gender). */
   canEditSex?: boolean;
+  /** `lab_value.record`: may type lab values (section 7). */
+  canRecordLabs?: boolean;
 };
 
 /** Conditions are answered Yes / No one by one. */
@@ -54,6 +57,7 @@ const YES_NO_SECTIONS = [2];
 export default function AssessmentRecordScreen({
   canEdit,
   canEditSex = false,
+  canRecordLabs = false,
   patientId,
 }: Props) {
   const { getUiLabel } = useUiLabels();
@@ -67,10 +71,33 @@ export default function AssessmentRecordScreen({
   const [fieldErrors, setFieldErrors] = useState<Record<string, SaveFieldCode>>(
     {},
   );
+  // Section 7: what is typed per lab box, and the day it was measured (empty = today).
+  const [labTexts, setLabTexts] = useState<Record<string, string>>({});
+  const [measuredOn, setMeasuredOn] = useState("");
   const [busy, setBusy] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
   const { toast } = useToast();
-  const dirty = Object.keys(changes).length > 0 || sexChange !== null;
+  // Lab boxes whose text differs from the stored value, as the values to send.
+  const labChanges = (() => {
+    const out: Record<string, number | string | null> = {};
+    for (const [code, text] of Object.entries(labTexts)) {
+      const original = record?.labs[code]?.value;
+      const originalText = original === undefined ? "" : String(original);
+      const clean = text.trim();
+      if (clean === originalText) continue;
+      out[code] =
+        clean === ""
+          ? null
+          : /^\d+(\.\d+)?$/.test(clean)
+            ? Number(clean)
+            : clean;
+    }
+    return out;
+  })();
+  const dirty =
+    Object.keys(changes).length > 0 ||
+    sexChange !== null ||
+    Object.keys(labChanges).length > 0;
   const guard = useUnsavedGuard(dirty);
 
   const load = useCallback(async () => {
@@ -163,8 +190,13 @@ export default function AssessmentRecordScreen({
     });
   };
   const sectionOf = (code: string) =>
-    record.sections.find((s) => s.questions.some((q) => q.code === code))
-      ?.number;
+    code === "labs_measured_on"
+      ? 7
+      : record.sections.find(
+          (s) =>
+            s.questions.some((q) => q.code === code) ||
+            s.labs.some((l) => l.code === code),
+        )?.number;
   const errorSections = new Set(
     Object.keys(fieldErrors)
       .map(sectionOf)
@@ -184,11 +216,16 @@ export default function AssessmentRecordScreen({
         body: {
           answers: changes,
           ...(sexChange && sexChange !== record.sex ? { sex: sexChange } : {}),
+          ...(Object.keys(labChanges).length
+            ? { labs: labChanges, labsMeasuredOn: measuredOn || null }
+            : {}),
           expectedModified: record.expectedModified,
         },
       });
       setRecord({ ...record, ...data.state });
       setChanges({});
+      setLabTexts({});
+      setMeasuredOn("");
       setSexChange(null);
       setFieldErrors({});
       toast({
@@ -269,6 +306,15 @@ export default function AssessmentRecordScreen({
         </h2>
         {badgeFor(section)}
       </div>
+      {section.number === 6 || section.number === 7 ? (
+        <p className="text-sm text-muted-foreground">
+          {getUiLabel(
+            section.number === 6
+              ? "ADMIN_OASIS_S6_HELPER"
+              : "ADMIN_OASIS_S7_HELPER",
+          )}
+        </p>
+      ) : null}
       {section.number === 4 ? (
         <p className="text-sm text-muted-foreground">
           {getUiLabel("ADMIN_OASIS_S4_NOTE")}
@@ -363,7 +409,15 @@ export default function AssessmentRecordScreen({
             </div>
           );
         })}
-        {section.labs.map((lab) => {
+        {section.number === 6 ? (
+          <div className="grid gap-0.5 sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+            <dt className="text-muted-foreground">
+              {getUiLabel("ADMIN_OASIS_SMI_LABEL")}
+            </dt>
+            <dd>{record.derived.smi ?? dash}</dd>
+          </div>
+        ) : null}
+        {(canEdit ? [] : section.labs).map((lab) => {
           const value = record.labs[lab.code];
           return (
             <div
@@ -382,6 +436,33 @@ export default function AssessmentRecordScreen({
           );
         })}
       </dl>
+      {canEdit && section.labs.length ? (
+        <AssessmentLabs
+          canRecord={canRecordLabs}
+          disabled={busy}
+          errors={fieldErrors}
+          measuredOn={measuredOn}
+          onMeasuredOn={(day) => {
+            setMeasuredOn(day);
+            setFieldErrors((current) => {
+              const next = { ...current };
+              delete next.labs_measured_on;
+              return next;
+            });
+          }}
+          onText={(code, text) => {
+            setLabTexts((current) => ({ ...current, [code]: text }));
+            setFieldErrors((current) => {
+              const next = { ...current };
+              delete next[code];
+              return next;
+            });
+          }}
+          record={record}
+          section={section}
+          texts={labTexts}
+        />
+      ) : null}
     </div>
   );
 

@@ -63,6 +63,14 @@ const erpRecord = z.object({
     z.string(),
     z.object({ value: z.number(), measured_on: z.string() }).nullable(),
   ),
+  derived: z
+    .object({
+      bmi: z.number().nullable(),
+      homa_ir: z.number().nullable(),
+      smi: z.number().nullable(),
+      waist_to_height: z.number().nullable(),
+    })
+    .optional(),
   score: z
     .object({
       percent: z.number(),
@@ -115,6 +123,8 @@ export type AssessmentRecord = {
   badges: Record<number, SectionBadge | null>;
   answers: Record<string, unknown>;
   labs: Record<string, { value: number; measuredOn: string } | null>;
+  /** Worked out by the ERP from the answers (SMI from height, HOMA-IR from glucose and insulin). */
+  derived: { smi: number | null; homaIr: number | null };
   /** Send back exactly as received with the next save (never parse it). */
   expectedModified: string | null;
   score: {
@@ -171,6 +181,10 @@ export function mapRecordState(recordInput: unknown): RecordState {
         v ? { value: v.value, measuredOn: v.measured_on } : null,
       ]),
     ),
+    derived: {
+      smi: r.derived?.smi ?? null,
+      homaIr: r.derived?.homa_ir ?? null,
+    },
     expectedModified: r.answers_modified,
     score: r.score,
   };
