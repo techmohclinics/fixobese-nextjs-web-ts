@@ -6,7 +6,7 @@
 | Portal | Endocrinologist |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | TO DO |
+| Initial status | READY FOR REVIEW |
 | Blocked by | OD-1 (action endpoint; effect on admin Flags queue) |
 | Depends on | END-025, END-029 |
 | FRD reference | Endocrinologist.txt 7.2, 4.1 |
@@ -30,7 +30,7 @@
 - AC-8 Given a failure (network/5xx), Then the row stays, an error is shown and the action can be retried; no success without server confirmation.
 - AC-9 Given the user's role is not Endocrinologist (or Admin via their own portal), Then Mark Actioned is rejected.
 
-**Checklist** — [ ] Dev  [ ] Labels  [ ] Authorization  [ ] Audit  [ ] Notifications (none; admin queue update is server-side)  [ ] API adapter  [ ] Accessibility (confirm dialog, row focus after removal)  [ ] Responsive  [ ] Tests written  [ ] Docs
+**Checklist** — [x] Dev  [x] Labels  [x] Authorization  [x] Audit  [x] Notifications (none; admin queue update is server-side)  [x] API adapter  [x] Accessibility (confirm dialog, row focus after removal)  [x] Responsive  [x] Tests written  [x] Docs
 
 **UI labels**
 
@@ -59,3 +59,5 @@
 | TC-END-026-08 | Component | P1 | API 500 | Confirm | Row stays; error; retry works | AC-8 |
 | TC-END-026-09 | Authz | P0 | Dietitian token | POST action | 403 | AC-9 |
 | TC-END-026-LBL | Component | P1 | Labels | Label check | Pass | all |
+
+**Progress notes (2026-12-15)** — Built: Review links to `/patients/{id}`; Mark Actioned confirms, then POSTs `/api/wellbeing-flags/action`. A 409 shows 'This flag was already actioned.' and drops the row. No idempotency key exists on the ERP side. The Mark Actioned button shows only with capability `wellbeing_flag.action`; the ERP enforces it.

@@ -6,7 +6,7 @@
 | Portal | Endocrinologist |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | TO DO |
+| Initial status | READY FOR REVIEW |
 | Blocked by | OD-1 (flags endpoint), OD-new-4 (flag creation owner) |
 | Depends on | END-001, END-029, SHR-006 |
 | FRD reference | Endocrinologist.txt 7, 7.1; m4.txt (wellbeing check-in rule); DEVELOPMENT_PLAN 5.B.5, 13.3 |
@@ -30,7 +30,7 @@
 - AC-8 Given the data fetch fails, Then the shared error state with Retry appears; a loading skeleton shows while loading.
 - AC-9 Given current medication requires dose history, Then it is read from the same source as END-022 (no duplicate calculation of status).
 
-**Checklist** — [ ] Dev  [ ] Labels  [ ] Authorization (clinic scope server-side)  [ ] Audit (n/a, read)  [ ] Notifications (END-028)  [ ] API adapter  [ ] Accessibility (badge text, table semantics)  [ ] Responsive  [ ] Tests written  [ ] Docs (flag creation rule for fixtures)
+**Checklist** — [x] Dev  [x] Labels  [x] Authorization (clinic scope server-side)  [x] Audit (n/a, read)  [x] Notifications (END-028)  [x] API adapter  [x] Accessibility (badge text, table semantics)  [x] Responsive  [x] Tests written  [x] Docs (flag creation rule for fixtures)
 
 **UI labels**
 
@@ -72,3 +72,5 @@
 | TC-END-025-08 | Component | P2 | API 500 / slow | Render | Error + Retry / skeleton | AC-8 |
 | TC-END-025-09 | Unit | P1 | Same dose history as END-022 | Compare | Same current step text | AC-9 |
 | TC-END-025-LBL | Component | P1 | Labels | Label check | Pass | all |
+
+**Progress notes (2026-12-15)** — Built: `/wellbeing-flags` lists open flags (`portal.wellbeing_flags.flags`), 60 s refresh and on focus, paging 20. Entry text uses the ERP `reason` and `days` (`days` 0 shows the reason alone). Mood maps Very good/Good to Good, Bad/Very bad to Bad. The ERP has one open flag per patient, so AC-6 (two rows for one patient) cannot occur.

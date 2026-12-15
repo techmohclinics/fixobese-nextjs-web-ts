@@ -3950,5 +3950,109 @@
   "PATIENT_LIST_FLAG_SINCE_LABEL": {
     "type": "STRING",
     "value": "Open since {date}"
+  },
+  "ENDO_FLAGS_TITLE": {
+    "type": "STRING",
+    "value": "Wellbeing flags"
+  },
+  "ENDO_FLAGS_SUBTITLE": {
+    "type": "STRING",
+    "value": "Red-flagged side-effects, hunger and mood from assigned patients"
+  },
+  "ENDO_FLAGS_COLUMN_PATIENT": {
+    "type": "STRING",
+    "value": "Patient"
+  },
+  "ENDO_FLAGS_COLUMN_ENTRY": {
+    "type": "STRING",
+    "value": "Entry"
+  },
+  "ENDO_FLAGS_COLUMN_HUNGER_MOOD": {
+    "type": "STRING",
+    "value": "Hunger / Mood"
+  },
+  "ENDO_FLAGS_COLUMN_SINCE": {
+    "type": "STRING",
+    "value": "Since"
+  },
+  "ENDO_FLAGS_COLUMN_MEDICATION": {
+    "type": "STRING",
+    "value": "Current Medication"
+  },
+  "ENDO_FLAGS_COLUMN_ACTIONS": {
+    "type": "STRING",
+    "value": "Actions"
+  },
+  "ENDO_FLAGS_ESCALATED_BADGE": {
+    "type": "STRING",
+    "value": "Escalated by front desk"
+  },
+  "ENDO_FLAGS_ENTRY_TEXT": {
+    "type": "STRING",
+    "value": "{effect} · {duration}"
+  },
+  "ENDO_FLAGS_DURATION_DAYS": {
+    "type": "STRING",
+    "value": "{n} days"
+  },
+  "ENDO_FLAGS_DURATION_ONE_DAY": {
+    "type": "STRING",
+    "value": "1 day"
+  },
+  "ENDO_FLAGS_HUNGER_LABEL": {
+    "type": "STRING",
+    "value": "Hunger"
+  },
+  "ENDO_FLAGS_HUNGER_UP": {
+    "type": "STRING",
+    "value": "Up"
+  },
+  "ENDO_FLAGS_HUNGER_DOWN": {
+    "type": "STRING",
+    "value": "Down"
+  },
+  "ENDO_FLAGS_MOOD_LABEL": {
+    "type": "STRING",
+    "value": "Mood"
+  },
+  "ENDO_FLAGS_MOOD_GOOD": {
+    "type": "STRING",
+    "value": "Good"
+  },
+  "ENDO_FLAGS_MOOD_OKAY": {
+    "type": "STRING",
+    "value": "Okay"
+  },
+  "ENDO_FLAGS_MOOD_BAD": {
+    "type": "STRING",
+    "value": "Bad"
+  },
+  "ENDO_FLAGS_EMPTY": {
+    "type": "STRING",
+    "value": "No open wellbeing flags."
+  },
+  "ENDO_FLAGS_REVIEW_BUTTON": {
+    "type": "STRING",
+    "value": "Review"
+  },
+  "ENDO_FLAGS_ACTION_BUTTON": {
+    "type": "STRING",
+    "value": "Mark Actioned"
+  },
+  "ENDO_FLAGS_ACTION_CONFIRM": {
+    "type": "STRING",
+    "value": "Mark this flag as actioned for {patient}?"
+  },
+  "ENDO_FLAGS_ALREADY_ACTIONED_ERROR": {
+    "type": "STRING",
+    "value": "This flag was already actioned."
+  },
+  "ENDO_FLAGS_REVIEW_ARIA": {
+    "type": "STRING",
+    "value": "Review flag for {patient}"
+  },
+  "ENDO_FLAGS_ACTION_ARIA": {
+    "type": "STRING",
+    "value": "Mark flag for {patient} as actioned"
   }
 }
