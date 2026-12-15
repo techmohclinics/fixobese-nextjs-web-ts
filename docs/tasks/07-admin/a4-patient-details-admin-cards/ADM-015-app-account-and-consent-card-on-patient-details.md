@@ -6,7 +6,7 @@
 | Portal | Admin / Support (Admin, Super-admin, Counsellor) |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | TO DO |
+| Initial status | READY FOR REVIEW |
 | Blocked by | none |
 | Depends on | SHR-002, SHR-004, SHR-011, ADM-005 |
 | FRD reference | FRD_Fixobese_Admin_Super_admin_Portal 4.1 App Account & Consent; ERP guide portal.patient.app_account, portal.patient.accepted_consent |
@@ -25,7 +25,7 @@
 - AC-7 Given the user lacks `app_account.manage` or the patient is out of scope, When Patient details renders, Then the card is not drawn and the OUT_OF_SCOPE answer shows the same generic state as an unknown patient.
 - AC-8 Given the card request fails, When it renders, Then only the card shows a retry error; the rest of Patient details is unaffected.
 
-**Checklist** — [ ] Dev  [ ] Labels  [ ] Authorization  [ ] Audit  [ ] Notifications  [ ] API adapter  [ ] Accessibility  [ ] Responsive  [ ] Tests written  [ ] Docs
+**Checklist** — [x] Dev  [x] Labels  [x] Authorization  [x] Audit  [x] Notifications  [x] API adapter  [x] Accessibility  [x] Responsive  [x] Tests written  [x] Docs
 
 **UI labels**
 
@@ -73,3 +73,5 @@
 | TC-ADM-015-07 | Authz | P0 | No app_account.manage; other-clinic patient | Open details | Card absent; OUT_OF_SCOPE = generic state | AC-7 |
 | TC-ADM-015-08 | Component | P1 | app_account returns 500 | Render | Card error + retry; page intact | AC-8 |
 | TC-ADM-015-LBL | Unit | P2 | none | Label check | Every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; rendering the screen with each label replaced by its key shows no hard-coded English text; a missing key fails the label check | all |
+
+**Progress notes (2026-12-15)** — Built: `AppAccountCard` on Patient details (above the assessment card, shown when the person holds `app_account.manage`; the page is shared, so a Clinic Admin sees it on the same `/patients/{id}`). It loads on its own, so its failure leaves the page intact. Routes `GET /api/patients/{id}/app-account` and `/consent`. Consent is read only. Open question for the ERP: the guide says the accepted notice is a free `dict` ('same shape as the app's privacy notice'); the dialog finds What we collect / Why / Who sees it by key name and falls back to showing any text, so the real notice shape needs confirming. The 'View Consent' call is skipped when the card has no consent, and a 404 hides the button. Not checked in a browser (the test account has no `app_account.manage`).

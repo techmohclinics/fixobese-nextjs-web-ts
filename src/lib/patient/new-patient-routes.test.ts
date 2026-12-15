@@ -323,3 +323,59 @@ describe("ADM-016 send app link route", () => {
     expect((await call({})).status).toBe(403);
   });
 });
+
+describe("ADM-015 app account and consent routes", () => {
+  it("TC-ADM-015-10 account and consent are read through the ERP; a missing consent is not_accepted (404); out of scope is 404", async () => {
+    server.use(
+      http.get(`${V1}portal.patient.app_account`, () =>
+        HttpResponse.json({
+          data: {
+            id: "FXO-1",
+            status: "invited",
+            joined: "clinic_link_sent",
+            mobile: "9876543210",
+            whatsapp: true,
+            reminders: null,
+            signed_up_at: null,
+            last_active_at: null,
+            app_link_sent_at: "2026-12-14T08:15:00.000Z",
+            can_send_link: true,
+            consent: null,
+          },
+        }),
+      ),
+      http.get(`${V1}portal.patient.accepted_consent`, () =>
+        HttpResponse.json(
+          { error: { code: "NOT_FOUND", message: "x" } },
+          { status: 404 },
+        ),
+      ),
+    );
+    const ctx = { params: Promise.resolve({ id: "FXO-1" }) };
+    const acct = await import("@/app/api/patients/[id]/app-account/route");
+    const consent = await import("@/app/api/patients/[id]/consent/route");
+    const a = (await acct.GET(
+      new Request("https://p.test/x"),
+      ctx,
+    )) as Response;
+    expect((await a.json()).data.linkSentAt).toBe("2026-12-14T08:15:00.000Z");
+    const c = (await consent.GET(
+      new Request("https://p.test/x"),
+      ctx,
+    )) as Response;
+    expect(c.status).toBe(404);
+    expect((await c.json()).error.code).toBe("not_accepted");
+    server.use(
+      http.get(`${V1}portal.patient.app_account`, () =>
+        HttpResponse.json(
+          { error: { code: "OUT_OF_SCOPE", message: "x" } },
+          { status: 403 },
+        ),
+      ),
+    );
+    expect(
+      ((await acct.GET(new Request("https://p.test/x"), ctx)) as Response)
+        .status,
+    ).toBe(404);
+  });
+});

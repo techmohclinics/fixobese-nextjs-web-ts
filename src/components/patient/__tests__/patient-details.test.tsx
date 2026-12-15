@@ -177,3 +177,39 @@ describe("END-010 record reading button", () => {
     ).toBeNull();
   });
 });
+
+describe("ADM-015 card gating", () => {
+  it("TC-ADM-015-07 the App account card is drawn only with app_account.manage", async () => {
+    request.mockImplementation(async (path: string) =>
+      path.endsWith("/app-account")
+        ? {
+            data: {
+              status: "no_app_account",
+              joined: null,
+              mobile: null,
+              whatsapp: null,
+              reminders: null,
+              signedUpAt: null,
+              lastActiveAt: null,
+              linkSentAt: null,
+              canSendLink: false,
+              consent: null,
+            },
+          }
+        : { data: overview },
+    );
+    renderWithProviders(
+      <PatientDetails
+        canManageApp
+        listHref="/list"
+        patientId="FXO-0012"
+        tabs={["overview"]}
+      />,
+    );
+    expect(await screen.findByText("App account & consent")).toBeVisible();
+    cleanup();
+    show(["overview"]);
+    await screen.findByText("Rohan Desai");
+    expect(screen.queryByText("App account & consent")).toBeNull();
+  });
+});

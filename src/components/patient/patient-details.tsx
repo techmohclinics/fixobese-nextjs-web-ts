@@ -10,6 +10,7 @@ import { formatIdentityLine, type PatientOverview } from "@/lib/patient";
 import CareTeamCard from "@/components/patient/care-team-card";
 import AssessmentCard from "@/components/patient/assessment-card";
 import RecordReading from "@/components/patient/record-reading";
+import AppAccountCard from "@/components/patient/app-account-card";
 import AdherenceCard from "@/components/patient/adherence-card";
 import WellbeingCard from "@/components/patient/wellbeing-card";
 import ValuesCard from "@/components/patient/values-card";
@@ -43,6 +44,8 @@ type Props = {
   viewOnly?: boolean;
   /** Shows "+ Record reading" in the labs card (`measurement.record_body_comp`). */
   canRecordReading?: boolean;
+  /** Shows the App account & consent card (`app_account.manage`). */
+  canManageApp?: boolean;
 };
 
 const initialsOf = (name: string) =>
@@ -61,6 +64,7 @@ const initialsOf = (name: string) =>
 export default function PatientDetails({
   canComment = true,
   canRecordReading = false,
+  canManageApp = false,
   viewOnly = false,
   listHref,
   patientId,
@@ -153,6 +157,7 @@ export default function PatientDetails({
   const overviewBody = (
     <div className="grid gap-4 md:grid-cols-2">
       {overview.careTeam ? <CareTeamCard team={overview.careTeam} /> : null}
+      {canManageApp ? <AppAccountCard patientId={patientId} /> : null}
       {overview.assessment ? (
         <AssessmentCard data={overview.assessment} />
       ) : null}

@@ -4250,5 +4250,117 @@
   "ADMIN_APP_LINK_GENERIC_ERROR": {
     "type": "STRING",
     "value": "We could not send the link. Try again."
+  },
+  "ADMIN_APP_ACCOUNT_TITLE": {
+    "type": "STRING",
+    "value": "App account & consent"
+  },
+  "ADMIN_APP_ACCOUNT_SUBTITLE": {
+    "type": "STRING",
+    "value": "From the patient app's sign-up: mobile number + code, “Tell us about yourself”, “Your privacy and consent”, reminders."
+  },
+  "ADMIN_APP_ACCOUNT_STATUS_LABEL": {
+    "type": "STRING",
+    "value": "App Account"
+  },
+  "ADMIN_APP_ACCOUNT_SIGNED_UP_BADGE": {
+    "type": "STRING",
+    "value": "Signed up"
+  },
+  "ADMIN_APP_ACCOUNT_INVITED_BADGE": {
+    "type": "STRING",
+    "value": "Invited"
+  },
+  "ADMIN_APP_ACCOUNT_NONE_BADGE": {
+    "type": "STRING",
+    "value": "No app account"
+  },
+  "ADMIN_APP_ACCOUNT_JOINED_LABEL": {
+    "type": "STRING",
+    "value": "How They Joined"
+  },
+  "ADMIN_APP_ACCOUNT_JOINED_APP": {
+    "type": "STRING",
+    "value": "Patient sign-up in the app"
+  },
+  "ADMIN_APP_ACCOUNT_JOINED_CLINIC_THEN_APP": {
+    "type": "STRING",
+    "value": "Invited by clinic → app (Welcome back)"
+  },
+  "ADMIN_APP_ACCOUNT_JOINED_LINK_SENT": {
+    "type": "STRING",
+    "value": "Created by clinic · app link sent"
+  },
+  "ADMIN_APP_ACCOUNT_JOINED_CLINIC": {
+    "type": "STRING",
+    "value": "Created by clinic"
+  },
+  "ADMIN_APP_ACCOUNT_MOBILE_LABEL": {
+    "type": "STRING",
+    "value": "Mobile (login)"
+  },
+  "ADMIN_APP_ACCOUNT_SIGNED_UP_LABEL": {
+    "type": "STRING",
+    "value": "Signed Up"
+  },
+  "ADMIN_APP_ACCOUNT_CONSENT_LABEL": {
+    "type": "STRING",
+    "value": "Privacy & Consent"
+  },
+  "ADMIN_APP_ACCOUNT_CONSENT_ACCEPTED": {
+    "type": "STRING",
+    "value": "Accepted {date} · notice v{version}"
+  },
+  "ADMIN_APP_ACCOUNT_CONSENT_NOT_YET": {
+    "type": "STRING",
+    "value": "Not yet — accepted in the app at sign-up"
+  },
+  "ADMIN_APP_ACCOUNT_REMINDERS_LABEL": {
+    "type": "STRING",
+    "value": "Reminders (notifications)"
+  },
+  "ADMIN_APP_ACCOUNT_REMINDERS_ALLOWED": {
+    "type": "STRING",
+    "value": "Allowed"
+  },
+  "ADMIN_APP_ACCOUNT_REMINDERS_NOT_NOW": {
+    "type": "STRING",
+    "value": "Not now"
+  },
+  "ADMIN_APP_ACCOUNT_LINK_SENT_LABEL": {
+    "type": "STRING",
+    "value": "App Link Sent"
+  },
+  "ADMIN_APP_ACCOUNT_LAST_ACTIVE_LABEL": {
+    "type": "STRING",
+    "value": "Last Active"
+  },
+  "ADMIN_APP_ACCOUNT_VIEW_CONSENT_BUTTON": {
+    "type": "STRING",
+    "value": "View Consent"
+  },
+  "ADMIN_CONSENT_DIALOG_TITLE": {
+    "type": "STRING",
+    "value": "Your privacy and consent"
+  },
+  "ADMIN_CONSENT_DIALOG_WHAT_WE_COLLECT": {
+    "type": "STRING",
+    "value": "What we collect"
+  },
+  "ADMIN_CONSENT_DIALOG_WHY": {
+    "type": "STRING",
+    "value": "Why"
+  },
+  "ADMIN_CONSENT_DIALOG_WHO_SEES": {
+    "type": "STRING",
+    "value": "Who sees it"
+  },
+  "ADMIN_CONSENT_DIALOG_ACCEPTED_LINE": {
+    "type": "STRING",
+    "value": "Accepted {date} · notice v{version}"
+  },
+  "ADMIN_APP_ACCOUNT_LOAD_ERROR": {
+    "type": "STRING",
+    "value": "We could not load the app account."
   }
 }

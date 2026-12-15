@@ -135,3 +135,12 @@ export function clinicTimeHm(
   const p = partsOf(instant, timeZone);
   return `${p.hour}:${p.minute}`;
 }
+
+/** '14 Dec 2026, 09:30' in the clinic timezone. */
+export function formatClinicDateTime(
+  instant: Date | string,
+  timeZone = CLINIC_TIMEZONE,
+) {
+  const p = partsOf(instant, timeZone);
+  return `${pad(p.day)} ${p.month} ${p.year}, ${time(p)}`;
+}

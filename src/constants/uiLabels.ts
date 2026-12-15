@@ -1160,6 +1160,36 @@ export const UI_LABEL = {
   ADMIN_APP_LINK_NOT_AGREED_ERROR:
     "The patient hasn't agreed to WhatsApp messages. Ask them, and tick that they agreed.",
   ADMIN_APP_LINK_GENERIC_ERROR: "We could not send the link. Try again.",
+  ADMIN_APP_ACCOUNT_TITLE: "App account & consent",
+  ADMIN_APP_ACCOUNT_SUBTITLE:
+    "From the patient app's sign-up: mobile number + code, “Tell us about yourself”, “Your privacy and consent”, reminders.",
+  ADMIN_APP_ACCOUNT_STATUS_LABEL: "App Account",
+  ADMIN_APP_ACCOUNT_SIGNED_UP_BADGE: "Signed up",
+  ADMIN_APP_ACCOUNT_INVITED_BADGE: "Invited",
+  ADMIN_APP_ACCOUNT_NONE_BADGE: "No app account",
+  ADMIN_APP_ACCOUNT_JOINED_LABEL: "How They Joined",
+  ADMIN_APP_ACCOUNT_JOINED_APP: "Patient sign-up in the app",
+  ADMIN_APP_ACCOUNT_JOINED_CLINIC_THEN_APP:
+    "Invited by clinic → app (Welcome back)",
+  ADMIN_APP_ACCOUNT_JOINED_LINK_SENT: "Created by clinic · app link sent",
+  ADMIN_APP_ACCOUNT_JOINED_CLINIC: "Created by clinic",
+  ADMIN_APP_ACCOUNT_MOBILE_LABEL: "Mobile (login)",
+  ADMIN_APP_ACCOUNT_SIGNED_UP_LABEL: "Signed Up",
+  ADMIN_APP_ACCOUNT_CONSENT_LABEL: "Privacy & Consent",
+  ADMIN_APP_ACCOUNT_CONSENT_ACCEPTED: "Accepted {date} · notice v{version}",
+  ADMIN_APP_ACCOUNT_CONSENT_NOT_YET: "Not yet — accepted in the app at sign-up",
+  ADMIN_APP_ACCOUNT_REMINDERS_LABEL: "Reminders (notifications)",
+  ADMIN_APP_ACCOUNT_REMINDERS_ALLOWED: "Allowed",
+  ADMIN_APP_ACCOUNT_REMINDERS_NOT_NOW: "Not now",
+  ADMIN_APP_ACCOUNT_LINK_SENT_LABEL: "App Link Sent",
+  ADMIN_APP_ACCOUNT_LAST_ACTIVE_LABEL: "Last Active",
+  ADMIN_APP_ACCOUNT_VIEW_CONSENT_BUTTON: "View Consent",
+  ADMIN_CONSENT_DIALOG_TITLE: "Your privacy and consent",
+  ADMIN_CONSENT_DIALOG_WHAT_WE_COLLECT: "What we collect",
+  ADMIN_CONSENT_DIALOG_WHY: "Why",
+  ADMIN_CONSENT_DIALOG_WHO_SEES: "Who sees it",
+  ADMIN_CONSENT_DIALOG_ACCEPTED_LINE: "Accepted {date} · notice v{version}",
+  ADMIN_APP_ACCOUNT_LOAD_ERROR: "We could not load the app account.",
 } as const;
 
 export type UiLabelKey = keyof typeof UI_LABEL;

@@ -6,7 +6,7 @@
 | Portal | Admin / Support (Admin, Super-admin, Counsellor) |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | IN PROGRESS (control, dialog and route built; the App account card that will host it is ADM-015) |
+| Initial status | READY FOR REVIEW |
 | Blocked by | none |
 | Depends on | ADM-015, ADM-013, FND-017, SHR-007 |
 | FRD reference | FRD_Fixobese_Admin_Super_admin_Portal 4.1 (Send App Link / Resend App Link), 8 Notifications & Audit; ERP guide portal.patient.send_app_link |
@@ -24,7 +24,7 @@
 - AC-6 Given 409 CONFLICT (patient already uses the app) or `fields.patient` (app link not set up), When pressed, Then a clear generic message is shown and the card refreshes.
 - AC-7 Given the user lacks `app_account.manage` or the patient is out of scope, When the BFF route is called, Then it answers 403 and the UI shows nothing.
 
-**Checklist** — [ ] Dev  [ ] Labels  [ ] Authorization  [ ] Audit  [ ] Notifications  [ ] API adapter  [ ] Accessibility  [ ] Responsive  [ ] Tests written  [ ] Docs
+**Checklist** — [x] Dev  [x] Labels  [x] Authorization  [x] Audit  [x] Notifications  [x] API adapter  [x] Accessibility  [x] Responsive  [x] Tests written  [x] Docs
 
 **UI labels**
 
@@ -54,3 +54,5 @@
 | TC-ADM-016-LBL | Unit | P2 | none | Label check | Every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; rendering the screen with each label replaced by its key shows no hard-coded English text; a missing key fails the label check | all |
 
 **Progress notes (2026-12-15)** — Built the reusable `SendAppLink` control (button states, consent dialog, rate-limit time, 409 and not-set-up handling, idempotency key kept on network failure) and `POST /api/patients/{id}/app-link` (`portal.patient.send_app_link`). It is mounted today on the Add patient next-step panel, replacing the disabled button (ADM-013). The App account card (ADM-015) is not built, so AC-1's card button and AC-4's 'App Link Sent' date wait for it: ADM-015 only has to mount `SendAppLink` with the card state and call `onSent` to refresh. Status stays IN PROGRESS until then.
+
+**Progress notes (2026-12-15)** — Finished with ADM-015: the card now hosts `SendAppLink` (Send / Resend by status) and refreshes after a send, so AC-1 and AC-4 ('App Link Sent' date) are met on the card as well as on the Add patient next step.

@@ -24,6 +24,7 @@ export default async function Page({
         const view = patientViewFor(portals);
         return (
           <PatientDetails
+            canManageApp={can(me, "app_account.manage")}
             canRecordReading={can(me, "measurement.record_body_comp")}
             listHref="/patients"
             patientId={id}
