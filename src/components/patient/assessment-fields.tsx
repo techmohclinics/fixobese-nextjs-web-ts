@@ -290,3 +290,119 @@ export default function QuestionField(props: FieldProps) {
     </div>
   );
 }
+
+type GridProps = {
+  rows: AssessmentQuestion[];
+  value: (code: string) => unknown;
+  onChange: (code: string, value: unknown) => void;
+  errors: Record<string, SaveFieldCode>;
+  disabled: boolean;
+  /** Visible name of the grid, also its accessible name. */
+  title: string;
+  helper?: string;
+};
+
+/**
+ * Several single-choice questions that share one option list, drawn as a grid (one row per
+ * question, one column per option) with a "N of M rated" counter. Each row is its own radio
+ * group, so the arrow keys move along a row and Tab moves between rows.
+ */
+export function AnswerGrid({
+  disabled,
+  errors,
+  helper,
+  onChange,
+  rows,
+  title,
+  value,
+}: GridProps) {
+  const { getUiLabel } = useUiLabels();
+  const name = useId();
+  const columns = rows[0]?.options ?? [];
+  const rated = rows.filter(
+    (r) => value(r.code) !== null && value(r.code) !== undefined,
+  ).length;
+  return (
+    <div className="grid gap-2">
+      <div>
+        <h3 className="text-sm font-medium">{title}</h3>
+        {helper ? (
+          <p className="text-xs text-muted-foreground">{helper}</p>
+        ) : null}
+      </div>
+      <div className="overflow-x-auto">
+        <table className="w-full text-sm">
+          <thead>
+            <tr className="text-left text-muted-foreground">
+              <th className="py-1 pr-3 font-medium" scope="col">
+                <span className="sr-only">{title}</span>
+              </th>
+              {columns.map((c) => (
+                <th
+                  className="px-2 py-1 text-center font-medium"
+                  key={c.code}
+                  scope="col"
+                >
+                  {c.label}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((row) => (
+              <tr className="border-t" key={row.code}>
+                <th className="py-2 pr-3 text-left font-normal" scope="row">
+                  {row.label}
+                  {errors[row.code] ? (
+                    <span
+                      className="block text-sm text-destructive"
+                      role="alert"
+                    >
+                      {getUiLabel("ADMIN_OASIS_CHOOSE_OPTION_ERROR")}
+                    </span>
+                  ) : null}
+                </th>
+                {columns.map((c) => (
+                  <td className="px-2 py-2 text-center" key={c.code}>
+                    <Radio
+                      aria-label={getUiLabel("ADMIN_OASIS_QOL_CELL_ARIA", {
+                        area: row.label,
+                        answer: c.label,
+                      })}
+                      checked={value(row.code) === c.code}
+                      disabled={disabled}
+                      name={`${name}-${row.code}`}
+                      onChange={() => onChange(row.code, c.code)}
+                    />
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p aria-live="polite" className="text-xs text-muted-foreground">
+        {getUiLabel("ADMIN_OASIS_QOL_COUNTER", {
+          n: rated,
+          total: rows.length,
+        })}
+      </p>
+    </div>
+  );
+}
+
+/** The leading run of single-choice questions that all share one option list, or none. */
+export function gridRows(
+  questions: AssessmentQuestion[],
+): AssessmentQuestion[] {
+  const first = questions[0];
+  if (!first || first.kind !== "single" || first.options.length < 2) return [];
+  const key = (q: AssessmentQuestion) =>
+    q.options.map((o) => `${o.code}:${o.label}`).join("|");
+  const run: AssessmentQuestion[] = [];
+  for (const q of questions) {
+    if (q.kind !== "single" || key(q) !== key(first)) break;
+    run.push(q);
+  }
+  return run.length >= 2 ? run : [];
+}

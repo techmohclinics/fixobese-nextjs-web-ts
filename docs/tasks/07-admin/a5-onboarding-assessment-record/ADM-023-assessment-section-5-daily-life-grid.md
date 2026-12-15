@@ -6,7 +6,7 @@
 | Portal | Admin / Support (Admin, Super-admin, Counsellor) |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | TO DO |
+| Initial status | READY FOR REVIEW |
 | Blocked by | none |
 | Depends on | ADM-020, ADM-027, SHR-011 |
 | FRD reference | FRD_Fixobese_Admin_Super_admin_Portal 5.6 Daily Life |
@@ -60,3 +60,5 @@
 | TC-ADM-023-05 | A11y | P1 | Grid | Keyboard only | Operable; names announced | AC-5 |
 | TC-ADM-023-06 | Authz | P0 | No assessment.edit | Open tab | Read-only | AC-6 |
 | TC-ADM-023-LBL | Unit | P2 | none | Label check | Every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; rendering the screen with each label replaced by its key shows no hard-coded English text; a missing key fails the label check | all |
+
+**Progress notes (2026-12-15)** — Built `AnswerGrid`: in section 5 the leading run of single-choice questions that share one option list is drawn as a grid (one row per area, one column per answer, each row its own radio group with the aria-label '{area}: {answer}' so the arrow keys and Tab work), with a live 'N of M rated' counter, the FRD title and helper above, and the overall quality-of-life rating with 'Very poor' / 'Excellent' at its ends. Row and column names come from the ERP question list. Assumption to confirm: the ERP encodes the grid as five separate single-choice questions with the same options (open question in this task); if it sends one object, only `gridRows` and the answer mapping need to change. The green dot after saving comes from the ERP's `complete` flag, not from our count. Read-only users get the answers as text. Not checked in a browser.

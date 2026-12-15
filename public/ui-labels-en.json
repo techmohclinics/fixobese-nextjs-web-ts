@@ -4558,5 +4558,29 @@
   "ADMIN_OASIS_CONFIDENCE_HIGH": {
     "type": "STRING",
     "value": "Very confident"
+  },
+  "ADMIN_OASIS_QOL_GRID_LABEL": {
+    "type": "STRING",
+    "value": "Because of Your Weight, How Much Has Each Area Been Affected?"
+  },
+  "ADMIN_OASIS_QOL_GRID_HELPER": {
+    "type": "STRING",
+    "value": "Think about the past month. Choose one option for each area."
+  },
+  "ADMIN_OASIS_QOL_COUNTER": {
+    "type": "STRING",
+    "value": "{n} of {total} areas rated"
+  },
+  "ADMIN_OASIS_QOL_CELL_ARIA": {
+    "type": "STRING",
+    "value": "{area}: {answer}"
+  },
+  "ADMIN_OASIS_QOL_OVERALL_LOW": {
+    "type": "STRING",
+    "value": "Very poor"
+  },
+  "ADMIN_OASIS_QOL_OVERALL_HIGH": {
+    "type": "STRING",
+    "value": "Excellent"
   }
 }

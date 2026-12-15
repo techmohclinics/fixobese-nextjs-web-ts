@@ -1246,6 +1246,14 @@ export const UI_LABEL = {
     "These questions are personal. The patient's answers are confidential and help the care team support them better.",
   ADMIN_OASIS_CONFIDENCE_LOW: "Not at all",
   ADMIN_OASIS_CONFIDENCE_HIGH: "Very confident",
+  ADMIN_OASIS_QOL_GRID_LABEL:
+    "Because of Your Weight, How Much Has Each Area Been Affected?",
+  ADMIN_OASIS_QOL_GRID_HELPER:
+    "Think about the past month. Choose one option for each area.",
+  ADMIN_OASIS_QOL_COUNTER: "{n} of {total} areas rated",
+  ADMIN_OASIS_QOL_CELL_ARIA: "{area}: {answer}",
+  ADMIN_OASIS_QOL_OVERALL_LOW: "Very poor",
+  ADMIN_OASIS_QOL_OVERALL_HIGH: "Excellent",
 } as const;
 
 export type UiLabelKey = keyof typeof UI_LABEL;

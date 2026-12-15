@@ -251,6 +251,10 @@ export const QUESTION_HELPER: Record<string, string> = {
 
 /** Questions whose 1-5 rating has captions at its two ends. */
 export const RATING_ENDS: Record<string, [string, string]> = {
+  "overall quality of life right now": [
+    "ADMIN_OASIS_QOL_OVERALL_LOW",
+    "ADMIN_OASIS_QOL_OVERALL_HIGH",
+  ],
   "how confident are you in achieving your weight goals?": [
     "ADMIN_OASIS_CONFIDENCE_LOW",
     "ADMIN_OASIS_CONFIDENCE_HIGH",

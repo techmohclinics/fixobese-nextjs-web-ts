@@ -21,7 +21,10 @@ import {
 import { formatClinicDate } from "@/lib/patient";
 import type { SaveFieldCode } from "@/lib/patient/assessment-save";
 import { useToast } from "@/providers/toast-provider";
-import QuestionField from "@/components/patient/assessment-fields";
+import QuestionField, {
+  AnswerGrid,
+  gridRows,
+} from "@/components/patient/assessment-fields";
 import Radio from "@/components/ui/radio";
 import Badge from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
@@ -297,8 +300,26 @@ export default function AssessmentRecordScreen({
           </p>
         </fieldset>
       ) : null}
+      {canEdit && section.number === 5 && gridRows(section.questions).length ? (
+        <AnswerGrid
+          disabled={busy}
+          errors={fieldErrors}
+          helper={getUiLabel("ADMIN_OASIS_QOL_GRID_HELPER")}
+          onChange={setAnswer}
+          rows={gridRows(section.questions)}
+          title={getUiLabel("ADMIN_OASIS_QOL_GRID_LABEL")}
+          value={valueOf}
+        />
+      ) : null}
       <dl className="grid gap-2 text-sm">
         {section.questions.map((question) => {
+          // The grid above already draws these.
+          if (
+            canEdit &&
+            section.number === 5 &&
+            gridRows(section.questions).includes(question)
+          )
+            return null;
           if (canEdit)
             return (
               <div className="grid gap-1" key={question.code}>
