@@ -6,7 +6,7 @@
 | Portal | Admin / Support (Admin, Super-admin, Counsellor) |
 | Type | Feature |
 | Priority | P2 |
-| Initial status | TO DO |
+| Initial status | READY FOR REVIEW |
 | Blocked by | Trigger re-take needs ERP B35 (OASIS re-take and score over time; 'only if time allows'); the button stays hidden until then |
 | Depends on | SHR-004, ADM-005, ADM-020 |
 | FRD reference | FRD_Fixobese_Admin_Super_admin_Portal 4.2 Onboarding Assessment Card |
@@ -47,3 +47,5 @@
 | TC-ADM-018-05 | API | P2 | Flag on, mock endpoint | Press Trigger re-take; confirm | Success only after server | AC-5 |
 | TC-ADM-018-06 | Authz | P0 | Other-clinic patient | Open | Generic state | AC-6 |
 | TC-ADM-018-LBL | Unit | P2 | none | Label check | Every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; rendering the screen with each label replaced by its key shows no hard-coded English text; a missing key fails the label check | all |
+
+**Progress notes (2026-12-15)** — With `assessment.edit` the card (SHR-004) gets the FRD title 'Onboarding assessment (OASIS · 7 steps)', the FRD note and 'Open & edit all 7 steps', which opens `/onboarding/<id>` (tab 1). Without it the card is unchanged and has no button. 'Trigger re-take' is not drawn and no request is made: the ERP has no re-take trigger (AC-4); AC-5 waits for B35. The next re-take date still shows only when the ERP gives one. Not checked in a browser.

@@ -480,6 +480,7 @@ describe("TC-SHR-012-11 only the three allowed mutations exist", () => {
         "/patients/[id]/comments/delete/route.ts",
         "/patients/[id]/app-link/route.ts",
         "/patients/[id]/assessment/route.ts",
+        "/patients/[id]/assessment/submit/route.ts",
         "/patients/[id]/comments/route.ts",
         // Endocrinologist prescribing (END-029): issue and the note's attachment.
         "/patients/[id]/prescriptions/attachment/route.ts",

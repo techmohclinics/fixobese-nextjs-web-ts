@@ -1309,6 +1309,20 @@ export const UI_LABEL = {
   ADMIN_OASIS_VALIDATION_SUMMARY: "Some answers need attention: {tabs}",
   ADMIN_OASIS_LABS_FORBIDDEN_ERROR:
     "You cannot change lab values or sex with this account.",
+  ADMIN_OASIS_SUBMIT_BUTTON: "Submit for the patient",
+  ADMIN_OASIS_SUBMIT_CONFIRM_TITLE: "Submit the assessment for {patient}?",
+  ADMIN_OASIS_SUBMIT_CONFIRM_BODY:
+    "This submits the assessment as it is saved now. Unanswered questions stay not answered, and the score appears. The patient can still update steps 1–5 in the app.",
+  ADMIN_OASIS_SUBMIT_CONFIRM_BUTTON: "Submit",
+  ADMIN_OASIS_SUBMIT_CANCEL_BUTTON: "Cancel",
+  ADMIN_OASIS_SUBMIT_DONE_TOAST: "Assessment submitted",
+  ADMIN_OASIS_SUBMIT_TOO_FEW_ERROR:
+    "Answer at least 3 of the 5 patient sections before submitting.",
+  ADMIN_OASIS_SUBMIT_ERROR: "We could not submit the assessment. Try again.",
+  ADMIN_OASIS_CARD_TITLE: "Onboarding assessment (OASIS · 7 steps)",
+  ADMIN_OASIS_CARD_NOTE:
+    "Steps 1–5 are filled by the patient in the app and they can update them any time. Steps 6–7 (body composition, labs) are entered by the clinic. Admin and super-admin can edit all 7.",
+  ADMIN_OASIS_OPEN_EDIT_BUTTON: "Open & edit all 7 steps",
 } as const;
 
 export type UiLabelKey = keyof typeof UI_LABEL;

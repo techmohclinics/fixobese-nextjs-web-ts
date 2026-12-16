@@ -50,3 +50,5 @@
 | TC-ADM-028-05 | Component | P1 | Rows without onboarding field | Render | '—'; zero overview calls | AC-5 |
 | TC-ADM-028-06 | Authz | P0 | No callback.work | Open screen | Server 403; no rows | AC-6 |
 | TC-ADM-028-LBL | Unit | P2 | none | Label check | Every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; rendering the screen with each label replaced by its key shows no hard-coded English text; a missing key fails the label check | all |
+
+**Progress notes (2026-12-15)** — Not started, left WAITING EXTERNAL. The ERP guide v2 returns no onboarding status on consultation or call-back rows, so the OASIS column could only ever show a dash (AC-5), and the call-back list and the Counselling sessions screen (ADM-066 to ADM-070, other FRD) do not exist in the portal yet. Needs from the ERP team: onboarding status on consultation rows. Building the column before that adds an always-empty column.

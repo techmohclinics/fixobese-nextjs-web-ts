@@ -46,6 +46,8 @@ type Props = {
   canRecordReading?: boolean;
   /** Shows the App account & consent card (`app_account.manage`). */
   canManageApp?: boolean;
+  /** Shows the admin card title and "Open & edit all 7 steps" (`assessment.edit`). */
+  canEditAssessment?: boolean;
 };
 
 const initialsOf = (name: string) =>
@@ -65,6 +67,7 @@ export default function PatientDetails({
   canComment = true,
   canRecordReading = false,
   canManageApp = false,
+  canEditAssessment = false,
   viewOnly = false,
   listHref,
   patientId,
@@ -159,7 +162,15 @@ export default function PatientDetails({
       {overview.careTeam ? <CareTeamCard team={overview.careTeam} /> : null}
       {canManageApp ? <AppAccountCard patientId={patientId} /> : null}
       {overview.assessment ? (
-        <AssessmentCard data={overview.assessment} />
+        <AssessmentCard
+          data={overview.assessment}
+          onOpenRecord={
+            canEditAssessment
+              ? () =>
+                  router.push(`/onboarding/${encodeURIComponent(patientId)}`)
+              : undefined
+          }
+        />
       ) : null}
       {overview.values ? (
         <ValuesCard

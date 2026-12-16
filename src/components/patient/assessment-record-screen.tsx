@@ -83,6 +83,11 @@ export default function AssessmentRecordScreen({
   // A second click before the first answer is turned away (state alone updates too late).
   const saving = useRef(false);
   const [conflict, setConflict] = useState(false);
+  // "Submit for the patient": the confirm dialog, its own busy flag and idempotency key.
+  const [submitOpen, setSubmitOpen] = useState(false);
+  const [submitBusy, setSubmitBusy] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const submitKey = useRef<string | null>(null);
   const [saveError, setSaveError] = useState<string | null>(null);
   const { toast } = useToast();
   // Lab boxes whose text differs from the stored value, as the values to send.
@@ -299,6 +304,51 @@ export default function AssessmentRecordScreen({
     } finally {
       saving.current = false;
       setBusy(false);
+    }
+  };
+
+  const submit = async () => {
+    if (submitBusy || !record) return;
+    setSubmitBusy(true);
+    setSubmitError(null);
+    submitKey.current ??= crypto.randomUUID();
+    try {
+      await apiRequest(
+        `/api/patients/${encodeURIComponent(patientId)}/assessment/submit`,
+        {
+          method: "POST",
+          headers: { "Idempotency-Key": submitKey.current },
+          body: { expectedModified: record.expectedModified },
+        },
+      );
+      submitKey.current = null;
+      setSubmitOpen(false);
+      toast({
+        message: getUiLabel("ADMIN_OASIS_SUBMIT_DONE_TOAST"),
+        tone: "success",
+      });
+      // The score and status now exist on the ERP side; read the whole record again.
+      void load();
+    } catch (failure) {
+      const { code, details } = failure as {
+        code?: string;
+        details?: { fields?: { submit?: string } };
+      };
+      // A refusal means nothing was submitted, so the next try may use a fresh key.
+      if (code) submitKey.current = null;
+      if (code === "conflict") {
+        setSubmitOpen(false);
+        setConflict(true);
+      } else if (details?.fields?.submit === "already_submitted") {
+        setSubmitOpen(false);
+        void load();
+      } else if (details?.fields?.submit) {
+        setSubmitError(getUiLabel("ADMIN_OASIS_SUBMIT_TOO_FEW_ERROR"));
+      } else {
+        setSubmitError(getUiLabel("ADMIN_OASIS_SUBMIT_ERROR"));
+      }
+    } finally {
+      setSubmitBusy(false);
     }
   };
 
@@ -586,9 +636,28 @@ export default function AssessmentRecordScreen({
             {onboardingBadgeText(status, getUiLabel)}
           </Badge>
         )}
-        {canEdit ? (
+        {canEdit &&
+        (record.status === "AWAITING_PATIENT" ||
+          record.status === "SKIPPED_BY_PATIENT") ? (
           <LabelButton
             className="ml-auto"
+            disabled={dirty}
+            labelKey="ADMIN_OASIS_SUBMIT_BUTTON"
+            onClick={() => {
+              setSubmitError(null);
+              setSubmitOpen(true);
+            }}
+            variant="outline"
+          />
+        ) : null}
+        {canEdit ? (
+          <LabelButton
+            className={
+              record.status === "AWAITING_PATIENT" ||
+              record.status === "SKIPPED_BY_PATIENT"
+                ? undefined
+                : "ml-auto"
+            }
             isLoading={busy}
             labelKey="ADMIN_OASIS_RECORD_SAVE_BUTTON"
             onClick={() => void save()}
@@ -616,6 +685,42 @@ export default function AssessmentRecordScreen({
           value={tab}
         />
       </Card>
+      <Dialog
+        description={getUiLabel("ADMIN_OASIS_SUBMIT_CONFIRM_BODY")}
+        footer={
+          <div className="flex gap-2">
+            <LabelButton
+              isLoading={submitBusy}
+              labelKey="ADMIN_OASIS_SUBMIT_CONFIRM_BUTTON"
+              onClick={() => void submit()}
+              type="button"
+            />
+            <LabelButton
+              disabled={submitBusy}
+              labelKey="ADMIN_OASIS_SUBMIT_CANCEL_BUTTON"
+              onClick={() => setSubmitOpen(false)}
+              type="button"
+              variant="outline"
+            />
+          </div>
+        }
+        onOpenChange={(next) => {
+          if (!next && !submitBusy) setSubmitOpen(false);
+        }}
+        open={submitOpen}
+        role="alertdialog"
+        title={getUiLabel("ADMIN_OASIS_SUBMIT_CONFIRM_TITLE", {
+          patient: record.patientName,
+        })}
+      >
+        {submitError ? (
+          <p className="text-sm text-destructive" role="alert">
+            {submitError}
+          </p>
+        ) : (
+          <span />
+        )}
+      </Dialog>
       <Dialog
         description={getUiLabel("ADMIN_OASIS_CONFLICT_BODY")}
         footer={

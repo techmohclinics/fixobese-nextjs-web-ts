@@ -595,3 +595,73 @@ describe("ADM-024 labs in the assessment save", () => {
     });
   });
 });
+
+describe("Submit for the patient route", () => {
+  it("TC-ADM-026-13 sends the token with the idempotency key and maps the ERP refusals to codes", async () => {
+    let sent: { body: Record<string, unknown>; key: string | null } = {
+      body: {},
+      key: null,
+    };
+    server.use(
+      http.post(`${V1}portal.assessment.submit`, async ({ request }) => {
+        sent = {
+          body: (await request.json()) as Record<string, unknown>,
+          key: request.headers.get("Idempotency-Key"),
+        };
+        return HttpResponse.json({
+          data: {
+            patient: "FXO-1",
+            patient_name: "R",
+            status: "Pending clinic",
+            sections_done: 5,
+            sex: null,
+            answers: {},
+            answers_modified: "t",
+            complete: {},
+            badges: {},
+            labs: {},
+            score: null,
+          },
+        });
+      }),
+    );
+    const { POST } =
+      await import("@/app/api/patients/[id]/assessment/submit/route");
+    const ctx = { params: Promise.resolve({ id: "FXO-1" }) };
+    const call = (key: string | null) =>
+      POST(
+        new Request("https://p.test/x", {
+          method: "POST",
+          headers: {
+            "content-type": "application/json",
+            ...(key ? { "Idempotency-Key": key } : {}),
+          },
+          body: JSON.stringify({ expectedModified: "t" }),
+        }),
+        ctx,
+      ) as Promise<Response>;
+    expect((await call(null)).status).toBe(400);
+    expect((await call("k-1")).status).toBe(200);
+    expect(sent).toEqual({
+      body: { patient: "FXO-1", expected_modified: "t" },
+      key: "k-1",
+    });
+    server.use(
+      http.post(`${V1}portal.assessment.submit`, () =>
+        HttpResponse.json(
+          {
+            error: {
+              code: "VALIDATION_ERROR",
+              message: "x",
+              fields: { submit: "This assessment is already submitted." },
+            },
+          },
+          { status: 422 },
+        ),
+      ),
+    );
+    expect((await (await call("k-2")).json()).error.details.fields).toEqual({
+      submit: "already_submitted",
+    });
+  });
+});

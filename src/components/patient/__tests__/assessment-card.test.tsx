@@ -1,4 +1,5 @@
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import userEvent from "@testing-library/user-event";
 import { cleanup, screen, within } from "@testing-library/react";
 import { renderWithProviders } from "@/test/render";
 import AssessmentCard, {
@@ -151,5 +152,35 @@ describe("SHR-004 assessment card", () => {
     });
     expect(out.assessment?.score).toEqual({ percent: 80, band: "HIGH" });
     expect(mapPatientOverview({ header }).assessment).toBeNull();
+  });
+});
+
+describe("ADM-018 admin card actions", () => {
+  it("TC-ADM-018-01 with assessment.edit the card has the 7-step title, the FRD note and Open & edit all 7 steps", async () => {
+    const open = vi.fn();
+    renderWithProviders(<AssessmentCard data={data()} onOpenRecord={open} />);
+    expect(
+      screen.getByRole("heading", {
+        name: "Onboarding assessment (OASIS · 7 steps)",
+      }),
+    ).toBeVisible();
+    expect(
+      screen.getByText(/Admin and super-admin can edit all 7\./),
+    ).toBeVisible();
+    await userEvent.click(
+      screen.getByRole("button", { name: "Open & edit all 7 steps" }),
+    );
+    expect(open).toHaveBeenCalledTimes(1);
+  });
+
+  it("TC-ADM-018-03 without assessment.edit the card keeps its read-only title and has no Open or re-take button", () => {
+    renderWithProviders(<AssessmentCard data={data()} />);
+    expect(
+      screen.getByRole("heading", { name: "Onboarding assessment (OASIS)" }),
+    ).toBeVisible();
+    expect(
+      screen.queryByRole("button", { name: "Open & edit all 7 steps" }),
+    ).toBeNull();
+    expect(screen.queryByRole("button", { name: /re-take/i })).toBeNull();
   });
 });

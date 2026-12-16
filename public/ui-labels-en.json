@@ -4762,5 +4762,49 @@
   "ADMIN_OASIS_LABS_FORBIDDEN_ERROR": {
     "type": "STRING",
     "value": "You cannot change lab values or sex with this account."
+  },
+  "ADMIN_OASIS_SUBMIT_BUTTON": {
+    "type": "STRING",
+    "value": "Submit for the patient"
+  },
+  "ADMIN_OASIS_SUBMIT_CONFIRM_TITLE": {
+    "type": "STRING",
+    "value": "Submit the assessment for {patient}?"
+  },
+  "ADMIN_OASIS_SUBMIT_CONFIRM_BODY": {
+    "type": "STRING",
+    "value": "This submits the assessment as it is saved now. Unanswered questions stay not answered, and the score appears. The patient can still update steps 1–5 in the app."
+  },
+  "ADMIN_OASIS_SUBMIT_CONFIRM_BUTTON": {
+    "type": "STRING",
+    "value": "Submit"
+  },
+  "ADMIN_OASIS_SUBMIT_CANCEL_BUTTON": {
+    "type": "STRING",
+    "value": "Cancel"
+  },
+  "ADMIN_OASIS_SUBMIT_DONE_TOAST": {
+    "type": "STRING",
+    "value": "Assessment submitted"
+  },
+  "ADMIN_OASIS_SUBMIT_TOO_FEW_ERROR": {
+    "type": "STRING",
+    "value": "Answer at least 3 of the 5 patient sections before submitting."
+  },
+  "ADMIN_OASIS_SUBMIT_ERROR": {
+    "type": "STRING",
+    "value": "We could not submit the assessment. Try again."
+  },
+  "ADMIN_OASIS_CARD_TITLE": {
+    "type": "STRING",
+    "value": "Onboarding assessment (OASIS · 7 steps)"
+  },
+  "ADMIN_OASIS_CARD_NOTE": {
+    "type": "STRING",
+    "value": "Steps 1–5 are filled by the patient in the app and they can update them any time. Steps 6–7 (body composition, labs) are entered by the clinic. Admin and super-admin can edit all 7."
+  },
+  "ADMIN_OASIS_OPEN_EDIT_BUTTON": {
+    "type": "STRING",
+    "value": "Open & edit all 7 steps"
   }
 }

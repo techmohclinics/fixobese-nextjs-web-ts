@@ -11,6 +11,7 @@ import {
 import { LineChartWithTarget } from "@/components/ui/chart-wrappers";
 import Badge from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
+import LabelButton from "@/components/ui/label-button";
 
 const DOMAIN_KEY = {
   1: "PATIENT_OASIS_DOMAIN_BODY_WEIGHT_LABEL",
@@ -45,7 +46,14 @@ const BAR_COLOUR = {
  * status, score and band, onboarded date and the seven domain bars.
  * the score history, chart and next re-take date come from the same call.
  */
-export default function AssessmentCard({ data }: { data: AssessmentData }) {
+export default function AssessmentCard({
+  data,
+  onOpenRecord,
+}: {
+  data: AssessmentData;
+  /** Given to users with `assessment.edit` (ADM-018): the admin title, note and the Open button. */
+  onOpenRecord?: () => void;
+}) {
   const { getUiLabel } = useUiLabels();
   const status = {
     ...deriveOnboardingStatus(
@@ -71,7 +79,9 @@ export default function AssessmentCard({ data }: { data: AssessmentData }) {
     <Card className="grid gap-4 p-4 md:col-span-2">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="text-base font-semibold">
-          {getUiLabel("PATIENT_OASIS_TITLE")}
+          {getUiLabel(
+            onOpenRecord ? "ADMIN_OASIS_CARD_TITLE" : "PATIENT_OASIS_TITLE",
+          )}
         </h2>
         <Badge
           variant={
@@ -86,8 +96,19 @@ export default function AssessmentCard({ data }: { data: AssessmentData }) {
         </Badge>
       </div>
       <p className="text-sm text-muted-foreground">
-        {getUiLabel("PATIENT_OASIS_NOTE")}
+        {getUiLabel(
+          onOpenRecord ? "ADMIN_OASIS_CARD_NOTE" : "PATIENT_OASIS_NOTE",
+        )}
       </p>
+      {onOpenRecord ? (
+        <div>
+          <LabelButton
+            labelKey="ADMIN_OASIS_OPEN_EDIT_BUTTON"
+            onClick={onOpenRecord}
+            variant="outline"
+          />
+        </div>
+      ) : null}
       {data.submittedAt === null && !data.score ? (
         <p className="text-sm">{getUiLabel("PATIENT_OASIS_EMPTY")}</p>
       ) : (
