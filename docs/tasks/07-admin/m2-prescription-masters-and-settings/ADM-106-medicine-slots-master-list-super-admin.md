@@ -6,7 +6,7 @@
 | Portal | Admin / Support (and Super-admin by capability) |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | CANCELLED |
+| Initial status | READY FOR REVIEW |
 | Blocked by | ERP: no Medicine slots endpoint in the 74 documented endpoints (capability `masters.medicine_slots` exists; no ERP task id yet) |
 | Depends on | ADM-105, END-002, END-005, SHR-009 |
 | FRD reference | FRD_Fixobese_Admin_Medicines_Dose_Titration_docx.txt 1.3, 5.3 |
@@ -49,3 +49,5 @@
 | TC-ADM-106-03 | Component | P1 | Stub fails | Open tab | Error message; previews unavailable; no defaults | AC-4 |
 | TC-ADM-106-04 | Component | P2 | Stub empty | Open tab | Empty message | AC-5 |
 | TC-ADM-106-LBL | Component | P2 | Label catalogue | Every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; render the screen with each label replaced by its key | No hard-coded English text is shown; a missing key fails the label check | none (labels) |
+
+**Progress notes (2026-12-16)** — Reopened. ERP guide v3 adds  (read only) with capability  for Business Admin, Clinic Admin and Endocrinologist, so Clinic Admin can read the slots after all (open question 5). Built as a read-only page, Medicine slots (/medicine-slots), in the Clinic group; slots are edited in the ERP, there is no write.

@@ -310,3 +310,39 @@ describe("activity masters routes (B19 to B21)", () => {
     expect((await POST(post(input))).status).toBe(403);
   });
 });
+
+describe("medicine slots route (C32)", () => {
+  it("TC-ADM-106-06 maps the slots, sends no write, and passes a refusal on", async () => {
+    const url = `${BASE}/api/method/fixobese.api.v1.portal.medicine_slots.slots`;
+    server.use(
+      http.get(url, () =>
+        HttpResponse.json({
+          data: {
+            slots: [
+              {
+                slot: "Morning",
+                from_time: "05:00",
+                to_time: "11:59",
+                meal: "breakfast",
+                display_order: 1,
+              },
+            ],
+          },
+        }),
+      ),
+    );
+    const { GET } = await import("@/app/api/masters/medicine-slots/route");
+    expect((await (await GET()).json()).data.rows).toEqual([
+      {
+        id: "Morning",
+        name: "Morning",
+        from: "05:00",
+        to: "11:59",
+        meal: "breakfast",
+        order: 1,
+      },
+    ]);
+    server.use(http.get(url, () => failure(403, "FORBIDDEN")));
+    expect((await GET()).status).toBe(403);
+  });
+});

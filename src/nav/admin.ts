@@ -135,6 +135,13 @@ export const adminNav: NavItem[] = [
     groupKey: "SHELL_NAV_GROUP_CLINIC",
   },
   {
+    id: "medicine-slots",
+    capability: ["medicine_slots.view"],
+    labelKey: "SHELL_NAV_MEDICINE_SLOTS",
+    href: "/medicine-slots",
+    groupKey: "SHELL_NAV_GROUP_CLINIC",
+  },
+  {
     id: "masters-prescriptions",
     capability: ["masters.medications"],
     labelKey: "SHELL_NAV_MASTERS_PRESCRIPTIONS",

@@ -63,6 +63,7 @@ const NAV_ICONS: Record<string, LucideIcon> = {
   "plan-builder": Dumbbell,
   "exercise-library": Dumbbell,
   "exercise-masters": Dumbbell,
+  "medicine-slots": Clock,
   "weekly-availability": Clock,
   "session-dates": CalendarDays,
 };

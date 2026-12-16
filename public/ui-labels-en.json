@@ -7890,5 +7890,41 @@
   "ADMIN_ACTSET_VIEW_ONLY_NOTICE": {
     "type": "STRING",
     "value": "Only the Business Admin can change these settings."
+  },
+  "SHELL_NAV_MEDICINE_SLOTS": {
+    "type": "STRING",
+    "value": "Medicine slots"
+  },
+  "ADMIN_SLOTS_TITLE": {
+    "type": "STRING",
+    "value": "Medicine slots"
+  },
+  "ADMIN_SLOTS_SUBTITLE": {
+    "type": "STRING",
+    "value": "Groups the medicines schedule in the app. Applies to all clinics."
+  },
+  "ADMIN_SLOTS_SLOT_COLUMN": {
+    "type": "STRING",
+    "value": "Slot"
+  },
+  "ADMIN_SLOTS_FROM_COLUMN": {
+    "type": "STRING",
+    "value": "From"
+  },
+  "ADMIN_SLOTS_TO_COLUMN": {
+    "type": "STRING",
+    "value": "To"
+  },
+  "ADMIN_SLOTS_MEAL_COLUMN": {
+    "type": "STRING",
+    "value": "Meal"
+  },
+  "ADMIN_SLOTS_ORDER_COLUMN": {
+    "type": "STRING",
+    "value": "Order"
+  },
+  "ADMIN_SLOTS_EMPTY": {
+    "type": "STRING",
+    "value": "No medicine slots yet."
   }
 }

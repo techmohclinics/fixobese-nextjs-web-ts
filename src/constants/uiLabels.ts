@@ -2164,6 +2164,16 @@ export const UI_LABEL = {
   ADMIN_ACTSET_SAVED_TOAST: "Activity settings saved",
   ADMIN_ACTSET_VIEW_ONLY_NOTICE:
     "Only the Business Admin can change these settings.",
+  SHELL_NAV_MEDICINE_SLOTS: "Medicine slots",
+  ADMIN_SLOTS_TITLE: "Medicine slots",
+  ADMIN_SLOTS_SUBTITLE:
+    "Groups the medicines schedule in the app. Applies to all clinics.",
+  ADMIN_SLOTS_SLOT_COLUMN: "Slot",
+  ADMIN_SLOTS_FROM_COLUMN: "From",
+  ADMIN_SLOTS_TO_COLUMN: "To",
+  ADMIN_SLOTS_MEAL_COLUMN: "Meal",
+  ADMIN_SLOTS_ORDER_COLUMN: "Order",
+  ADMIN_SLOTS_EMPTY: "No medicine slots yet.",
 } as const;
 
 export type UiLabelKey = keyof typeof UI_LABEL;
