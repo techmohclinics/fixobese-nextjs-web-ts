@@ -82,17 +82,17 @@ describe("ADM-082 assign personal trainer", () => {
     expect(save).toBeEnabled();
   });
 
-  it("TC-ADM-082-04 End the current plan today is disabled with its helper, and keep_plan is not sent as false", async () => {
+  it("TC-ADM-082-04 Keep the current plan is the default and sends keepPlan true", async () => {
     serve();
     const { u, dialog } = await open();
     expect(
       within(dialog).getByLabelText("End the current plan today"),
-    ).toBeDisabled();
+    ).toBeEnabled();
     expect(
       within(dialog).getByLabelText("Keep the current plan"),
     ).toBeChecked();
     expect(
-      within(dialog).getByText("Available when plans are enabled"),
+      within(dialog).getByText(/The plan running today ends today/),
     ).toBeVisible();
     await u.selectOptions(within(dialog).getByRole("combobox"), "S2");
     await u.click(within(dialog).getByRole("button", { name: "Save" }));
@@ -100,7 +100,18 @@ describe("ADM-082 assign personal trainer", () => {
     expect(posts()[0][1].body).toEqual({
       trainer: "S2",
       effectiveFrom: clinicToday(),
+      keepPlan: true,
     });
+  });
+
+  it("TC-ADM-082-12 End the current plan today sends keepPlan false", async () => {
+    serve();
+    const { u, dialog } = await open();
+    await u.click(within(dialog).getByLabelText("End the current plan today"));
+    await u.selectOptions(within(dialog).getByRole("combobox"), "S2");
+    await u.click(within(dialog).getByRole("button", { name: "Save" }));
+    await waitFor(() => expect(posts()).toHaveLength(1));
+    expect(posts()[0][1].body).toMatchObject({ keepPlan: false });
   });
 
   it("TC-ADM-082-05 the header gets the answer only after the server confirmed", async () => {

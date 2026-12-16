@@ -157,6 +157,11 @@ export default function RecordsTab({ patientId }: { patientId: string }) {
       cell: (r) => (
         <span className="flex items-center gap-2">
           <span className="font-medium">{r.name}</span>
+          {r.removed ? (
+            <Badge variant="warning">
+              {t("ADMIN_RECORDS_DELETED_BY_PATIENT_BADGE")}
+            </Badge>
+          ) : null}
           <Badge variant="neutral">
             {t(
               r.format === "Image"

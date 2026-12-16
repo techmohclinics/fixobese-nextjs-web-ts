@@ -1874,7 +1874,8 @@ export const UI_LABEL = {
   ADMIN_TRAINER_ASSIGN_PLAN_LABEL: "Current plan",
   ADMIN_TRAINER_ASSIGN_KEEP: "Keep the current plan",
   ADMIN_TRAINER_ASSIGN_END_TODAY: "End the current plan today",
-  ADMIN_TRAINER_ASSIGN_END_HELPER: "Available when plans are enabled",
+  ADMIN_TRAINER_ASSIGN_END_HELPER:
+    "The plan running today ends today. A plan that starts later is kept.",
   ADMIN_TRAINER_ASSIGN_SAVE_BUTTON: "Save",
   ADMIN_TRAINER_ASSIGN_SAVED_TOAST: "Personal trainer assigned",
   ADMIN_TRAINER_ASSIGN_SAME_ERROR:
@@ -1893,6 +1894,11 @@ export const UI_LABEL = {
   ENDO_PATIENT_PRESCRIBE_BUTTON: "Prescribe",
   ENDO_PATIENT_PRESCRIBE_ARIA: "Prescribe for {patient}",
   ENDO_PATIENT_SEE_DOSE_HISTORY: "See dose history",
+  ADMIN_APPT_DETAILS_USES_LABEL: "Package use",
+  ADMIN_SCHED_ERROR_NO_VISITS_LEFT: "No visits left. Update the package first.",
+  ADMIN_SCHED_ERROR_PAIR_REQUIRED:
+    "The doctor chose a nutritionist trial for this patient. Book the nutritionist right after the doctor.",
+  ADMIN_RECORDS_DELETED_BY_PATIENT_BADGE: "Deleted by patient",
 } as const;
 
 export type UiLabelKey = keyof typeof UI_LABEL;

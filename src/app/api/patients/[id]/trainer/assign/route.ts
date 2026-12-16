@@ -8,12 +8,14 @@ import { failScheduling } from "@/lib/scheduling-errors";
 const body = z.object({
   trainer: z.string().min(1).max(140),
   effectiveFrom: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  /** false = end the plan running today (B21). Default true: keep it. */
+  keepPlan: z.boolean().optional(),
 });
 
 /**
  * POST /api/patients/<id>/trainer/assign (`portal.activity.assign_trainer`, `trainer.assign`):
- * assigns or changes the personal trainer from a date (today or later). `keep_plan` is always
- * true: the ERP stores false but does nothing with it yet. A refused date, patient or trainer
+ * assigns or changes the personal trainer from a date (today or later). `keep_plan` false ends the
+ * published plan running today (reason "Gym trainer changed"); a plan queued to start later is kept. A refused date, patient or trainer
  * is 422 `validation_error` with the field names in `details.fields` (the first failure only).
  */
 export async function POST(
@@ -31,7 +33,7 @@ export async function POST(
         patient: id,
         trainer: parsed.data.trainer,
         effective_from: parsed.data.effectiveFrom,
-        keep_plan: true,
+        keep_plan: parsed.data.keepPlan ?? true,
       },
     );
     return finish(apiSuccess(mapPatientTrainer(data)));

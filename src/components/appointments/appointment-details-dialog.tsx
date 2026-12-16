@@ -288,6 +288,14 @@ export default function AppointmentDetailsDialog({
             {visit.sameVisit.practitionerName}
           </p>
         ) : null}
+        {visit.uses ? (
+          <p>
+            <span className="text-muted-foreground">
+              {t("ADMIN_APPT_DETAILS_USES_LABEL")}:{" "}
+            </span>
+            {visit.uses}
+          </p>
+        ) : null}
         <p>
           <span className="text-muted-foreground">
             {t("ADMIN_APPT_DETAILS_BOOKED_BY_LABEL")}:{" "}

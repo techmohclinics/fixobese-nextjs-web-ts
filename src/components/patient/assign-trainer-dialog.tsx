@@ -18,7 +18,7 @@ type Choice = { id: string; name: string };
 /**
  * Assign or change the personal trainer (ADM-082). The trainers are the active ones of the
  * patient's clinic (from the ERP, never typed); the date is today or later. "End the current
- * plan today" is shown disabled until the ERP can do it, and `keep_plan` true is what is sent.
+ * plan today" sends `keep_plan` false: the ERP ends the plan running today (B21).
  * The dialog closes only after the ERP confirmed; `onDone` then reloads the header.
  */
 export default function AssignTrainerDialog({
@@ -40,6 +40,7 @@ export default function AssignTrainerDialog({
   const [loadError, setLoadError] = useState<unknown>(null);
   const [trainer, setTrainer] = useState("");
   const [from, setFrom] = useState(today);
+  const [keepPlan, setKeepPlan] = useState(true);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
@@ -68,7 +69,7 @@ export default function AssignTrainerDialog({
     try {
       const { data } = await apiRequest<PatientTrainer>(
         `/api/patients/${encodeURIComponent(patientId)}/trainer/assign`,
-        { method: "POST", body: { trainer, effectiveFrom: from } },
+        { method: "POST", body: { trainer, effectiveFrom: from, keepPlan } },
       );
       toast({
         message: t("ADMIN_TRAINER_ASSIGN_SAVED_TOAST"),
@@ -179,15 +180,18 @@ export default function AssignTrainerDialog({
             {t("ADMIN_TRAINER_ASSIGN_PLAN_LABEL")}
           </legend>
           <Radio
-            checked
+            checked={keepPlan}
+            disabled={busy}
             label={t("ADMIN_TRAINER_ASSIGN_KEEP")}
             name="trainer-plan"
-            onChange={() => undefined}
+            onChange={() => setKeepPlan(true)}
           />
           <Radio
-            disabled
+            checked={!keepPlan}
+            disabled={busy}
             label={t("ADMIN_TRAINER_ASSIGN_END_TODAY")}
             name="trainer-plan"
+            onChange={() => setKeepPlan(false)}
           />
           <p className="text-xs text-muted-foreground">
             {t("ADMIN_TRAINER_ASSIGN_END_HELPER")}

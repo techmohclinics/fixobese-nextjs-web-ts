@@ -29,6 +29,15 @@ const day = z.object({
   kcal_left: z.number().nullable(),
   percent: z.number().nullable(),
   chips: chips.nullable(),
+  /** The published plan version in force that day (C22); null with no plan. */
+  diet_plan: z
+    .object({
+      id: z.string(),
+      version: z.number(),
+      published_at: z.string(),
+      published_by_name: z.string().nullable(),
+    })
+    .nullish(),
   meals: z.array(
     z.object({
       key: z.string(),
@@ -49,6 +58,13 @@ export type FoodDay = {
   kcalLeft: number | null;
   percent: number | null;
   chips: Record<Macro, ChipStatus | null> | null;
+  /** Opens with `portal.diet_plans.version` (id); null when no plan applies. */
+  dietPlan: {
+    id: string;
+    version: number;
+    publishedAt: string;
+    publishedBy: string | null;
+  } | null;
   meals: {
     key: string;
     name: string;
@@ -84,6 +100,14 @@ export const mapFoodDay = (data: unknown): FoodDay => {
           carbs: chip(d.chips.carbs),
           fat: chip(d.chips.fat),
           fibre: chip(d.chips.fibre),
+        }
+      : null,
+    dietPlan: d.diet_plan
+      ? {
+          id: d.diet_plan.id,
+          version: d.diet_plan.version,
+          publishedAt: d.diet_plan.published_at,
+          publishedBy: d.diet_plan.published_by_name,
         }
       : null,
     meals: d.meals.map((m) => ({

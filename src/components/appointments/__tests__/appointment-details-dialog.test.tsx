@@ -88,6 +88,16 @@ describe("ADM-055 appointment details", () => {
     expect(request.mock.calls[0][0]).toBe("/api/appointments/HLC-APP-1");
   });
 
+  it("TC-ADM-055-13 the package use (B17) is shown when the ERP gives it", async () => {
+    serve({ uses: "The nutritionist trial", trial: true });
+    show();
+    const dialog = await screen.findByRole("dialog");
+    expect(
+      await within(dialog).findByText("The nutritionist trial"),
+    ).toBeVisible();
+    expect(within(dialog).getByText(/Package use:/)).toBeVisible();
+  });
+
   it("TC-ADM-055-02 an online visit shows the video call row, or 'Link not added yet'", async () => {
     const online = (link: object | null) => ({
       mode: "online",

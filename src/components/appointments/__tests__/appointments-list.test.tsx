@@ -86,6 +86,20 @@ const show = (canBook = true) =>
   renderWithProviders(<AppointmentsList canBook={canBook} />);
 
 describe("ADM-051 appointments list", () => {
+  it("TC-ADM-051-20 the package use the ERP reports (B17) is shown under the visit, and nothing when it is null", async () => {
+    serveList(
+      answer([
+        erpRow({ uses: "1 of 3 endocrinologist visits", trial: false }),
+        erpRow({ appointment: "HLC-APP-2", uses: null, trial: null }),
+      ]),
+    );
+    show();
+    expect(
+      await screen.findByText("1 of 3 endocrinologist visits"),
+    ).toBeVisible();
+    expect(screen.queryByText(/Not counted against/)).toBeNull();
+  });
+
   it("TC-ADM-051-01 opens on Upcoming, each tab shows its count, and the ERP is asked for the tab", async () => {
     serveList(answer([erpRow()]));
     show();
@@ -346,6 +360,8 @@ describe("ADM-055 details from the list", () => {
                   status: "Booked",
                   canChange: null,
                   sameVisit: null,
+                  uses: null,
+                  trial: null,
                   cancelled: null,
                   history: [],
                 },

@@ -19,6 +19,10 @@ export const recordSchema = z.object({
   pages: z.number().nullable(),
   new: z.boolean(),
   seen: seen.nullable(),
+  /** The date on the report or prescription (the upload day unless one was given). */
+  document_date: z.string().nullish(),
+  /** A patient's own delete whose archived copy the clinic kept (C29). */
+  removed: z.object({ at: z.string(), how: z.string() }).nullish(),
 });
 const documents = z.object({
   documents: z.array(recordSchema),
@@ -47,6 +51,8 @@ export type RecordDoc = {
   isNew: boolean;
   seenBy: string | null;
   seen: boolean;
+  documentDate: string | null;
+  removed: { at: string; how: string } | null;
 };
 export type RecordList = {
   rows: RecordDoc[];
@@ -70,6 +76,8 @@ export const mapRecord = (d: z.infer<typeof recordSchema>): RecordDoc => ({
   isNew: d.new,
   seenBy: d.seen?.by ?? null,
   seen: d.seen !== null,
+  documentDate: d.document_date ?? null,
+  removed: d.removed ?? null,
 });
 export const mapRecords = (data: unknown): RecordList => {
   const d = documents.parse(data);

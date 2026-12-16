@@ -6841,7 +6841,7 @@
   },
   "ADMIN_TRAINER_ASSIGN_END_HELPER": {
     "type": "STRING",
-    "value": "Available when plans are enabled"
+    "value": "The plan running today ends today. A plan that starts later is kept."
   },
   "ADMIN_TRAINER_ASSIGN_SAVE_BUTTON": {
     "type": "STRING",
@@ -6906,5 +6906,21 @@
   "ENDO_PATIENT_SEE_DOSE_HISTORY": {
     "type": "STRING",
     "value": "See dose history"
+  },
+  "ADMIN_APPT_DETAILS_USES_LABEL": {
+    "type": "STRING",
+    "value": "Package use"
+  },
+  "ADMIN_SCHED_ERROR_NO_VISITS_LEFT": {
+    "type": "STRING",
+    "value": "No visits left. Update the package first."
+  },
+  "ADMIN_SCHED_ERROR_PAIR_REQUIRED": {
+    "type": "STRING",
+    "value": "The doctor chose a nutritionist trial for this patient. Book the nutritionist right after the doctor."
+  },
+  "ADMIN_RECORDS_DELETED_BY_PATIENT_BADGE": {
+    "type": "STRING",
+    "value": "Deleted by patient"
   }
 }

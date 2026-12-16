@@ -12,6 +12,8 @@ const DOMAIN = [
   "NOT_ONLINE",
   "NO_MEETING_LINK",
   "CALLBACK_NOT_OPEN",
+  "NO_VISITS_LEFT",
+  "PAIR_REQUIRED",
 ] as const;
 
 /**
@@ -23,11 +25,13 @@ export function failScheduling(error: unknown) {
   if (isV1Error(error)) {
     if (error.code === "OUT_OF_SCOPE") return apiFailure("not_found", 404);
     if ((DOMAIN as readonly string[]).includes(error.code)) {
-      const { current, status } = error.details;
+      const { current, status, service, reason } = error.details;
       return apiFailure(error.code.toLowerCase(), 409, {
         details: {
           ...(typeof current === "string" ? { current } : {}),
           ...(typeof status === "string" ? { status } : {}),
+          ...(typeof service === "string" ? { service } : {}),
+          ...(typeof reason === "string" ? { reason } : {}),
         },
       });
     }

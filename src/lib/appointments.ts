@@ -39,6 +39,9 @@ const row = z.object({
       starts_at: z.string(),
     })
     .nullable(),
+  /** B17: what the visit used from the package; null when not counted. */
+  trial: z.boolean().nullish(),
+  uses: z.string().nullish(),
 });
 const list = z.object({
   counts: z.object({
@@ -77,6 +80,10 @@ export type ApptRow = {
   status: ApptStatus | string;
   canChange: { state: string; until: string | null } | null;
   sameVisit: { service: string | null; startsAt: string } | null;
+  /** The ERP's own words for what the visit used ("1 of 3 endocrinologist visits"); null when unknown. */
+  uses: string | null;
+  /** true = the package's free trial, false = a session, null = not counted against a package. */
+  trial: boolean | null;
 };
 export type ApptList = {
   counts: Record<ApptTab, number>;
@@ -118,6 +125,8 @@ export const mapAppointments = (data: unknown): ApptList => {
         service: r.same_visit.practitioner.service ?? null,
         startsAt: r.same_visit.starts_at,
       },
+      uses: r.uses ?? null,
+      trial: r.trial ?? null,
     })),
   };
 };
@@ -180,6 +189,8 @@ const detail = z.object({
   same_visit: z
     .object({ practitioner: person, starts_at: z.string() })
     .nullable(),
+  trial: z.boolean().nullish(),
+  uses: z.string().nullish(),
   cancelled: z
     .object({ by: z.string(), reason: z.string().nullable() })
     .nullable(),
@@ -220,6 +231,8 @@ export type ApptDetail = {
     startsAt: string;
   } | null;
   cancelled: { by: string; reason: string | null } | null;
+  uses: string | null;
+  trial: boolean | null;
   history: {
     at: string;
     by: string | null;
@@ -266,6 +279,8 @@ export const mapAppointmentDetail = (data: unknown): ApptDetail => {
       startsAt: d.same_visit.starts_at,
     },
     cancelled: d.cancelled,
+    uses: d.uses ?? null,
+    trial: d.trial ?? null,
     history: d.history.map((h) => ({
       at: h.at,
       by: h.by,

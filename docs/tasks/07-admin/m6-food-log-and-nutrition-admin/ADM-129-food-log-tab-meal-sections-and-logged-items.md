@@ -64,3 +64,5 @@
 | TC-ADM-129-LBL | Component | P2 | Label catalogue | Every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; render the screen with each label replaced by its key | No hard-coded English text is shown; a missing key fails the label check | none (labels) |
 
 **Progress notes (2026-12-16)** — Meal sections are drawn on the same tab from the `meals` of `food_log.day`: meal name, eaten / target kcal, items with quantity, measure and 'N Cal', an empty-meal line and a 'No food logged on <date>' state. Not done: photo thumbnails (`food_log.photo`) and the logged-via / low-match markers, which need ADM-133 and a decision on how to show them. Not checked in a browser.
+
+**Progress notes (2026-12-16, guide v3)** — `food_log.day` is `StaffDay`: the plan version in force is mapped as `dietPlan` (opening it uses `portal.diet_plans.version`, not built). TC-ADM-129-20.

@@ -10,7 +10,7 @@ export function refusalText(
 ): string | null {
   const { code, details } = failure as {
     code?: string;
-    details?: { current?: string; status?: string };
+    details?: { current?: string; status?: string; reason?: string };
   };
   switch (code) {
     case "slot_taken":
@@ -33,6 +33,10 @@ export function refusalText(
       return t("ADMIN_SCHED_ERROR_CALLBACK_NOT_OPEN", {
         status: details?.status ?? "",
       });
+    case "no_visits_left":
+      return t("ADMIN_SCHED_ERROR_NO_VISITS_LEFT");
+    case "pair_required":
+      return t("ADMIN_SCHED_ERROR_PAIR_REQUIRED");
     case "conflict":
       return t("ERR_CONFLICT");
     default:

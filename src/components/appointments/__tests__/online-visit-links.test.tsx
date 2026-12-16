@@ -37,6 +37,8 @@ const row = (
   status: "Booked",
   canChange: null,
   sameVisit: null,
+  uses: null,
+  trial: null,
   ...over,
 });
 const serve = (post?: () => unknown) =>

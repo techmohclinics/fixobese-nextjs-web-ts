@@ -40,6 +40,8 @@ const doc = (id: string, over: Partial<RecordDoc> = {}): RecordDoc => ({
   isNew: false,
   seenBy: null,
   seen: false,
+  documentDate: null,
+  removed: null,
   ...over,
 });
 const answer = (
@@ -99,6 +101,18 @@ describe("ADM-111 records list", () => {
     expect(screen.getByText("2").nextSibling).toHaveTextContent(
       "New from patient",
     );
+  });
+
+  it("TC-ADM-111-14 a patient's own delete kept by the clinic is marked Deleted by patient (C29)", async () => {
+    serve([
+      doc("A"),
+      doc("B", {
+        removed: { at: "2099-12-16T05:30:00.000Z", how: "Deleted by patient" },
+      }),
+    ]);
+    show();
+    expect(await screen.findByText("Doc B")).toBeVisible();
+    expect(screen.getAllByText("Deleted by patient")).toHaveLength(1);
   });
 
   it("TC-ADM-111-02 sizes read as KB or MB and unknown is a dash", () => {

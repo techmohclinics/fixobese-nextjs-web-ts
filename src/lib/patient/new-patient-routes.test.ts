@@ -1586,6 +1586,8 @@ describe("ADM-064/065 move, cancel and free-time routes", () => {
       ["SLOT_TAKEN", "slot_taken"],
       ["NO_NUTRITIONIST", "no_nutritionist"],
       ["VISIT_NOT_OPEN", "visit_not_open"],
+      ["NO_VISITS_LEFT", "no_visits_left"],
+      ["PAIR_REQUIRED", "pair_required"],
     ] as const) {
       server.use(
         http.post(`${V1}portal.scheduling.move`, () =>
@@ -2472,7 +2474,7 @@ describe("ADM-082 trainer assignment routes", () => {
       headers: { "content-type": "application/json" },
       body: JSON.stringify(body),
     });
-  it("TC-ADM-082-08 options map the ERP's trainers; assign sends keep_plan true and maps the answer", async () => {
+  it("TC-ADM-082-08 options map the ERP's trainers; assign sends keep_plan (true by default, false when asked) and maps the answer", async () => {
     server.use(
       http.get(`${V1}portal.activity.trainer_options`, () =>
         HttpResponse.json({
@@ -2513,6 +2515,11 @@ describe("ADM-082 trainer assignment routes", () => {
       effective_from: "2099-01-01",
       keep_plan: true,
     });
+    await assign.POST(
+      post({ trainer: "S1", effectiveFrom: "2099-01-01", keepPlan: false }),
+      ctx,
+    );
+    expect(sent.keep_plan).toBe(false);
     expect((await res.json()).data.upcoming).toEqual({
       id: "S1",
       name: "Asha Rao",

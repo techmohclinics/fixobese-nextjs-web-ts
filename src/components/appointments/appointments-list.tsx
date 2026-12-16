@@ -184,6 +184,9 @@ export default function AppointmentsList({ canBook }: { canBook: boolean }) {
             {serviceName(r.service) ? " · " : ""}
             {r.practitionerName}
           </span>
+          {r.uses ? (
+            <span className="text-xs text-muted-foreground">{r.uses}</span>
+          ) : null}
           {r.sameVisit ? (
             <span className="text-xs text-muted-foreground">
               {t("ADMIN_APPOINTMENTS_SAME_VISIT", {
