@@ -68,6 +68,8 @@ type Props = {
   canBook?: boolean;
   /** `trainer.assign`: Change / Assign trainer on the Activity tab. */
   canAssignTrainer?: boolean;
+  /** `document.manage`: rename, move, delete or remove a document in Records. */
+  canManageDocuments?: boolean;
   /** `prescription.issue` in the Endocrinologist portal: "Prescribe & Titrate" and "Prescribe" (END-009). */
   canPrescribe?: boolean;
   /** Admin: where staff are linked to clinics (`masters.staff_clinics`); none today. */
@@ -97,6 +99,7 @@ export default function PatientDetails({
   canViewWellbeing = false,
   canBook = false,
   canAssignTrainer = false,
+  canManageDocuments = false,
   canPrescribe = false,
   staffClinicsHref,
   viewOnly = false,
@@ -342,7 +345,10 @@ export default function PatientDetails({
             ) : tab === "activity" ? (
               <ActivityTab canAssign={canAssignTrainer} patientId={patientId} />
             ) : tab === "records" ? (
-              <RecordsTab patientId={patientId} />
+              <RecordsTab
+                canManage={canManageDocuments}
+                patientId={patientId}
+              />
             ) : tab === "foodlog" ? (
               <FoodLogTab patientId={patientId} />
             ) : (

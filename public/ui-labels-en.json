@@ -7158,5 +7158,161 @@
   "ADMIN_BOOK_PACKAGE_ENDED_HELPER": {
     "type": "STRING",
     "value": "The package has ended \u2014 update the package first"
+  },
+  "ADMIN_RECORDS_MENU_BUTTON": {
+    "type": "STRING",
+    "value": "More"
+  },
+  "ADMIN_RECORDS_MENU_ARIA": {
+    "type": "STRING",
+    "value": "More actions for {name}"
+  },
+  "ADMIN_RECORDS_RENAME_ACTION": {
+    "type": "STRING",
+    "value": "Rename"
+  },
+  "ADMIN_RECORDS_RENAME_TITLE": {
+    "type": "STRING",
+    "value": "Rename document"
+  },
+  "ADMIN_RECORDS_RENAME_NAME_LABEL": {
+    "type": "STRING",
+    "value": "Document name"
+  },
+  "ADMIN_RECORDS_RENAME_SAVE_BUTTON": {
+    "type": "STRING",
+    "value": "Save name"
+  },
+  "ADMIN_RECORDS_RENAME_DONE_TOAST": {
+    "type": "STRING",
+    "value": "Document renamed."
+  },
+  "ADMIN_RECORDS_RENAME_ERROR": {
+    "type": "STRING",
+    "value": "The document couldn't be renamed. Try again."
+  },
+  "ADMIN_RECORDS_RENAME_REQUIRED_ERROR": {
+    "type": "STRING",
+    "value": "Enter a document name."
+  },
+  "ADMIN_RECORDS_RENAME_MAX_ERROR": {
+    "type": "STRING",
+    "value": "Document name can be at most 60 characters."
+  },
+  "ADMIN_RECORDS_MOVE_ACTION": {
+    "type": "STRING",
+    "value": "Move to another category"
+  },
+  "ADMIN_RECORDS_MOVE_TITLE": {
+    "type": "STRING",
+    "value": "Move to"
+  },
+  "ADMIN_RECORDS_MOVE_NOW_IN_LABEL": {
+    "type": "STRING",
+    "value": "{name} \u00b7 now in {category}"
+  },
+  "ADMIN_RECORDS_MOVE_WHERE_NOW_BADGE": {
+    "type": "STRING",
+    "value": "Where it is now"
+  },
+  "ADMIN_RECORDS_MOVE_TYPE_LABEL": {
+    "type": "STRING",
+    "value": "Document type"
+  },
+  "ADMIN_RECORDS_MOVE_BUTTON": {
+    "type": "STRING",
+    "value": "Move"
+  },
+  "ADMIN_RECORDS_MOVE_DONE_TOAST": {
+    "type": "STRING",
+    "value": "Document moved."
+  },
+  "ADMIN_RECORDS_MOVE_ERROR": {
+    "type": "STRING",
+    "value": "The document couldn't be moved. Try again."
+  },
+  "ADMIN_RECORDS_MOVE_TYPE_ERROR": {
+    "type": "STRING",
+    "value": "This document type can't be used. A patient's upload can only go to a type the patient sees."
+  },
+  "ADMIN_RECORDS_MOVE_TYPES_ERROR": {
+    "type": "STRING",
+    "value": "The document types can't be loaded right now."
+  },
+  "ADMIN_RECORDS_DELETE_ACTION": {
+    "type": "STRING",
+    "value": "Delete"
+  },
+  "ADMIN_RECORDS_DELETE_TITLE": {
+    "type": "STRING",
+    "value": "Delete this document?"
+  },
+  "ADMIN_RECORDS_DELETE_BODY": {
+    "type": "STRING",
+    "value": "It will be removed from the patient's records. You can't undo this."
+  },
+  "ADMIN_RECORDS_DELETE_DONE_TOAST": {
+    "type": "STRING",
+    "value": "Document deleted."
+  },
+  "ADMIN_RECORDS_DELETE_ERROR": {
+    "type": "STRING",
+    "value": "The document couldn't be deleted. Try again."
+  },
+  "ADMIN_RECORDS_REMOVE_ACTION": {
+    "type": "STRING",
+    "value": "Remove from the patient's records"
+  },
+  "ADMIN_RECORDS_REMOVE_TITLE": {
+    "type": "STRING",
+    "value": "Remove this upload?"
+  },
+  "ADMIN_RECORDS_REMOVE_REASON_LABEL": {
+    "type": "STRING",
+    "value": "Reason"
+  },
+  "ADMIN_RECORDS_REMOVE_REASON_DUPLICATE": {
+    "type": "STRING",
+    "value": "Duplicate"
+  },
+  "ADMIN_RECORDS_REMOVE_REASON_WRONG_PATIENT": {
+    "type": "STRING",
+    "value": "Wrong patient"
+  },
+  "ADMIN_RECORDS_REMOVE_REASON_NOT_READABLE": {
+    "type": "STRING",
+    "value": "Not readable"
+  },
+  "ADMIN_RECORDS_REMOVE_REASON_OTHER": {
+    "type": "STRING",
+    "value": "Other"
+  },
+  "ADMIN_RECORDS_REMOVE_OTHER_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "Describe the reason"
+  },
+  "ADMIN_RECORDS_REMOVE_REASON_ERROR": {
+    "type": "STRING",
+    "value": "Choose a reason."
+  },
+  "ADMIN_RECORDS_REMOVE_OTHER_ERROR": {
+    "type": "STRING",
+    "value": "Describe the reason."
+  },
+  "ADMIN_RECORDS_REMOVE_OTHER_MAX_ERROR": {
+    "type": "STRING",
+    "value": "The reason can be at most 300 characters."
+  },
+  "ADMIN_RECORDS_REMOVE_BUTTON": {
+    "type": "STRING",
+    "value": "Remove"
+  },
+  "ADMIN_RECORDS_REMOVE_DONE_TOAST": {
+    "type": "STRING",
+    "value": "Document removed."
+  },
+  "ADMIN_RECORDS_REMOVE_ERROR": {
+    "type": "STRING",
+    "value": "The document couldn't be removed. Try again."
   }
 }

@@ -18,6 +18,14 @@ import { RecordOpenError, openRecord, saveBlob } from "@/lib/records-client";
 import type { ListParams } from "@/lib/list-state";
 import { cn } from "@/lib/utils";
 import RecordViewer from "@/components/records/record-viewer";
+import {
+  DeleteDialog,
+  MoveDialog,
+  RecordRowMenu,
+  RemoveDialog,
+  RenameDialog,
+  type RecordAction,
+} from "@/components/records/record-actions";
 import Badge from "@/components/ui/badge";
 import DateField from "@/components/ui/date-field";
 import Input from "@/components/ui/input";
@@ -38,7 +46,34 @@ const pick = <T extends string>(value: string | null, allowed: readonly T[]) =>
  * with tiles, search, tabs and filters (all in the URL), server paging, View and Download.
  * Upload and the row menu come with their own tasks.
  */
-export default function RecordsTab({ patientId }: { patientId: string }) {
+function ActionDialogFor({
+  kind,
+  ...props
+}: {
+  kind: RecordAction;
+  row: RecordDoc;
+  onClose: () => void;
+  onDone: () => void;
+}) {
+  return kind === "rename" ? (
+    <RenameDialog {...props} />
+  ) : kind === "move" ? (
+    <MoveDialog {...props} />
+  ) : kind === "delete" ? (
+    <DeleteDialog {...props} />
+  ) : (
+    <RemoveDialog {...props} />
+  );
+}
+
+export default function RecordsTab({
+  canManage = false,
+  patientId,
+}: {
+  patientId: string;
+  /** `document.manage`: the row menu (rename, move, delete or remove). The ERP decides again on every call. */
+  canManage?: boolean;
+}) {
   const { getUiLabel: t } = useUiLabels();
   const router = useRouter();
   const pathname = usePathname();
@@ -57,6 +92,10 @@ export default function RecordsTab({ patientId }: { patientId: string }) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<unknown>(null);
   const [viewing, setViewing] = useState<string | null>(null);
+  const [action, setAction] = useState<{
+    kind: RecordAction;
+    row: RecordDoc;
+  } | null>(null);
   const [downloadFailed, setDownloadFailed] = useState<string | null>(null);
   const [text, setText] = useState(q);
   const latest = useRef(0);
@@ -128,6 +167,10 @@ export default function RecordsTab({ patientId }: { patientId: string }) {
     [load],
   );
   const reload = () => last.current && void load(last.current);
+  const afterAction = () => {
+    setAction(null);
+    reload();
+  };
 
   const download = async (row: RecordDoc) => {
     setDownloadFailed(null);
@@ -238,6 +281,12 @@ export default function RecordsTab({ patientId }: { patientId: string }) {
             type="button"
             variant="outline"
           />
+          {canManage ? (
+            <RecordRowMenu
+              onChoose={(a) => setAction({ kind: a, row: r })}
+              row={r}
+            />
+          ) : null}
         </span>
       ),
     },
@@ -392,6 +441,14 @@ export default function RecordsTab({ patientId }: { patientId: string }) {
         rows={data?.rows ?? []}
         total={data?.total ?? 0}
       />
+      {action ? (
+        <ActionDialogFor
+          kind={action.kind}
+          onClose={() => setAction(null)}
+          onDone={afterAction}
+          row={action.row}
+        />
+      ) : null}
       {viewing ? (
         <RecordViewer
           documentId={viewing}

@@ -6,7 +6,7 @@
 | Portal | Admin / Support (and Super-admin by capability) |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | TO DO |
+| Initial status | READY FOR REVIEW |
 | Blocked by | ERP C29 (Records rename/move/delete not built) |
 | Depends on | ADM-111, ADM-125, FND-013, FND-015 |
 | FRD reference | FRD_Fixobese_Admin_Records_Food_docx.txt Part A 2.3 (Move), 5 (Move To), 7 |
@@ -50,3 +50,5 @@
 | TC-ADM-117-LBL | Component | P2 | Label catalogue | Every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; render the screen with each label replaced by its key | No hard-coded English text is shown; a missing key fails the label check | none (labels) |
 
 **Update 2026-12-16 (ERP guide v3)** — Unblocked: `records.move` (C29). Details in [ERP-API-V3-IMPACT.md](../../ERP-API-V3-IMPACT.md).
+
+**Progress notes (2026-12-16)** — Move: dialog with "{name} · now in {category}", the current category disabled and marked "Where it is now", Move disabled until the other is chosen, Document type select from `records.upload_options` (active types, first pre-set). A refused type (a patient's upload to a staff-only type) shows our message. Route `/api/records/[id]/move`, `/api/records/upload-options`. The ERP tells the patient, and only for a type they see. Tests TC-ADM-117-01, -04, -07, -08.

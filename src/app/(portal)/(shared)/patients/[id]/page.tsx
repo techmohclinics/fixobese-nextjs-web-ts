@@ -27,6 +27,7 @@ export default async function Page({
             canEditDemographics={can(me, "patient.edit_demographics")}
             canBook={can(me, "appointment.book")}
             canAssignTrainer={can(me, "trainer.assign")}
+            canManageDocuments={can(me, "document.manage")}
             canPrescribe={
               portals.includes("endocrinologist") &&
               can(me, "prescription.issue")

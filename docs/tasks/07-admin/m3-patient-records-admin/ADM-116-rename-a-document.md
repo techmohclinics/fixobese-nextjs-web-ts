@@ -6,7 +6,7 @@
 | Portal | Admin / Support (and Super-admin by capability) |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | TO DO |
+| Initial status | READY FOR REVIEW |
 | Blocked by | ERP C29 (Records rename/move/delete not built; capability `document.manage` exists) |
 | Depends on | ADM-111, FND-013, FND-015 |
 | FRD reference | FRD_Fixobese_Admin_Records_Food_docx.txt Part A 1.3, 2.3 (Rename), 5 (Rename Document), 7 |
@@ -49,3 +49,5 @@
 | TC-ADM-116-LBL | Component | P2 | Label catalogue | Every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; render the screen with each label replaced by its key | No hard-coded English text is shown; a missing key fails the label check | none (labels) |
 
 **Update 2026-12-16 (ERP guide v3)** — Unblocked: `records.rename` (C29). Details in [ERP-API-V3-IMPACT.md](../../ERP-API-V3-IMPACT.md).
+
+**Progress notes (2026-12-16)** — Rename: row menu "More" (shown with `document.manage`; the ERP decides again on every call) > Rename, dialog pre-filled, empty and over 60 refused with no request, the list reloads and the toast shows only after the ERP answered; a failure keeps the dialog and the typed value. Route `/api/records/[id]/rename` (`portal.records.rename`). The ERP's "Use up to 60 characters" is shown in our own words. Open question 13 (patient notified of a rename): the ERP does not notify. Tests TC-ADM-116-01, -04, -05, -07, -08.
