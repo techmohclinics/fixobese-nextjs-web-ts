@@ -13,6 +13,6 @@ Module: Admin / Support Portal
 | [ADM-023](ADM-023-assessment-section-5-daily-life-grid.md) | Assessment section 5: Daily life grid | P1 | READY FOR REVIEW | none | ADM-020, ADM-027, SHR-011 | 6 | 7 |
 | [ADM-024](ADM-024-assessment-sections-6-and-7-body-composition-and-lab.md) | Assessment sections 6 and 7: Body composition and Lab results | P0 | READY FOR REVIEW | none (the 'Measured on' date and lab ranges are Open questions, not blockers) | ADM-020, ADM-027, SHR-005, SHR-011 | 7 | 8 |
 | [ADM-025](ADM-025-assessment-review-and-score-tab.md) | Assessment Review and score tab | P1 | READY FOR REVIEW | none | ADM-020, ADM-021, ADM-022, ADM-023, ADM-024, SHR-004, SHR-01 | 7 | 8 |
-| [ADM-026](ADM-026-assessment-save-and-score-recalculation.md) | Assessment save and score recalculation | P0 | TO DO | none (patient push and measurement-history effects are server-side and unconfirm | ADM-020, ADM-021, ADM-022, ADM-023, ADM-024, FND-017, SHR-00 | 8 | 9 |
+| [ADM-026](ADM-026-assessment-save-and-score-recalculation.md) | Assessment save and score recalculation | P0 | READY FOR REVIEW | none (patient push and measurement-history effects are server-side and unconfirm | ADM-020, ADM-021, ADM-022, ADM-023, ADM-024, FND-017, SHR-00 | 8 | 9 |
 | [ADM-027](ADM-027-onboarding-naming-reference-constants-app-and-portal.md) | Onboarding naming reference constants (app and portal wording) | P1 | TO DO | none | FND-003 | 5 | 6 |
 <!-- TASK_TABLE:END -->

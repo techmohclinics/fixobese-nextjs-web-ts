@@ -248,9 +248,7 @@ describe("ADM-021 sections 1 and 2 editors", () => {
       screen.getByRole("img", { name: "1 About you, has errors to fix" }),
     ).toBeVisible();
     expect(
-      screen.getByText(
-        "Nothing was saved. Fix the marked answers and save again.",
-      ),
+      screen.getByText(/Some answers need attention: 1 About you/),
     ).toBeVisible();
     expect(screen.getByText("Not Saved")).toBeVisible();
   });
@@ -264,7 +262,7 @@ describe("ADM-021 sections 1 and 2 editors", () => {
     expect(
       screen.getByRole("img", { name: "1 About you, complete" }),
     ).toBeVisible();
-    expect(screen.getByRole("button", { name: "Save" })).toBeDisabled();
+    expect(screen.queryByText("Not Saved")).toBeNull();
   });
 
   it("TC-ADM-021-08 without assessment.edit the answers are text, with no controls", async () => {
@@ -295,7 +293,7 @@ describe("ADM-021 sections 1 and 2 editors", () => {
     await u.click(screen.getByRole("button", { name: "Save" }));
     expect(
       await screen.findByText(
-        /Someone else changed this assessment since you opened it/,
+        /Someone else saved changes while you were editing/,
       ),
     ).toBeVisible();
     expect(screen.getByLabelText("Current Weight")).toHaveValue("80");

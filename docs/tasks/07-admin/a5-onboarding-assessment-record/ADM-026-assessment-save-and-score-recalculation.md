@@ -6,7 +6,7 @@
 | Portal | Admin / Support (Admin, Super-admin, Counsellor) |
 | Type | Feature |
 | Priority | P0 |
-| Initial status | TO DO |
+| Initial status | READY FOR REVIEW |
 | Blocked by | none (patient push and measurement-history effects are server-side and unconfirmed, Open question 1 and 2) |
 | Depends on | ADM-020, ADM-021, ADM-022, ADM-023, ADM-024, FND-017, SHR-007 |
 | FRD reference | FRD_Fixobese_Admin_Super_admin_Portal 5.10 Save & Recalculation; ERP guide portal.assessment.save |
@@ -56,3 +56,5 @@
 | TC-ADM-026-07 | Component | P1 | Slow response | Double-click Save | One request | AC-7 |
 | TC-ADM-026-08 | API | P1 | Score null response | Save | 'Saved' | AC-8 |
 | TC-ADM-026-LBL | Unit | P2 | none | Label check | Every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; rendering the screen with each label replaced by its key shows no hard-coded English text; a missing key fails the label check | all |
+
+**Progress notes (2026-12-15)** — The save itself came with ADM-021 and ADM-024; this task finished its behaviour: toast 'Saved · OASIS N% (band)' from the response score, plain 'Saved' without one, 'No changes to save' for an empty `changedSections` and for Save pressed with nothing changed (no request); a 409 opens a dialog with Reload (entries stay until Reload, which drops them and reads the record again); a 422 marks every affected tab, lists them ('Some answers need attention: 3 Daily habits, 4 …'), opens the lowest-numbered one and focuses the first wrong field; a 403 explains that labs or sex cannot be changed with this account and keeps the entries; a ref guard makes a double click send one request. Not part of this task and not built: 'Submit for the patient' (`portal.assessment.submit`, needs its own confirm and idempotency key) and the unconfirmed server effects (measurement history, push, activity log). Not checked in a browser.

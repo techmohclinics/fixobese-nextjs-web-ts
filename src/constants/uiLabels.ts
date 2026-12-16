@@ -1301,6 +1301,14 @@ export const UI_LABEL = {
   ADMIN_OASIS_FLAGS_TITLE: "Clinician flags (staff only)",
   ADMIN_OASIS_PATIENT_SEES_NOTE:
     "The patient sees the score, domain bars, main areas and the doctor-deferral line only — no specialists or treatment.",
+  ADMIN_OASIS_SAVED_SCORE_TOAST: "Saved · OASIS {percent}% ({band})",
+  ADMIN_OASIS_CONFLICT_TITLE: "This assessment was changed",
+  ADMIN_OASIS_CONFLICT_BODY:
+    "Someone else saved changes while you were editing. Reload to see them.",
+  ADMIN_OASIS_CONFLICT_RELOAD_BUTTON: "Reload",
+  ADMIN_OASIS_VALIDATION_SUMMARY: "Some answers need attention: {tabs}",
+  ADMIN_OASIS_LABS_FORBIDDEN_ERROR:
+    "You cannot change lab values or sex with this account.",
 } as const;
 
 export type UiLabelKey = keyof typeof UI_LABEL;

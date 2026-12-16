@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import useUiLabels from "@/hooks/use-ui-label";
 import useUnsavedGuard from "@/hooks/use-unsaved-guard";
@@ -33,6 +33,7 @@ import { Card } from "@/components/ui/card";
 import LabelButton from "@/components/ui/label-button";
 import { SkeletonTable } from "@/components/ui/skeleton-variants";
 import Tabs from "@/components/ui/tabs";
+import Dialog from "@/components/ui/dialog";
 import UnsavedChangesDialog from "@/components/ui/unsaved-changes-dialog";
 
 const REVIEW = "review";
@@ -79,6 +80,9 @@ export default function AssessmentRecordScreen({
   const [labTexts, setLabTexts] = useState<Record<string, string>>({});
   const [measuredOn, setMeasuredOn] = useState("");
   const [busy, setBusy] = useState(false);
+  // A second click before the first answer is turned away (state alone updates too late).
+  const saving = useRef(false);
+  const [conflict, setConflict] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
   const { toast } = useToast();
   // Lab boxes whose text differs from the stored value, as the values to send.
@@ -208,7 +212,15 @@ export default function AssessmentRecordScreen({
   );
 
   const save = async () => {
-    if (busy || !dirty) return;
+    if (saving.current) return;
+    if (!dirty) {
+      toast({
+        message: getUiLabel("ADMIN_OASIS_NO_CHANGES_TOAST"),
+        tone: "info",
+      });
+      return;
+    }
+    saving.current = true;
     setBusy(true);
     setSaveError(null);
     try {
@@ -233,12 +245,15 @@ export default function AssessmentRecordScreen({
       setSexChange(null);
       setFieldErrors({});
       toast({
-        message: getUiLabel(
-          data.changedSections.length
-            ? "ADMIN_OASIS_SAVED_TOAST"
-            : "ADMIN_OASIS_NO_CHANGES_TOAST",
-        ),
-        tone: "success",
+        message: !data.changedSections.length
+          ? getUiLabel("ADMIN_OASIS_NO_CHANGES_TOAST")
+          : data.state.score
+            ? getUiLabel("ADMIN_OASIS_SAVED_SCORE_TOAST", {
+                percent: data.state.score.percent,
+                band: data.state.score.band,
+              })
+            : getUiLabel("ADMIN_OASIS_SAVED_TOAST"),
+        tone: data.changedSections.length ? "success" : "info",
       });
     } catch (failure) {
       const { code, details } = failure as {
@@ -249,16 +264,54 @@ export default function AssessmentRecordScreen({
         // Nothing was written; every wrong field is named at once.
         setFieldErrors(details.fields);
         setSaveError(getUiLabel("ADMIN_OASIS_SAVE_FIELDS_ERROR"));
-        const first = sectionOf(Object.keys(details.fields)[0]);
-        if (first) setTab(String(first));
+        const tabs = [...new Set(Object.keys(details.fields).map(sectionOf))]
+          .filter((n): n is number => typeof n === "number")
+          .sort((x, y) => x - y);
+        const tabNames = tabs.map((n) => {
+          const sec = record.sections.find((x) => x.number === n);
+          return sec ? `${n} ${sec.name}` : String(n);
+        });
+        // The lowest-numbered tab with a wrong field opens first.
+        if (tabs.length) setTab(String(tabs[0]));
+        setSaveError(
+          getUiLabel("ADMIN_OASIS_VALIDATION_SUMMARY", {
+            tabs: tabNames.join(", "),
+          }),
+        );
+        // Move to the first wrong field once its tab is drawn.
+        setTimeout(() => {
+          const field = document.querySelector<HTMLElement>(
+            '[aria-invalid="true"]',
+          );
+          if (field) field.focus();
+          else
+            document
+              .querySelector<HTMLElement>('[role="alert"]')
+              ?.scrollIntoView?.({ block: "center" });
+        }, 50);
       } else if (code === "conflict") {
-        setSaveError(getUiLabel("ADMIN_OASIS_SAVE_CONFLICT_ERROR"));
+        setConflict(true);
+      } else if (code === "forbidden") {
+        setSaveError(getUiLabel("ADMIN_OASIS_LABS_FORBIDDEN_ERROR"));
       } else {
         setSaveError(getUiLabel("ADMIN_OASIS_SAVE_ERROR"));
       }
     } finally {
+      saving.current = false;
       setBusy(false);
     }
+  };
+
+  /** Drop the unsaved entries and read the record again (after a conflict). */
+  const reload = () => {
+    setConflict(false);
+    setChanges({});
+    setLabTexts({});
+    setMeasuredOn("");
+    setSexChange(null);
+    setFieldErrors({});
+    setSaveError(null);
+    void load();
   };
 
   const badgeFor = (section: AssessmentSection) => {
@@ -536,7 +589,6 @@ export default function AssessmentRecordScreen({
         {canEdit ? (
           <LabelButton
             className="ml-auto"
-            disabled={!dirty}
             isLoading={busy}
             labelKey="ADMIN_OASIS_RECORD_SAVE_BUTTON"
             onClick={() => void save()}
@@ -564,6 +616,24 @@ export default function AssessmentRecordScreen({
           value={tab}
         />
       </Card>
+      <Dialog
+        description={getUiLabel("ADMIN_OASIS_CONFLICT_BODY")}
+        footer={
+          <LabelButton
+            labelKey="ADMIN_OASIS_CONFLICT_RELOAD_BUTTON"
+            onClick={reload}
+            type="button"
+          />
+        }
+        onOpenChange={(next) => {
+          if (!next) setConflict(false);
+        }}
+        open={conflict}
+        role="alertdialog"
+        title={getUiLabel("ADMIN_OASIS_CONFLICT_TITLE")}
+      >
+        <span />
+      </Dialog>
       <UnsavedChangesDialog
         onDiscard={guard.discard}
         onKeepEditing={guard.keepEditing}
