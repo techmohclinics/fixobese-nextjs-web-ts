@@ -15,6 +15,7 @@ import {
 } from "@/lib/patient/food-log";
 import { formatFlagDay } from "@/lib/wellbeing/flags";
 import type { PlainUiLabelKey } from "@/types";
+import DietPlanPanel from "@/components/patient/diet-plan-panel";
 import CustomFoodsCard from "@/components/patient/custom-foods-card";
 import Badge from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
@@ -267,6 +268,8 @@ export default function FoodLogTab({
           />
         </div>
       </Card>
+
+      <DietPlanPanel patientId={patientId} />
 
       <WeekSummary date={day.date} patientId={patientId} />
 

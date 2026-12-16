@@ -5394,5 +5394,93 @@
   "ADMIN_CUSTOMFOODS_MACROS_VALUE": {
     "type": "STRING",
     "value": "P {p} g · C {c} g · F {f} g · Fibre {fi} g"
+  },
+  "ADMIN_FOODLOG_PLAN_LINK": {
+    "type": "STRING",
+    "value": "Diet plan · set by {dietitian} on {date}"
+  },
+  "ADMIN_DIETPLAN_LOAD_ERROR": {
+    "type": "STRING",
+    "value": "The diet plan can't be loaded right now."
+  },
+  "ADMIN_DIETPLAN_SET_BY_LABEL": {
+    "type": "STRING",
+    "value": "Set by"
+  },
+  "ADMIN_DIETPLAN_STATUS_LABEL": {
+    "type": "STRING",
+    "value": "Status"
+  },
+  "ADMIN_DIETPLAN_STATUS_PUBLISHED": {
+    "type": "STRING",
+    "value": "Published · version {version}"
+  },
+  "ADMIN_DIETPLAN_START_LABEL": {
+    "type": "STRING",
+    "value": "Starts"
+  },
+  "ADMIN_DIETPLAN_TARGETS_TITLE": {
+    "type": "STRING",
+    "value": "Daily targets"
+  },
+  "ADMIN_DIETPLAN_VERSIONS_TITLE": {
+    "type": "STRING",
+    "value": "Published versions"
+  },
+  "ADMIN_DIETPLAN_VERSION_LINE": {
+    "type": "STRING",
+    "value": "Version {version} · {date} · {dietitian}"
+  },
+  "ADMIN_DIETPLAN_LIVE_BADGE": {
+    "type": "STRING",
+    "value": "Live now"
+  },
+  "ADMIN_DIETPLAN_DAYS_ARIA": {
+    "type": "STRING",
+    "value": "Day of the plan"
+  },
+  "ADMIN_DIETPLAN_DAY_ALL": {
+    "type": "STRING",
+    "value": "Every day"
+  },
+  "ADMIN_DIETPLAN_DAY_MON": {
+    "type": "STRING",
+    "value": "Mon"
+  },
+  "ADMIN_DIETPLAN_DAY_TUE": {
+    "type": "STRING",
+    "value": "Tue"
+  },
+  "ADMIN_DIETPLAN_DAY_WED": {
+    "type": "STRING",
+    "value": "Wed"
+  },
+  "ADMIN_DIETPLAN_DAY_THU": {
+    "type": "STRING",
+    "value": "Thu"
+  },
+  "ADMIN_DIETPLAN_DAY_FRI": {
+    "type": "STRING",
+    "value": "Fri"
+  },
+  "ADMIN_DIETPLAN_DAY_SAT": {
+    "type": "STRING",
+    "value": "Sat"
+  },
+  "ADMIN_DIETPLAN_DAY_SUN": {
+    "type": "STRING",
+    "value": "Sun"
+  },
+  "ADMIN_DIETPLAN_MEAL_TARGET": {
+    "type": "STRING",
+    "value": "Target {target} Cal"
+  },
+  "ADMIN_DIETPLAN_MEAL_EMPTY": {
+    "type": "STRING",
+    "value": "Nothing planned"
+  },
+  "ADMIN_DIETPLAN_ITEM": {
+    "type": "STRING",
+    "value": "{food} · {quantity} {measure} · {cal} Cal"
   }
 }

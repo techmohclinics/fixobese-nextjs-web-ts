@@ -1205,3 +1205,109 @@ describe("ADM-132 custom foods route", () => {
     );
   });
 });
+
+describe("ADM-131 diet plan route", () => {
+  const ctx = { params: Promise.resolve({ id: "FXO-1" }) };
+  it("TC-ADM-131-06 reads the published plan, targets and versions; out of scope is 404; the route has no write handler", async () => {
+    const vals = {
+      calories: 1800,
+      protein: 90,
+      carbs: 200,
+      fat: 60,
+      fibre: 25,
+    };
+    server.use(
+      http.get(`${V1}portal.diet_plans.plan`, () =>
+        HttpResponse.json({
+          data: {
+            had_consult: true,
+            draft: null,
+            targets: vals,
+            published: {
+              id: "P1",
+              version: 2,
+              plan_name: null,
+              start_date: "2026-12-10",
+              published_at: "2026-12-09T08:00:00.000Z",
+              published_by_name: "Dr Meera Shah",
+              saved_at: "x",
+              saved_by_name: null,
+              status: "Published",
+              same_every_day: true,
+              days: [
+                {
+                  day: "all",
+                  totals: vals,
+                  warning: null,
+                  meals: [
+                    {
+                      key: "breakfast",
+                      meal_name: "Breakfast",
+                      planned: 1,
+                      target: 324,
+                      time: "08:00",
+                      items: [
+                        {
+                          row: "R1",
+                          food_id: "F",
+                          food_name: "Poha",
+                          grams: 100,
+                          quantity: 1,
+                          measure: "plate",
+                          calories: 280,
+                          protein: 5,
+                          carbs: 50,
+                          fat: 5,
+                          fibre: 2,
+                          note: null,
+                        },
+                      ],
+                    },
+                  ],
+                },
+              ],
+            },
+            versions: [
+              {
+                id: "V2",
+                version: 2,
+                live: true,
+                plan_name: null,
+                published_at: "2026-12-09T08:00:00.000Z",
+                published_by_name: "Dr Meera Shah",
+                start_date: "2026-12-10",
+              },
+            ],
+          },
+        }),
+      ),
+    );
+    const mod = await import("@/app/api/patients/[id]/diet-plan/route");
+    const ok = await (
+      await mod.GET(new Request("https://p.test/x"), ctx)
+    ).json();
+    expect(ok.data.published).toMatchObject({
+      version: 2,
+      publishedBy: "Dr Meera Shah",
+      sameEveryDay: true,
+    });
+    expect(ok.data.published.days[0].meals[0]).toMatchObject({
+      time: "08:00",
+      target: 324,
+      items: [{ name: "Poha", calories: 280 }],
+    });
+    expect(ok.data.versions[0].live).toBe(true);
+    expect(Object.keys(mod)).toEqual(["GET"]);
+    server.use(
+      http.get(`${V1}portal.diet_plans.plan`, () =>
+        HttpResponse.json(
+          { error: { code: "OUT_OF_SCOPE", message: "x" } },
+          { status: 403 },
+        ),
+      ),
+    );
+    expect((await mod.GET(new Request("https://p.test/x"), ctx)).status).toBe(
+      404,
+    );
+  });
+});

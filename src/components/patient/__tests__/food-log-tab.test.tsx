@@ -13,6 +13,7 @@ vi.mock("@/lib/api/client", async (orig) => ({
 }));
 afterEach(() => {
   custom = [];
+  plan = null;
   cleanup();
   vi.clearAllMocks();
 });
@@ -68,12 +69,15 @@ const erpWeek = (over: object = {}) => ({
   ...over,
 });
 let custom: object[] = [];
+let plan: object | null = null;
 const serve = (
   day: object,
   loggedDays = ["2026-12-14", "2026-12-16"],
   week = erpWeek(),
 ) =>
   request.mockImplementation(async (path: string) => {
+    if (path.includes("/diet-plan"))
+      return { data: plan ?? { published: null, targets: null, versions: [] } };
     if (path.includes("/custom-foods")) return { data: { foods: custom } };
     if (path.includes("/food-log/week")) return { data: week };
     const date = /date=([\d-]+)/.exec(path)?.[1];
@@ -232,7 +236,7 @@ describe("ADM-128/129 food log tab", () => {
     open();
     expect(await screen.findByText("0 of 7 days")).toBeVisible();
     expect(screen.getAllByText("-").length).toBe(6);
-    expect(screen.getByText("No diet plan yet")).toBeVisible();
+    expect(screen.getAllByText("No diet plan yet").length).toBeGreaterThan(0);
     expect(document.body.textContent).not.toMatch(/NaN|undefined/);
   });
 
@@ -335,5 +339,123 @@ describe("ADM-128/129 food log tab", () => {
     open();
     expect(await screen.findByText("<script>alert(1)</script>")).toBeVisible();
     expect(document.querySelector("script")).toBeNull();
+  });
+
+  const dietView = (over: object = {}) => ({
+    published: {
+      version: 2,
+      name: null,
+      startDate: "2026-12-10",
+      publishedAt: "2026-12-09T08:00:00.000Z",
+      publishedBy: "Dr Meera Shah",
+      sameEveryDay: false,
+      days: [
+        {
+          day: "mon",
+          totals: v(1800),
+          meals: [
+            {
+              key: "breakfast",
+              name: "Breakfast",
+              time: "08:00",
+              target: 324,
+              items: [
+                {
+                  row: "R1",
+                  name: "Poha with peanuts",
+                  quantity: 1,
+                  measure: "plate",
+                  calories: 280,
+                  note: null,
+                },
+              ],
+            },
+          ],
+        },
+        {
+          day: "tue",
+          totals: v(1700),
+          meals: [
+            {
+              key: "breakfast",
+              name: "Breakfast",
+              time: "08:30",
+              target: 324,
+              items: [],
+            },
+          ],
+        },
+      ],
+    },
+    targets: v(1800, 90, 200, 60, 25),
+    versions: [
+      {
+        id: "V2",
+        version: 2,
+        live: true,
+        publishedAt: "2026-12-09T08:00:00.000Z",
+        publishedBy: "Dr Meera Shah",
+        startDate: "2026-12-10",
+      },
+      {
+        id: "V1",
+        version: 1,
+        live: false,
+        publishedAt: "2026-11-01T08:00:00.000Z",
+        publishedBy: "Dr Meera Shah",
+        startDate: "2026-11-02",
+      },
+    ],
+    ...over,
+  });
+
+  it("TC-ADM-131-01 a published plan shows the link; opening it shows set by, status, versions, targets and meals", async () => {
+    plan = dietView();
+    serve(erpDay());
+    open();
+    const u = userEvent.setup();
+    await u.click(
+      await screen.findByRole("button", {
+        name: "Diet plan · set by Dr Meera Shah on 09 Dec 2026",
+      }),
+    );
+    expect(screen.getByText("Published · version 2")).toBeVisible();
+    expect(
+      screen.getByText("Version 1 · 01 Nov 2026 · Dr Meera Shah"),
+    ).toBeVisible();
+    expect(screen.getByText("Live now")).toBeVisible();
+    expect(screen.getByText(/Calories 1800 kcal · Protein 90 g/)).toBeVisible();
+    expect(screen.getAllByText("Breakfast").length).toBe(2);
+    expect(screen.getByText("· 8:00 AM", { exact: false })).toBeVisible();
+    expect(screen.getByText("Target 324 Cal")).toBeVisible();
+    expect(
+      screen.getByText("Poha with peanuts · 1 plate · 280 Cal"),
+    ).toBeVisible();
+  });
+
+  it("TC-ADM-131-02 the weekday buttons switch the day; no edit, publish or target controls exist", async () => {
+    plan = dietView();
+    serve(erpDay());
+    open();
+    const u = userEvent.setup();
+    await u.click(
+      await screen.findByRole("button", { name: /Diet plan · set by/ }),
+    );
+    await u.click(screen.getByRole("button", { name: "Tue" }));
+    expect(screen.getByText("Nothing planned")).toBeVisible();
+    expect(screen.getByText("8:30 AM", { exact: false })).toBeVisible();
+    expect(
+      screen.queryByRole("button", { name: /edit|publish|save/i }),
+    ).toBeNull();
+  });
+
+  it("TC-ADM-131-04 with no published plan the panel says 'No diet plan yet'", async () => {
+    serve(erpDay());
+    open();
+    await screen.findByText("5 of 7 days");
+    expect(screen.getAllByText("No diet plan yet").length).toBeGreaterThan(0);
+    expect(
+      screen.queryByRole("button", { name: /Diet plan · set by/ }),
+    ).toBeNull();
   });
 });
