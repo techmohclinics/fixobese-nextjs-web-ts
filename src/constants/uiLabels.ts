@@ -1604,6 +1604,49 @@ export const UI_LABEL = {
   ADMIN_APPOINTMENTS_OUTCOME_BANNER_ONE:
     "1 past appointment needs an outcome — open it and mark Completed or Didn't attend",
   ADMIN_APPOINTMENTS_OUTCOME_SHOW_BUTTON: "Show",
+  ADMIN_MOVE_TITLE: "Change date or time",
+  ADMIN_MOVE_CURRENTLY: "Currently {datetime}",
+  ADMIN_MOVE_WINDOW_OPEN: "The patient can change it until {datetime}",
+  ADMIN_MOVE_WINDOW_CLOSED:
+    "Inside the patient's {hours}-hour window — only the clinic can change it now",
+  ADMIN_MOVE_AVAILABLE_ON: "Available on {day}",
+  ADMIN_MOVE_NUTRITIONIST_NOTE: "The dietitian visit moves with this one.",
+  ADMIN_MOVE_ONLINE_NOTE:
+    "The meeting link is kept and sent again with the new time.",
+  ADMIN_MOVE_NO_SLOTS: "No free times on this day.",
+  ADMIN_MOVE_DAYS_ARIA: "Choose a day",
+  ADMIN_MOVE_SLOTS_ARIA: "Free times",
+  ADMIN_MOVE_LOAD_ERROR: "The free times can't be loaded right now.",
+  ADMIN_MOVE_CONFIRM_BUTTON: "Confirm new time",
+  ADMIN_MOVE_BACK_BUTTON: "Back",
+  ADMIN_MOVE_SAVED_TOAST: "Appointment moved",
+  ADMIN_MOVE_PAIRED_REBOOKED:
+    "A different dietitian was booked right after the new time.",
+  ADMIN_MOVE_PAIRED_CANCELLED: "The earlier dietitian visit was cancelled.",
+  ADMIN_CANCEL_TITLE: "Cancel appointment",
+  ADMIN_CANCEL_BACK_TO_PACKAGE: "The visit goes back to the package.",
+  ADMIN_CANCEL_PAIRED_NOTE:
+    "The dietitian visit booked with it ({time}) is cancelled too.",
+  ADMIN_CANCEL_REASON_LABEL: "Why is it being cancelled? (Optional)",
+  ADMIN_CANCEL_REASON_NONE: "No reason",
+  ADMIN_CANCEL_REASON_CAME_UP: "Something came up",
+  ADMIN_CANCEL_REASON_DIFFERENT_TIME: "I want a different time",
+  ADMIN_CANCEL_REASON_NO_NEED: "I no longer need it",
+  ADMIN_CANCEL_REASON_OTHER: "Any other reason",
+  ADMIN_CANCEL_REASON_DOCTOR_UNAVAILABLE: "Doctor unavailable",
+  ADMIN_CANCEL_REASON_CLINIC_CLOSED: "Clinic closed that day",
+  ADMIN_CANCEL_CONFIRM_BUTTON: "Cancel appointment",
+  ADMIN_CANCEL_KEEP_BUTTON: "Keep it",
+  ADMIN_CANCEL_DONE_TOAST: "Appointment cancelled",
+  ADMIN_APPT_DETAILS_CHANGE_BUTTON: "Change date or time",
+  ADMIN_APPT_DETAILS_CHANGE_SUB_PATIENT:
+    "The patient can also do this until {datetime}",
+  ADMIN_APPT_DETAILS_CHANGE_SUB_CLINIC: "Only the clinic can change it now",
+  ADMIN_APPT_DETAILS_CANCEL_BUTTON: "Cancel appointment",
+  ADMIN_APPT_DETAILS_CANCEL_SUB: "The visit goes back to the package",
+  ADMIN_SCHED_ERROR_SLOT_TAKEN: "That slot was just taken — pick another time",
+  ADMIN_SCHED_ERROR_NO_NUTRITIONIST:
+    "No dietitian free right after — pick another time",
 } as const;
 
 export type UiLabelKey = keyof typeof UI_LABEL;

@@ -152,6 +152,7 @@ export const untilStart = (iso: string, now: Date) => {
 
 const detail = z.object({
   appointment: z.string(),
+  service: z.string().nullish(),
   patient: z.object({
     id: z.string(),
     name: z.string().nullable(),
@@ -198,11 +199,15 @@ export type ApptDetail = {
   id: string;
   patient: { id: string; name: string | null; mobile: string | null };
   service: string | null;
+  /** What `free_slots` and `book` call `appointment_type` (the visit's own type). */
+  appointmentType: string;
+  practitionerId: string;
   practitionerName: string;
   startsAt: string;
   minutes: number;
   online: boolean;
   clinic: string;
+  clinicId: string;
   provider: "google_meet" | "zoom" | "other" | null;
   /** Only the front desk of the clinic (or the visit's own practitioner) gets it from the ERP. */
   linkUrl: string | null;
@@ -235,11 +240,14 @@ export const mapAppointmentDetail = (data: unknown): ApptDetail => {
       mobile: d.patient.mobile ?? null,
     },
     service: d.practitioner.service ?? null,
+    appointmentType: d.service ?? "",
+    practitionerId: d.practitioner.id,
     practitionerName: d.practitioner.name ?? d.practitioner.id,
     startsAt: d.starts_at,
     minutes: d.minutes,
     online: d.attend.mode === "online",
     clinic: d.attend.clinic.name,
+    clinicId: d.attend.clinic.id,
     provider: d.attend.link
       ? d.attend.link.provider === "zoom"
         ? "zoom"
@@ -284,3 +292,53 @@ export const formatFullDay = (iso: string) => {
   );
   return `${parts.weekday}, ${parts.day} ${parts.month} ${parts.year}`;
 };
+
+const freeDays = z.object({
+  days: z.array(z.object({ date: z.string(), free: z.boolean() })),
+  next_day: z.string().nullable(),
+});
+export type FreeDays = {
+  days: { date: string; free: boolean }[];
+  nextDay: string | null;
+};
+export const mapFreeDays = (data: unknown): FreeDays => {
+  const d = freeDays.parse(data);
+  return { days: d.days, nextDay: d.next_day };
+};
+
+const freeSlots = z.object({
+  day: z.string(),
+  slots: z.array(
+    z.object({
+      starts_at: z.string(),
+      free: z.boolean(),
+      minutes: z.number(),
+      online: z.boolean(),
+    }),
+  ),
+});
+export type FreeSlots = {
+  day: string;
+  /** `startsAt` is the ERP's UTC time; it is sent back to `move` and `book` exactly as received. */
+  slots: { startsAt: string; free: boolean; minutes: number }[];
+};
+export const mapFreeSlots = (data: unknown): FreeSlots => {
+  const d = freeSlots.parse(data);
+  return {
+    day: d.day,
+    slots: d.slots.map((s) => ({
+      startsAt: s.starts_at,
+      free: s.free,
+      minutes: s.minutes,
+    })),
+  };
+};
+
+export const CANCEL_REASONS = [
+  "Something came up",
+  "I want a different time",
+  "I no longer need it",
+  "Any other reason",
+  "Doctor unavailable",
+  "Clinic closed that day",
+] as const;

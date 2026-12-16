@@ -1,0 +1,33 @@
+import type { LabelTranslator } from "@/types";
+
+/**
+ * The words for an ERP refusal the scheduling routes pass on as a stable code (ADM-050).
+ * Returns null for anything else, so the caller can fall back to the generic error text.
+ */
+export function refusalText(
+  failure: unknown,
+  t: LabelTranslator,
+): string | null {
+  const { code, details } = failure as {
+    code?: string;
+    details?: { current?: string };
+  };
+  switch (code) {
+    case "slot_taken":
+      return t("ADMIN_SCHED_ERROR_SLOT_TAKEN");
+    case "no_nutritionist":
+      return t("ADMIN_SCHED_ERROR_NO_NUTRITIONIST");
+    case "visit_not_open":
+      return t("ADMIN_SCHED_ERROR_VISIT_NOT_OPEN");
+    case "visit_not_started":
+      return t("ADMIN_SCHED_ERROR_VISIT_NOT_STARTED");
+    case "outcome_recorded":
+      return t("ADMIN_SCHED_ERROR_OUTCOME_RECORDED", {
+        current: details?.current ?? "",
+      });
+    case "conflict":
+      return t("ERR_CONFLICT");
+    default:
+      return null;
+  }
+}

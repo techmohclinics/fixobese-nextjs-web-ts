@@ -297,3 +297,363 @@ describe("ADM-056 record outcome", () => {
     release();
   });
 });
+
+const slots = (day: string) => ({
+  day,
+  slots: [
+    {
+      starts_at: "2099-12-16T04:30:00.000Z",
+      free: true,
+      minutes: 30,
+      online: true,
+      spots_left: 1,
+    },
+    {
+      starts_at: "2099-12-16T05:00:00.000Z",
+      free: false,
+      minutes: 30,
+      online: true,
+      spots_left: 0,
+    },
+    {
+      starts_at: "2099-12-16T05:30:00.000Z",
+      free: true,
+      minutes: 30,
+      online: true,
+      spots_left: 1,
+    },
+  ],
+});
+const serveMove = (
+  over: object = {},
+  post?: (b: Record<string, unknown>) => unknown,
+) =>
+  request.mockImplementation(
+    async (
+      path: string,
+      init?: { method?: string; body?: Record<string, unknown> },
+    ) => {
+      if (path === "/api/scheduling/free-days")
+        return {
+          data: {
+            days: [
+              { date: "2099-12-15", free: true },
+              { date: "2099-12-16", free: true },
+              { date: "2099-12-17", free: false },
+            ],
+            nextDay: "2099-12-16",
+          },
+        };
+      if (path === "/api/scheduling/free-slots")
+        return {
+          data: {
+            day: "2099-12-16",
+            slots: slots("2099-12-16").slots.map((x) => ({
+              startsAt: x.starts_at,
+              free: x.free,
+              minutes: x.minutes,
+            })),
+          },
+        };
+      if (init?.method === "POST") {
+        if (post) return post(init.body ?? {});
+        return { data: { pairedCancelled: false, rebooked: false } };
+      }
+      return { data: mapAppointmentDetail(erp(over)) };
+    },
+  );
+
+describe("ADM-064 change date or time", () => {
+  it("TC-ADM-064-01 a future visit offers Change and Cancel with the patient-window subtext; a started one does not", async () => {
+    serveMove({
+      patient_can_change: {
+        state: "until",
+        until: "2099-12-14T05:30:00.000Z",
+        can_change: true,
+        can_cancel: true,
+      },
+    });
+    show();
+    expect(
+      await screen.findByRole("button", { name: "Change date or time" }),
+    ).toBeVisible();
+    expect(
+      screen.getByText("The patient can also do this until 14 Dec · 11:00 AM"),
+    ).toBeVisible();
+    expect(
+      screen.getByText("The visit goes back to the package"),
+    ).toBeVisible();
+    cleanup();
+    serveMove({ starts_at: PAST });
+    show();
+    await screen.findByText("Rohan Desai");
+    expect(
+      screen.queryByRole("button", { name: "Change date or time" }),
+    ).toBeNull();
+  });
+
+  it("TC-ADM-064-02 the panel asks the ERP for days and times of this visit's doctor, type and mode; the first free day is chosen", async () => {
+    serveMove({
+      service: "Follow-up",
+      attend: { mode: "online", clinic: { id: "T1", name: "S" }, link: null },
+    });
+    show();
+    await userEvent.click(
+      await screen.findByRole("button", { name: "Change date or time" }),
+    );
+    expect(await screen.findByText("Available on Wed 16")).toBeVisible();
+    const days = request.mock.calls.find(
+      (c) => c[0] === "/api/scheduling/free-days",
+    )![1].params;
+    expect(days).toMatchObject({
+      clinic: "T1",
+      practitioner: "P1",
+      type: "Follow-up",
+      mode: "online",
+      patient: "FXO-0012",
+    });
+    expect(screen.getByRole("button", { name: "Thu 17" })).toBeDisabled();
+    expect(
+      screen.getByText(
+        "The meeting link is kept and sent again with the new time.",
+      ),
+    ).toBeVisible();
+    expect(screen.getByText(/Currently 15 Dec · 11:00 AM/)).toBeVisible();
+  });
+
+  it("TC-ADM-064-03 Confirm stays disabled until a free time is chosen; taken times cannot be chosen", async () => {
+    serveMove();
+    show();
+    const u = userEvent.setup();
+    await u.click(
+      await screen.findByRole("button", { name: "Change date or time" }),
+    );
+    const confirm = await screen.findByRole("button", {
+      name: "Confirm new time",
+    });
+    expect(confirm).toBeDisabled();
+    expect(
+      await screen.findByRole("button", { name: "10:00 AM" }),
+    ).toBeEnabled();
+    expect(screen.getByRole("button", { name: "10:30 AM" })).toBeDisabled();
+    await u.click(screen.getByRole("button", { name: "10:00 AM" }));
+    expect(confirm).toBeEnabled();
+  });
+
+  it("TC-ADM-064-04 confirming sends the time exactly as the ERP gave it, with a key, then reloads and tells about a rebooked dietitian", async () => {
+    serveMove(
+      {
+        same_visit: {
+          practitioner: {
+            id: "D1",
+            name: "Hetal",
+            role: "Dietitian",
+            service: "nutritionist",
+          },
+          starts_at: "2099-12-15T06:15:00.000Z",
+        },
+      },
+      () => ({ data: { pairedCancelled: false, rebooked: true } }),
+    );
+    const changed = vi.fn();
+    show({ onChanged: changed });
+    const u = userEvent.setup();
+    await u.click(
+      await screen.findByRole("button", { name: "Change date or time" }),
+    );
+    expect(
+      await screen.findByText("The dietitian visit moves with this one."),
+    ).toBeVisible();
+    await u.click(await screen.findByRole("button", { name: "10:00 AM" }));
+    await u.click(screen.getByRole("button", { name: "Confirm new time" }));
+    await waitFor(() => expect(posts()).toHaveLength(1));
+    expect(posts()[0][0]).toBe("/api/appointments/HLC-APP-1/move");
+    expect(posts()[0][1].body).toEqual({
+      startsAt: "2099-12-16T04:30:00.000Z",
+    });
+    expect(posts()[0][1].headers["Idempotency-Key"]).toBeTruthy();
+    expect(
+      await screen.findByText(
+        "A different dietitian was booked right after the new time.",
+      ),
+    ).toBeVisible();
+    expect(changed).toHaveBeenCalled();
+  });
+
+  it("TC-ADM-064-06 SLOT_TAKEN shows the mapped message and reloads the visit", async () => {
+    serveMove({}, () => {
+      throw new AppError({ kind: "conflict", status: 409, code: "slot_taken" });
+    });
+    show();
+    const u = userEvent.setup();
+    await u.click(
+      await screen.findByRole("button", { name: "Change date or time" }),
+    );
+    await u.click(await screen.findByRole("button", { name: "10:00 AM" }));
+    await u.click(screen.getByRole("button", { name: "Confirm new time" }));
+    expect(
+      await screen.findByText("That slot was just taken — pick another time"),
+    ).toBeVisible();
+  });
+
+  it("TC-ADM-064-08 Back returns to the details with no request", async () => {
+    serveMove();
+    show();
+    const u = userEvent.setup();
+    await u.click(
+      await screen.findByRole("button", { name: "Change date or time" }),
+    );
+    await u.click(await screen.findByRole("button", { name: "Back" }));
+    expect(
+      screen.getByRole("button", { name: "Change date or time" }),
+    ).toBeVisible();
+    expect(posts()).toHaveLength(0);
+  });
+
+  it("TC-ADM-064-09 without appointment.book there are no change or cancel buttons", async () => {
+    serveMove();
+    show({ canBook: false });
+    await screen.findByText("Rohan Desai");
+    expect(
+      screen.queryByRole("button", { name: "Change date or time" }),
+    ).toBeNull();
+    expect(
+      screen.queryByRole("button", { name: "Cancel appointment" }),
+    ).toBeNull();
+  });
+});
+
+describe("ADM-065 cancel appointment", () => {
+  it("TC-ADM-065-01 the reason list has the four app reasons and the two clinic ones, and is optional", async () => {
+    serveMove();
+    show();
+    const u = userEvent.setup();
+    await u.click(
+      await screen.findByRole("button", { name: "Cancel appointment" }),
+    );
+    const select = screen.getByRole("combobox", {
+      name: /Why is it being cancelled/,
+    });
+    expect(
+      within(select)
+        .getAllByRole("option")
+        .map((o) => o.textContent),
+    ).toEqual([
+      "No reason",
+      "Something came up",
+      "I want a different time",
+      "I no longer need it",
+      "Any other reason",
+      "Doctor unavailable",
+      "Clinic closed that day",
+    ]);
+  });
+
+  it("TC-ADM-065-02 with no reason the request has none; with one it carries it, and a key", async () => {
+    serveMove();
+    show();
+    const u = userEvent.setup();
+    await u.click(
+      await screen.findByRole("button", { name: "Cancel appointment" }),
+    );
+    await u.click(
+      screen.getAllByRole("button", { name: "Cancel appointment" }).at(-1)!,
+    );
+    await waitFor(() => expect(posts()).toHaveLength(1));
+    expect(posts()[0][0]).toBe("/api/appointments/HLC-APP-1/cancel");
+    expect(posts()[0][1].body).toEqual({});
+    expect(posts()[0][1].headers["Idempotency-Key"]).toBeTruthy();
+    cleanup();
+    vi.clearAllMocks();
+    serveMove();
+    show();
+    await u.click(
+      await screen.findByRole("button", { name: "Cancel appointment" }),
+    );
+    await u.selectOptions(
+      screen.getByRole("combobox", { name: /Why is it being cancelled/ }),
+      "Doctor unavailable",
+    );
+    await u.click(
+      screen.getAllByRole("button", { name: "Cancel appointment" }).at(-1)!,
+    );
+    await waitFor(() => expect(posts()).toHaveLength(1));
+    expect(posts()[0][1].body).toEqual({ reason: "Doctor unavailable" });
+  });
+
+  it("TC-ADM-065-03 a paired visit says the dietitian visit is cancelled too", async () => {
+    serveMove({
+      same_visit: {
+        practitioner: {
+          id: "D1",
+          name: "Hetal",
+          role: "Dietitian",
+          service: "nutritionist",
+        },
+        starts_at: "2099-12-15T06:15:00.000Z",
+      },
+    });
+    show();
+    await userEvent.click(
+      await screen.findByRole("button", { name: "Cancel appointment" }),
+    );
+    expect(
+      screen.getByText(
+        "The dietitian visit booked with it (11:45 AM) is cancelled too.",
+      ),
+    ).toBeVisible();
+  });
+
+  it("TC-ADM-065-05 Keep it returns to the details with no request", async () => {
+    serveMove();
+    show();
+    const u = userEvent.setup();
+    await u.click(
+      await screen.findByRole("button", { name: "Cancel appointment" }),
+    );
+    await u.click(screen.getByRole("button", { name: "Keep it" }));
+    expect(
+      screen.getByRole("button", { name: "Change date or time" }),
+    ).toBeVisible();
+    expect(posts()).toHaveLength(0);
+  });
+
+  it("TC-ADM-065-06 a repeat cancel (VISIT_NOT_OPEN) shows a friendly message and refreshes the visit", async () => {
+    let reads = 0;
+    request.mockImplementation(
+      async (_p: string, init?: { method?: string }) => {
+        if (init?.method === "POST")
+          throw new AppError({
+            kind: "conflict",
+            status: 409,
+            code: "visit_not_open",
+          });
+        reads += 1;
+        return {
+          data: mapAppointmentDetail(
+            erp(
+              reads > 1
+                ? {
+                    status: "Cancelled",
+                    cancelled: { by: "Clinic", reason: null },
+                  }
+                : {},
+            ),
+          ),
+        };
+      },
+    );
+    show();
+    const u = userEvent.setup();
+    await u.click(
+      await screen.findByRole("button", { name: "Cancel appointment" }),
+    );
+    await u.click(
+      screen.getAllByRole("button", { name: "Cancel appointment" }).at(-1)!,
+    );
+    expect(
+      await screen.findByText("This appointment can no longer be changed."),
+    ).toBeVisible();
+    expect(await screen.findByText(/Cancelled by Clinic/)).toBeVisible();
+  });
+});

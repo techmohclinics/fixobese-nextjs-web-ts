@@ -6,7 +6,7 @@
 | Portal | Admin / Support |
 | Type | Feature |
 | Priority | P0 |
-| Initial status | TO DO |
+| Initial status | READY FOR REVIEW |
 | Blocked by | none |
 | Depends on | ADM-055, ADM-060, ADM-050 |
 | FRD reference | FRD_Fixobese_Admin_Appointment_Booking_docx.txt 7, 5.2, 12 |
@@ -63,3 +63,5 @@ UI wording: the FRD (copied from the app) says Nutritionist and Gym trainer; the
 | TC-ADM-065-07 | E2E | P1 | Cancelled appointment | Click Book another time | Step 4 with values preset | AC-7 |
 | TC-ADM-065-08 | Authz | P0 | Foreign appointment; no appointment.book | Replay cancel | 403 | AC-8 |
 | TC-ADM-065-LBL | Component | P1 | Task finished | Check every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; render the screen with each label replaced by its key | No hard-coded English text is shown; a missing key fails the label check | all label keys |
+
+**Progress notes (2026-12-16)** — 'Cancel appointment' in the details dialog for a Booked or Moved visit that has not started: the optional reason (the four app reasons and Doctor unavailable, Clinic closed that day), 'The visit goes back to the package.' (the visits-left sentence needs packages), a paired-dietitian sentence ('… booked with it (11:45 AM) is cancelled too.'), Cancel appointment and Keep it. `POST /api/appointments/<id>/cancel` sends the reason only when chosen, with an Idempotency-Key; the toast and the Cancelled status (with who and why) show after the ERP confirmed. A repeat cancel (VISIT_NOT_OPEN) shows 'This appointment can no longer be changed.' and the visit is read again. Not done: 'Book another time' on a cancelled visit (AC-7), which needs the booking steps 2 to 4 (ADM-058 to ADM-063). Not tried against the real ERP (it cancels visits).

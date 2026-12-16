@@ -5846,5 +5846,153 @@
   "ADMIN_APPOINTMENTS_OUTCOME_SHOW_BUTTON": {
     "type": "STRING",
     "value": "Show"
+  },
+  "ADMIN_MOVE_TITLE": {
+    "type": "STRING",
+    "value": "Change date or time"
+  },
+  "ADMIN_MOVE_CURRENTLY": {
+    "type": "STRING",
+    "value": "Currently {datetime}"
+  },
+  "ADMIN_MOVE_WINDOW_OPEN": {
+    "type": "STRING",
+    "value": "The patient can change it until {datetime}"
+  },
+  "ADMIN_MOVE_WINDOW_CLOSED": {
+    "type": "STRING",
+    "value": "Inside the patient's {hours}-hour window — only the clinic can change it now"
+  },
+  "ADMIN_MOVE_AVAILABLE_ON": {
+    "type": "STRING",
+    "value": "Available on {day}"
+  },
+  "ADMIN_MOVE_NUTRITIONIST_NOTE": {
+    "type": "STRING",
+    "value": "The dietitian visit moves with this one."
+  },
+  "ADMIN_MOVE_ONLINE_NOTE": {
+    "type": "STRING",
+    "value": "The meeting link is kept and sent again with the new time."
+  },
+  "ADMIN_MOVE_NO_SLOTS": {
+    "type": "STRING",
+    "value": "No free times on this day."
+  },
+  "ADMIN_MOVE_DAYS_ARIA": {
+    "type": "STRING",
+    "value": "Choose a day"
+  },
+  "ADMIN_MOVE_SLOTS_ARIA": {
+    "type": "STRING",
+    "value": "Free times"
+  },
+  "ADMIN_MOVE_LOAD_ERROR": {
+    "type": "STRING",
+    "value": "The free times can't be loaded right now."
+  },
+  "ADMIN_MOVE_CONFIRM_BUTTON": {
+    "type": "STRING",
+    "value": "Confirm new time"
+  },
+  "ADMIN_MOVE_BACK_BUTTON": {
+    "type": "STRING",
+    "value": "Back"
+  },
+  "ADMIN_MOVE_SAVED_TOAST": {
+    "type": "STRING",
+    "value": "Appointment moved"
+  },
+  "ADMIN_MOVE_PAIRED_REBOOKED": {
+    "type": "STRING",
+    "value": "A different dietitian was booked right after the new time."
+  },
+  "ADMIN_MOVE_PAIRED_CANCELLED": {
+    "type": "STRING",
+    "value": "The earlier dietitian visit was cancelled."
+  },
+  "ADMIN_CANCEL_TITLE": {
+    "type": "STRING",
+    "value": "Cancel appointment"
+  },
+  "ADMIN_CANCEL_BACK_TO_PACKAGE": {
+    "type": "STRING",
+    "value": "The visit goes back to the package."
+  },
+  "ADMIN_CANCEL_PAIRED_NOTE": {
+    "type": "STRING",
+    "value": "The dietitian visit booked with it ({time}) is cancelled too."
+  },
+  "ADMIN_CANCEL_REASON_LABEL": {
+    "type": "STRING",
+    "value": "Why is it being cancelled? (Optional)"
+  },
+  "ADMIN_CANCEL_REASON_NONE": {
+    "type": "STRING",
+    "value": "No reason"
+  },
+  "ADMIN_CANCEL_REASON_CAME_UP": {
+    "type": "STRING",
+    "value": "Something came up"
+  },
+  "ADMIN_CANCEL_REASON_DIFFERENT_TIME": {
+    "type": "STRING",
+    "value": "I want a different time"
+  },
+  "ADMIN_CANCEL_REASON_NO_NEED": {
+    "type": "STRING",
+    "value": "I no longer need it"
+  },
+  "ADMIN_CANCEL_REASON_OTHER": {
+    "type": "STRING",
+    "value": "Any other reason"
+  },
+  "ADMIN_CANCEL_REASON_DOCTOR_UNAVAILABLE": {
+    "type": "STRING",
+    "value": "Doctor unavailable"
+  },
+  "ADMIN_CANCEL_REASON_CLINIC_CLOSED": {
+    "type": "STRING",
+    "value": "Clinic closed that day"
+  },
+  "ADMIN_CANCEL_CONFIRM_BUTTON": {
+    "type": "STRING",
+    "value": "Cancel appointment"
+  },
+  "ADMIN_CANCEL_KEEP_BUTTON": {
+    "type": "STRING",
+    "value": "Keep it"
+  },
+  "ADMIN_CANCEL_DONE_TOAST": {
+    "type": "STRING",
+    "value": "Appointment cancelled"
+  },
+  "ADMIN_APPT_DETAILS_CHANGE_BUTTON": {
+    "type": "STRING",
+    "value": "Change date or time"
+  },
+  "ADMIN_APPT_DETAILS_CHANGE_SUB_PATIENT": {
+    "type": "STRING",
+    "value": "The patient can also do this until {datetime}"
+  },
+  "ADMIN_APPT_DETAILS_CHANGE_SUB_CLINIC": {
+    "type": "STRING",
+    "value": "Only the clinic can change it now"
+  },
+  "ADMIN_APPT_DETAILS_CANCEL_BUTTON": {
+    "type": "STRING",
+    "value": "Cancel appointment"
+  },
+  "ADMIN_APPT_DETAILS_CANCEL_SUB": {
+    "type": "STRING",
+    "value": "The visit goes back to the package"
+  },
+  "ADMIN_SCHED_ERROR_SLOT_TAKEN": {
+    "type": "STRING",
+    "value": "That slot was just taken — pick another time"
+  },
+  "ADMIN_SCHED_ERROR_NO_NUTRITIONIST": {
+    "type": "STRING",
+    "value": "No dietitian free right after — pick another time"
   }
 }

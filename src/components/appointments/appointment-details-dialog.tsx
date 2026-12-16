@@ -13,6 +13,10 @@ import {
 } from "@/lib/appointments";
 import type { PlainUiLabelKey } from "@/types";
 import { useToast } from "@/providers/toast-provider";
+import {
+  CancelPanel,
+  MovePanel,
+} from "@/components/appointments/appointment-actions";
 import Badge from "@/components/ui/badge";
 import Dialog from "@/components/ui/dialog";
 import LabelButton from "@/components/ui/label-button";
@@ -75,6 +79,8 @@ export default function AppointmentDetailsDialog({
   const [failed, setFailed] = useState<"not_found" | "error" | null>(null);
   const [showMobile, setShowMobile] = useState(false);
   const [choice, setChoice] = useState<Outcome | null>(null);
+  const [panel, setPanel] = useState<"move" | "cancel" | null>(null);
+  const [note, setNote] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [refusal, setRefusal] = useState<string | null>(null);
   const key = useRef<string | null>(null);
@@ -101,6 +107,8 @@ export default function AppointmentDetailsDialog({
       setVisit(null);
       setShowMobile(false);
       setChoice(null);
+      setPanel(null);
+      setNote(null);
       setRefusal(null);
       key.current = null;
       void load();
@@ -169,6 +177,12 @@ export default function AppointmentDetailsDialog({
     visit?.status === "Awaiting Outcome";
   const recorded =
     visit?.status === "Completed" || visit?.status === "Didn't Attend";
+  // Staff may change or cancel a visit that has not started, also inside the patient's window.
+  const changeable =
+    canBook &&
+    !!visit &&
+    !started &&
+    (visit.status === "Booked" || visit.status === "Moved");
   const offered: Outcome[] =
     canBook && visit && started
       ? open
@@ -342,7 +356,43 @@ export default function AppointmentDetailsDialog({
           </p>
         ) : null}
 
-        {choice ? (
+        {note ? <p role="status">{note}</p> : null}
+
+        {panel === "move" ? (
+          <MovePanel
+            onBack={() => setPanel(null)}
+            onDone={(paired) => {
+              setPanel(null);
+              setNote(paired);
+              toast({ message: t("ADMIN_MOVE_SAVED_TOAST"), tone: "success" });
+              onChanged?.();
+              void load();
+            }}
+            onRefused={(text) => {
+              setPanel(null);
+              setRefusal(text);
+              void load();
+            }}
+            visit={visit}
+          />
+        ) : panel === "cancel" ? (
+          <CancelPanel
+            onBack={() => setPanel(null)}
+            onDone={() => {
+              setPanel(null);
+              toast({ message: t("ADMIN_CANCEL_DONE_TOAST"), tone: "success" });
+              onChanged?.();
+              void load();
+            }}
+            onRefused={(text) => {
+              setPanel(null);
+              setRefusal(text);
+              onChanged?.();
+              void load();
+            }}
+            visit={visit}
+          />
+        ) : choice ? (
           <section className="grid gap-2 rounded-lg border p-3">
             <h3 className="font-semibold">{t("ADMIN_OUTCOME_TITLE")}</h3>
             <p>
@@ -371,6 +421,44 @@ export default function AppointmentDetailsDialog({
           </section>
         ) : (
           <div className="flex flex-wrap gap-2">
+            {changeable ? (
+              <>
+                <div className="grid gap-0.5">
+                  <LabelButton
+                    labelKey="ADMIN_APPT_DETAILS_CHANGE_BUTTON"
+                    onClick={() => {
+                      setRefusal(null);
+                      setNote(null);
+                      setPanel("move");
+                    }}
+                    type="button"
+                    variant="outline"
+                  />
+                  <span className="text-xs text-muted-foreground">
+                    {visit.canChange?.state === "until" && visit.canChange.until
+                      ? t("ADMIN_APPT_DETAILS_CHANGE_SUB_PATIENT", {
+                          datetime: formatWhen(visit.canChange.until),
+                        })
+                      : t("ADMIN_APPT_DETAILS_CHANGE_SUB_CLINIC")}
+                  </span>
+                </div>
+                <div className="grid gap-0.5">
+                  <LabelButton
+                    labelKey="ADMIN_APPT_DETAILS_CANCEL_BUTTON"
+                    onClick={() => {
+                      setRefusal(null);
+                      setNote(null);
+                      setPanel("cancel");
+                    }}
+                    type="button"
+                    variant="outline"
+                  />
+                  <span className="text-xs text-muted-foreground">
+                    {t("ADMIN_APPT_DETAILS_CANCEL_SUB")}
+                  </span>
+                </div>
+              </>
+            ) : null}
             {offered.map((o) => (
               <LabelButton
                 key={o}

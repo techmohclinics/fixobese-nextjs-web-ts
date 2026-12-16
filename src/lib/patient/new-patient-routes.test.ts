@@ -1479,3 +1479,170 @@ describe("ADM-055/056 appointment detail and outcome routes", () => {
     expect((await POST(post({ outcome: "Completed" }), ctx)).status).toBe(404);
   });
 });
+
+describe("ADM-064/065 move, cancel and free-time routes", () => {
+  const ctx = { params: Promise.resolve({ id: "HLC-APP-1" }) };
+  const post = (body: unknown, key = "k1") =>
+    new Request("https://p.test/x", {
+      method: "POST",
+      headers: { "content-type": "application/json", "Idempotency-Key": key },
+      body: JSON.stringify(body),
+    });
+  it("TC-ADM-064-10 free days and times are asked with the visit's doctor, type and mode and mapped", async () => {
+    let asked = "";
+    server.use(
+      http.get(`${V1}portal.scheduling.free_days`, ({ request }) => {
+        asked = new URL(request.url).search;
+        return HttpResponse.json({
+          data: {
+            days: [{ date: "2099-12-16", free: true }],
+            next_day: "2099-12-16",
+          },
+        });
+      }),
+      http.get(`${V1}portal.scheduling.free_slots`, () =>
+        HttpResponse.json({
+          data: {
+            day: "2099-12-16",
+            slots: [
+              {
+                starts_at: "2099-12-16T04:30:00.000Z",
+                free: true,
+                minutes: 30,
+                online: false,
+                spots_left: 1,
+              },
+            ],
+          },
+        }),
+      ),
+    );
+    const days = await import("@/app/api/scheduling/free-days/route");
+    const ok = await (
+      await days.GET(
+        new Request(
+          "https://p.test/x?clinic=T1&practitioner=P1&type=Follow-up&mode=online&patient=FXO-1",
+        ),
+      )
+    ).json();
+    expect(ok.data).toEqual({
+      days: [{ date: "2099-12-16", free: true }],
+      nextDay: "2099-12-16",
+    });
+    expect(asked).toContain("appointment_type=Follow-up");
+    expect(asked).toContain("mode=online");
+    expect(
+      (await days.GET(new Request("https://p.test/x?clinic=T1"))).status,
+    ).toBe(422);
+    const slots = await import("@/app/api/scheduling/free-slots/route");
+    const s = await (
+      await slots.GET(
+        new Request(
+          "https://p.test/x?clinic=T1&practitioner=P1&type=Follow-up&mode=in_person&day=2099-12-16",
+        ),
+      )
+    ).json();
+    expect(s.data.slots).toEqual([
+      { startsAt: "2099-12-16T04:30:00.000Z", free: true, minutes: 30 },
+    ]);
+  });
+  it("TC-ADM-064-11 move sends the time and key, reports a paired visit, and maps refusals", async () => {
+    let sent: Record<string, unknown> = {};
+    let key: string | null = null;
+    server.use(
+      http.post(`${V1}portal.scheduling.move`, async ({ request }) => {
+        sent = (await request.json()) as Record<string, unknown>;
+        key = request.headers.get("Idempotency-Key");
+        return HttpResponse.json({
+          data: {
+            appointment: "HLC-APP-1",
+            status: "Moved",
+            starts_at: "2099-12-16T04:30:00.000Z",
+            was_at: "x",
+            by: "Clinic",
+            reason: null,
+            paired: { status: "Cancelled" },
+            rebooked: { appointment: "N" },
+          },
+        });
+      }),
+    );
+    const { POST } = await import("@/app/api/appointments/[id]/move/route");
+    const ok = await (
+      await POST(post({ startsAt: "2099-12-16T04:30:00.000Z" }, "mk"), ctx)
+    ).json();
+    expect(sent).toEqual({
+      appointment: "HLC-APP-1",
+      starts_at: "2099-12-16T04:30:00.000Z",
+    });
+    expect(key).toBe("mk");
+    expect(ok.data).toEqual({
+      startsAt: "2099-12-16T04:30:00.000Z",
+      pairedCancelled: true,
+      rebooked: true,
+    });
+    expect((await POST(post({ startsAt: "tomorrow" }), ctx)).status).toBe(400);
+    for (const [code, expected] of [
+      ["SLOT_TAKEN", "slot_taken"],
+      ["NO_NUTRITIONIST", "no_nutritionist"],
+      ["VISIT_NOT_OPEN", "visit_not_open"],
+    ] as const) {
+      server.use(
+        http.post(`${V1}portal.scheduling.move`, () =>
+          HttpResponse.json(
+            { error: { code, message: "raw" } },
+            { status: 409 },
+          ),
+        ),
+      );
+      const res = await POST(
+        post({ startsAt: "2099-12-16T04:30:00.000Z" }),
+        ctx,
+      );
+      expect(res.status).toBe(409);
+      expect((await res.json()).error.code).toBe(expected);
+    }
+  });
+  it("TC-ADM-065-07 cancel sends the optional reason and key; a repeat is visit_not_open; an unknown reason is 400; out of scope is 404", async () => {
+    let sent: Record<string, unknown> = {};
+    server.use(
+      http.post(`${V1}portal.scheduling.cancel`, async ({ request }) => {
+        sent = (await request.json()) as Record<string, unknown>;
+        return HttpResponse.json({
+          data: { appointment: "HLC-APP-1", status: "Cancelled" },
+        });
+      }),
+    );
+    const { POST } = await import("@/app/api/appointments/[id]/cancel/route");
+    expect((await POST(post({}), ctx)).status).toBe(200);
+    expect(sent).toEqual({ appointment: "HLC-APP-1" });
+    expect(
+      (await POST(post({ reason: "Doctor unavailable" }), ctx)).status,
+    ).toBe(200);
+    expect(sent).toEqual({
+      appointment: "HLC-APP-1",
+      reason: "Doctor unavailable",
+    });
+    expect((await POST(post({ reason: "Because" }), ctx)).status).toBe(400);
+    server.use(
+      http.post(`${V1}portal.scheduling.cancel`, () =>
+        HttpResponse.json(
+          { error: { code: "VISIT_NOT_OPEN", message: "x" } },
+          { status: 409 },
+        ),
+      ),
+    );
+    expect((await (await POST(post({}), ctx)).json()).error.code).toBe(
+      "visit_not_open",
+    );
+    server.use(
+      http.post(`${V1}portal.scheduling.cancel`, () =>
+        HttpResponse.json(
+          { error: { code: "OUT_OF_SCOPE", message: "x" } },
+          { status: 403 },
+        ),
+      ),
+    );
+    expect((await POST(post({}), ctx)).status).toBe(404);
+  });
+});

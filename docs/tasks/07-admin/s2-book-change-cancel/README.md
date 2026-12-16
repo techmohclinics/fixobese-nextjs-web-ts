@@ -14,6 +14,6 @@ Module: Admin / Support Portal
 | [ADM-061](ADM-061-book-appointment-step-4-date-strip-and-free-slots.md) | Book appointment Step 4: date strip and free slots | P2 | TO DO | ERP B36 (free slots per practitioner and day) | ADM-060, ADM-073 | 8 | 8 |
 | [ADM-062](ADM-062-dietitian-right-after-the-doctor-paired-booking.md) | Dietitian right after the doctor (paired booking) | P1 | TO DO | none (trial selection by the doctor needs B15-B18, see Open question 17) | ADM-060, ADM-050 | 8 | 9 |
 | [ADM-063](ADM-063-booking-summary-confirm-booking-and-booked-screen.md) | Booking summary, confirm booking and booked screen | P0 | TO DO | none | ADM-060, ADM-062, ADM-050 | 9 | 10 |
-| [ADM-064](ADM-064-change-date-or-time-of-an-appointment.md) | Change date or time of an appointment | P0 | TO DO | none (slot list needs B36, typed time until then) | ADM-055, ADM-060, ADM-050 | 9 | 10 |
-| [ADM-065](ADM-065-cancel-appointment-and-book-another-time.md) | Cancel appointment and Book another time | P0 | TO DO | none | ADM-055, ADM-060, ADM-050 | 8 | 9 |
+| [ADM-064](ADM-064-change-date-or-time-of-an-appointment.md) | Change date or time of an appointment | P0 | READY FOR REVIEW | none (slot list needs B36, typed time until then) | ADM-055, ADM-060, ADM-050 | 9 | 10 |
+| [ADM-065](ADM-065-cancel-appointment-and-book-another-time.md) | Cancel appointment and Book another time | P0 | READY FOR REVIEW | none | ADM-055, ADM-060, ADM-050 | 8 | 9 |
 <!-- TASK_TABLE:END -->

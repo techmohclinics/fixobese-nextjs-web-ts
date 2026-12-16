@@ -6,7 +6,7 @@
 | Portal | Admin / Support |
 | Type | Feature |
 | Priority | P0 |
-| Initial status | TO DO |
+| Initial status | READY FOR REVIEW |
 | Blocked by | none (slot list needs B36, typed time until then) |
 | Depends on | ADM-055, ADM-060, ADM-050 |
 | FRD reference | FRD_Fixobese_Admin_Appointment_Booking_docx.txt 6, 5.2, 12 |
@@ -63,3 +63,5 @@ UI wording: the FRD (copied from the app) says Nutritionist and Gym trainer; the
 | TC-ADM-064-08 | E2E | P2 | Open then Back | Click Back | No change | AC-8 |
 | TC-ADM-064-09 | Authz | P0 | Out-of-scope appointment; no appointment.book | Replay move | 403 | AC-9 |
 | TC-ADM-064-LBL | Component | P1 | Task finished | Check every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; render the screen with each label replaced by its key | No hard-coded English text is shown; a missing key fails the label check | all label keys |
+
+**Progress notes (2026-12-16)** — 'Change date or time' in the details dialog for a Booked or Moved visit that has not started (with `appointment.book`), with the subtext 'The patient can also do this until …' or 'Only the clinic can change it now'. The panel shows 'Currently …', the patient-window sentence (1 h online, 24 h in person), the next open days from `free_days` and the free times of the chosen day from `free_slots` (taken and past ones disabled, the current time disabled), so the typed time of the task is not needed: the visit's own `service` is the `appointment_type` the ERP wants, and the practitioner, clinic and mode come from the visit. Confirm new time is disabled until a free time is chosen; it sends the time exactly as the ERP gave it (UTC) with an Idempotency-Key (kept on a network failure, new after a refusal or a different choice), and the dialog shows the toast, reloads the visit and the list (status Moved, history entry). A paired dietitian: a note before saving ('The dietitian visit moves with this one.', without the new time, which the ERP only knows after the move) and, after saving, 'A different dietitian was booked right after the new time.' or 'The earlier dietitian visit was cancelled.' Online visits show 'The meeting link is kept and sent again with the new time.' SLOT_TAKEN, NO_NUTRITIONIST, VISIT_NOT_OPEN and CONFLICT show their own text and the visit is read again. The routes `GET /api/scheduling/free-days` and `free-slots` are the ones ADM-061 will reuse. Not tried against the real ERP (it moves visits).
