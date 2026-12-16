@@ -6,7 +6,7 @@
 | Portal | Admin / Support |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | WAITING EXTERNAL |
+| Initial status | TO DO |
 | Blocked by | ERP B19 to B28 |
 | Depends on | ADM-081, END-011, TRN-009, TRN-010, TRN-030 |
 | FRD reference | FRD_Fixobese_Admin_Activity_Exercise_docx.txt 2.4, 2.5, 1.2 |
@@ -68,3 +68,5 @@ The personal plan is view-only for staff; the switch 'Personal plan on/off' live
 | TC-ADM-084-08 | Authz | P0 | Admin token | Replay personal exercise write | 403 | AC-8 |
 | TC-ADM-084-09 | Authz | P0 | Foreign patient | Open | Not-found state | AC-9 |
 | TC-ADM-084-LBL | Component | P1 | Task finished | Check every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; render the screen with each label replaced by its key | No hard-coded English text is shown; a missing key fails the label check | all label keys |
+
+**Update 2026-12-16 (ERP guide v3)** — Unblocked: `workout_plans` and `personal_plan` (B21, B24). Details in [ERP-API-V3-IMPACT.md](../../ERP-API-V3-IMPACT.md).

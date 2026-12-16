@@ -6,7 +6,7 @@
 | Portal | Admin / Support |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | WAITING EXTERNAL |
+| Initial status | TO DO |
 | Blocked by | ERP B15 to B18 (packages and visits left); trial flag in `scheduling` rows |
 | Depends on | ADM-057, ADM-079 |
 | FRD reference | FRD_Fixobese_Admin_Appointment_Booking_docx.txt 4.2, 9.2, 9.4, 9.5 |
@@ -62,3 +62,5 @@ UI wording: the FRD (copied from the app) says Nutritionist and Gym trainer; the
 | TC-ADM-058-07 | Component | P1 | Ended package | Render | All disabled | AC-7 |
 | TC-ADM-058-08 | Authz | P0 | User without appointment.book | Open | Not reachable; 403 | AC-8 |
 | TC-ADM-058-LBL | Component | P1 | Task finished | Check every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; render the screen with each label replaced by its key | No hard-coded English text is shown; a missing key fails the label check | all label keys |
+
+**Update 2026-12-16 (ERP guide v3)** — Unblocked: `scheduling.package_tiles` (B18). Details in [ERP-API-V3-IMPACT.md](../../ERP-API-V3-IMPACT.md).

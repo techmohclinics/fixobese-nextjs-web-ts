@@ -60,3 +60,5 @@ UI wording: the FRD (copied from the app) says Nutritionist and Gym trainer; the
 | TC-ADM-086-05 | API | P1 | ERP 500 on end | Confirm | Plan state unchanged; error | AC-6 |
 | TC-ADM-086-06 | Authz | P0 | Dietitian; foreign patient | Replay end | 403 | AC-7 |
 | TC-ADM-086-LBL | Component | P1 | Task finished | Check every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; render the screen with each label replaced by its key | No hard-coded English text is shown; a missing key fails the label check | all label keys |
+
+**Update 2026-12-16 (ERP guide v3)** — Still waiting for B22 (end with a reason, extend). Ending through `assign_trainer` with `keep_plan: false` works now.

@@ -72,3 +72,5 @@
 | TC-ADM-035-06 | Authz | P0 | No request.work | Open route; call API | Forbidden; 403 | AC-6 |
 | TC-ADM-035-07 | Component | P1 | 500 | Load | Error + retry | AC-7 |
 | TC-ADM-035-LBL | Unit | P2 | none | Label check | Every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; rendering the screen with each label replaced by its key shows no hard-coded English text; a missing key fails the label check | all |
+
+**Update 2026-12-16 (ERP guide v3)** — Still waiting: `profile_settings.requests` is always null.

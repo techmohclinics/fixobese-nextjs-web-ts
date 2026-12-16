@@ -6,7 +6,7 @@
 | Portal | Endocrinologist |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | WAITING EXTERNAL |
+| Initial status | TO DO |
 | Blocked by | OD-11 (referral destinations, calendar unlock, patient push contract), OD-1 |
 | Depends on | END-001, END-029, SHR-004 (OASIS data) |
 | FRD reference | Endocrinologist.txt 8, 8.1; DEVELOPMENT_PLAN 5.B.6 |
@@ -70,3 +70,5 @@
 | TC-END-027-10 | Authz | P0 | Other-clinic patient | POST referral | 403/404; no card in list | AC-9 |
 | TC-END-027-11 | Component | P1 | Slow API | Double-click | One request | AC-10 |
 | TC-END-027-LBL | Component | P1 | Labels | Label check | Pass | all |
+
+**Update 2026-12-16 (ERP guide v3)** — Unblocked: `referrals.cards` and `save` (C24). Details in [ERP-API-V3-IMPACT.md](../../ERP-API-V3-IMPACT.md).

@@ -6,7 +6,7 @@
 | Portal | Admin / Support (and Super-admin by capability) |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | WAITING EXTERNAL |
+| Initial status | TO DO |
 | Blocked by | ERP C29 (Records rename/move/delete not built) |
 | Depends on | ADM-111, ADM-125, FND-013, FND-015 |
 | FRD reference | FRD_Fixobese_Admin_Records_Food_docx.txt Part A 2.3 (Move), 5 (Move To), 7 |
@@ -48,3 +48,5 @@
 | TC-ADM-117-05 | Authz | P0 | User without document.manage | Open menu; call move | No action; 403 | AC-5 |
 | TC-ADM-117-06 | API | P1 | Staging when C29 exists | Move a patient upload; read tiles and audit | Tiles updated; audit entry | AC-6 |
 | TC-ADM-117-LBL | Component | P2 | Label catalogue | Every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; render the screen with each label replaced by its key | No hard-coded English text is shown; a missing key fails the label check | none (labels) |
+
+**Update 2026-12-16 (ERP guide v3)** — Unblocked: `records.move` (C29). Details in [ERP-API-V3-IMPACT.md](../../ERP-API-V3-IMPACT.md).

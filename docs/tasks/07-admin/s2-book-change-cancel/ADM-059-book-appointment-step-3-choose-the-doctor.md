@@ -60,3 +60,5 @@ UI wording: the FRD (copied from the app) says Nutritionist and Gym trainer; the
 | TC-ADM-059-LBL | Component | P1 | Task finished | Check every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; render the screen with each label replaced by its key | No hard-coded English text is shown; a missing key fails the label check | all label keys |
 
 **ERP questions (2026-12-16)** — Checked the v2 guide: there is no endpoint that lists the practitioners of a clinic for a service (with the modes they offer), so Step 3 cannot be built on the real ERP. Needed from the ERP team: a practitioner list per clinic and service, with id, name, role, service and modes.
+
+**Update 2026-12-16 (ERP guide v3)** — Still waiting: no practitioner list for a clinic and service.

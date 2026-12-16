@@ -6,7 +6,7 @@
 | Portal | Admin / Support |
 | Type | Task |
 | Priority | P2 |
-| Initial status | WAITING EXTERNAL |
+| Initial status | TO DO |
 | Blocked by | ERP B15 to B18 (packages) not built (visits-left counts, `uses`, `trial` are always null) |
 | Depends on | ADM-076 |
 | FRD reference | FRD_Fixobese_Admin_Appointment_Booking_docx.txt 9.2, 9.4, 9.5 |
@@ -53,3 +53,5 @@ UI wording: the FRD (copied from the app) says Nutritionist and Gym trainer; the
 | TC-ADM-079-06 | Authz | P1 | Clinic Admin | Try to change trial | No control; server has none | AC-3 |
 | TC-ADM-079-07 | Unit | P2 | Module | Run suite | Shared module imported by 3 screens | AC-6 |
 | TC-ADM-079-LBL | Component | P1 | Task finished | Check every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; render the screen with each label replaced by its key | No hard-coded English text is shown; a missing key fails the label check | all label keys |
+
+**Update 2026-12-16 (ERP guide v3)** — Unblocked: `trial` and `uses` are filled now (B17). Details in [ERP-API-V3-IMPACT.md](../../ERP-API-V3-IMPACT.md).

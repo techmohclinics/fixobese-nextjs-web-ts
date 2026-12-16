@@ -56,3 +56,5 @@ UI wording: the FRD (copied from the app) says Nutritionist and Gym trainer; the
 | TC-ADM-085-07 | Manual/UAT | P1 | Audit view | Inspect entry | Before/after and staff name present | AC-7 |
 | TC-ADM-085-08 | Authz | P0 | Role without workout_plan.edit | Replay save | 403 | AC-8 |
 | TC-ADM-085-LBL | Component | P1 | Task finished | Check every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; render the screen with each label replaced by its key | No hard-coded English text is shown; a missing key fails the label check | all label keys |
+
+**Update 2026-12-16 (ERP guide v3)** — Partly unblocked: `save_workout_plan` and `publish_workout_plan` create and publish a plan; editing a published plan is B22 and still missing.

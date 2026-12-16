@@ -6,7 +6,7 @@
 | Portal | Admin / Support (and Super-admin by capability) |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | WAITING EXTERNAL |
+| Initial status | TO DO |
 | Blocked by | ERP C29 (Records rename/move/delete not built; capability `document.manage` exists) |
 | Depends on | ADM-111, FND-013, FND-015 |
 | FRD reference | FRD_Fixobese_Admin_Records_Food_docx.txt Part A 1.3, 2.3 (Rename), 5 (Rename Document), 7 |
@@ -47,3 +47,5 @@
 | TC-ADM-116-05 | Authz | P0 | User without document.manage | Open menu; call rename | No Rename; 403 | AC-5 |
 | TC-ADM-116-06 | API | P1 | Staging when C29 exists | Rename; read audit | Audit entry | AC-6 |
 | TC-ADM-116-LBL | Component | P2 | Label catalogue | Every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; render the screen with each label replaced by its key | No hard-coded English text is shown; a missing key fails the label check | none (labels) |
+
+**Update 2026-12-16 (ERP guide v3)** — Unblocked: `records.rename` (C29). Details in [ERP-API-V3-IMPACT.md](../../ERP-API-V3-IMPACT.md).

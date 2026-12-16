@@ -6,7 +6,7 @@
 | Portal | Endocrinologist |
 | Type | Feature |
 | Priority | P2 |
-| Initial status | WAITING EXTERNAL |
+| Initial status | TO DO |
 | Blocked by | OD-1 (package endpoints), OD-9 (package-ending reminder owner) |
 | Depends on | SHR-002, END-009, END-029 |
 | FRD reference | Endocrinologist.txt 4.13, 11; DEVELOPMENT_PLAN 2, 13.2 |
@@ -82,3 +82,5 @@
 | TC-END-012-10 | Component | P1 | Slow API | Double-click Assign | One assignment | AC-9 |
 | TC-END-012-11 | Unit | P2 | N-day fn | 0, -1, 30 days | 'Ends today', 'Ended on {date}', 'Ends in 30 days' | AC-10 |
 | TC-END-012-LBL | Component | P1 | Labels | Label check | Pass | all |
+
+**Update 2026-12-16 (ERP guide v3)** — Unblocked: patient_packages (B16 to B18). Details in [ERP-API-V3-IMPACT.md](../../ERP-API-V3-IMPACT.md).

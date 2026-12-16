@@ -6,7 +6,7 @@
 | Portal | Admin / Support (Admin, Super-admin, Counsellor) |
 | Type | Feature |
 | Priority | P3 |
-| Initial status | WAITING EXTERNAL |
+| Initial status | TO DO |
 | Blocked by | ERP B33: no endpoint for the patient's notification categories, research-database consent or per-patient requests; request list also needs ADM-035 |
 | Depends on | ADM-029, ADM-035 |
 | FRD reference | FRD_Fixobese_Admin_Home_Profile_Settings 2.5 Notifications & Consent, 2.6 Requests, 6.3 Consents in the App |
@@ -49,3 +49,5 @@
 | TC-ADM-034-04 | Authz | P1 | No request.work | Render | Card absent | AC-4 |
 | TC-ADM-034-05 | Authz | P0 | Other-clinic patient | Request | Generic state | AC-5 |
 | TC-ADM-034-LBL | Unit | P2 | none | Label check | Every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; rendering the screen with each label replaced by its key shows no hard-coded English text; a missing key fails the label check | all |
+
+**Update 2026-12-16 (ERP guide v3)** — Unblocked: `profile_settings` (B33); its `requests` card is still null. Details in [ERP-API-V3-IMPACT.md](../../ERP-API-V3-IMPACT.md).

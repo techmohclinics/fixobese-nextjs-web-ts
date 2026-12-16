@@ -77,3 +77,5 @@ Note FRD 8: partial sets count as done and staff see '2 of 3 sets' (default pend
 | TC-ADM-083-08 | Authz | P0 | Admin token | Replay mark exercise | 403 | AC-8 |
 | TC-ADM-083-09 | Authz | P0 | Foreign patient | Open | Not-found | AC-9 |
 | TC-ADM-083-LBL | Component | P1 | Task finished | Check every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; render the screen with each label replaced by its key | No hard-coded English text is shown; a missing key fails the label check | all label keys |
+
+**Update 2026-12-16 (ERP guide v3)** — Still waiting: the day view needs the exercise logs (B23) and the summary (B25, B27).

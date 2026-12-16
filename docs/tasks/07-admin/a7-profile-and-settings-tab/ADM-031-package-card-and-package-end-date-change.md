@@ -6,7 +6,7 @@
 | Portal | Admin / Support (Admin, Super-admin, Counsellor) |
 | Type | Feature |
 | Priority | P2 |
-| Initial status | WAITING EXTERNAL |
+| Initial status | TO DO |
 | Blocked by | ERP B15-B18 and C25 (packages, assigning a package, visits left): nothing to call yet |
 | Depends on | ADM-029, SHR-011 |
 | FRD reference | FRD_Fixobese_Admin_Home_Profile_Settings 2.2 Package |
@@ -55,3 +55,5 @@
 | TC-ADM-031-06 | Component | P2 | No package | Render | 'No package assigned.' | AC-6 |
 | TC-ADM-031-07 | Component | P3 | Empty phone | Render | Row hidden | AC-7 |
 | TC-ADM-031-LBL | Unit | P2 | none | Label check | Every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; rendering the screen with each label replaced by its key shows no hard-coded English text; a missing key fails the label check | all |
+
+**Update 2026-12-16 (ERP guide v3)** — Unblocked: patient_packages (B16 to B18). Details in [ERP-API-V3-IMPACT.md](../../ERP-API-V3-IMPACT.md).

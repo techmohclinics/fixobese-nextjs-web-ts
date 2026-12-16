@@ -6,7 +6,7 @@
 | Portal | Admin / Support |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | WAITING EXTERNAL |
+| Initial status | TO DO |
 | Blocked by | ERP B29 (session-request queue not built) |
 | Depends on | FND-014, ADM-081, SHR-011 |
 | FRD reference | FRD_Fixobese_Admin_Activity_Exercise_docx.txt 4, 4.2, 7.1 |
@@ -59,3 +59,5 @@ UI wording: the FRD (copied from the app) says Nutritionist and Gym trainer; the
 | TC-ADM-088-06 | Authz | P0 | Foreign clinic request; missing capability | Call | 403 | AC-6 |
 | TC-ADM-088-07 | Component | P1 | ERP 500 | Open | Error state | AC-7 |
 | TC-ADM-088-LBL | Component | P1 | Task finished | Check every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; render the screen with each label replaced by its key | No hard-coded English text is shown; a missing key fails the label check | all label keys |
+
+**Update 2026-12-16 (ERP guide v3)** — Unblocked: `session_requests` (B29). Details in [ERP-API-V3-IMPACT.md](../../ERP-API-V3-IMPACT.md).

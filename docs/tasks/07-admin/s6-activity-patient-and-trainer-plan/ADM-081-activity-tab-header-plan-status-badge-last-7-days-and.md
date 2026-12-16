@@ -53,3 +53,5 @@ Open question 40: the FRD says Ending soon at '7 days or fewer' in 2.1 but the s
 | TC-ADM-081-06 | Authz | P0 | No workout_plan.view | Call | 403 | AC-6 |
 | TC-ADM-081-07 | Component | P1 | ERP 503 | Open | Block-level error | AC-7 |
 | TC-ADM-081-LBL | Component | P1 | Task finished | Check every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; render the screen with each label replaced by its key | No hard-coded English text is shown; a missing key fails the label check | all label keys |
+
+**Update 2026-12-16 (ERP guide v3)** — Partly unblocked: plan name, dates and status can come from `workout_plans`; 'Last 7 days' and 'Last activity' still need B25 and B23.

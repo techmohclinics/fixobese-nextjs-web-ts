@@ -6,7 +6,7 @@
 | Portal | Admin / Support |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | WAITING EXTERNAL |
+| Initial status | TO DO |
 | Blocked by | ERP B29; Session dates screen specs E1/E2 missing (OD-10) |
 | Depends on | ADM-088, TRN-028 |
 | FRD reference | FRD_Fixobese_Admin_Activity_Exercise_docx.txt 4.2 |
@@ -54,3 +54,5 @@ Open question 50: is the close note mandatory and what is its maximum length (pr
 | TC-ADM-089-06 | Component | P2 | Double click | Click twice | One request | AC-6 |
 | TC-ADM-089-07 | Authz | P0 | No capability; foreign clinic | Replay | 403 | AC-7 |
 | TC-ADM-089-LBL | Component | P1 | Task finished | Check every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; render the screen with each label replaced by its key | No hard-coded English text is shown; a missing key fails the label check | all label keys |
+
+**Update 2026-12-16 (ERP guide v3)** — Unblocked: `session_requests` (B29). Details in [ERP-API-V3-IMPACT.md](../../ERP-API-V3-IMPACT.md).

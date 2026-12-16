@@ -54,3 +54,5 @@ Open question 46: the list endpoint needs a plan status per row and an activity 
 | TC-ADM-087-06 | Component | P1 | No matches | Filter | Empty text | AC-6 |
 | TC-ADM-087-07 | Authz | P0 | Clinic A admin | Filter | Only clinic A patients | AC-7 |
 | TC-ADM-087-LBL | Component | P1 | Task finished | Check every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; render the screen with each label replaced by its key | No hard-coded English text is shown; a missing key fails the label check | all label keys |
+
+**Update 2026-12-16 (ERP guide v3)** — Still waiting for B25 (activity column).

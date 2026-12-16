@@ -63,3 +63,5 @@ ERP guide wins over the FRD: duration is not an input (the appointment type's de
 | TC-ADM-069-08 | E2E | P2 | Patient with 2 open requests | Book | Both show Session booked | AC-8 |
 | TC-ADM-069-09 | Authz | P0 | Role with callback.work but without appointment.book | Replay | 403 | AC-9 |
 | TC-ADM-069-LBL | Component | P1 | Task finished | Check every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; render the screen with each label replaced by its key | No hard-coded English text is shown; a missing key fails the label check | all label keys |
+
+**Update 2026-12-16 (ERP guide v3)** — Still waiting: no counsellor practitioner list or appointment-type list.
