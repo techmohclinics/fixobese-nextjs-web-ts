@@ -34,6 +34,7 @@ const NAV_ICONS: Record<string, LucideIcon> = {
   "counselling-sessions": MessageCircle,
   "diet-gaps": UtensilsCrossed,
   "patient-requests": ClipboardList,
+  "gym-trainer-requests": Dumbbell,
   appointments: Calendar,
   "online-visit-links": Video,
   "practitioner-schedules": Clock,

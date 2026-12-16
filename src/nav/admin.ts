@@ -45,6 +45,13 @@ export const adminNav: NavItem[] = [
     groupKey: "SHELL_NAV_GROUP_PATIENTS",
   },
   {
+    id: "gym-trainer-requests",
+    capability: ["session_request.work"],
+    labelKey: "SHELL_NAV_TRAINER_REQUESTS",
+    href: "/gym-trainer-requests",
+    groupKey: "SHELL_NAV_GROUP_PATIENTS",
+  },
+  {
     id: "appointments",
     capability: ["appointment.view"],
     labelKey: "SHELL_NAV_APPOINTMENTS",

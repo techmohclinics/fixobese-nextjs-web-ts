@@ -14,6 +14,7 @@ const DOMAIN = [
   "CALLBACK_NOT_OPEN",
   "NO_VISITS_LEFT",
   "PAIR_REQUIRED",
+  "SESSION_REQUEST_NOT_OPEN",
 ] as const;
 
 /**

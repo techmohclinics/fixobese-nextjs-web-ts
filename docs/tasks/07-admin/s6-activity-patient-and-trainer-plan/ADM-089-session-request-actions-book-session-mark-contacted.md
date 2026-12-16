@@ -6,7 +6,7 @@
 | Portal | Admin / Support |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | TO DO |
+| Initial status | READY FOR REVIEW |
 | Blocked by | ERP B29; Session dates screen specs E1/E2 missing (OD-10) |
 | Depends on | ADM-088, TRN-028 |
 | FRD reference | FRD_Fixobese_Admin_Activity_Exercise_docx.txt 4.2 |
@@ -56,3 +56,5 @@ Open question 50: is the close note mandatory and what is its maximum length (pr
 | TC-ADM-089-LBL | Component | P1 | Task finished | Check every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; render the screen with each label replaced by its key | No hard-coded English text is shown; a missing key fails the label check | all label keys |
 
 **Update 2026-12-16 (ERP guide v3)** — Unblocked: `session_requests` (B29). Details in [ERP-API-V3-IMPACT.md](../../ERP-API-V3-IMPACT.md).
+
+**Progress notes (2026-12-16)** — Row actions use the three B29 endpoints with an Idempotency-Key each: Mark contacted (New only), Mark session booked (the ERP's interim button, replaces the Book session hand-off until the Session dates screen exists) and Close with a required note of up to 300 characters. A row changes only from the ERP's answer; SESSION_REQUEST_NOT_OPEN shows a mapped message with the status and reloads.

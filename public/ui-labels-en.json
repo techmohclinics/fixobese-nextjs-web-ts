@@ -7314,5 +7314,129 @@
   "ADMIN_RECORDS_REMOVE_ERROR": {
     "type": "STRING",
     "value": "The document couldn't be removed. Try again."
+  },
+  "SHELL_NAV_TRAINER_REQUESTS": {
+    "type": "STRING",
+    "value": "Personal trainer requests"
+  },
+  "ADMIN_TRAINER_REQUESTS_TITLE": {
+    "type": "STRING",
+    "value": "Personal trainer session requests"
+  },
+  "ADMIN_TRAINER_REQUESTS_COLUMN_PATIENT": {
+    "type": "STRING",
+    "value": "Patient"
+  },
+  "ADMIN_TRAINER_REQUESTS_COLUMN_CLINIC": {
+    "type": "STRING",
+    "value": "Clinic"
+  },
+  "ADMIN_TRAINER_REQUESTS_COLUMN_TRAINER": {
+    "type": "STRING",
+    "value": "Personal trainer"
+  },
+  "ADMIN_TRAINER_REQUESTS_COLUMN_PLAN": {
+    "type": "STRING",
+    "value": "Plan status"
+  },
+  "ADMIN_TRAINER_REQUESTS_COLUMN_REQUESTED": {
+    "type": "STRING",
+    "value": "Requested on"
+  },
+  "ADMIN_TRAINER_REQUESTS_COLUMN_STATUS": {
+    "type": "STRING",
+    "value": "Status"
+  },
+  "ADMIN_TRAINER_REQUESTS_COLUMN_ACTIONS": {
+    "type": "STRING",
+    "value": "Actions"
+  },
+  "ADMIN_TRAINER_REQUESTS_STATUS_NEW": {
+    "type": "STRING",
+    "value": "New"
+  },
+  "ADMIN_TRAINER_REQUESTS_STATUS_CONTACTED": {
+    "type": "STRING",
+    "value": "Contacted"
+  },
+  "ADMIN_TRAINER_REQUESTS_STATUS_BOOKED": {
+    "type": "STRING",
+    "value": "Session booked"
+  },
+  "ADMIN_TRAINER_REQUESTS_STATUS_CLOSED": {
+    "type": "STRING",
+    "value": "Closed"
+  },
+  "ADMIN_TRAINER_REQUESTS_PLAN_ACTIVE": {
+    "type": "STRING",
+    "value": "Active"
+  },
+  "ADMIN_TRAINER_REQUESTS_PLAN_ENDING": {
+    "type": "STRING",
+    "value": "Ending soon"
+  },
+  "ADMIN_TRAINER_REQUESTS_PLAN_FINISHED": {
+    "type": "STRING",
+    "value": "Finished"
+  },
+  "ADMIN_TRAINER_REQUESTS_PLAN_NONE": {
+    "type": "STRING",
+    "value": "No plan"
+  },
+  "ADMIN_TRAINER_REQUESTS_FILTER_LABEL": {
+    "type": "STRING",
+    "value": "Show"
+  },
+  "ADMIN_TRAINER_REQUESTS_FILTER_OPEN": {
+    "type": "STRING",
+    "value": "Open (New and Contacted)"
+  },
+  "ADMIN_TRAINER_REQUESTS_EMPTY": {
+    "type": "STRING",
+    "value": "No pending personal trainer requests."
+  },
+  "ADMIN_TRAINER_REQUESTS_BOOK_BUTTON": {
+    "type": "STRING",
+    "value": "Mark session booked"
+  },
+  "ADMIN_TRAINER_REQUESTS_CONTACTED_BUTTON": {
+    "type": "STRING",
+    "value": "Mark contacted"
+  },
+  "ADMIN_TRAINER_REQUESTS_CLOSE_BUTTON": {
+    "type": "STRING",
+    "value": "Close"
+  },
+  "ADMIN_TRAINER_REQUESTS_CLOSE_TITLE": {
+    "type": "STRING",
+    "value": "Close request"
+  },
+  "ADMIN_TRAINER_REQUESTS_CLOSE_NOTE_LABEL": {
+    "type": "STRING",
+    "value": "Note"
+  },
+  "ADMIN_TRAINER_REQUESTS_CLOSE_NOTE_ERROR": {
+    "type": "STRING",
+    "value": "Add a short note (up to 300 characters)."
+  },
+  "ADMIN_TRAINER_REQUESTS_CLOSE_SAVE_BUTTON": {
+    "type": "STRING",
+    "value": "Close request"
+  },
+  "ADMIN_TRAINER_REQUESTS_CLOSED_TOAST": {
+    "type": "STRING",
+    "value": "Request closed"
+  },
+  "ADMIN_TRAINER_REQUESTS_CONTACTED_TOAST": {
+    "type": "STRING",
+    "value": "Marked as contacted"
+  },
+  "ADMIN_TRAINER_REQUESTS_BOOKED_TOAST": {
+    "type": "STRING",
+    "value": "Marked as session booked"
+  },
+  "ADMIN_TRAINER_REQUESTS_NOT_OPEN": {
+    "type": "STRING",
+    "value": "This request is already {status}."
   }
 }

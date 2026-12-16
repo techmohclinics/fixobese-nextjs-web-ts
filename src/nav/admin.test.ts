@@ -22,6 +22,7 @@ describe("ADM-005 capability-driven Admin menu", () => {
         "counselling-sessions",
         "diet-gaps",
         "patient-requests",
+        "gym-trainer-requests",
       ],
       [
         "SHELL_NAV_GROUP_SCHEDULING",

@@ -37,6 +37,10 @@ export function refusalText(
       return t("ADMIN_SCHED_ERROR_NO_VISITS_LEFT");
     case "pair_required":
       return t("ADMIN_SCHED_ERROR_PAIR_REQUIRED");
+    case "session_request_not_open":
+      return t("ADMIN_TRAINER_REQUESTS_NOT_OPEN", {
+        status: details?.status ?? "",
+      });
     case "conflict":
       return t("ERR_CONFLICT");
     default:
