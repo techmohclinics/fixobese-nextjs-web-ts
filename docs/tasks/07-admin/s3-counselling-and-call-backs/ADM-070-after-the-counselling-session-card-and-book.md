@@ -6,7 +6,7 @@
 | Portal | Admin / Support |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | TO DO |
+| Initial status | READY FOR REVIEW |
 | Blocked by | none |
 | Depends on | ADM-066, ADM-057, ADM-058, ADM-050 |
 | FRD reference | FRD_Fixobese_Admin_Appointment_Booking_docx.txt 2.5, 1.1 |
@@ -57,3 +57,5 @@ UI wording: the FRD (copied from the app) says Nutritionist and Gym trainer; the
 | TC-ADM-070-07 | Authz | P0 | Callback.work only | Call | 403 FORBIDDEN; card hidden | AC-7 |
 | TC-ADM-070-08 | Authz | P0 | Foreign clinic | Call | 403 not-found | AC-8 |
 | TC-ADM-070-LBL | Component | P1 | Task finished | Check every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; render the screen with each label replaced by its key | No hard-coded English text is shown; a missing key fails the label check | all label keys |
+
+**Progress notes (2026-12-16)** — Built the card under the counselling table (shown when the user holds `appointment.book`; the ERP's 403 hides it): `GET /api/callbacks/after-counselling` (`portal.scheduling.after_counselling`, clinic from the selector, 20 a page, out-of-scope clinic is 404), a table with patient name and ID, clinic, session date and time, and 'Book appointments' or the 'Appointments booked' badge, Previous/Next with 'N of M', the empty text and Try again. 'Book appointments' opens the booking dialog fixed to that patient and clinic, and closing it reloads the card (so a booking shows 'Appointments booked'). Not done: the dialog still opens at Step 1 with the clinic filled; opening at Step 2 with 'Endocrinologist & Dietitian' preselected waits for ADM-058 (booking Step 2), which is not built. Booking itself was not tried against the real ERP.

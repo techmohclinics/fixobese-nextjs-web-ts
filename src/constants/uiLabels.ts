@@ -1848,6 +1848,21 @@ export const UI_LABEL = {
     "Fat must be a whole number between 10 and 200.",
   ADMIN_DIETTEMPLATES_FIBRE_ERROR:
     "Fibre must be a whole number between 5 and 80.",
+  ADMIN_ACTIVITY_TRAINER_LABEL: "Personal trainer",
+  ADMIN_ACTIVITY_TRAINER_CHANGE_LINK: "Change",
+  ADMIN_ACTIVITY_TRAINER_NOT_ASSIGNED: "Not assigned",
+  ADMIN_ACTIVITY_TRAINER_ASSIGN_BUTTON: "Assign trainer",
+  ADMIN_ACTIVITY_TRAINER_UPCOMING: "From {date}: {trainer}",
+  ADMIN_AFTERCOUNSEL_TITLE: "After the counselling session",
+  ADMIN_AFTERCOUNSEL_SUBTITLE:
+    "Patients with a completed session and no upcoming appointment",
+  ADMIN_AFTERCOUNSEL_COLUMN_PATIENT: "Patient",
+  ADMIN_AFTERCOUNSEL_COLUMN_CLINIC: "Clinic",
+  ADMIN_AFTERCOUNSEL_COLUMN_SESSION: "Session",
+  ADMIN_AFTERCOUNSEL_BOOK_BUTTON: "Book appointments",
+  ADMIN_AFTERCOUNSEL_BOOKED_BADGE: "Appointments booked",
+  ADMIN_AFTERCOUNSEL_EMPTY:
+    "No patients are waiting for their first appointments",
 } as const;
 
 export type UiLabelKey = keyof typeof UI_LABEL;

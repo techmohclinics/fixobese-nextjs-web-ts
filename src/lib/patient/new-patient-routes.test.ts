@@ -2354,3 +2354,112 @@ describe("ADM-135 diet templates routes", () => {
     expect((await POST(post({ id: "T1", modified: "old" }))).status).toBe(409);
   });
 });
+
+describe("ADM-070 and ADM-080 routes", () => {
+  const get = (path: string) => new Request(`https://p.test${path}`);
+  it("TC-ADM-080-04 the trainer route maps current and upcoming and reads the patient from the path", async () => {
+    let seen = "";
+    server.use(
+      http.get(`${V1}portal.activity.trainer`, ({ request }) => {
+        seen = new URL(request.url).searchParams.get("patient") ?? "";
+        return HttpResponse.json({
+          data: {
+            current: {
+              trainer: "S1",
+              name: "Ravi Shah",
+              clinic: "T1",
+              effective_from: "2026-12-01",
+              ended_on: null,
+            },
+            upcoming: null,
+            history: [],
+          },
+        });
+      }),
+    );
+    const { GET } = await import("@/app/api/patients/[id]/trainer/route");
+    const res = await GET(get("/x"), {
+      params: Promise.resolve({ id: "FXO-1" }),
+    });
+    expect(seen).toBe("FXO-1");
+    expect((await res.json()).data).toEqual({
+      current: { id: "S1", name: "Ravi Shah", effectiveFrom: "2026-12-01" },
+      upcoming: null,
+    });
+  });
+  it("TC-ADM-080-05 an out-of-scope patient is a 404", async () => {
+    server.use(
+      http.get(`${V1}portal.activity.trainer`, () =>
+        HttpResponse.json(
+          { error: { code: "OUT_OF_SCOPE", message: "x" } },
+          { status: 403 },
+        ),
+      ),
+    );
+    const { GET } = await import("@/app/api/patients/[id]/trainer/route");
+    const res = await GET(get("/x"), {
+      params: Promise.resolve({ id: "FXO-9" }),
+    });
+    expect(res.status).toBe(404);
+  });
+  it("TC-ADM-070-08 after-counselling maps rows, sends clinic and paging; out-of-scope is 404 and no booking right is 403", async () => {
+    let q: URLSearchParams | null = null;
+    server.use(
+      http.get(`${V1}portal.scheduling.after_counselling`, ({ request }) => {
+        q = new URL(request.url).searchParams;
+        return HttpResponse.json({
+          data: {
+            items: [
+              {
+                patient: "FXO-1",
+                name: "Asha",
+                clinic: "T1",
+                session_at: "2027-03-03T05:30:00.000Z",
+                appointments_booked: false,
+              },
+            ],
+            total: 30,
+            page: 2,
+            page_size: 20,
+          },
+        });
+      }),
+    );
+    const { GET } = await import("@/app/api/callbacks/after-counselling/route");
+    const res = await GET(get("/x?clinic=T1&page=2&pageSize=20"));
+    expect(q!.get("clinic")).toBe("T1");
+    expect(q!.get("page")).toBe("2");
+    expect(q!.get("page_size")).toBe("20");
+    expect((await res.json()).data).toEqual({
+      rows: [
+        {
+          patient: "FXO-1",
+          name: "Asha",
+          clinic: "T1",
+          sessionAt: "2027-03-03T05:30:00.000Z",
+          booked: false,
+        },
+      ],
+      total: 30,
+      page: 2,
+    });
+    server.use(
+      http.get(`${V1}portal.scheduling.after_counselling`, () =>
+        HttpResponse.json(
+          { error: { code: "OUT_OF_SCOPE", message: "x" } },
+          { status: 403 },
+        ),
+      ),
+    );
+    expect((await GET(get("/x?clinic=T9"))).status).toBe(404);
+    server.use(
+      http.get(`${V1}portal.scheduling.after_counselling`, () =>
+        HttpResponse.json(
+          { error: { code: "FORBIDDEN", message: "x" } },
+          { status: 403 },
+        ),
+      ),
+    );
+    expect((await GET(get("/x"))).status).toBe(403);
+  });
+});

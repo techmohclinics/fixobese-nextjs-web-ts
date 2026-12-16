@@ -13,6 +13,7 @@ import {
 } from "@/lib/callbacks";
 import type { ListParams } from "@/lib/list-state";
 import type { PlainUiLabelKey } from "@/types";
+import AfterCounsellingCard from "@/components/callbacks/after-counselling-card";
 import AddCallbackDialog from "@/components/callbacks/add-callback-dialog";
 import LogCallDialog from "@/components/callbacks/log-call-dialog";
 import { useClinicContext } from "@/components/shell/clinic-context";
@@ -65,7 +66,12 @@ type Clinic = { id: string; name: string };
  * ERP gives no total, so paging goes on while a page comes back full. Book session waits for
  * ADM-069 (the ERP has no practitioner or appointment-type lists yet).
  */
-export default function CounsellingSessions() {
+export default function CounsellingSessions({
+  canBook = false,
+}: {
+  /** `appointment.book`: shows the After the counselling session card (ADM-070). */
+  canBook?: boolean;
+}) {
   const { getUiLabel: t } = useUiLabels();
   const router = useRouter();
   const pathname = usePathname();
@@ -293,6 +299,7 @@ export default function CounsellingSessions() {
           }}
         />
       ) : null}
+      {canBook ? <AfterCounsellingCard /> : null}
       {logging ? (
         <LogCallDialog
           callback={logging}

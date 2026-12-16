@@ -6746,5 +6746,57 @@
   "ADMIN_DIETTEMPLATES_FIBRE_ERROR": {
     "type": "STRING",
     "value": "Fibre must be a whole number between 5 and 80."
+  },
+  "ADMIN_ACTIVITY_TRAINER_LABEL": {
+    "type": "STRING",
+    "value": "Personal trainer"
+  },
+  "ADMIN_ACTIVITY_TRAINER_CHANGE_LINK": {
+    "type": "STRING",
+    "value": "Change"
+  },
+  "ADMIN_ACTIVITY_TRAINER_NOT_ASSIGNED": {
+    "type": "STRING",
+    "value": "Not assigned"
+  },
+  "ADMIN_ACTIVITY_TRAINER_ASSIGN_BUTTON": {
+    "type": "STRING",
+    "value": "Assign trainer"
+  },
+  "ADMIN_ACTIVITY_TRAINER_UPCOMING": {
+    "type": "STRING",
+    "value": "From {date}: {trainer}"
+  },
+  "ADMIN_AFTERCOUNSEL_TITLE": {
+    "type": "STRING",
+    "value": "After the counselling session"
+  },
+  "ADMIN_AFTERCOUNSEL_SUBTITLE": {
+    "type": "STRING",
+    "value": "Patients with a completed session and no upcoming appointment"
+  },
+  "ADMIN_AFTERCOUNSEL_COLUMN_PATIENT": {
+    "type": "STRING",
+    "value": "Patient"
+  },
+  "ADMIN_AFTERCOUNSEL_COLUMN_CLINIC": {
+    "type": "STRING",
+    "value": "Clinic"
+  },
+  "ADMIN_AFTERCOUNSEL_COLUMN_SESSION": {
+    "type": "STRING",
+    "value": "Session"
+  },
+  "ADMIN_AFTERCOUNSEL_BOOK_BUTTON": {
+    "type": "STRING",
+    "value": "Book appointments"
+  },
+  "ADMIN_AFTERCOUNSEL_BOOKED_BADGE": {
+    "type": "STRING",
+    "value": "Appointments booked"
+  },
+  "ADMIN_AFTERCOUNSEL_EMPTY": {
+    "type": "STRING",
+    "value": "No patients are waiting for their first appointments"
   }
 }

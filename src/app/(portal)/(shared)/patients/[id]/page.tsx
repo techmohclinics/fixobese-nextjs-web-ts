@@ -35,8 +35,14 @@ export default async function Page({
             patientId={id}
             tabs={[
               ...view.tabs.filter(
-                (tab) => tab !== "medicines" || can(me, "prescription.view"),
+                (tab) =>
+                  (tab !== "medicines" || can(me, "prescription.view")) &&
+                  (tab !== "activity" || can(me, "workout_plan.view")),
               ),
+              ...(can(me, "workout_plan.view") &&
+              !view.tabs.includes("activity")
+                ? (["activity"] as const)
+                : []),
               ...(can(me, "food_log.view") ? (["foodlog"] as const) : []),
               ...(can(me, "document.view") && portals.includes("admin")
                 ? (["records"] as const)

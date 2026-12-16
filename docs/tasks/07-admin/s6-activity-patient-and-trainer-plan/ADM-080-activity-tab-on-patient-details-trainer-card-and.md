@@ -6,7 +6,7 @@
 | Portal | Admin / Support |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | TO DO |
+| Initial status | READY FOR REVIEW |
 | Blocked by | none (plan, last 7 days and last activity are ADM-081 and ADM-083, WAITING EXTERNAL) |
 | Depends on | SHR-002, SHR-011, ADM-050 |
 | FRD reference | FRD_Fixobese_Admin_Activity_Exercise_docx.txt 1.3, 2, 2.1 |
@@ -50,3 +50,5 @@ UI wording: the FRD (copied from the app) says Nutritionist and Gym trainer; the
 | TC-ADM-080-05 | Authz | P0 | Foreign patient | Open by id | Not-found state | AC-6 |
 | TC-ADM-080-06 | Component | P1 | ERP 500 | Open | Error + Try again; other tabs work | AC-7 |
 | TC-ADM-080-LBL | Component | P1 | Task finished | Check every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; render the screen with each label replaced by its key | No hard-coded English text is shown; a missing key fails the label check | all label keys |
+
+**Progress notes (2026-12-16)** — Built the Activity tab shell and the Personal trainer line: `GET /api/patients/<id>/trainer` (`portal.activity.trainer`, read only; out-of-scope or unknown patient is 404), shown on the patient page for anyone with `workout_plan.view` (the Endocrinologist already had the tab, now with the header). The header shows the trainer's name or 'Not assigned', and 'From <date>: <trainer>' for an upcoming change; failures show the shared error with Try again without touching other tabs. The tab opens on the shell only: plan badge, last 7 days and day views are ADM-081/083/084. Not done: the 'Change' link and 'Assign trainer' button are built into the tab (`onAssign`) but not wired, because the assignment dialog is ADM-082 (and `trainer.assign` gating comes with it), so they do not show yet; AC-2 and AC-3 are only complete once ADM-082 is done.

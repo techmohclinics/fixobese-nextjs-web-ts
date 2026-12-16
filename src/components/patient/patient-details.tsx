@@ -16,6 +16,7 @@ import WellbeingCard from "@/components/patient/wellbeing-card";
 import ValuesCard from "@/components/patient/values-card";
 import RecordsTab from "@/components/records/records-tab";
 import RecordsCard from "@/components/patient/records-card";
+import ActivityTab from "@/components/patient/activity-tab";
 import CommentsActivity from "@/components/patient/comments-activity";
 import PrescriptionsCard from "@/components/patient/prescriptions-card";
 import ProfileTab from "@/components/patient/profile-tab";
@@ -292,6 +293,8 @@ export default function PatientDetails({
               <MedicinesTab patientId={patientId} />
             ) : tab === "profile" ? (
               <ProfileTab canEdit={canEditDemographics} patientId={patientId} />
+            ) : tab === "activity" ? (
+              <ActivityTab patientId={patientId} />
             ) : tab === "records" ? (
               <RecordsTab patientId={patientId} />
             ) : tab === "foodlog" ? (

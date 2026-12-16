@@ -1,0 +1,110 @@
+"use client";
+
+import { useCallback, useEffect, useState } from "react";
+import useUiLabels from "@/hooks/use-ui-label";
+import { apiRequest } from "@/lib/api/client";
+import { errorToLabelKey } from "@/lib/errors/app-error";
+import type { PatientTrainer } from "@/lib/patient/trainer";
+import { formatFullDay } from "@/lib/appointments";
+import { Card } from "@/components/ui/card";
+import LabelButton from "@/components/ui/label-button";
+
+type Props = {
+  patientId: string;
+  /** `trainer.assign`: shows Change / Assign trainer, which open the assignment dialog (ADM-082). */
+  onAssign?: () => void;
+  /** Bumped by the parent after an assignment so the header reads again. */
+  refreshKey?: number;
+};
+
+/**
+ * Activity tab (ADM-080): the header's Personal trainer line from `portal.activity.trainer`.
+ * Plan badge, last 7 days and the day views come with ADM-081, 083 and 084.
+ */
+export default function ActivityTab({
+  onAssign,
+  patientId,
+  refreshKey,
+}: Props) {
+  const { getUiLabel: t } = useUiLabels();
+  const [trainer, setTrainer] = useState<PatientTrainer | null>(null);
+  const [error, setError] = useState<unknown>(null);
+  const [loading, setLoading] = useState(true);
+
+  const load = useCallback(async () => {
+    setLoading(true);
+    setError(null);
+    try {
+      const { data } = await apiRequest<PatientTrainer>(
+        `/api/patients/${encodeURIComponent(patientId)}/trainer`,
+      );
+      setTrainer(data);
+    } catch (failure) {
+      setTrainer(null);
+      setError(failure);
+    } finally {
+      setLoading(false);
+    }
+  }, [patientId]);
+  useEffect(() => {
+    const go = setTimeout(() => void load(), 0);
+    return () => clearTimeout(go);
+  }, [load, refreshKey]);
+
+  if (error)
+    return (
+      <Card className="grid gap-2 p-4" role="alert">
+        <p className="text-sm">{t(errorToLabelKey(error))}</p>
+        <div>
+          <LabelButton
+            labelKey="COMMON_BUTTON_TRY_AGAIN"
+            onClick={() => void load()}
+            variant="outline"
+          />
+        </div>
+      </Card>
+    );
+  if (loading || !trainer) return <div aria-busy="true" className="min-h-24" />;
+
+  const { current, upcoming } = trainer;
+  return (
+    <Card className="grid gap-1 p-4">
+      <div className="flex flex-wrap items-center gap-2">
+        <span className="text-sm text-muted-foreground">
+          {t("ADMIN_ACTIVITY_TRAINER_LABEL")}
+        </span>
+        <span className="text-sm font-medium">
+          {current ? current.name : t("ADMIN_ACTIVITY_TRAINER_NOT_ASSIGNED")}
+        </span>
+        {onAssign ? (
+          current ? (
+            <button
+              className="text-sm text-primary underline"
+              onClick={onAssign}
+              type="button"
+            >
+              {t("ADMIN_ACTIVITY_TRAINER_CHANGE_LINK")}
+            </button>
+          ) : (
+            <LabelButton
+              labelKey="ADMIN_ACTIVITY_TRAINER_ASSIGN_BUTTON"
+              onClick={onAssign}
+              size="sm"
+              variant="outline"
+            />
+          )
+        ) : null}
+      </div>
+      {upcoming ? (
+        <p className="text-xs text-muted-foreground">
+          {t("ADMIN_ACTIVITY_TRAINER_UPCOMING", {
+            date: upcoming.effectiveFrom
+              ? formatFullDay(`${upcoming.effectiveFrom}T00:00:00+05:30`)
+              : "",
+            trainer: upcoming.name,
+          })}
+        </p>
+      ) : null}
+    </Card>
+  );
+}

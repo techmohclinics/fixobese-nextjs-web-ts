@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import CounsellingSessions from "@/components/callbacks/counselling-sessions";
+import { can } from "@/lib/auth/session";
 import RouteGate from "@/components/shell/route-gate";
 import { getUiLabels } from "@/lib/services/ui-labels";
 import { getUiLabelValue } from "@/lib/ui-label-messages";
@@ -13,7 +14,9 @@ export async function generateMetadata(): Promise<Metadata> {
 export default function Page() {
   return (
     <RouteGate route="/counselling-sessions">
-      {() => <CounsellingSessions />}
+      {({ me }) => (
+        <CounsellingSessions canBook={can(me, "appointment.book")} />
+      )}
     </RouteGate>
   );
 }

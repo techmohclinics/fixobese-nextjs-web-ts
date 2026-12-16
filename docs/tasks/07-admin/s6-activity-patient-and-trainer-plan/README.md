@@ -7,7 +7,7 @@ Module: Admin / Support Portal
 
 | ID | Task | Pri | Status | Blocked by | Depends on | AC | TC |
 | -- | ---- | --- | ------ | ---------- | ---------- | -- | -- |
-| [ADM-080](ADM-080-activity-tab-on-patient-details-trainer-card-and.md) | Activity tab on patient details: trainer card and assignment status | P1 | TO DO | none (plan, last 7 days and last activity are ADM-081 and ADM-083, WAITING EXTER | SHR-002, SHR-011, ADM-050 | 7 | 7 |
+| [ADM-080](ADM-080-activity-tab-on-patient-details-trainer-card-and.md) | Activity tab on patient details: trainer card and assignment status | P1 | READY FOR REVIEW | none (plan, last 7 days and last activity are ADM-081 and ADM-083, WAITING EXTER | SHR-002, SHR-011, ADM-050 | 7 | 7 |
 | [ADM-081](ADM-081-activity-tab-header-plan-status-badge-last-7-days-and.md) | Activity tab header: plan status badge, last 7 days and last activity | P1 | WAITING EXTERNAL | ERP B19 to B28 (workout plans and exercise logs not built); settings values from | ADM-080, TRN-009, TRN-030 | 7 | 8 |
 | [ADM-082](ADM-082-assign-or-change-personal-trainer-dialog.md) | Assign or change personal trainer dialog | P0 | TO DO | none ('End the current plan today' needs ERP B2x plan end; see AC-4) | ADM-080, SHR-003, ADM-050 | 8 | 9 |
 | [ADM-083](ADM-083-admin-activity-tab-day-view-exercise-log-and-week.md) | Admin Activity tab: day view, exercise log and week summary | P1 | WAITING EXTERNAL | ERP B19 to B28 (workout plans, exercises, exercise logs); OD-8 (settings) | ADM-080, END-011, TRN-008, TRN-011, TRN-027, TRN-030 | 9 | 10 |
