@@ -6,7 +6,7 @@
 | Portal | Admin / Support (Admin, Super-admin, Counsellor) |
 | Type | Feature |
 | Priority | P2 |
-| Initial status | TO DO |
+| Initial status | READY FOR REVIEW |
 | Blocked by | ERP C23/C26/C27 (wellbeing logs and flags) and B33: nothing to call yet; capability `wellbeing.view` |
 | Depends on | ADM-029, SHR-006 |
 | FRD reference | FRD_Fixobese_Admin_Home_Profile_Settings 2.4 Wellbeing History, 7.2 Wellbeing |
@@ -57,3 +57,5 @@
 | TC-ADM-033-05 | Authz | P0 | No wellbeing.view / other patient | Request | 403; card absent | AC-5 |
 | TC-ADM-033-06 | Component | P2 | 500 | Render | Retry | AC-6 |
 | TC-ADM-033-LBL | Unit | P2 | none | Label check | Every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; rendering the screen with each label replaced by its key shows no hard-coded English text; a missing key fails the label check | all |
+
+**Progress notes (2026-12-16)** — Wellbeing history card on Profile & settings, drawn only for users with `wellbeing.view`: the ERP's last ten logs, newest first, with Date, Mood (a hidden icon beside the text label), Hunger and Side effects (the ERP's joined text, '—' when none). 'Nothing logged yet.' when empty; own error with Try again. Route `/api/patients/<id>/wellbeing` (out of scope = 404, no capability = the ERP's 403). The daily-log rules and the side-effects master are not part of this portal. Not checked in a browser.

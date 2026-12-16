@@ -1382,6 +1382,20 @@ export const UI_LABEL = {
   ADMIN_HEALTH_SAVED_TOAST: "Reading recorded.",
   ADMIN_HEALTH_EMPTY: "No readings yet.",
   ADMIN_HEALTH_LOAD_ERROR: "We could not load the health data.",
+  ADMIN_WELLBEING_TITLE: "Wellbeing history",
+  ADMIN_WELLBEING_COLUMN_DATE: "Date",
+  ADMIN_WELLBEING_COLUMN_MOOD: "Mood",
+  ADMIN_WELLBEING_COLUMN_HUNGER: "Hunger",
+  ADMIN_WELLBEING_COLUMN_SIDE_EFFECTS: "Side effects",
+  ADMIN_WELLBEING_MOOD_VERY_GOOD: "Very good",
+  ADMIN_WELLBEING_MOOD_GOOD: "Good",
+  ADMIN_WELLBEING_MOOD_OKAY: "Okay",
+  ADMIN_WELLBEING_MOOD_BAD: "Bad",
+  ADMIN_WELLBEING_MOOD_VERY_BAD: "Very bad",
+  ADMIN_WELLBEING_HUNGER_INCREASED: "Increased",
+  ADMIN_WELLBEING_HUNGER_DECREASED: "Decreased",
+  ADMIN_WELLBEING_EMPTY: "Nothing logged yet.",
+  ADMIN_WELLBEING_LOAD_ERROR: "We could not load wellbeing history.",
 } as const;
 
 export type UiLabelKey = keyof typeof UI_LABEL;

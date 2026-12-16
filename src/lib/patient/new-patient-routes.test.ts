@@ -869,3 +869,56 @@ describe("ADM-032 health route", () => {
     expect((await call({ kind: "weight", value: 72 }, null)).status).toBe(400);
   });
 });
+
+describe("ADM-033 wellbeing history route", () => {
+  const ctx = { params: Promise.resolve({ id: "FXO-1" }) };
+  it("TC-ADM-033-05 reads the logs; no capability is the ERP's 403 and out of scope is a 404", async () => {
+    server.use(
+      http.get(`${V1}portal.wellbeing.history`, () =>
+        HttpResponse.json({
+          data: {
+            logs: [
+              {
+                date: "2026-12-10",
+                mood: "Okay",
+                mood_group: "neutral",
+                hunger: "Increased",
+                side_effects: [],
+                other: null,
+                side_effects_text: "—",
+              },
+            ],
+          },
+        }),
+      ),
+    );
+    const { GET } = await import("@/app/api/patients/[id]/wellbeing/route");
+    const ok = await (await GET(new Request("https://p.test/x"), ctx)).json();
+    expect(ok.data.logs).toEqual([
+      {
+        date: "2026-12-10",
+        mood: "Okay",
+        hunger: "Increased",
+        sideEffects: "—",
+      },
+    ]);
+    server.use(
+      http.get(`${V1}portal.wellbeing.history`, () =>
+        HttpResponse.json(
+          { error: { code: "FORBIDDEN", message: "x" } },
+          { status: 403 },
+        ),
+      ),
+    );
+    expect((await GET(new Request("https://p.test/x"), ctx)).status).toBe(403);
+    server.use(
+      http.get(`${V1}portal.wellbeing.history`, () =>
+        HttpResponse.json(
+          { error: { code: "OUT_OF_SCOPE", message: "x" } },
+          { status: 403 },
+        ),
+      ),
+    );
+    expect((await GET(new Request("https://p.test/x"), ctx)).status).toBe(404);
+  });
+});

@@ -14,6 +14,7 @@ import {
 } from "@/lib/patient/personal-details";
 import type { PlainUiLabelKey } from "@/types";
 import { useToast } from "@/providers/toast-provider";
+import WellbeingHistoryCard from "@/components/patient/wellbeing-history-card";
 import HealthCard from "@/components/patient/health-card";
 import { Card } from "@/components/ui/card";
 import DateField from "@/components/ui/date-field";
@@ -64,6 +65,8 @@ type Props = {
   /** `measurement.record` and `measurement.record_body_comp`: Record a reading (ADM-032). */
   canRecord?: boolean;
   canRecordBodyComp?: boolean;
+  /** `wellbeing.view`: draws the Wellbeing history card (ADM-033). */
+  canViewWellbeing?: boolean;
 };
 
 /** Tab "Profile & settings": the Personal details card (ADM-029) and its edit dialog (ADM-030). */
@@ -419,6 +422,7 @@ function PersonalDetailsCard({
 export default function ProfileTab({
   canRecord = false,
   canRecordBodyComp = false,
+  canViewWellbeing = false,
   ...rest
 }: Props) {
   return (
@@ -429,6 +433,9 @@ export default function ProfileTab({
         canRecordBodyComp={canRecordBodyComp}
         patientId={rest.patientId}
       />
+      {canViewWellbeing ? (
+        <WellbeingHistoryCard patientId={rest.patientId} />
+      ) : null}
     </div>
   );
 }

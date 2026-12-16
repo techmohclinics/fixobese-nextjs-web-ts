@@ -54,6 +54,8 @@ type Props = {
   canEditDemographics?: boolean;
   /** Weight, waist and height readings (`measurement.record`). */
   canRecordMeasurement?: boolean;
+  /** `wellbeing.view`: shows the Wellbeing history card. */
+  canViewWellbeing?: boolean;
 };
 
 const initialsOf = (name: string) =>
@@ -76,6 +78,7 @@ export default function PatientDetails({
   canEditAssessment = false,
   canEditDemographics = false,
   canRecordMeasurement = false,
+  canViewWellbeing = false,
   viewOnly = false,
   listHref,
   patientId,

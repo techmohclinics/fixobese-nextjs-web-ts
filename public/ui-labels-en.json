@@ -5010,5 +5010,61 @@
   "ADMIN_HEALTH_LOAD_ERROR": {
     "type": "STRING",
     "value": "We could not load the health data."
+  },
+  "ADMIN_WELLBEING_TITLE": {
+    "type": "STRING",
+    "value": "Wellbeing history"
+  },
+  "ADMIN_WELLBEING_COLUMN_DATE": {
+    "type": "STRING",
+    "value": "Date"
+  },
+  "ADMIN_WELLBEING_COLUMN_MOOD": {
+    "type": "STRING",
+    "value": "Mood"
+  },
+  "ADMIN_WELLBEING_COLUMN_HUNGER": {
+    "type": "STRING",
+    "value": "Hunger"
+  },
+  "ADMIN_WELLBEING_COLUMN_SIDE_EFFECTS": {
+    "type": "STRING",
+    "value": "Side effects"
+  },
+  "ADMIN_WELLBEING_MOOD_VERY_GOOD": {
+    "type": "STRING",
+    "value": "Very good"
+  },
+  "ADMIN_WELLBEING_MOOD_GOOD": {
+    "type": "STRING",
+    "value": "Good"
+  },
+  "ADMIN_WELLBEING_MOOD_OKAY": {
+    "type": "STRING",
+    "value": "Okay"
+  },
+  "ADMIN_WELLBEING_MOOD_BAD": {
+    "type": "STRING",
+    "value": "Bad"
+  },
+  "ADMIN_WELLBEING_MOOD_VERY_BAD": {
+    "type": "STRING",
+    "value": "Very bad"
+  },
+  "ADMIN_WELLBEING_HUNGER_INCREASED": {
+    "type": "STRING",
+    "value": "Increased"
+  },
+  "ADMIN_WELLBEING_HUNGER_DECREASED": {
+    "type": "STRING",
+    "value": "Decreased"
+  },
+  "ADMIN_WELLBEING_EMPTY": {
+    "type": "STRING",
+    "value": "Nothing logged yet."
+  },
+  "ADMIN_WELLBEING_LOAD_ERROR": {
+    "type": "STRING",
+    "value": "We could not load wellbeing history."
   }
 }
