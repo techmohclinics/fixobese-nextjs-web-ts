@@ -406,10 +406,12 @@ export default function AssessmentRecordScreen({
     <div className="grid gap-4" key={record.expectedModified ?? "none"}>
       <div className="flex flex-wrap items-center gap-3">
         <h2 className="text-base font-semibold">
-          {getUiLabel("ADMIN_OASIS_SECTION_HEADER", {
-            section: section.name,
-            domain: section.domain,
-          })}
+          {section.domain === section.name
+            ? section.name
+            : getUiLabel("ADMIN_OASIS_SECTION_HEADER", {
+                section: section.name,
+                domain: section.domain,
+              })}
         </h2>
         {badgeFor(section)}
       </div>
@@ -636,32 +638,29 @@ export default function AssessmentRecordScreen({
             {onboardingBadgeText(status, getUiLabel)}
           </Badge>
         )}
-        {canEdit &&
-        (record.status === "AWAITING_PATIENT" ||
-          record.status === "SKIPPED_BY_PATIENT") ? (
-          <LabelButton
-            className="ml-auto"
-            disabled={dirty}
-            labelKey="ADMIN_OASIS_SUBMIT_BUTTON"
-            onClick={() => {
-              setSubmitError(null);
-              setSubmitOpen(true);
-            }}
-            variant="outline"
-          />
-        ) : null}
         {canEdit ? (
-          <LabelButton
-            className={
-              record.status === "AWAITING_PATIENT" ||
-              record.status === "SKIPPED_BY_PATIENT"
-                ? undefined
-                : "ml-auto"
-            }
-            isLoading={busy}
-            labelKey="ADMIN_OASIS_RECORD_SAVE_BUTTON"
-            onClick={() => void save()}
-          />
+          <div className="ml-auto flex flex-wrap gap-2">
+            {canEdit &&
+            (record.status === "AWAITING_PATIENT" ||
+              record.status === "SKIPPED_BY_PATIENT") ? (
+              <LabelButton
+                disabled={dirty}
+                labelKey="ADMIN_OASIS_SUBMIT_BUTTON"
+                onClick={() => {
+                  setSubmitError(null);
+                  setSubmitOpen(true);
+                }}
+                variant="outline"
+              />
+            ) : null}
+            {canEdit ? (
+              <LabelButton
+                isLoading={busy}
+                labelKey="ADMIN_OASIS_RECORD_SAVE_BUTTON"
+                onClick={() => void save()}
+              />
+            ) : null}
+          </div>
         ) : null}
       </header>
       {saveError ? (
