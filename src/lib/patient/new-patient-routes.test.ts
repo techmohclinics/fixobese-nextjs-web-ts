@@ -1753,32 +1753,53 @@ describe("ADM-072 / ADM-050 meeting-link and online-links routes", () => {
     patient_can_change: null,
     same_visit: null,
   });
-  it("TC-ADM-072-10 online-links keeps open online visits, splits them by link, orders by time and never returns a URL", async () => {
+  it("TC-ADM-072-10 online-links takes Needed from the ERP's links_needed list and Added from the open online visits with a link, orders by time and never returns a URL", async () => {
+    let neededQuery = "";
     server.use(
+      http.get(`${V1}portal.scheduling.links_needed`, ({ request }) => {
+        neededQuery = new URL(request.url).search;
+        return HttpResponse.json({
+          data: {
+            days: 30,
+            page: 1,
+            page_size: 100,
+            total: 1,
+            rows: [
+              {
+                appointment: "T-NOLINK",
+                patient: { id: "FXO-1", name: "P" },
+                practitioner: { id: "P", name: "Dr", role: "Endocrinologist" },
+                clinic: { id: "T1", name: "S" },
+                service: "Consultation",
+                starts_at: "2099-12-15T03:00:00.000Z",
+                minutes: 30,
+              },
+            ],
+          },
+        });
+      }),
       http.get(`${V1}portal.scheduling.appointments`, ({ request }) => {
         const tab = new URL(request.url).searchParams.get("tab");
         const rows =
           tab === "today"
-            ? [
-                visit(
-                  "T-NOLINK",
-                  "online",
-                  null,
-                  "Booked",
-                  "2099-12-15T03:00:00.000Z",
-                ),
-              ]
+            ? []
             : [
                 visit("U-LINK", "online", {
                   url: "https://zoom.us/j/1",
                   provider: "zoom",
                 }),
                 visit("U-INPERSON", "in_person", null),
-                visit("U-STARTED", "online", null, "Awaiting Outcome"),
+                visit("U-NOLINK", "online", null),
+                visit(
+                  "U-STARTED",
+                  "online",
+                  { provider: "zoom" },
+                  "Awaiting Outcome",
+                ),
               ];
         return HttpResponse.json({
           data: {
-            counts: { upcoming: 3, today: 1, past: 0, cancelled: 0 },
+            counts: { upcoming: 3, today: 0, past: 0, cancelled: 0 },
             needing_outcome: 0,
             page: 1,
             page_size: 100,
@@ -1791,6 +1812,7 @@ describe("ADM-072 / ADM-050 meeting-link and online-links routes", () => {
     const { GET } = await import("@/app/api/appointments/online-links/route");
     const res = await GET(new Request("https://p.test/x"));
     const body = await res.json();
+    expect(neededQuery).toContain("days=30");
     expect(body.data.needed.map((r: { id: string }) => r.id)).toEqual([
       "T-NOLINK",
     ]);
