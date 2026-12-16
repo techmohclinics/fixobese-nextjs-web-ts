@@ -1062,3 +1062,52 @@ describe("ADM-076/077 packages route", () => {
     });
   });
 });
+
+describe("ADM-128 food log route", () => {
+  const ctx = { params: Promise.resolve({ id: "FXO-1" }) };
+  const vals = { calories: 1240, protein: 60, carbs: 150, fat: 40, fibre: 18 };
+  it("TC-ADM-128-07 reads the day and the week's dots; a bad date is 400; out of scope is 404", async () => {
+    const asked: string[] = [];
+    server.use(
+      http.get(`${V1}portal.food_log.day`, ({ request }) => {
+        asked.push(new URL(request.url).search);
+        return HttpResponse.json({
+          data: {
+            date: "2026-12-16",
+            totals: vals,
+            targets: null,
+            kcal_left: null,
+            percent: null,
+            chips: null,
+            meals: [],
+          },
+        });
+      }),
+      http.get(`${V1}portal.food_log.logged_days`, ({ request }) => {
+        asked.push(new URL(request.url).search);
+        return HttpResponse.json({ data: { days: ["2026-12-14"] } });
+      }),
+    );
+    const { GET } = await import("@/app/api/patients/[id]/food-log/route");
+    const ok = await (
+      await GET(new Request("https://p.test/x?date=2026-12-16"), ctx)
+    ).json();
+    expect(ok.data.day.totals.calories).toBe(1240);
+    expect(ok.data.loggedDays).toEqual(["2026-12-14"]);
+    expect(asked[0]).toContain("date=2026-12-16");
+    expect(asked[1]).toContain("start=2026-12-14");
+    expect(asked[1]).toContain("end=2026-12-20");
+    expect(
+      (await GET(new Request("https://p.test/x?date=nope"), ctx)).status,
+    ).toBe(400);
+    server.use(
+      http.get(`${V1}portal.food_log.day`, () =>
+        HttpResponse.json(
+          { error: { code: "OUT_OF_SCOPE", message: "x" } },
+          { status: 403 },
+        ),
+      ),
+    );
+    expect((await GET(new Request("https://p.test/x"), ctx)).status).toBe(404);
+  });
+});

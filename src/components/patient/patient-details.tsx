@@ -18,6 +18,7 @@ import RecordsCard from "@/components/patient/records-card";
 import CommentsActivity from "@/components/patient/comments-activity";
 import PrescriptionsCard from "@/components/patient/prescriptions-card";
 import ProfileTab from "@/components/patient/profile-tab";
+import FoodLogTab from "@/components/patient/food-log-tab";
 import MedicinesTab from "@/components/patient/medicines-tab";
 import UpcomingVisitsCard from "@/components/patient/upcoming-visits-card";
 import Badge from "@/components/ui/badge";
@@ -26,12 +27,14 @@ import LabelButton from "@/components/ui/label-button";
 import Tabs from "@/components/ui/tabs";
 import { SkeletonTable } from "@/components/ui/skeleton-variants";
 
-export type DetailsTab = "overview" | "activity" | "medicines" | "profile";
+export type DetailsTab =
+  "overview" | "activity" | "medicines" | "profile" | "foodlog";
 const TAB_LABEL = {
   overview: "PATIENT_DETAIL_TAB_OVERVIEW",
   activity: "PATIENT_DETAIL_TAB_ACTIVITY",
   medicines: "PATIENT_DETAIL_TAB_MEDICINES",
   profile: "ADMIN_PROFILE_TAB",
+  foodlog: "ADMIN_FOODLOG_TAB",
 } as const;
 
 type Props = {
@@ -268,6 +271,8 @@ export default function PatientDetails({
               <MedicinesTab patientId={patientId} />
             ) : tab === "profile" ? (
               <ProfileTab canEdit={canEditDemographics} patientId={patientId} />
+            ) : tab === "foodlog" ? (
+              <FoodLogTab patientId={patientId} />
             ) : (
               <div className="min-h-24" />
             ),

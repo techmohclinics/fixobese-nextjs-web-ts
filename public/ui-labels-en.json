@@ -5202,5 +5202,113 @@
   "ADMIN_PACKAGE_SAVED_TOAST": {
     "type": "STRING",
     "value": "Package saved"
+  },
+  "ADMIN_FOODLOG_TAB": {
+    "type": "STRING",
+    "value": "Food log"
+  },
+  "ADMIN_FOODLOG_DATE_ARIA": {
+    "type": "STRING",
+    "value": "Select date"
+  },
+  "ADMIN_FOODLOG_WEEK_ARIA": {
+    "type": "STRING",
+    "value": "Days of the week"
+  },
+  "ADMIN_FOODLOG_PREVIOUS_WEEK_ARIA": {
+    "type": "STRING",
+    "value": "Previous week"
+  },
+  "ADMIN_FOODLOG_NEXT_WEEK_ARIA": {
+    "type": "STRING",
+    "value": "Next week"
+  },
+  "ADMIN_FOODLOG_CALORIES_LABEL": {
+    "type": "STRING",
+    "value": "Calories"
+  },
+  "ADMIN_FOODLOG_CALORIES_VALUE": {
+    "type": "STRING",
+    "value": "{eaten} / {target} kcal"
+  },
+  "ADMIN_FOODLOG_KCAL_LEFT_LABEL": {
+    "type": "STRING",
+    "value": "{left} kcal left"
+  },
+  "ADMIN_FOODLOG_PERCENT_LABEL": {
+    "type": "STRING",
+    "value": "{percent}%"
+  },
+  "ADMIN_FOODLOG_KCAL_EATEN": {
+    "type": "STRING",
+    "value": "{eaten} kcal eaten"
+  },
+  "ADMIN_FOODLOG_MACRO_VALUE": {
+    "type": "STRING",
+    "value": "{eaten} / {target} g"
+  },
+  "ADMIN_FOODLOG_MACRO_EATEN": {
+    "type": "STRING",
+    "value": "{eaten} g"
+  },
+  "ADMIN_FOODLOG_PROTEIN_LABEL": {
+    "type": "STRING",
+    "value": "Protein"
+  },
+  "ADMIN_FOODLOG_CARBS_LABEL": {
+    "type": "STRING",
+    "value": "Carbs"
+  },
+  "ADMIN_FOODLOG_FAT_LABEL": {
+    "type": "STRING",
+    "value": "Fat"
+  },
+  "ADMIN_FOODLOG_FIBRE_LABEL": {
+    "type": "STRING",
+    "value": "Fibre"
+  },
+  "ADMIN_FOODLOG_STATUS_IN_PROGRESS_CHIP": {
+    "type": "STRING",
+    "value": "In progress"
+  },
+  "ADMIN_FOODLOG_STATUS_MET_CHIP": {
+    "type": "STRING",
+    "value": "Met"
+  },
+  "ADMIN_FOODLOG_STATUS_UNDER_CHIP": {
+    "type": "STRING",
+    "value": "Under"
+  },
+  "ADMIN_FOODLOG_STATUS_OVER_CHIP": {
+    "type": "STRING",
+    "value": "Over"
+  },
+  "ADMIN_FOODLOG_NO_TARGET_LABEL": {
+    "type": "STRING",
+    "value": "No target set"
+  },
+  "ADMIN_FOODLOG_LOAD_ERROR": {
+    "type": "STRING",
+    "value": "The food log can't be loaded right now."
+  },
+  "ADMIN_FOODLOG_EMPTY_DAY": {
+    "type": "STRING",
+    "value": "No food logged on {date}."
+  },
+  "ADMIN_FOODLOG_MEAL_EATEN": {
+    "type": "STRING",
+    "value": "{eaten} kcal"
+  },
+  "ADMIN_FOODLOG_MEAL_EATEN_TARGET": {
+    "type": "STRING",
+    "value": "{eaten} / {target} kcal"
+  },
+  "ADMIN_FOODLOG_MEAL_EMPTY": {
+    "type": "STRING",
+    "value": "Nothing logged"
+  },
+  "ADMIN_FOODLOG_ITEM_CAL": {
+    "type": "STRING",
+    "value": "{cal} Cal"
   }
 }

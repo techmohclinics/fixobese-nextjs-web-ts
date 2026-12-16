@@ -7,8 +7,8 @@ Module: Admin / Support Portal
 
 | ID | Task | Pri | Status | Blocked by | Depends on | AC | TC |
 | -- | ---- | --- | ------ | ---------- | ---------- | -- | -- |
-| [ADM-128](ADM-128-food-log-tab-day-view-totals-and-status-chips.md) | Food log tab: day view, totals and status chips | P1 | TO DO | ERP nutrition tasks C15 to C22 (food log, diet plan and targets endpoints are no | SHR-002, SHR-011, DIE-008, FND-005, FND-013 | 8 | 9 |
-| [ADM-129](ADM-129-food-log-tab-meal-sections-and-logged-items.md) | Food log tab: meal sections and logged items | P1 | TO DO | ERP nutrition tasks C15 to C22 (food log, diet plan and targets endpoints are no | ADM-128, ADM-133, FND-013 | 8 | 9 |
+| [ADM-128](ADM-128-food-log-tab-day-view-totals-and-status-chips.md) | Food log tab: day view, totals and status chips | P1 | READY FOR REVIEW | ERP nutrition tasks C15 to C22 (food log, diet plan and targets endpoints are no | SHR-002, SHR-011, DIE-008, FND-005, FND-013 | 8 | 9 |
+| [ADM-129](ADM-129-food-log-tab-meal-sections-and-logged-items.md) | Food log tab: meal sections and logged items | P1 | READY FOR REVIEW | ERP nutrition tasks C15 to C22 (food log, diet plan and targets endpoints are no | ADM-128, ADM-133, FND-013 | 8 | 9 |
 | [ADM-130](ADM-130-food-log-tab-week-summary.md) | Food log tab: week summary | P2 | TO DO | ERP nutrition tasks C15 to C22 (food log, diet plan and targets endpoints are no | ADM-128, ADM-129, DIE-008 | 7 | 8 |
 | [ADM-131](ADM-131-food-log-tab-diet-plan-and-targets-panel-read-only.md) | Food log tab: diet plan and targets panel (read-only) | P1 | TO DO | ERP nutrition tasks C15 to C22 and the Bon Happetee integration (DIE-025); no en | ADM-128, DIE-015, DIE-016, DIE-024, DIE-025 | 7 | 8 |
 | [ADM-132](ADM-132-patient-custom-foods-list-and-unrealistic-value-flag.md) | Patient custom foods list and unrealistic-value flag | P2 | TO DO | ERP nutrition tasks C15 to C22 (food log, diet plan and targets endpoints are no | ADM-128, FND-013, FND-015 | 6 | 7 |

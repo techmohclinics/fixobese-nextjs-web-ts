@@ -1,0 +1,125 @@
+import { z } from "zod";
+
+const values = z.object({
+  calories: z.number(),
+  protein: z.number(),
+  carbs: z.number(),
+  fat: z.number(),
+  fibre: z.number(),
+});
+const chips = z.object({
+  calories: z.string().nullable(),
+  protein: z.string().nullable(),
+  carbs: z.string().nullable(),
+  fat: z.string().nullable(),
+  fibre: z.string().nullable(),
+});
+const entry = z.object({
+  id: z.string(),
+  food_name: z.string(),
+  quantity: z.number(),
+  measure: z.string(),
+  calories: z.number(),
+  logged_via: z.string(),
+});
+const day = z.object({
+  date: z.string(),
+  totals: values,
+  targets: values.nullable(),
+  kcal_left: z.number().nullable(),
+  percent: z.number().nullable(),
+  chips: chips.nullable(),
+  meals: z.array(
+    z.object({
+      key: z.string(),
+      meal_name: z.string(),
+      eaten: z.number(),
+      target: z.number().nullable(),
+      items: z.array(entry),
+    }),
+  ),
+});
+
+export type Macro = "calories" | "protein" | "carbs" | "fat" | "fibre";
+export type ChipStatus = "In progress" | "Met" | "Under" | "Over";
+export type FoodDay = {
+  date: string;
+  totals: Record<Macro, number>;
+  targets: Record<Macro, number> | null;
+  kcalLeft: number | null;
+  percent: number | null;
+  chips: Record<Macro, ChipStatus | null> | null;
+  meals: {
+    key: string;
+    name: string;
+    eaten: number;
+    target: number | null;
+    items: {
+      id: string;
+      name: string;
+      quantity: number;
+      measure: string;
+      calories: number;
+      via: string;
+    }[];
+  }[];
+};
+
+const CHIPS: ChipStatus[] = ["In progress", "Met", "Under", "Over"];
+const chip = (v: string | null): ChipStatus | null =>
+  CHIPS.find((c) => c === v) ?? null;
+
+export const mapFoodDay = (data: unknown): FoodDay => {
+  const d = day.parse(data);
+  return {
+    date: d.date,
+    totals: d.totals,
+    targets: d.targets,
+    kcalLeft: d.kcal_left,
+    percent: d.percent,
+    chips: d.chips
+      ? {
+          calories: chip(d.chips.calories),
+          protein: chip(d.chips.protein),
+          carbs: chip(d.chips.carbs),
+          fat: chip(d.chips.fat),
+          fibre: chip(d.chips.fibre),
+        }
+      : null,
+    meals: d.meals.map((m) => ({
+      key: m.key,
+      name: m.meal_name,
+      eaten: m.eaten,
+      target: m.target,
+      items: m.items.map((i) => ({
+        id: i.id,
+        name: i.food_name,
+        quantity: i.quantity,
+        measure: i.measure,
+        calories: i.calories,
+        via: i.logged_via,
+      })),
+    })),
+  };
+};
+
+export const mapLoggedDays = (data: unknown): string[] =>
+  z.object({ days: z.array(z.string()) }).parse(data).days;
+
+const DATE = /^\d{4}-\d{2}-\d{2}$/;
+export const isDay = (s: string | null | undefined): s is string =>
+  !!s && DATE.test(s) && !Number.isNaN(Date.parse(s));
+
+export const addDays = (date: string, n: number) => {
+  const d = new Date(`${date}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + n);
+  return d.toISOString().slice(0, 10);
+};
+/** Monday to Sunday of the week holding `date`. */
+export const weekOf = (date: string) => {
+  const dow = (new Date(`${date}T00:00:00Z`).getUTCDay() + 6) % 7;
+  const monday = addDays(date, -dow);
+  return Array.from({ length: 7 }, (_, i) => addDays(monday, i));
+};
+export const localToday = (now = new Date()) =>
+  `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;

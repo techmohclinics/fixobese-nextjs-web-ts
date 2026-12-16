@@ -6,7 +6,7 @@
 | Portal | Admin / Support (and Super-admin by capability) |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | TO DO |
+| Initial status | READY FOR REVIEW |
 | Blocked by | ERP nutrition tasks C15 to C22 (food log, diet plan and targets endpoints are not in the guide; no endpoint name yet) |
 | Depends on | ADM-128, ADM-133, FND-013 |
 | FRD reference | FRD_Fixobese_Admin_Records_Food_docx.txt Part B 10.2, 9.2, 9.4 |
@@ -62,3 +62,5 @@
 | TC-ADM-129-07 | Authz | P0 | Staff token | Call item edit/delete endpoints | 403; UI has no controls | AC-7 |
 | TC-ADM-129-08 | Component | P1 | Item name '<b>x</b>' | Render | Escaped text | AC-8 |
 | TC-ADM-129-LBL | Component | P2 | Label catalogue | Every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; render the screen with each label replaced by its key | No hard-coded English text is shown; a missing key fails the label check | none (labels) |
+
+**Progress notes (2026-12-16)** — Meal sections are drawn on the same tab from the `meals` of `food_log.day`: meal name, eaten / target kcal, items with quantity, measure and 'N Cal', an empty-meal line and a 'No food logged on <date>' state. Not done: photo thumbnails (`food_log.photo`) and the logged-via / low-match markers, which need ADM-133 and a decision on how to show them. Not checked in a browser.

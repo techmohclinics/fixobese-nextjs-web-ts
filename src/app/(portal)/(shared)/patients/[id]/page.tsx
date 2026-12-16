@@ -32,7 +32,10 @@ export default async function Page({
             canRecordReading={can(me, "measurement.record_body_comp")}
             listHref="/patients"
             patientId={id}
-            tabs={view.tabs}
+            tabs={[
+              ...view.tabs,
+              ...(can(me, "food_log.view") ? (["foodlog"] as const) : []),
+            ]}
             viewOnly={view.viewOnly}
           />
         );

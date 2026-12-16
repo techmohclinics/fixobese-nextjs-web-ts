@@ -6,7 +6,7 @@
 | Portal | Admin / Support (and Super-admin by capability) |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | TO DO |
+| Initial status | READY FOR REVIEW |
 | Blocked by | ERP nutrition tasks C15 to C22 (food log, diet plan and targets endpoints are not in the guide; no endpoint name yet) |
 | Depends on | SHR-002, SHR-011, DIE-008, FND-005, FND-013 |
 | FRD reference | FRD_Fixobese_Admin_Records_Food_docx.txt Part B 9.3, 10, 10.1, 14 |
@@ -66,3 +66,5 @@
 | TC-ADM-128-07 | Authz | P0 | User without food_log.view; other clinic | Open tab; call API | Tab hidden; 403; not-found | AC-7 |
 | TC-ADM-128-08 | Component | P1 | Stub 500 | Open tab | Retry state, no zeros | AC-8 |
 | TC-ADM-128-LBL | Component | P2 | Label catalogue | Every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; render the screen with each label replaced by its key | No hard-coded English text is shown; a missing key fails the label check | none (labels) |
+
+**Progress notes (2026-12-16)** — Food log tab on Patient details for holders of `food_log.view` (appended to the role's tabs in the page). Route `GET /api/patients/<id>/food-log?date=` calls `food_log.day` and `food_log.logged_days` for that week (out of scope = 404, bad date = 400). The tab has a Mon-Sun week strip with previous/next week, a date picker (future days disabled, dot on days with food), totals (eaten / target kcal, kcal left, percent) and Protein/Carbs/Fat/Fibre tiles with the ERP's chips (In progress, Met, Under, Over), 'No target set' with no chip or percent when there are no targets, and a retry state on failure. The ERP works out all numbers; the portal only shows them. 'Today' is the browser's date (only used to grey out future days). Not done: the 'Diet plan · set by' link, which needs the diet plan (ADM-131). Not checked in a browser.

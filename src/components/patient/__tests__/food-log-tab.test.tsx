@@ -1,0 +1,188 @@
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { cleanup, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { renderWithProviders } from "@/test/render";
+import { AppError } from "@/lib/errors/app-error";
+import FoodLogTab from "@/components/patient/food-log-tab";
+import { mapFoodDay } from "@/lib/patient/food-log";
+
+const request = vi.fn();
+vi.mock("@/lib/api/client", async (orig) => ({
+  ...(await orig<object>()),
+  apiRequest: (...args: unknown[]) => request(...args),
+}));
+afterEach(() => {
+  cleanup();
+  vi.clearAllMocks();
+});
+
+const v = (calories: number, p = 0, c = 0, f = 0, fi = 0) => ({
+  calories,
+  protein: p,
+  carbs: c,
+  fat: f,
+  fibre: fi,
+});
+const chips = (s: string | null) => ({
+  calories: s,
+  protein: s,
+  carbs: s,
+  fat: s,
+  fibre: s,
+});
+const erpDay = (over: object = {}) => ({
+  date: "2026-12-16",
+  totals: v(1240, 60, 150, 40, 18),
+  targets: v(1800, 90, 200, 60, 25),
+  kcal_left: 560,
+  percent: 69,
+  chips: chips("In progress"),
+  meals: [
+    {
+      key: "breakfast",
+      meal_name: "Breakfast",
+      eaten: 300,
+      target: 450,
+      items: [
+        {
+          id: "E1",
+          food_name: "Idli",
+          quantity: 2,
+          measure: "piece",
+          calories: 120,
+          logged_via: "Search",
+        },
+      ],
+    },
+    { key: "lunch", meal_name: "Lunch", eaten: 0, target: 600, items: [] },
+  ],
+  ...over,
+});
+const serve = (day: object, loggedDays = ["2026-12-14", "2026-12-16"]) =>
+  request.mockImplementation(async (path: string) => {
+    const date = /date=([\d-]+)/.exec(path)?.[1];
+    return {
+      data: {
+        day: mapFoodDay({ ...day, ...(date ? { date } : {}) }),
+        loggedDays,
+      },
+    };
+  });
+const open = () =>
+  renderWithProviders(<FoodLogTab patientId="FXO-1" today="2026-12-16" />);
+
+describe("ADM-128/129 food log tab", () => {
+  it("TC-ADM-128-01 opens on today with dots on logged days and the future greyed out", async () => {
+    serve(erpDay());
+    open();
+    const strip = await screen.findByRole("list", { name: "Days of the week" });
+    expect(within(strip).getAllByRole("button")).toHaveLength(7);
+    expect(within(strip).getAllByTestId("logged-dot")).toHaveLength(2);
+    expect(
+      within(strip).getByRole("button", { name: "16 Dec" }),
+    ).toHaveAttribute("aria-pressed", "true");
+    expect(
+      within(strip).getByRole("button", { name: "17 Dec" }),
+    ).toBeDisabled();
+    expect(request.mock.calls[0][0]).toBe("/api/patients/FXO-1/food-log");
+  });
+
+  it("TC-ADM-128-02 totals show eaten / target, kcal left and percent, and each macro", async () => {
+    serve(erpDay());
+    open();
+    expect(await screen.findByText("1,240 / 1,800 kcal")).toBeVisible();
+    expect(screen.getByText("560 kcal left · 69%")).toBeVisible();
+    expect(screen.getByText("60 / 90 g")).toBeVisible();
+    expect(screen.getByText("18 / 25 g")).toBeVisible();
+  });
+
+  it("TC-ADM-128-03 over target shows 0 kcal left and the real percent", async () => {
+    serve(
+      erpDay({
+        totals: v(2016),
+        kcal_left: 0,
+        percent: 112,
+        chips: chips("Over"),
+      }),
+    );
+    open();
+    expect(await screen.findByText("0 kcal left · 112%")).toBeVisible();
+    expect(screen.getAllByText("Over").length).toBeGreaterThan(0);
+  });
+
+  it("TC-ADM-128-04 chips: In progress today, Met/Under/Over on a past day", async () => {
+    serve(erpDay());
+    open();
+    expect((await screen.findAllByText("In progress")).length).toBe(5);
+    cleanup();
+    serve(
+      erpDay({ chips: { ...chips("Met"), fat: "Under", protein: "Over" } }),
+    );
+    open();
+    expect((await screen.findAllByText("Met")).length).toBe(3);
+    expect(screen.getByText("Under")).toBeVisible();
+    expect(screen.getByText("Over")).toBeVisible();
+  });
+
+  it("TC-ADM-128-05 with no targets, eaten values show 'No target set' and no chip or percent", async () => {
+    serve(
+      erpDay({ targets: null, kcal_left: null, percent: null, chips: null }),
+    );
+    open();
+    expect(
+      await screen.findByText("1,240 kcal eaten ·", { exact: false }),
+    ).toBeVisible();
+    expect(screen.getByText("No target set")).toBeVisible();
+    expect(screen.queryByText("In progress")).toBeNull();
+    expect(screen.queryByText(/%/)).toBeNull();
+  });
+
+  it("TC-ADM-128-06 choosing another day asks for that date", async () => {
+    serve(erpDay());
+    open();
+    const u = userEvent.setup();
+    await u.click(await screen.findByRole("button", { name: "15 Dec" }));
+    await screen.findByRole("button", { name: "15 Dec", pressed: true });
+    expect(request.mock.calls.at(-1)?.[0]).toContain("?date=2026-12-15");
+  });
+
+  it("TC-ADM-128-08 a failed read shows the error with Try again, not zeros", async () => {
+    request.mockRejectedValueOnce(
+      new AppError({ kind: "server", status: 500 }),
+    );
+    open();
+    expect(
+      await screen.findByText("The food log can't be loaded right now."),
+    ).toBeVisible();
+    serve(erpDay());
+    await userEvent.click(screen.getByRole("button", { name: /try again/i }));
+    expect(await screen.findByText("1,240 / 1,800 kcal")).toBeVisible();
+  });
+
+  it("TC-ADM-129-01 meals show items with quantity and Cal, and each meal's eaten / target", async () => {
+    serve(erpDay());
+    open();
+    expect(await screen.findByText("Breakfast")).toBeVisible();
+    expect(screen.getByText("300 / 450 kcal")).toBeVisible();
+    expect(screen.getByText("120 Cal")).toBeVisible();
+    expect(screen.getByText("Nothing logged")).toBeVisible();
+  });
+
+  it("TC-ADM-129-02 a day with no food says so", async () => {
+    serve(
+      erpDay({
+        meals: [
+          {
+            key: "b",
+            meal_name: "Breakfast",
+            eaten: 0,
+            target: null,
+            items: [],
+          },
+        ],
+      }),
+    );
+    open();
+    expect(await screen.findByText("No food logged on 16 Dec.")).toBeVisible();
+  });
+});
