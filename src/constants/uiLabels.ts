@@ -1507,6 +1507,22 @@ export const UI_LABEL = {
   ADMIN_DIETPLAN_MEAL_TARGET: "Target {target} Cal",
   ADMIN_DIETPLAN_MEAL_EMPTY: "Nothing planned",
   ADMIN_DIETPLAN_ITEM: "{food} · {quantity} {measure} · {cal} Cal",
+  ADMIN_BOOK_TITLE: "Book an appointment",
+  ADMIN_BOOK_BUTTON: "+ Book appointment",
+  ADMIN_BOOK_STEP_HEADER: "Step {step} of 4 · For {patient} · {package}",
+  ADMIN_BOOK_STEP_HEADER_NO_PACKAGE: "Step {step} of 4 · For {patient}",
+  ADMIN_BOOK_STEP1_TITLE: "Which clinic?",
+  ADMIN_BOOK_PATIENT_LABEL: "Patient",
+  ADMIN_BOOK_PATIENT_PLACEHOLDER: "Search by name or patient ID",
+  ADMIN_BOOK_PATIENT_RESULTS_ARIA: "Matching patients",
+  ADMIN_BOOK_PATIENT_SEARCH_ERROR:
+    "Patients can't be searched right now. Try again.",
+  ADMIN_BOOK_CLINIC_LABEL: "Clinic",
+  ADMIN_BOOK_CLINIC_NOT_LIVE_HELPER: "This clinic is not live yet",
+  ADMIN_BOOK_CLINIC_NOT_ASSIGNED_HELPER: "This clinic is not assigned to you",
+  ADMIN_BOOK_CLINICS_ERROR: "The clinics can't be loaded right now.",
+  ADMIN_BOOK_REQUIRED_ERROR: "This field is mandatory.",
+  ADMIN_BOOK_BACK_BUTTON: "Back",
 } as const;
 
 export type UiLabelKey = keyof typeof UI_LABEL;

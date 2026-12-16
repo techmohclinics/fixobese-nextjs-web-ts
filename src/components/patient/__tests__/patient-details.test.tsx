@@ -212,4 +212,30 @@ describe("ADM-015 card gating", () => {
     await screen.findByText("Rohan Desai");
     expect(screen.queryByText("App account & consent")).toBeNull();
   });
+
+  it("TC-ADM-057-07 the Book appointment button shows only with appointment.book and opens the dialog for this patient", async () => {
+    request.mockImplementation(async (path: string) =>
+      path.startsWith("/api/patients/clinics")
+        ? { data: { clinics: [] } }
+        : { data: overview },
+    );
+    show(["overview"]);
+    await screen.findByText("Rohan Desai");
+    expect(
+      screen.queryByRole("button", { name: "+ Book appointment" }),
+    ).toBeNull();
+    cleanup();
+    renderWithProviders(
+      <PatientDetails
+        canBook
+        listHref="/list"
+        patientId="FXO-0012"
+        tabs={["overview"]}
+      />,
+    );
+    await userEvent.click(
+      await screen.findByRole("button", { name: "+ Book appointment" }),
+    );
+    expect(await screen.findByText(/Rohan Desai · FXO-0012/)).toBeVisible();
+  });
 });

@@ -6,7 +6,7 @@
 | Portal | Admin / Support |
 | Type | Feature |
 | Priority | P0 |
-| Initial status | TO DO |
+| Initial status | READY FOR REVIEW |
 | Blocked by | none |
 | Depends on | ADM-050, SHR-001 (patient search), FND-017, FND-006 |
 | FRD reference | FRD_Fixobese_Admin_Appointment_Booking_docx.txt 4, 4.1, 1.2 |
@@ -59,3 +59,5 @@ ERP guide vs FRD: clinic address is not in `patient.clinics` (only id, code, nam
 | TC-ADM-057-07 | Authz | P0 | Counsellor without appointment.book | Open page; replay API | No button; 403 | AC-7 |
 | TC-ADM-057-08 | Component | P1 | Clinics call fails | Open dialog | Error + Try again | AC-8 |
 | TC-ADM-057-LBL | Component | P1 | Task finished | Check every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; render the screen with each label replaced by its key | No hard-coded English text is shown; a missing key fails the label check | all label keys |
+
+**Progress notes (2026-12-16)** — `BookAppointmentDialog` (src/components/appointments): the shell with the step state, the step header ('Step n of 4 · For <patient>', no package part until B15-B18), Back and Continue, and Step 1. Patient: a search box that asks the server (`/api/patients?search=`, 300 ms after the last key, two letters or more, nothing filtered in the browser), or fixed when the dialog is opened for a patient. Clinic: radio cards from `/api/patients/clinics` (`patient.clinics`, so only the user's own clinics); the current sidebar clinic is the default when it is live; a clinic that is not live is disabled with 'This clinic is not live yet'; address is not in the ERP data, so the cards show the name only. Required markers, error line on touch, Try again when the clinics fail. Opened today from a '+ Book appointment' button in the patient header, shown with `appointment.book`, with the patient fixed (AC-6). Not done yet: opening from the page header, the Today dashboard and 'Book another time' (the appointments list ADM-050 and those screens do not exist; the dialog takes `patient` and `clinicId` props for them), and the 'not assigned to you' reason (the server never lists those clinics; the label is added but unused). Steps 2 to 4 are empty until ADM-058 to ADM-063, so Continue moves to an empty Step 2. The server-side refusal of `scheduling.book` without the capability arrives with the booking call (ADM-063).

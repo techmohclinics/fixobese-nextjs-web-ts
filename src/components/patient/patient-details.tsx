@@ -18,6 +18,7 @@ import RecordsCard from "@/components/patient/records-card";
 import CommentsActivity from "@/components/patient/comments-activity";
 import PrescriptionsCard from "@/components/patient/prescriptions-card";
 import ProfileTab from "@/components/patient/profile-tab";
+import BookAppointmentDialog from "@/components/appointments/book-appointment-dialog";
 import FoodLogTab from "@/components/patient/food-log-tab";
 import MedicinesTab from "@/components/patient/medicines-tab";
 import UpcomingVisitsCard from "@/components/patient/upcoming-visits-card";
@@ -59,6 +60,8 @@ type Props = {
   canRecordMeasurement?: boolean;
   /** `wellbeing.view`: shows the Wellbeing history card. */
   canViewWellbeing?: boolean;
+  /** `appointment.book`: shows "+ Book appointment" for this patient. */
+  canBook?: boolean;
 };
 
 const initialsOf = (name: string) =>
@@ -82,6 +85,7 @@ export default function PatientDetails({
   canEditDemographics = false,
   canRecordMeasurement = false,
   canViewWellbeing = false,
+  canBook = false,
   viewOnly = false,
   listHref,
   patientId,
@@ -94,6 +98,7 @@ export default function PatientDetails({
   const [overview, setHeader] = useState<PatientOverview | null>(null);
   const [error, setError] = useState<unknown>(null);
   const [loading, setLoading] = useState(true);
+  const [bookOpen, setBookOpen] = useState(false);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -246,6 +251,20 @@ export default function PatientDetails({
             )}
           </p>
         </div>
+        {canBook ? (
+          <div className="ml-auto">
+            <LabelButton
+              labelKey="ADMIN_BOOK_BUTTON"
+              onClick={() => setBookOpen(true)}
+              type="button"
+            />
+            <BookAppointmentDialog
+              onOpenChange={setBookOpen}
+              open={bookOpen}
+              patient={{ id: header.id, name: header.name }}
+            />
+          </div>
+        ) : null}
       </header>
       <p className="text-sm text-muted-foreground">
         {getUiLabel("PATIENT_DETAIL_SUBTITLE")}

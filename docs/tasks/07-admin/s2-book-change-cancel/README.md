@@ -7,7 +7,7 @@ Module: Admin / Support Portal
 
 | ID | Task | Pri | Status | Blocked by | Depends on | AC | TC |
 | -- | ---- | --- | ------ | ---------- | ---------- | -- | -- |
-| [ADM-057](ADM-057-book-appointment-dialog-shell-and-step-1-patient-and.md) | Book appointment dialog: shell and Step 1 patient and clinic | P0 | TO DO | none | ADM-050, SHR-001 (patient search), FND-017, FND-006 | 8 | 9 |
+| [ADM-057](ADM-057-book-appointment-dialog-shell-and-step-1-patient-and.md) | Book appointment dialog: shell and Step 1 patient and clinic | P0 | READY FOR REVIEW | none | ADM-050, SHR-001 (patient search), FND-017, FND-006 | 8 | 9 |
 | [ADM-058](ADM-058-book-appointment-step-2-what-would-you-like-to-book.md) | Book appointment Step 2: what would you like to book | P1 | WAITING EXTERNAL | ERP B15 to B18 (packages and visits left); trial flag in scheduling rows | ADM-057, ADM-079 | 8 | 9 |
 | [ADM-059](ADM-059-book-appointment-step-3-choose-the-doctor.md) | Book appointment Step 3: choose the doctor | P1 | WAITING EXTERNAL | ERP: no practitioner list endpoint for a clinic and service, no 'next free' (B36 | ADM-058, ADM-074 | 8 | 9 |
 | [ADM-060](ADM-060-book-appointment-step-4-mode-date-and-time-typed-time.md) | Book appointment Step 4: mode, date and time (typed time) | P0 | TO DO | none (free-slot strip is ADM-061, WAITING EXTERNAL B36) | ADM-057, ADM-050 | 8 | 9 |

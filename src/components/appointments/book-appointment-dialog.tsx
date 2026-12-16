@@ -1,0 +1,259 @@
+"use client";
+
+import { useCallback, useEffect, useState } from "react";
+import useUiLabels from "@/hooks/use-ui-label";
+import { apiRequest } from "@/lib/api/client";
+import type { PatientList } from "@/lib/patient/erp-patients";
+import Dialog from "@/components/ui/dialog";
+import Input from "@/components/ui/input";
+import LabelButton from "@/components/ui/label-button";
+import Radio from "@/components/ui/radio";
+import { useClinicContext } from "@/components/shell/clinic-context";
+
+type Clinic = { id: string; name: string; isLive: boolean };
+export type BookingPatient = { id: string; name: string };
+/** What the steps collect; later steps (ADM-058 to ADM-063) add to it. */
+export type BookingDraft = { patient: BookingPatient | null; clinicId: string };
+
+type Props = {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  /** Opened from a patient's page: the patient is fixed (ADM-057 AC-6). */
+  patient?: BookingPatient;
+  /** Opened with a clinic already chosen (Book another time). */
+  clinicId?: string;
+};
+
+/**
+ * Book appointment dialog (ADM-057): the shell with the step state and Step 1 'Which
+ * clinic?'. The patient is searched on the server (nothing is filtered in the browser);
+ * the clinics come from the server, which already limits them to the user's own.
+ * Steps 2 to 4 and the summary arrive with ADM-058 to ADM-063.
+ */
+export default function BookAppointmentDialog({
+  clinicId: presetClinic,
+  onOpenChange,
+  open,
+  patient: presetPatient,
+}: Props) {
+  const { getUiLabel: t } = useUiLabels();
+  const context = useClinicContext();
+  const [step, setStep] = useState(1);
+  const [patient, setPatient] = useState<BookingPatient | null>(
+    presetPatient ?? null,
+  );
+  const [clinicId, setClinicId] = useState(presetClinic ?? "");
+  const [touched, setTouched] = useState(false);
+  const [clinics, setClinics] = useState<Clinic[] | null>(null);
+  const [clinicsFailed, setClinicsFailed] = useState(false);
+  const [query, setQuery] = useState("");
+  const [matches, setMatches] = useState<BookingPatient[]>([]);
+  const [searchFailed, setSearchFailed] = useState(false);
+
+  const loadClinics = useCallback(async () => {
+    setClinicsFailed(false);
+    try {
+      const { data } = await apiRequest<{ clinics: Clinic[] }>(
+        "/api/patients/clinics",
+      );
+      setClinics(data.clinics);
+      // The user's current clinic is the default, when it can be booked.
+      setClinicId((current) => {
+        if (current) return current;
+        const usual = data.clinics.find(
+          (c) => c.id === context.clinicId && c.isLive,
+        );
+        return usual?.id ?? "";
+      });
+    } catch {
+      setClinicsFailed(true);
+    }
+  }, [context.clinicId]);
+  useEffect(() => {
+    if (!open) return;
+    const go = setTimeout(() => void loadClinics(), 0);
+    return () => clearTimeout(go);
+  }, [open, loadClinics]);
+
+  // Server-side patient search, 300 ms after the last key.
+  useEffect(() => {
+    const text = query.trim();
+    if (!open || presetPatient || text.length < 2) return;
+    let live = true;
+    const go = setTimeout(() => {
+      apiRequest<PatientList>(
+        `/api/patients?search=${encodeURIComponent(text)}&pageSize=20`,
+      )
+        .then(({ data }) => {
+          if (!live) return;
+          setSearchFailed(false);
+          setMatches(data.rows.map((r) => ({ id: r.id, name: r.name })));
+        })
+        .catch(() => live && setSearchFailed(true));
+    }, 300);
+    return () => {
+      live = false;
+      clearTimeout(go);
+    };
+  }, [query, open, presetPatient]);
+
+  const close = (next: boolean) => {
+    onOpenChange(next);
+    if (!next) {
+      setStep(1);
+      setTouched(false);
+      setQuery("");
+      setMatches([]);
+      if (!presetPatient) setPatient(null);
+      setClinicId(presetClinic ?? "");
+    }
+  };
+
+  const ready = Boolean(patient && clinicId);
+  const required = t("ADMIN_BOOK_REQUIRED_ERROR");
+  const header = patient
+    ? t("ADMIN_BOOK_STEP_HEADER_NO_PACKAGE", {
+        step,
+        patient: patient.name,
+      })
+    : null;
+
+  return (
+    <Dialog
+      footer={
+        <div className="flex gap-2">
+          {step > 1 ? (
+            <LabelButton
+              labelKey="ADMIN_BOOK_BACK_BUTTON"
+              onClick={() => setStep(step - 1)}
+              type="button"
+              variant="outline"
+            />
+          ) : null}
+          <LabelButton
+            disabled={!ready}
+            labelKey="COMMON_BUTTON_CONTINUE"
+            onClick={() => (ready ? setStep(step + 1) : setTouched(true))}
+            type="button"
+          />
+        </div>
+      }
+      onOpenChange={close}
+      open={open}
+      title={t("ADMIN_BOOK_TITLE")}
+    >
+      <div className="grid gap-4">
+        {header ? (
+          <p className="text-sm text-muted-foreground">{header}</p>
+        ) : null}
+        {step === 1 ? (
+          <>
+            <h3 className="text-base font-semibold">
+              {t("ADMIN_BOOK_STEP1_TITLE")}
+            </h3>
+            <div className="grid gap-1">
+              <label className="text-sm font-medium" htmlFor="book-patient">
+                {t("ADMIN_BOOK_PATIENT_LABEL")}
+                <span aria-hidden="true"> *</span>
+              </label>
+              {presetPatient ? (
+                <p className="text-sm" id="book-patient">
+                  {presetPatient.name} · {presetPatient.id}
+                </p>
+              ) : (
+                <>
+                  <Input
+                    aria-required="true"
+                    autoComplete="off"
+                    id="book-patient"
+                    maxLength={140}
+                    onChange={(e) => {
+                      setQuery(e.target.value);
+                      setPatient(null);
+                    }}
+                    placeholder={t("ADMIN_BOOK_PATIENT_PLACEHOLDER")}
+                    value={patient ? patient.name : query}
+                  />
+                  {!patient &&
+                  matches.length > 0 &&
+                  query.trim().length >= 2 ? (
+                    <ul
+                      aria-label={t("ADMIN_BOOK_PATIENT_RESULTS_ARIA")}
+                      className="grid max-h-40 overflow-auto rounded-md border"
+                    >
+                      {matches.map((m) => (
+                        <li key={m.id}>
+                          <button
+                            className="w-full px-3 py-1.5 text-left text-sm hover:bg-muted"
+                            onClick={() => setPatient(m)}
+                            type="button"
+                          >
+                            {m.name} · {m.id}
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
+                  {searchFailed ? (
+                    <p className="text-sm text-destructive" role="alert">
+                      {t("ADMIN_BOOK_PATIENT_SEARCH_ERROR")}
+                    </p>
+                  ) : null}
+                  {touched && !patient ? (
+                    <p className="text-sm text-destructive" role="alert">
+                      {required}
+                    </p>
+                  ) : null}
+                </>
+              )}
+            </div>
+            <fieldset className="grid gap-2 border-0 p-0">
+              <legend className="text-sm font-medium">
+                {t("ADMIN_BOOK_CLINIC_LABEL")}
+                <span aria-hidden="true"> *</span>
+              </legend>
+              {clinicsFailed ? (
+                <div className="grid gap-2">
+                  <p className="text-sm text-destructive" role="alert">
+                    {t("ADMIN_BOOK_CLINICS_ERROR")}
+                  </p>
+                  <div>
+                    <LabelButton
+                      labelKey="COMMON_BUTTON_TRY_AGAIN"
+                      onClick={() => void loadClinics()}
+                      variant="outline"
+                    />
+                  </div>
+                </div>
+              ) : clinics === null ? (
+                <div aria-busy="true" className="min-h-12" />
+              ) : (
+                clinics.map((c) => (
+                  <div className="rounded-md border p-3" key={c.id}>
+                    <Radio
+                      checked={clinicId === c.id}
+                      disabled={!c.isLive}
+                      label={c.name}
+                      name="book-clinic"
+                      onChange={() => setClinicId(c.id)}
+                    />
+                    {!c.isLive ? (
+                      <p className="mt-1 text-xs text-muted-foreground">
+                        {t("ADMIN_BOOK_CLINIC_NOT_LIVE_HELPER")}
+                      </p>
+                    ) : null}
+                  </div>
+                ))
+              )}
+              {touched && !clinicId && clinics ? (
+                <p className="text-sm text-destructive" role="alert">
+                  {required}
+                </p>
+              ) : null}
+            </fieldset>
+          </>
+        ) : null}
+      </div>
+    </Dialog>
+  );
+}
