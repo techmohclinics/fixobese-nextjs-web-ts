@@ -6,7 +6,7 @@
 | Portal | Admin / Support |
 | Type | Feature |
 | Priority | P2 |
-| Initial status | TO DO |
+| Initial status | READY FOR REVIEW |
 | Blocked by | ERP B19 (exercise, body part and workout focus masters not built; capability `masters.exercises` exists but no endpoint is documented) |
 | Depends on | ADM-092, TRN-015 |
 | FRD reference | FRD_Fixobese_Admin_Activity_Exercise_docx.txt 5.3 |
@@ -54,3 +54,5 @@
 | TC-ADM-095-LBL | Component | P1 | Task finished | Check every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; render the screen with each label replaced by its key | No hard-coded English text is shown; a missing key fails the label check | all label keys |
 
 **Update 2026-12-16 (ERP guide v3)** — Unblocked: `activity_masters.workout_focuses` (B19). Details in [ERP-API-V3-IMPACT.md](../../ERP-API-V3-IMPACT.md).
+
+**Progress notes (2026-12-16)** — Workout focus on `workout_focuses` / `save_workout_focus`: order is a number field (0 to 9999, the ERP's range, not 1 or more), Rest day is not listed.

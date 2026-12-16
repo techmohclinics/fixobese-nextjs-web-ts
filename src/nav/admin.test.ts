@@ -40,6 +40,7 @@ describe("ADM-005 capability-driven Admin menu", () => {
         "clinic-details",
         "packages",
         "diet-templates",
+        "exercise-masters",
         "masters-prescriptions",
       ],
     ]);

@@ -94,7 +94,8 @@ export const adminNav: NavItem[] = [
   },
   {
     id: "activity-settings",
-    capability: ["settings.activity"],
+    // Reading needs the view capability; saving is checked by the screen and the ERP.
+    capability: ["settings.activity_view", "settings.activity"],
     labelKey: "SHELL_NAV_ACTIVITY_SETTINGS",
     href: "/activity-settings",
     groupKey: "SHELL_NAV_GROUP_CLINIC",
@@ -124,6 +125,13 @@ export const adminNav: NavItem[] = [
     capability: ["masters.diet_templates"],
     labelKey: "SHELL_NAV_DIET_TEMPLATES",
     href: "/diet-templates",
+    groupKey: "SHELL_NAV_GROUP_CLINIC",
+  },
+  {
+    id: "exercise-masters",
+    capability: ["masters.exercises"],
+    labelKey: "SHELL_NAV_EXERCISE_MASTERS",
+    href: "/exercise-masters",
     groupKey: "SHELL_NAV_GROUP_CLINIC",
   },
   {

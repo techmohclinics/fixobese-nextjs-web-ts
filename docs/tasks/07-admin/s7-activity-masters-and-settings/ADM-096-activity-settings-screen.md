@@ -6,7 +6,7 @@
 | Portal | Admin / Support |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | TO DO |
+| Initial status | READY FOR REVIEW |
 | Blocked by | ERP: no endpoint for activity settings (capability `settings.activity`, Business Admin only); OD-8 (BA to confirm default values); ERP task id to be assigned (likely within B19 to B28) |
 | Depends on | FND-006, TRN-030, ADM-050 |
 | FRD reference | FRD_Fixobese_Admin_Activity_Exercise_docx.txt 5.4, 6, 8; OD-8 |
@@ -67,3 +67,5 @@ Contradiction: FRD says Admin / Support can view, but the ERP capability `settin
 | TC-ADM-096-LBL | Component | P1 | Task finished | Check every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; render the screen with each label replaced by its key | No hard-coded English text is shown; a missing key fails the label check | all label keys |
 
 **Update 2026-12-16 (ERP guide v3)** — Unblocked: `activity_masters.activity_settings` (B19). Details in [ERP-API-V3-IMPACT.md](../../ERP-API-V3-IMPACT.md).
+
+**Progress notes (2026-12-16)** — Activity settings on `activity_settings` / `save_activity_settings`: saved as a whole with the `modified` token; the Undo window is shown read-only (fixed rule); the menu shows for `settings.activity_view` or `settings.activity`, and saving is offered only with `settings.activity` (Business Admin).

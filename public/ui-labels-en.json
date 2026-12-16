@@ -7438,5 +7438,457 @@
   "ADMIN_TRAINER_REQUESTS_NOT_OPEN": {
     "type": "STRING",
     "value": "This request is already {status}."
+  },
+  "SHELL_NAV_EXERCISE_MASTERS": {
+    "type": "STRING",
+    "value": "Exercise masters"
+  },
+  "ADMIN_EXERCISES_TITLE": {
+    "type": "STRING",
+    "value": "Exercises"
+  },
+  "ADMIN_EXERCISES_SUBTITLE": {
+    "type": "STRING",
+    "value": "The clinic's exercise library, used by the plan builder and the patient's Add exercise list."
+  },
+  "ADMIN_EXERCISES_USED_IN": {
+    "type": "STRING",
+    "value": "Exercises"
+  },
+  "ADMIN_EXERCISES_NEW_BUTTON": {
+    "type": "STRING",
+    "value": "+ New exercise"
+  },
+  "ADMIN_EXERCISES_COLUMN_EXERCISE": {
+    "type": "STRING",
+    "value": "Exercise"
+  },
+  "ADMIN_EXERCISES_COLUMN_BODY_PART": {
+    "type": "STRING",
+    "value": "Body part"
+  },
+  "ADMIN_EXERCISES_COLUMN_TYPE": {
+    "type": "STRING",
+    "value": "Type"
+  },
+  "ADMIN_EXERCISES_COLUMN_TRACKING": {
+    "type": "STRING",
+    "value": "Tracking"
+  },
+  "ADMIN_EXERCISES_COLUMN_DEFAULT": {
+    "type": "STRING",
+    "value": "Default target"
+  },
+  "ADMIN_EXERCISES_COLUMN_SHOWN": {
+    "type": "STRING",
+    "value": "Shown to patients"
+  },
+  "ADMIN_EXERCISES_COLUMN_STATUS": {
+    "type": "STRING",
+    "value": "Status"
+  },
+  "ADMIN_EXERCISES_COLUMN_ADDED_BY": {
+    "type": "STRING",
+    "value": "Added by"
+  },
+  "ADMIN_EXERCISES_STATUS_ACTIVE": {
+    "type": "STRING",
+    "value": "Active"
+  },
+  "ADMIN_EXERCISES_STATUS_INACTIVE": {
+    "type": "STRING",
+    "value": "Inactive"
+  },
+  "ADMIN_EXERCISES_ADDED_BY_ADMIN": {
+    "type": "STRING",
+    "value": "Admin"
+  },
+  "ADMIN_EXERCISES_ADDED_BY_SUPER_ADMIN": {
+    "type": "STRING",
+    "value": "Super-admin"
+  },
+  "ADMIN_EXERCISES_TARGET_SETS_REPS": {
+    "type": "STRING",
+    "value": "{sets} sets × {reps} reps"
+  },
+  "ADMIN_EXERCISES_TARGET_REPS": {
+    "type": "STRING",
+    "value": "{reps} reps"
+  },
+  "ADMIN_EXERCISES_TARGET_KG": {
+    "type": "STRING",
+    "value": "{kg} kg"
+  },
+  "ADMIN_EXERCISES_TARGET_DURATION": {
+    "type": "STRING",
+    "value": "{duration}"
+  },
+  "ADMIN_EXERCISES_DURATION_HM": {
+    "type": "STRING",
+    "value": "{h} h {m} min"
+  },
+  "ADMIN_EXERCISES_DURATION_M": {
+    "type": "STRING",
+    "value": "{m} min"
+  },
+  "ADMIN_EXERCISES_EMPTY": {
+    "type": "STRING",
+    "value": "No exercises yet"
+  },
+  "ADMIN_EXERCISES_SHOWN_YES": {
+    "type": "STRING",
+    "value": "Yes"
+  },
+  "ADMIN_EXERCISES_SHOWN_NO": {
+    "type": "STRING",
+    "value": "No"
+  },
+  "ADMIN_EXERCISES_FILTER_ALL": {
+    "type": "STRING",
+    "value": "All"
+  },
+  "ADMIN_EXERCISES_FILTER_BODY_PART": {
+    "type": "STRING",
+    "value": "Body part"
+  },
+  "ADMIN_EXERCISE_FORM_TITLE_NEW": {
+    "type": "STRING",
+    "value": "New exercise"
+  },
+  "ADMIN_EXERCISE_FORM_TITLE_EDIT": {
+    "type": "STRING",
+    "value": "Edit exercise"
+  },
+  "ADMIN_EXERCISE_NAME_LABEL": {
+    "type": "STRING",
+    "value": "Exercise"
+  },
+  "ADMIN_EXERCISE_NAME_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "Bulgarian Split Squat"
+  },
+  "ADMIN_EXERCISE_NAME_ERROR": {
+    "type": "STRING",
+    "value": "Enter a unique exercise name of up to 60 characters."
+  },
+  "ADMIN_EXERCISE_BODY_PART_LABEL": {
+    "type": "STRING",
+    "value": "Body part"
+  },
+  "ADMIN_EXERCISE_TYPE_LABEL": {
+    "type": "STRING",
+    "value": "Type"
+  },
+  "ADMIN_EXERCISE_TYPE_CARDIO": {
+    "type": "STRING",
+    "value": "Cardio"
+  },
+  "ADMIN_EXERCISE_TYPE_STRENGTH": {
+    "type": "STRING",
+    "value": "Strength"
+  },
+  "ADMIN_EXERCISE_TYPE_CORE": {
+    "type": "STRING",
+    "value": "Core"
+  },
+  "ADMIN_EXERCISE_TYPE_MOBILITY": {
+    "type": "STRING",
+    "value": "Mobility"
+  },
+  "ADMIN_EXERCISE_TRACKING_LABEL": {
+    "type": "STRING",
+    "value": "Tracking"
+  },
+  "ADMIN_EXERCISE_TRACKING_SETS_REPS_WEIGHT": {
+    "type": "STRING",
+    "value": "Sets × reps + weight"
+  },
+  "ADMIN_EXERCISE_TRACKING_SETS_REPS": {
+    "type": "STRING",
+    "value": "Sets × reps"
+  },
+  "ADMIN_EXERCISE_TRACKING_REPS_ONLY": {
+    "type": "STRING",
+    "value": "Reps only"
+  },
+  "ADMIN_EXERCISE_TRACKING_DURATION": {
+    "type": "STRING",
+    "value": "Duration"
+  },
+  "ADMIN_EXERCISE_DEFAULT_LABEL": {
+    "type": "STRING",
+    "value": "Default target"
+  },
+  "ADMIN_EXERCISE_SETS_LABEL": {
+    "type": "STRING",
+    "value": "Sets"
+  },
+  "ADMIN_EXERCISE_REPS_LABEL": {
+    "type": "STRING",
+    "value": "Reps"
+  },
+  "ADMIN_EXERCISE_WEIGHT_LABEL": {
+    "type": "STRING",
+    "value": "Weight (kg)"
+  },
+  "ADMIN_EXERCISE_HOURS_LABEL": {
+    "type": "STRING",
+    "value": "Hours"
+  },
+  "ADMIN_EXERCISE_MINUTES_LABEL": {
+    "type": "STRING",
+    "value": "Minutes"
+  },
+  "ADMIN_EXERCISE_TARGET_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "Optional"
+  },
+  "ADMIN_EXERCISE_SETS_ERROR": {
+    "type": "STRING",
+    "value": "Enter sets from 1 to 10."
+  },
+  "ADMIN_EXERCISE_REPS_ERROR": {
+    "type": "STRING",
+    "value": "Enter reps from 1 to 200."
+  },
+  "ADMIN_EXERCISE_WEIGHT_ERROR": {
+    "type": "STRING",
+    "value": "Enter a weight from 0 to 300 kg with one decimal."
+  },
+  "ADMIN_EXERCISE_DURATION_ERROR": {
+    "type": "STRING",
+    "value": "Enter a duration from 1 minute to 5 hours."
+  },
+  "ADMIN_EXERCISE_EQUIPMENT_LABEL": {
+    "type": "STRING",
+    "value": "Equipment"
+  },
+  "ADMIN_EXERCISE_EQUIPMENT_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "Dumbbells"
+  },
+  "ADMIN_EXERCISE_EQUIPMENT_ERROR": {
+    "type": "STRING",
+    "value": "Equipment can have at most 60 characters."
+  },
+  "ADMIN_EXERCISE_DESCRIPTION_LABEL": {
+    "type": "STRING",
+    "value": "Description"
+  },
+  "ADMIN_EXERCISE_DESCRIPTION_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "How to do it"
+  },
+  "ADMIN_EXERCISE_DESCRIPTION_ERROR": {
+    "type": "STRING",
+    "value": "The description can have at most 500 characters."
+  },
+  "ADMIN_EXERCISE_VIDEO_LABEL": {
+    "type": "STRING",
+    "value": "Demo video link"
+  },
+  "ADMIN_EXERCISE_VIDEO_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "https://"
+  },
+  "ADMIN_EXERCISE_VIDEO_ERROR": {
+    "type": "STRING",
+    "value": "Enter a valid https link."
+  },
+  "ADMIN_EXERCISE_SHOWN_LABEL": {
+    "type": "STRING",
+    "value": "Shown to patients"
+  },
+  "ADMIN_EXERCISE_SHOWN_HELPER": {
+    "type": "STRING",
+    "value": "When off, only trainers can use it."
+  },
+  "ADMIN_EXERCISE_REQUIRED_ERROR": {
+    "type": "STRING",
+    "value": "This field is mandatory."
+  },
+  "ADMIN_BODYPARTS_TITLE": {
+    "type": "STRING",
+    "value": "Body parts"
+  },
+  "ADMIN_BODYPARTS_SUBTITLE": {
+    "type": "STRING",
+    "value": "Labels for exercises, for example Legs or Core."
+  },
+  "ADMIN_BODYPARTS_USED_IN": {
+    "type": "STRING",
+    "value": "Body parts"
+  },
+  "ADMIN_BODYPARTS_NEW_BUTTON": {
+    "type": "STRING",
+    "value": "+ New body part"
+  },
+  "ADMIN_BODYPARTS_NAME_LABEL": {
+    "type": "STRING",
+    "value": "Body part"
+  },
+  "ADMIN_BODYPARTS_NAME_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "Legs"
+  },
+  "ADMIN_BODYPARTS_NAME_ERROR": {
+    "type": "STRING",
+    "value": "Enter a unique name of up to 30 characters."
+  },
+  "ADMIN_BODYPARTS_USED_COLUMN": {
+    "type": "STRING",
+    "value": "Used by active exercises"
+  },
+  "ADMIN_BODYPARTS_USED_YES": {
+    "type": "STRING",
+    "value": "Yes"
+  },
+  "ADMIN_BODYPARTS_USED_NO": {
+    "type": "STRING",
+    "value": "No"
+  },
+  "ADMIN_BODYPARTS_STATUS_LABEL": {
+    "type": "STRING",
+    "value": "Status"
+  },
+  "ADMIN_BODYPARTS_FORM_TITLE_NEW": {
+    "type": "STRING",
+    "value": "New body part"
+  },
+  "ADMIN_BODYPARTS_FORM_TITLE_EDIT": {
+    "type": "STRING",
+    "value": "Edit body part"
+  },
+  "ADMIN_BODYPARTS_IN_USE_HINT": {
+    "type": "STRING",
+    "value": "Used by an active exercise. Make those exercises inactive first."
+  },
+  "ADMIN_BODYPARTS_EMPTY": {
+    "type": "STRING",
+    "value": "No body parts yet"
+  },
+  "ADMIN_FOCUS_TITLE": {
+    "type": "STRING",
+    "value": "Workout focus"
+  },
+  "ADMIN_FOCUS_SUBTITLE": {
+    "type": "STRING",
+    "value": "The label of a day in a workout plan. Rest day is built in."
+  },
+  "ADMIN_FOCUS_USED_IN": {
+    "type": "STRING",
+    "value": "Workout focus"
+  },
+  "ADMIN_FOCUS_NEW_BUTTON": {
+    "type": "STRING",
+    "value": "+ New focus"
+  },
+  "ADMIN_FOCUS_NAME_LABEL": {
+    "type": "STRING",
+    "value": "Focus"
+  },
+  "ADMIN_FOCUS_NAME_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "Upper body"
+  },
+  "ADMIN_FOCUS_NAME_ERROR": {
+    "type": "STRING",
+    "value": "Enter a unique focus of up to 30 characters."
+  },
+  "ADMIN_FOCUS_ORDER_LABEL": {
+    "type": "STRING",
+    "value": "Order"
+  },
+  "ADMIN_FOCUS_ORDER_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "1"
+  },
+  "ADMIN_FOCUS_ORDER_ERROR": {
+    "type": "STRING",
+    "value": "Enter a whole number from 0 to 9999."
+  },
+  "ADMIN_FOCUS_STATUS_LABEL": {
+    "type": "STRING",
+    "value": "Status"
+  },
+  "ADMIN_FOCUS_FORM_TITLE_NEW": {
+    "type": "STRING",
+    "value": "New focus"
+  },
+  "ADMIN_FOCUS_FORM_TITLE_EDIT": {
+    "type": "STRING",
+    "value": "Edit focus"
+  },
+  "ADMIN_FOCUS_EMPTY": {
+    "type": "STRING",
+    "value": "No workout focus yet"
+  },
+  "ADMIN_ACTSET_TITLE": {
+    "type": "STRING",
+    "value": "Activity settings"
+  },
+  "ADMIN_ACTSET_PLAN_LENGTH_LABEL": {
+    "type": "STRING",
+    "value": "Default plan length (weeks)"
+  },
+  "ADMIN_ACTSET_PLAN_LENGTH_ERROR": {
+    "type": "STRING",
+    "value": "Enter a number from 1 to 12."
+  },
+  "ADMIN_ACTSET_ENDING_LABEL": {
+    "type": "STRING",
+    "value": "Ending soon warning (days before the end date)"
+  },
+  "ADMIN_ACTSET_ENDING_ERROR": {
+    "type": "STRING",
+    "value": "Enter a number from 1 to 14."
+  },
+  "ADMIN_ACTSET_BACKDATED_LABEL": {
+    "type": "STRING",
+    "value": "Back-dated marking (past days)"
+  },
+  "ADMIN_ACTSET_BACKDATED_HELPER": {
+    "type": "STRING",
+    "value": "0 means today only."
+  },
+  "ADMIN_ACTSET_BACKDATED_ERROR": {
+    "type": "STRING",
+    "value": "Enter a number from 0 to 7."
+  },
+  "ADMIN_ACTSET_UNDO_LABEL": {
+    "type": "STRING",
+    "value": "Undo window"
+  },
+  "ADMIN_ACTSET_UNDO_DEFAULT": {
+    "type": "STRING",
+    "value": "Until the end of the same day"
+  },
+  "ADMIN_ACTSET_PERSONAL_LABEL": {
+    "type": "STRING",
+    "value": "Personal plan"
+  },
+  "ADMIN_ACTSET_INACTIVITY_LABEL": {
+    "type": "STRING",
+    "value": "Inactivity flag (planned days with nothing marked)"
+  },
+  "ADMIN_ACTSET_INACTIVITY_ERROR": {
+    "type": "STRING",
+    "value": "Enter a number from 2 to 14."
+  },
+  "ADMIN_ACTSET_NUMBER_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "Number of days"
+  },
+  "ADMIN_ACTSET_SAVE_BUTTON": {
+    "type": "STRING",
+    "value": "Save settings"
+  },
+  "ADMIN_ACTSET_SAVED_TOAST": {
+    "type": "STRING",
+    "value": "Activity settings saved"
+  },
+  "ADMIN_ACTSET_VIEW_ONLY_NOTICE": {
+    "type": "STRING",
+    "value": "Only the Business Admin can change these settings."
   }
 }

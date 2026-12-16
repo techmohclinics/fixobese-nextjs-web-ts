@@ -6,7 +6,7 @@
 | Portal | Admin / Support |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | TO DO |
+| Initial status | READY FOR REVIEW |
 | Blocked by | ERP B19 (exercise, body part and workout focus masters not built; capability `masters.exercises` exists but no endpoint is documented) |
 | Depends on | FND-006, TRN-012, TRN-030 |
 | FRD reference | FRD_Fixobese_Admin_Activity_Exercise_docx.txt 5, 5.1 |
@@ -69,3 +69,5 @@ Open question 56: where is the Exercises master reached? The Figma Clinic group 
 | TC-ADM-092-LBL | Component | P1 | Task finished | Check every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; render the screen with each label replaced by its key | No hard-coded English text is shown; a missing key fails the label check | all label keys |
 
 **Update 2026-12-16 (ERP guide v3)** — Unblocked: `activity_masters.exercises` (B19). Details in [ERP-API-V3-IMPACT.md](../../ERP-API-V3-IMPACT.md).
+
+**Progress notes (2026-12-16)** — Exercises list on `portal.activity_masters.exercises` + `exercise_options`: columns, default target by tracking, Added by, client-side filters (body part, type, status, shown to patients) because the ERP returns the whole library. Status is changed in the edit form (no separate row action). The three masters sit on one page, Exercise masters (`/exercise-masters`, `masters.exercises`), as tabs; the trainer's own `/exercise-library` is left for TRN.

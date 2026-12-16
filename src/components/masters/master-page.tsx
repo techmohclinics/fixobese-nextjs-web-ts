@@ -54,6 +54,11 @@ type Props<Row extends Base, Draft, Options> = {
   now?: () => Date;
   /** False for records that are never deleted, only made Inactive (packages). Default true. */
   canDelete?: boolean;
+  /** Drops the ID column when the name already is the ID (exercises, body parts, focus). */
+  hideIdColumn?: boolean;
+  /** Filters above the list; `filter` narrows the rows they describe (the ERP sends everything). */
+  toolbar?: ReactNode;
+  filter?: (row: Row) => boolean;
 };
 
 /**
@@ -72,7 +77,10 @@ export default function MasterPage<Row extends Base, Draft, Options>({
   labels,
   now = () => new Date(),
   canDelete = true,
+  filter,
+  hideIdColumn = false,
   select,
+  toolbar,
   toBody,
   toDraft,
   validate,
@@ -107,12 +115,16 @@ export default function MasterPage<Row extends Base, Draft, Options>({
 
   const listColumns = useMemo<ListColumn<Row>[]>(
     () => [
-      {
-        id: "id",
-        header: "ENDO_MASTER_COLUMN_ID" as PlainUiLabelKey,
-        cell: (row: Row) => row.id,
-        sortValue: (row: Row) => row.id.toLowerCase(),
-      },
+      ...(hideIdColumn
+        ? []
+        : [
+            {
+              id: "id",
+              header: "ENDO_MASTER_COLUMN_ID" as PlainUiLabelKey,
+              cell: (row: Row) => row.id,
+              sortValue: (row: Row) => row.id.toLowerCase(),
+            },
+          ]),
       ...columns(options),
       {
         id: "updated",
@@ -121,7 +133,7 @@ export default function MasterPage<Row extends Base, Draft, Options>({
         sortValue: (row) => row.updated,
       },
     ],
-    [columns, options, getUiLabel, now],
+    [columns, options, getUiLabel, now, hideIdColumn],
   );
 
   const openDialog = (row: Row | null) => {
@@ -145,6 +157,7 @@ export default function MasterPage<Row extends Base, Draft, Options>({
           onClick={() => openDialog(null)}
         />
       </header>
+      {toolbar}
       <ListScreen
         columns={listColumns}
         emptyKey={labels.empty}
@@ -159,7 +172,7 @@ export default function MasterPage<Row extends Base, Draft, Options>({
           void load();
         }}
         onRowClick={(row) => openDialog(row)}
-        rows={rows}
+        rows={filter ? rows.filter(filter) : rows}
       />
       <FormDialog
         mode={editing ? "edit" : "add"}

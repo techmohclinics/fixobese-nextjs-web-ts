@@ -6,7 +6,7 @@
 | Portal | Admin / Support |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | TO DO |
+| Initial status | READY FOR REVIEW |
 | Blocked by | ERP B19 (exercise, body part and workout focus masters not built; capability `masters.exercises` exists but no endpoint is documented) |
 | Depends on | ADM-092, FND-017, TRN-013 |
 | FRD reference | FRD_Fixobese_Admin_Activity_Exercise_docx.txt 5.1 |
@@ -88,3 +88,5 @@ Open question 58: the FRD says 'YouTube link' but the validation says 'a valid h
 | TC-ADM-093-LBL | Component | P1 | Task finished | Check every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; render the screen with each label replaced by its key | No hard-coded English text is shown; a missing key fails the label check | all label keys |
 
 **Update 2026-12-16 (ERP guide v3)** — Unblocked: `activity_masters.save_exercise` (B19). Details in [ERP-API-V3-IMPACT.md](../../ERP-API-V3-IMPACT.md).
+
+**Progress notes (2026-12-16)** — Form on `save_exercise`: default-target inputs follow the tracking, duration as hours and minutes sent as minutes, Shown to patients follows the type until touched (then the ERP default is used on add), field errors from the ERP land on the matching field, a stale `modified` shows the conflict message. Never deleted.

@@ -62,6 +62,7 @@ const NAV_ICONS: Record<string, LucideIcon> = {
   "diet-templates": Heart,
   "plan-builder": Dumbbell,
   "exercise-library": Dumbbell,
+  "exercise-masters": Dumbbell,
   "weekly-availability": Clock,
   "session-dates": CalendarDays,
 };
