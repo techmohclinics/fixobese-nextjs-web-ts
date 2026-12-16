@@ -1750,6 +1750,17 @@ export const UI_LABEL = {
   ADMIN_CALLBACK_NAME_PLACEHOLDER: "Full name",
   ADMIN_CALLBACK_MOBILE_PLACEHOLDER: "10-digit mobile number",
   ADMIN_CALLBACK_NOTE_PLACEHOLDER: "Anything the team should know",
+  ADMIN_TODAY_TITLE: "Today at {city}",
+  ADMIN_TODAY_TITLE_ALL: "Today",
+  ADMIN_TODAY_SEARCH_PLACEHOLDER: "Search patient by ID or name",
+  ADMIN_TODAY_SEARCH_ARIA: "Search patients",
+  ADMIN_TODAY_SEARCH_ERROR: "We could not search patients. Try again.",
+  ADMIN_TODAY_BOOK_BUTTON: "Book appointment",
+  ADMIN_TODAY_NEW_PATIENT_BUTTON: "New patient",
+  ADMIN_SCHEDULE_TITLE: "Today's schedule",
+  ADMIN_SCHEDULE_EMPTY: "No appointments today.",
+  ADMIN_SCHEDULE_ERROR: "We could not load today's schedule.",
+  ADMIN_SCHEDULE_ROW_ARIA: "{time}, {patient}, {role}, {mode}, {status}",
 } as const;
 
 export type UiLabelKey = keyof typeof UI_LABEL;

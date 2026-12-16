@@ -6,7 +6,7 @@
 | Portal | Admin / Support (Admin, Super-admin, Counsellor) |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | TO DO |
+| Initial status | READY FOR REVIEW |
 | Blocked by | none |
 | Depends on | FND-005, SHR-011, ADM-001, ADM-005 |
 | FRD reference | No FRD section covers the Today dashboard; source is the Figma 'Admin home' design and src/nav/admin.ts (see Open question); ERP guide scheduling.day_view |
@@ -50,3 +50,5 @@
 | TC-ADM-003-06 | Authz | P0 | User without appointment.view | Open /home | Panel absent; no request; direct API call is 403 | AC-6 |
 | TC-ADM-003-07 | E2E | P2 | Visit row | Click row | Navigates to appointment detail | AC-7 |
 | TC-ADM-003-LBL | Unit | P2 | none | Label check | Every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; rendering the screen with each label replaced by its key shows no hard-coded English text; a missing key fails the label check | all |
+
+**Progress notes (2026-12-16)** — The 'Today's schedule' panel under the search, drawn only with `appointment.view`. It uses the appointments list `today` tab (`appointment.view`) rather than `day_view`, which the ERP guide restricts to `appointment.book`; so Counsellors and others with only view see it too. One request of up to 100 visits for the sidebar clinic (none = all clinics), Cancelled hidden, soonest first; each row has time, patient, role and practitioner, In-person or Online, and status, and opens the visit in the details dialog (`/appointments?appointment=<id>`, not a separate route). The meeting URL is never in the page. Empty and error states ('No appointments today.', 'We could not load today's schedule.' with Try again). More than 100 visits in a day are not paged here.

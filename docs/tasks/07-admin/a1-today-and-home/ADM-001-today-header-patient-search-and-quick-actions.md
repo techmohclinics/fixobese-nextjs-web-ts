@@ -6,7 +6,7 @@
 | Portal | Admin / Support (Admin, Super-admin, Counsellor) |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | TO DO |
+| Initial status | READY FOR REVIEW |
 | Blocked by | none |
 | Depends on | FND-006, FND-012, FND-013, SHR-011, ADM-005 |
 | FRD reference | No FRD section covers the Today dashboard; source is the Figma 'Admin home' design and src/nav/admin.ts (see Open question) |
@@ -52,3 +52,5 @@
 | TC-ADM-001-07 | E2E | P2 | Admin with both capabilities | Click New patient; click Book appointment | Add patient form; booking screen | AC-7 |
 | TC-ADM-001-08 | API | P0 | Patient of another clinic exists | Search its name as Admin of clinic A | Not returned (server scope) | AC-3 |
 | TC-ADM-001-LBL | Unit | P2 | none | Label check | Every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; rendering the screen with each label replaced by its key shows no hard-coded English text; a missing key fails the label check | all |
+
+**Progress notes (2026-12-16)** — `/home` for the Admin portal now shows the Today screen (other roles keep their start). Header 'Today at <clinic>' with today's date in clinic time; when the sidebar is on all clinics it reads 'Today'. The ERP gives no city for a clinic, so the clinic name is used (open question 1 still open for the wording). Patient search starts at 2 characters, waits 300 ms, sends at most 140, lists matches (name and id) as links to the patient, opens the first match on Enter, shows 'No patients match these filters.' and, on failure, our own line with Try again. The server's scope applies (it uses the existing `/api/patients` search). 'Book appointment' (opens the booking dialog) and 'New patient' (goes to `/patients/new`) are drawn only with `appointment.book` and `patient.create`. KPI strip and action queue are ADM-002 and ADM-004.

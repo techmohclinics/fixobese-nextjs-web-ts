@@ -1,12 +1,28 @@
 import { redirect } from "next/navigation";
+import AdminToday from "@/components/home/admin-today";
 import RouteGate from "@/components/shell/route-gate";
 import { getUiLabels } from "@/lib/services/ui-labels";
 import { getUiLabelValue } from "@/lib/ui-label-messages";
+import { can } from "@/lib/auth/session";
 import { PORTAL_ROLE_LABEL_KEY, type PortalRole } from "@/lib/portal-role";
 
 /** Where every sign-in lands. The Endocrinologist's start is My Patients; the others show a placeholder until their screens land. */
-async function Start({ primary }: { primary: PortalRole }) {
+async function Start({
+  primary,
+  me,
+}: {
+  primary: PortalRole;
+  me: Parameters<typeof can>[0];
+}) {
   if (primary === "endocrinologist") redirect("/patients");
+  if (primary === "admin")
+    return (
+      <AdminToday
+        canBook={can(me, "appointment.book")}
+        canCreate={can(me, "patient.create")}
+        canView={can(me, "appointment.view")}
+      />
+    );
   const labels = await getUiLabels();
   return (
     <h1 className="text-2xl font-semibold">
@@ -18,7 +34,7 @@ async function Start({ primary }: { primary: PortalRole }) {
 export default function Page() {
   return (
     <RouteGate route="/home">
-      {({ portals }) => <Start primary={portals[0]} />}
+      {({ me, portals }) => <Start me={me} primary={portals[0]} />}
     </RouteGate>
   );
 }

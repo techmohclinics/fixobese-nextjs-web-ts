@@ -6382,5 +6382,49 @@
   "ADMIN_CALLBACK_NOTE_PLACEHOLDER": {
     "type": "STRING",
     "value": "Anything the team should know"
+  },
+  "ADMIN_TODAY_TITLE": {
+    "type": "STRING",
+    "value": "Today at {city}"
+  },
+  "ADMIN_TODAY_TITLE_ALL": {
+    "type": "STRING",
+    "value": "Today"
+  },
+  "ADMIN_TODAY_SEARCH_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "Search patient by ID or name"
+  },
+  "ADMIN_TODAY_SEARCH_ARIA": {
+    "type": "STRING",
+    "value": "Search patients"
+  },
+  "ADMIN_TODAY_SEARCH_ERROR": {
+    "type": "STRING",
+    "value": "We could not search patients. Try again."
+  },
+  "ADMIN_TODAY_BOOK_BUTTON": {
+    "type": "STRING",
+    "value": "Book appointment"
+  },
+  "ADMIN_TODAY_NEW_PATIENT_BUTTON": {
+    "type": "STRING",
+    "value": "New patient"
+  },
+  "ADMIN_SCHEDULE_TITLE": {
+    "type": "STRING",
+    "value": "Today's schedule"
+  },
+  "ADMIN_SCHEDULE_EMPTY": {
+    "type": "STRING",
+    "value": "No appointments today."
+  },
+  "ADMIN_SCHEDULE_ERROR": {
+    "type": "STRING",
+    "value": "We could not load today's schedule."
+  },
+  "ADMIN_SCHEDULE_ROW_ARIA": {
+    "type": "STRING",
+    "value": "{time}, {patient}, {role}, {mode}, {status}"
   }
 }
