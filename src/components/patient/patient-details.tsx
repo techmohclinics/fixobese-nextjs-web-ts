@@ -17,6 +17,7 @@ import ValuesCard from "@/components/patient/values-card";
 import RecordsCard from "@/components/patient/records-card";
 import CommentsActivity from "@/components/patient/comments-activity";
 import PrescriptionsCard from "@/components/patient/prescriptions-card";
+import ProfileTab from "@/components/patient/profile-tab";
 import MedicinesTab from "@/components/patient/medicines-tab";
 import UpcomingVisitsCard from "@/components/patient/upcoming-visits-card";
 import Badge from "@/components/ui/badge";
@@ -25,11 +26,12 @@ import LabelButton from "@/components/ui/label-button";
 import Tabs from "@/components/ui/tabs";
 import { SkeletonTable } from "@/components/ui/skeleton-variants";
 
-export type DetailsTab = "overview" | "activity" | "medicines";
+export type DetailsTab = "overview" | "activity" | "medicines" | "profile";
 const TAB_LABEL = {
   overview: "PATIENT_DETAIL_TAB_OVERVIEW",
   activity: "PATIENT_DETAIL_TAB_ACTIVITY",
   medicines: "PATIENT_DETAIL_TAB_MEDICINES",
+  profile: "ADMIN_PROFILE_TAB",
 } as const;
 
 type Props = {
@@ -48,6 +50,8 @@ type Props = {
   canManageApp?: boolean;
   /** Shows the admin card title and "Open & edit all 7 steps" (`assessment.edit`). */
   canEditAssessment?: boolean;
+  /** Shows Edit on the Personal details card (`patient.edit_demographics`). */
+  canEditDemographics?: boolean;
 };
 
 const initialsOf = (name: string) =>
@@ -68,6 +72,7 @@ export default function PatientDetails({
   canRecordReading = false,
   canManageApp = false,
   canEditAssessment = false,
+  canEditDemographics = false,
   viewOnly = false,
   listHref,
   patientId,
@@ -255,6 +260,8 @@ export default function PatientDetails({
               overviewBody
             ) : tab === "medicines" ? (
               <MedicinesTab patientId={patientId} />
+            ) : tab === "profile" ? (
+              <ProfileTab canEdit={canEditDemographics} patientId={patientId} />
             ) : (
               <div className="min-h-24" />
             ),

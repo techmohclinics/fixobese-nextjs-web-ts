@@ -1323,6 +1323,40 @@ export const UI_LABEL = {
   ADMIN_OASIS_CARD_NOTE:
     "Steps 1–5 are filled by the patient in the app and they can update them any time. Steps 6–7 (body composition, labs) are entered by the clinic. Admin and super-admin can edit all 7.",
   ADMIN_OASIS_OPEN_EDIT_BUTTON: "Open & edit all 7 steps",
+  ADMIN_PROFILE_TAB: "Profile & settings",
+  ADMIN_PROFILE_PERSONAL_TITLE: "Personal details",
+  ADMIN_PROFILE_PHOTO_LABEL: "Photo",
+  ADMIN_PROFILE_PHOTO_UPLOADED: "Uploaded",
+  ADMIN_PROFILE_PHOTO_NONE: "None",
+  ADMIN_PROFILE_FIRST_NAME_LABEL: "First Name",
+  ADMIN_PROFILE_MIDDLE_NAME_LABEL: "Middle Name",
+  ADMIN_PROFILE_LAST_NAME_LABEL: "Last Name",
+  ADMIN_PROFILE_GENDER_LABEL: "Gender",
+  ADMIN_PROFILE_MOBILE_LABEL: "Mobile (login)",
+  ADMIN_PROFILE_EMAIL_LABEL: "Email",
+  ADMIN_PROFILE_DOB_LABEL: "Date of Birth",
+  ADMIN_PROFILE_LAST_CHANGED_LABEL: "Last Changed",
+  ADMIN_PROFILE_LAST_CHANGED_PATIENT:
+    "Last changed by the patient in the app on {date}",
+  ADMIN_PROFILE_LAST_CHANGED_STAFF: "Last changed by {staff} on {date}",
+  ADMIN_PROFILE_LOAD_ERROR: "We could not load the profile.",
+  ADMIN_PROFILE_EDIT_BUTTON: "Edit",
+  ADMIN_PROFILE_EDIT_TITLE: "Edit personal details",
+  ADMIN_PROFILE_EDIT_NAME_ERROR:
+    "Use letters, spaces, apostrophes, dots and hyphens only, up to 40 characters.",
+  ADMIN_PROFILE_EDIT_MOBILE_ERROR:
+    "Enter a 10-digit mobile number starting with 6, 7, 8 or 9.",
+  ADMIN_PROFILE_EDIT_MOBILE_TAKEN_ERROR:
+    "This mobile number belongs to another patient account.",
+  ADMIN_PROFILE_EDIT_MOBILE_SAME_ERROR:
+    "This is already the patient's mobile number.",
+  ADMIN_PROFILE_EDIT_DOB_OLD_ERROR: "Check the year of birth.",
+  ADMIN_PROFILE_EDIT_FULL_NAME_ERROR:
+    "The full name is too long. Use an initial for the middle name.",
+  ADMIN_PROFILE_EDIT_MOBILE_NOTICE:
+    "The patient will sign in with the new number. They get a code on it at the next sign-in.",
+  ADMIN_PROFILE_EDIT_SAVED_TOAST: "Personal details saved.",
+  ADMIN_PROFILE_EDIT_ERROR: "We could not save the details. Try again.",
 } as const;
 
 export type UiLabelKey = keyof typeof UI_LABEL;

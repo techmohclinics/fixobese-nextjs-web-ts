@@ -6,7 +6,7 @@
 | Portal | Admin / Support (Admin, Super-admin, Counsellor) |
 | Type | Feature |
 | Priority | P2 |
-| Initial status | TO DO |
+| Initial status | READY FOR REVIEW |
 | Blocked by | ERP B33 (Profile & settings tab): no endpoint exists yet (guide 'What isn't built yet') |
 | Depends on | SHR-002, SHR-011, ADM-005 |
 | FRD reference | FRD_Fixobese_Admin_Home_Profile_Settings 2 Patient Details > Profile & Settings, 2.1 Personal Details |
@@ -62,3 +62,5 @@
 | TC-ADM-029-06 | Authz | P0 | Admin of A; patient in B | Open tab | Generic state; no data | AC-6 |
 | TC-ADM-029-07 | Component | P2 | 500 response | Open | Card error + retry | AC-7 |
 | TC-ADM-029-LBL | Unit | P2 | none | Label check | Every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; rendering the screen with each label replaced by its key shows no hard-coded English text; a missing key fails the label check | all |
+
+**Progress notes (2026-12-16)** — The Profile & settings tab is new (every role with Patient details; the one-call B33 endpoint does not exist, so it is built from `patient.details`). Card: photo (Uploaded with the picture, or None), names, gender, mobile as +91 xxxxx xxxxx, email, date of birth as DD MMM YYYY, and Last Changed from `last_changed` (patient in the app, or the staff name). Own load error with Try again. Out of scope and unknown patients get the same 404 from the route. The header avatar in the details page still shows initials (the photo link lasts 5 minutes). Other cards of the tab (ADM-031 to 034) are later tasks. Checked in a browser: no (the admin test account has not been used for this task).

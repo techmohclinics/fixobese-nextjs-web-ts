@@ -6,7 +6,7 @@
 | Portal | Admin / Support (Admin, Super-admin, Counsellor) |
 | Type | Feature |
 | Priority | P2 |
-| Initial status | TO DO |
+| Initial status | READY FOR REVIEW |
 | Blocked by | ERP B33 (Profile & settings tab): no endpoint exists yet (guide 'What isn't built yet'); no endpoint for editing demographics although capability `patient.edit_demographics` exists |
 | Depends on | ADM-029, FND-017, SHR-007 |
 | FRD reference | FRD_Fixobese_Admin_Home_Profile_Settings 2.1 Personal Details (Edit, Validations), 7.3 Profile Changes |
@@ -56,3 +56,5 @@
 | TC-ADM-030-07 | Authz | P0 | Dietitian session | POST BFF edit | 403 | AC-7 |
 | TC-ADM-030-08 | API | P1 | ERP contract test | Save change | Audit entry with old/new values | AC-8 |
 | TC-ADM-030-LBL | Unit | P2 | none | Label check | Every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; rendering the screen with each label replaced by its key shows no hard-coded English text; a missing key fails the label check | all |
+
+**Progress notes (2026-12-16)** — Edit opens a dialog prefilled from the details. Names follow the FRD rule here (letters, spaces, apostrophes, dots, hyphens, up to 40); the ERP stays the authority. Only changed fields are sent with the `modified` token (`update_details`); a changed mobile goes to `change_mobile` after it, with the new token and the sign-in notice shown while it is edited. The card changes only after the ERP answers; if the first call saved and the second failed, the saved values show. ERP field messages become fixed codes in the route. The 403 for a user without `patient.edit_demographics` and the audit entry are the ERP's (not testable here); the Edit button is hidden without the capability. Not tried against the real ERP: it writes patient data.

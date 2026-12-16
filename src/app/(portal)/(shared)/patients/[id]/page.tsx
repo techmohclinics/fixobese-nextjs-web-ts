@@ -24,6 +24,7 @@ export default async function Page({
         const view = patientViewFor(portals);
         return (
           <PatientDetails
+            canEditDemographics={can(me, "patient.edit_demographics")}
             canEditAssessment={can(me, "assessment.edit")}
             canManageApp={can(me, "app_account.manage")}
             canRecordReading={can(me, "measurement.record_body_comp")}

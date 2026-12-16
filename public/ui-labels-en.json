@@ -4806,5 +4806,113 @@
   "ADMIN_OASIS_OPEN_EDIT_BUTTON": {
     "type": "STRING",
     "value": "Open & edit all 7 steps"
+  },
+  "ADMIN_PROFILE_TAB": {
+    "type": "STRING",
+    "value": "Profile & settings"
+  },
+  "ADMIN_PROFILE_PERSONAL_TITLE": {
+    "type": "STRING",
+    "value": "Personal details"
+  },
+  "ADMIN_PROFILE_PHOTO_LABEL": {
+    "type": "STRING",
+    "value": "Photo"
+  },
+  "ADMIN_PROFILE_PHOTO_UPLOADED": {
+    "type": "STRING",
+    "value": "Uploaded"
+  },
+  "ADMIN_PROFILE_PHOTO_NONE": {
+    "type": "STRING",
+    "value": "None"
+  },
+  "ADMIN_PROFILE_FIRST_NAME_LABEL": {
+    "type": "STRING",
+    "value": "First Name"
+  },
+  "ADMIN_PROFILE_MIDDLE_NAME_LABEL": {
+    "type": "STRING",
+    "value": "Middle Name"
+  },
+  "ADMIN_PROFILE_LAST_NAME_LABEL": {
+    "type": "STRING",
+    "value": "Last Name"
+  },
+  "ADMIN_PROFILE_GENDER_LABEL": {
+    "type": "STRING",
+    "value": "Gender"
+  },
+  "ADMIN_PROFILE_MOBILE_LABEL": {
+    "type": "STRING",
+    "value": "Mobile (login)"
+  },
+  "ADMIN_PROFILE_EMAIL_LABEL": {
+    "type": "STRING",
+    "value": "Email"
+  },
+  "ADMIN_PROFILE_DOB_LABEL": {
+    "type": "STRING",
+    "value": "Date of Birth"
+  },
+  "ADMIN_PROFILE_LAST_CHANGED_LABEL": {
+    "type": "STRING",
+    "value": "Last Changed"
+  },
+  "ADMIN_PROFILE_LAST_CHANGED_PATIENT": {
+    "type": "STRING",
+    "value": "Last changed by the patient in the app on {date}"
+  },
+  "ADMIN_PROFILE_LAST_CHANGED_STAFF": {
+    "type": "STRING",
+    "value": "Last changed by {staff} on {date}"
+  },
+  "ADMIN_PROFILE_LOAD_ERROR": {
+    "type": "STRING",
+    "value": "We could not load the profile."
+  },
+  "ADMIN_PROFILE_EDIT_BUTTON": {
+    "type": "STRING",
+    "value": "Edit"
+  },
+  "ADMIN_PROFILE_EDIT_TITLE": {
+    "type": "STRING",
+    "value": "Edit personal details"
+  },
+  "ADMIN_PROFILE_EDIT_NAME_ERROR": {
+    "type": "STRING",
+    "value": "Use letters, spaces, apostrophes, dots and hyphens only, up to 40 characters."
+  },
+  "ADMIN_PROFILE_EDIT_MOBILE_ERROR": {
+    "type": "STRING",
+    "value": "Enter a 10-digit mobile number starting with 6, 7, 8 or 9."
+  },
+  "ADMIN_PROFILE_EDIT_MOBILE_TAKEN_ERROR": {
+    "type": "STRING",
+    "value": "This mobile number belongs to another patient account."
+  },
+  "ADMIN_PROFILE_EDIT_MOBILE_SAME_ERROR": {
+    "type": "STRING",
+    "value": "This is already the patient's mobile number."
+  },
+  "ADMIN_PROFILE_EDIT_DOB_OLD_ERROR": {
+    "type": "STRING",
+    "value": "Check the year of birth."
+  },
+  "ADMIN_PROFILE_EDIT_FULL_NAME_ERROR": {
+    "type": "STRING",
+    "value": "The full name is too long. Use an initial for the middle name."
+  },
+  "ADMIN_PROFILE_EDIT_MOBILE_NOTICE": {
+    "type": "STRING",
+    "value": "The patient will sign in with the new number. They get a code on it at the next sign-in."
+  },
+  "ADMIN_PROFILE_EDIT_SAVED_TOAST": {
+    "type": "STRING",
+    "value": "Personal details saved."
+  },
+  "ADMIN_PROFILE_EDIT_ERROR": {
+    "type": "STRING",
+    "value": "We could not save the details. Try again."
   }
 }

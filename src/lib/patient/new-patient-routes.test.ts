@@ -665,3 +665,135 @@ describe("Submit for the patient route", () => {
     });
   });
 });
+
+describe("ADM-029/030 personal details routes", () => {
+  const ctx = { params: Promise.resolve({ id: "FXO-1" }) };
+  const erp = (over: object = {}) => ({
+    patient: "FXO-1",
+    first_name: "Meera",
+    middle_name: null,
+    last_name: "Shah",
+    gender: "Female",
+    mobile: "+919876543210",
+    email: null,
+    date_of_birth: "1990-03-05",
+    modified: "m1",
+    full_name: "Meera Shah",
+    photo: null,
+    last_changed: {
+      by: null,
+      by_patient: true,
+      on: "2026-12-10T08:00:00.000Z",
+    },
+    ...over,
+  });
+
+  it("TC-ADM-029-06 reads the details; an out-of-scope patient is the same 404 as an unknown one", async () => {
+    server.use(
+      http.get(`${V1}portal.patient.details`, () =>
+        HttpResponse.json({ data: erp() }),
+      ),
+    );
+    const { GET } = await import("@/app/api/patients/[id]/details/route");
+    const ok = await GET(new Request("https://p.test/x"), ctx);
+    expect((await ok.json()).data).toMatchObject({
+      firstName: "Meera",
+      middleName: "",
+      modified: "m1",
+    });
+    server.use(
+      http.get(`${V1}portal.patient.details`, () =>
+        HttpResponse.json(
+          { error: { code: "OUT_OF_SCOPE", message: "x" } },
+          { status: 403 },
+        ),
+      ),
+    );
+    expect((await GET(new Request("https://p.test/x"), ctx)).status).toBe(404);
+  });
+
+  it("TC-ADM-030-09 sends only the changed fields with the token and maps the ERP's field messages to codes", async () => {
+    let sent: Record<string, unknown> = {};
+    server.use(
+      http.post(`${V1}portal.patient.update_details`, async ({ request }) => {
+        sent = (await request.json()) as Record<string, unknown>;
+        return HttpResponse.json({ data: erp({ first_name: "Meera Devi" }) });
+      }),
+    );
+    const { POST } = await import("@/app/api/patients/[id]/details/route");
+    const call = (body: unknown) =>
+      POST(
+        new Request("https://p.test/x", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify(body),
+        }),
+        ctx,
+      ) as Promise<Response>;
+    expect(
+      (await call({ firstName: "Meera Devi", expectedModified: "m1" })).status,
+    ).toBe(200);
+    expect(sent).toEqual({
+      patient: "FXO-1",
+      first_name: "Meera Devi",
+      expected_modified: "m1",
+    });
+    server.use(
+      http.post(`${V1}portal.patient.update_details`, () =>
+        HttpResponse.json(
+          {
+            error: {
+              code: "VALIDATION_ERROR",
+              message: "x",
+              fields: {
+                date_of_birth: "Patients must be 18 or older.",
+                email: "Enter a valid email.",
+              },
+            },
+          },
+          { status: 422 },
+        ),
+      ),
+    );
+    const bad = await (
+      await call({ dateOfBirth: "2015-01-01", expectedModified: "m1" })
+    ).json();
+    expect(bad.error.details.fields).toEqual({
+      dateOfBirth: "dob_young",
+      email: "invalid",
+    });
+  });
+
+  it("TC-ADM-030-10 the mobile change goes to change_mobile and a taken number becomes a code", async () => {
+    server.use(
+      http.post(`${V1}portal.patient.change_mobile`, () =>
+        HttpResponse.json(
+          {
+            error: {
+              code: "VALIDATION_ERROR",
+              message: "x",
+              fields: {
+                mobile:
+                  "A patient with this mobile number already exists. Open their record from Patients instead.",
+              },
+            },
+          },
+          { status: 422 },
+        ),
+      ),
+    );
+    const { POST } =
+      await import("@/app/api/patients/[id]/details/mobile/route");
+    const res = await POST(
+      new Request("https://p.test/x", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ mobile: "9123456780", expectedModified: "m1" }),
+      }),
+      ctx,
+    );
+    expect((await res.json()).error.details.fields).toEqual({
+      mobile: "mobile_taken",
+    });
+  });
+});
