@@ -149,3 +149,51 @@ export const mapFoodWeek = (data: unknown): FoodWeek => {
     loggedFromPlan: w.logged_from_plan,
   };
 };
+
+const customFood = z.object({
+  id: z.string(),
+  food_name: z.string(),
+  quantity: z.number(),
+  measure: z.string(),
+  calories: z.number(),
+  protein: z.number(),
+  carbs: z.number(),
+  fat: z.number(),
+  fibre: z.number(),
+  flagged: z.boolean(),
+  times_used: z.number(),
+  added_on: z.string(),
+});
+export type CustomFood = {
+  id: string;
+  name: string;
+  quantity: number;
+  measure: string;
+  calories: number;
+  protein: number;
+  carbs: number;
+  fat: number;
+  fibre: number;
+  /** The ERP marks a portion above 2,000 kcal for the dietitian to check. */
+  flagged: boolean;
+  timesUsed: number;
+  addedOn: string;
+};
+export const mapCustomFoods = (data: unknown): CustomFood[] =>
+  z
+    .object({ custom_foods: z.array(customFood) })
+    .parse(data)
+    .custom_foods.map((f) => ({
+      id: f.id,
+      name: f.food_name,
+      quantity: f.quantity,
+      measure: f.measure,
+      calories: f.calories,
+      protein: f.protein,
+      carbs: f.carbs,
+      fat: f.fat,
+      fibre: f.fibre,
+      flagged: f.flagged,
+      timesUsed: f.times_used,
+      addedOn: f.added_on,
+    }));

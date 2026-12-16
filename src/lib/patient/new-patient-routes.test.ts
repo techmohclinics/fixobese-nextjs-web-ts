@@ -1154,3 +1154,54 @@ describe("ADM-130 food log week route", () => {
     expect((await GET(new Request("https://p.test/x"), ctx)).status).toBe(404);
   });
 });
+
+describe("ADM-132 custom foods route", () => {
+  const ctx = { params: Promise.resolve({ id: "FXO-1" }) };
+  it("TC-ADM-132-06 reads the foods; out of scope is a 404; the route has no write handler", async () => {
+    server.use(
+      http.get(`${V1}portal.foods.custom_foods`, () =>
+        HttpResponse.json({
+          data: {
+            custom_foods: [
+              {
+                id: "C1",
+                food_name: "Khichdi",
+                quantity: 1,
+                measure: "bowl",
+                calories: 350,
+                protein: 12,
+                carbs: 50,
+                fat: 8,
+                fibre: 5,
+                flagged: false,
+                times_used: 4,
+                added_on: "2026-12-14T04:52:31.123Z",
+              },
+            ],
+          },
+        }),
+      ),
+    );
+    const mod = await import("@/app/api/patients/[id]/custom-foods/route");
+    const ok = await (
+      await mod.GET(new Request("https://p.test/x"), ctx)
+    ).json();
+    expect(ok.data.foods[0]).toMatchObject({
+      name: "Khichdi",
+      timesUsed: 4,
+      flagged: false,
+    });
+    expect(Object.keys(mod)).toEqual(["GET"]);
+    server.use(
+      http.get(`${V1}portal.foods.custom_foods`, () =>
+        HttpResponse.json(
+          { error: { code: "OUT_OF_SCOPE", message: "x" } },
+          { status: 403 },
+        ),
+      ),
+    );
+    expect((await mod.GET(new Request("https://p.test/x"), ctx)).status).toBe(
+      404,
+    );
+  });
+});

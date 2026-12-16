@@ -1474,6 +1474,17 @@ export const UI_LABEL = {
   ADMIN_FOODLOG_WEEK_NONE: "-",
   ADMIN_FOODLOG_NO_PLAN_LABEL: "No diet plan yet",
   ADMIN_FOODLOG_WEEK_ERROR: "The week summary can't be loaded right now.",
+  ADMIN_CUSTOMFOODS_TITLE: "Custom foods",
+  ADMIN_CUSTOMFOODS_NAME_COLUMN: "Food name",
+  ADMIN_CUSTOMFOODS_PORTION_COLUMN: "Quantity and measure",
+  ADMIN_CUSTOMFOODS_CAL_COLUMN: "Cal",
+  ADMIN_CUSTOMFOODS_MACROS_COLUMN: "Macros",
+  ADMIN_CUSTOMFOODS_ADDED_COLUMN: "Date added",
+  ADMIN_CUSTOMFOODS_USED_COLUMN: "Times used",
+  ADMIN_CUSTOMFOODS_FLAG_BADGE: "Check values",
+  ADMIN_CUSTOMFOODS_EMPTY: "No custom foods yet.",
+  ADMIN_CUSTOMFOODS_LOAD_ERROR: "The custom foods can't be loaded right now.",
+  ADMIN_CUSTOMFOODS_MACROS_VALUE: "P {p} g · C {c} g · F {f} g · Fibre {fi} g",
 } as const;
 
 export type UiLabelKey = keyof typeof UI_LABEL;

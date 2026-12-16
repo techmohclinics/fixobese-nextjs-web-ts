@@ -12,6 +12,7 @@ vi.mock("@/lib/api/client", async (orig) => ({
   apiRequest: (...args: unknown[]) => request(...args),
 }));
 afterEach(() => {
+  custom = [];
   cleanup();
   vi.clearAllMocks();
 });
@@ -66,12 +67,14 @@ const erpWeek = (over: object = {}) => ({
   loggedFromPlan: "18 of 28 planned meals",
   ...over,
 });
+let custom: object[] = [];
 const serve = (
   day: object,
   loggedDays = ["2026-12-14", "2026-12-16"],
   week = erpWeek(),
 ) =>
   request.mockImplementation(async (path: string) => {
+    if (path.includes("/custom-foods")) return { data: { foods: custom } };
     if (path.includes("/food-log/week")) return { data: week };
     const date = /date=([\d-]+)/.exec(path)?.[1];
     return {
@@ -262,5 +265,75 @@ describe("ADM-128/129 food log tab", () => {
       await screen.findByText("The week summary can't be loaded right now."),
     ).toBeVisible();
     expect(screen.getByText("1,240 / 1,800 kcal")).toBeVisible();
+  });
+
+  const food = (over: object = {}) => ({
+    id: "C1",
+    name: "Grandma's khichdi",
+    quantity: 1,
+    measure: "bowl",
+    calories: 350,
+    protein: 12,
+    carbs: 50,
+    fat: 8,
+    fibre: 5,
+    flagged: false,
+    timesUsed: 4,
+    addedOn: "2026-12-14T04:52:31.123Z",
+    ...over,
+  });
+
+  it("TC-ADM-132-01 custom foods list name, portion, Cal, macros, date added and times used, read only", async () => {
+    custom = [
+      food(),
+      food({ id: "C2", name: "Sweet box", calories: 2001, flagged: true }),
+    ];
+    serve(erpDay());
+    open();
+    const table = await screen.findByRole("table");
+    expect(
+      within(table)
+        .getAllByRole("columnheader")
+        .map((h) => h.textContent),
+    ).toEqual([
+      "Food name",
+      "Quantity and measure",
+      "Cal",
+      "Macros",
+      "Date added",
+      "Times used",
+    ]);
+    const row = within(table).getByText("Grandma's khichdi").closest("tr")!;
+    expect(row).toHaveTextContent("1 bowl");
+    expect(row).toHaveTextContent("350");
+    expect(row).toHaveTextContent("P 12 g · C 50 g · F 8 g · Fibre 5 g");
+    expect(row).toHaveTextContent("14 Dec 2026");
+    expect(within(table).queryAllByRole("button")).toHaveLength(0);
+  });
+
+  it("TC-ADM-132-02 only a flagged food shows 'Check values'", async () => {
+    custom = [
+      food(),
+      food({ id: "C2", name: "Sweet box", calories: 2001, flagged: true }),
+    ];
+    serve(erpDay());
+    open();
+    const flagged = await screen.findByText("Check values");
+    expect(flagged.closest("tr")).toHaveTextContent("Sweet box");
+    expect(screen.getAllByText("Check values")).toHaveLength(1);
+  });
+
+  it("TC-ADM-132-03 no custom foods says so", async () => {
+    serve(erpDay());
+    open();
+    expect(await screen.findByText("No custom foods yet.")).toBeVisible();
+  });
+
+  it("TC-ADM-132-05 a name with markup is shown as plain text", async () => {
+    custom = [food({ name: "<script>alert(1)</script>" })];
+    serve(erpDay());
+    open();
+    expect(await screen.findByText("<script>alert(1)</script>")).toBeVisible();
+    expect(document.querySelector("script")).toBeNull();
   });
 });

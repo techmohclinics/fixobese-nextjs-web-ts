@@ -5350,5 +5350,49 @@
   "ADMIN_FOODLOG_WEEK_ERROR": {
     "type": "STRING",
     "value": "The week summary can't be loaded right now."
+  },
+  "ADMIN_CUSTOMFOODS_TITLE": {
+    "type": "STRING",
+    "value": "Custom foods"
+  },
+  "ADMIN_CUSTOMFOODS_NAME_COLUMN": {
+    "type": "STRING",
+    "value": "Food name"
+  },
+  "ADMIN_CUSTOMFOODS_PORTION_COLUMN": {
+    "type": "STRING",
+    "value": "Quantity and measure"
+  },
+  "ADMIN_CUSTOMFOODS_CAL_COLUMN": {
+    "type": "STRING",
+    "value": "Cal"
+  },
+  "ADMIN_CUSTOMFOODS_MACROS_COLUMN": {
+    "type": "STRING",
+    "value": "Macros"
+  },
+  "ADMIN_CUSTOMFOODS_ADDED_COLUMN": {
+    "type": "STRING",
+    "value": "Date added"
+  },
+  "ADMIN_CUSTOMFOODS_USED_COLUMN": {
+    "type": "STRING",
+    "value": "Times used"
+  },
+  "ADMIN_CUSTOMFOODS_FLAG_BADGE": {
+    "type": "STRING",
+    "value": "Check values"
+  },
+  "ADMIN_CUSTOMFOODS_EMPTY": {
+    "type": "STRING",
+    "value": "No custom foods yet."
+  },
+  "ADMIN_CUSTOMFOODS_LOAD_ERROR": {
+    "type": "STRING",
+    "value": "The custom foods can't be loaded right now."
+  },
+  "ADMIN_CUSTOMFOODS_MACROS_VALUE": {
+    "type": "STRING",
+    "value": "P {p} g · C {c} g · F {f} g · Fibre {fi} g"
   }
 }

@@ -15,6 +15,7 @@ import {
 } from "@/lib/patient/food-log";
 import { formatFlagDay } from "@/lib/wellbeing/flags";
 import type { PlainUiLabelKey } from "@/types";
+import CustomFoodsCard from "@/components/patient/custom-foods-card";
 import Badge from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import Input from "@/components/ui/input";
@@ -360,6 +361,7 @@ export default function FoodLogTab({
           </Card>
         ))
       )}
+      <CustomFoodsCard patientId={patientId} />
     </div>
   );
 }

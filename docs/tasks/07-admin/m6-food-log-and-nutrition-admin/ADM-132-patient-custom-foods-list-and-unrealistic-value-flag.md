@@ -6,7 +6,7 @@
 | Portal | Admin / Support (and Super-admin by capability) |
 | Type | Feature |
 | Priority | P2 |
-| Initial status | TO DO |
+| Initial status | READY FOR REVIEW |
 | Blocked by | ERP nutrition tasks C15 to C22 (food log, diet plan and targets endpoints are not in the guide; no endpoint name yet) |
 | Depends on | ADM-128, FND-013, FND-015 |
 | FRD reference | FRD_Fixobese_Admin_Records_Food_docx.txt Part B 12, 15 (audit) |
@@ -52,3 +52,5 @@
 | TC-ADM-132-05 | Component | P1 | Name '<script>' | Render | Escaped | AC-5 |
 | TC-ADM-132-06 | Authz | P0 | No food_log.view | Call list | 403; not-found | AC-6 |
 | TC-ADM-132-LBL | Component | P2 | Label catalogue | Every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; render the screen with each label replaced by its key | No hard-coded English text is shown; a missing key fails the label check | none (labels) |
+
+**Progress notes (2026-12-16)** — 'Custom foods' card at the bottom of the Food log tab, from `foods.custom_foods` through `GET /api/patients/<id>/custom-foods` (out of scope = 404). Columns: food name, quantity and measure, Cal, macros (P / C / F / Fibre in grams), date added (DD MMM YYYY), times used; newest first as the ERP sends them. The flag is the ERP's `flagged` (a portion above 2,000 kcal; this answers open question 22 for the threshold) and shows as a 'Check values' badge. Names are plain text. View only: the route has a GET and nothing else, and the card has no buttons. Empty state 'No custom foods yet.' and an error with Try again. The audit of flagged foods is the ERP's. Not checked in a browser.
