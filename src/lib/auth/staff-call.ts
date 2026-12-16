@@ -62,7 +62,9 @@ export async function staffCall<T>(
   } catch (error) {
     if (isV1Error(error) && SESSION_ENDED.includes(error.code)) {
       const res = apiFailure(error.code.toLowerCase(), 401);
-      clearTokens(res);
+      // Another tab may have just rotated the refresh token and set new cookies. The browser
+      // retries once with whatever it holds now (`apiRequest`); only a second refusal clears them.
+      if (error.code !== "REFRESH_INVALID") clearTokens(res);
       throw res;
     }
     throw error;

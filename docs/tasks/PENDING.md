@@ -45,9 +45,9 @@ How to read it: **Owner** says who has to act. Items marked *ERP* need the ERP t
 | [ ] | Active clinic is chosen in the shell (kept in `localStorage`, `onClinicChange` callback) but no data call uses it yet; module screens must scope their requests by the active clinic. Confirm with the ERP team whether the API takes a clinic parameter or returns all assigned clinics | FND-006 |
 | [ ] | Endocrinologists who also hold the admin role: how the admin flag arrives in `me` (role list or separate field) and which admin-only menu items it adds; the navy theme stays, there is no separate admin portal | FND-006, FND-012 |
 | [ ] | Role dashboards from the design team: Endocrinologist/admin "Today" (KPI strip, schedule timeline, action queue), Dietitian "Diet tracking" (period tabs, patient table, follow-through table), Gym coach "Plan builder" (week tabs, day accordion). Build inside the module tasks 03/04/05 using the role theme | Figma nodes 1795:3053, 3346, 3907 |
-| [ ] | Retry `auth.logout` after a 401 (refresh once, call again) so the ERP session is closed | FND-007, FND-011 |
-| [ ] | Re-read the refresh cookie on `REFRESH_INVALID` (another tab may have refreshed) | FND-011 |
-| [ ] | Route-level rate limit on our sign-in route (AC-12); the ERP also limits | FND-007 |
+| [x] | Retry `auth.logout` after a 401 (refresh once, call again) so the ERP session is closed. Done 2026-12-16: the logout route goes through `staffCall`. | FND-007, FND-011 |
+| [x] | Re-read the refresh cookie on `REFRESH_INVALID` (another tab may have refreshed). Done 2026-12-16 in a different shape: the server cannot re-read a cookie inside one request, so a `REFRESH_INVALID` now answers 401 `refresh_invalid` without clearing the cookies, `apiRequest` retries once (the browser then sends the other tab's new cookie) and only a second refusal calls sign-out. | FND-011 |
+| [x] | Route-level rate limit on our sign-in route (AC-12); the ERP also limits. Done 2026-12-16: 5 a minute per email hash, 10 per address, 429 `rate_limited` with Retry-After; the counter is in one server instance's memory, so with several instances the ERP's limit is the real ceiling. | FND-007 |
 | [ ] | Absolute-session (12 h) messaging | FND-011 |
 | [ ] | Server-side scope for lists (AC-10) and denied-write audit (AC-8): built per feature endpoint | FND-012 |
 | [ ] | Wire `useSafeSubmit`, `SubmitFeedback` and the unsaved guard into `FormDialog` (its close prompt and in-flight guard still use local code) | FND-013, FND-017 |

@@ -5,6 +5,7 @@ import { challengeSchema } from "@/lib/auth/types";
 import { setChallenge } from "@/lib/auth/session-cookies";
 import { completeSignIn } from "@/lib/auth/complete-sign-in";
 import { failFromError } from "@/lib/auth/route-helpers";
+import { clientIp, hashKey, hit } from "@/lib/security/rate-limit";
 import { PORTAL_ROLES } from "@/lib/portal-role";
 
 const requestSchema = z.object({
@@ -25,6 +26,19 @@ export async function POST(request: Request) {
   );
   if (!parsed.success) return apiFailure("invalid_request", 400);
   const { email, password, keepSignedIn, portal } = parsed.data;
+
+  // Before the ERP is called: 5 a minute for one email, 10 a minute for one address.
+  const ip = clientIp(request);
+  const byEmail = hit(`sign-in:email:${hashKey(email)}`, 5);
+  const byIp = ip ? hit(`sign-in:ip:${hashKey(ip)}`, 10) : null;
+  if (!byEmail.allowed || (byIp && !byIp.allowed)) {
+    const res = apiFailure("rate_limited", 429);
+    res.headers.set(
+      "Retry-After",
+      String(Math.max(byEmail.retryAfterSeconds, byIp?.retryAfterSeconds ?? 0)),
+    );
+    return res;
+  }
 
   try {
     const { data } = await erpV1<unknown>({

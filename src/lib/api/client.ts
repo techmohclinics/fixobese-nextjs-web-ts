@@ -145,6 +145,7 @@ export async function apiRequest<T>(
   const deadline =
     timeoutMs ?? (isFormData ? UPLOAD_TIMEOUT_MS : DEFAULT_TIMEOUT_MS);
 
+  let refreshRetried = false;
   const attempt = async (): Promise<ApiSuccess<T>> => {
     const timeout = new AbortController();
     const timer = setTimeout(() => timeout.abort(), deadline);
@@ -176,11 +177,23 @@ export async function apiRequest<T>(
 
     if (isApiEnvelope<T>(payload)) {
       if (!response.ok || !payload.success) {
-        throw toAppError(
+        const failed = toAppError(
           response,
           payload.success ? undefined : payload.error,
           requestId,
         );
+        if (failed.status === 401 && failed.code === "refresh_invalid") {
+          // Another tab may have refreshed the session meanwhile: its cookie is in this
+          // browser now, so one more try. A second refusal ends the session for real.
+          if (!refreshRetried) {
+            refreshRetried = true;
+            return attempt();
+          }
+          void fetch("/api/auth/logout", { method: "POST" }).catch(
+            () => undefined,
+          );
+        }
+        throw failed;
       }
       if (schema) parseResponse(schema, payload.data, requestId);
       return payload;

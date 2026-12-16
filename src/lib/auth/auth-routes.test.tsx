@@ -439,3 +439,107 @@ describe("TC-FND-007-25 2-step settings route", () => {
     expect(res.headers.get("set-cookie")).toMatch(/fixobese_access=fxa_new/);
   });
 });
+
+describe("FND foundation hardening", () => {
+  it("TC-FND-007-14 the sixth sign-in a minute for one email is 429 rate_limited with Retry-After, before the ERP is called", async () => {
+    let erpCalls = 0;
+    server.use(
+      http.post(`${V1}auth.staff_login`, () => {
+        erpCalls += 1;
+        return HttpResponse.json({ data: challenge });
+      }),
+    );
+    const { POST } = await import("@/app/api/auth/sign-in/route");
+    const send = (email: string) =>
+      POST(post("/api/auth/sign-in", { email, password: "Passw0rd1" }));
+    for (let i = 0; i < 5; i += 1)
+      expect((await send("limit@fixobese.in")).status).toBe(200);
+    const sixth = await send("limit@fixobese.in");
+    expect(sixth.status).toBe(429);
+    expect((await sixth.json()).error.code).toBe("rate_limited");
+    expect(Number(sixth.headers.get("Retry-After"))).toBeGreaterThan(0);
+    expect(erpCalls).toBe(5);
+    expect((await send("other@fixobese.in")).status).toBe(200);
+  });
+
+  it("TC-FND-007-15 a limited sign-in leaves no email in the counter key", async () => {
+    const { hashKey } = await import("@/lib/security/rate-limit");
+    expect(hashKey("a@fixobese.in")).not.toContain("fixobese");
+  });
+
+  it("TC-FND-011-20 sign-out with an expired access token refreshes once and still closes the ERP session", async () => {
+    jar.set("fixobese_access", "fxa_old");
+    jar.set("fixobese_refresh", "fxr_1");
+    let closedWith = "";
+    server.use(
+      http.post(`${V1}auth.logout`, ({ request }) => {
+        const token = request.headers.get("authorization");
+        if (token === "Bearer fxa_old")
+          return HttpResponse.json(
+            { error: { code: "UNAUTHENTICATED", message: "x" } },
+            { status: 401 },
+          );
+        closedWith = token ?? "";
+        return HttpResponse.json({ data: {} });
+      }),
+      http.post(`${V1}auth.refresh`, () =>
+        HttpResponse.json({
+          data: {
+            access_token: "fxa_new",
+            access_expires_in: 899,
+            refresh_token: "fxr_2",
+            refresh_expires_in: 43199,
+          },
+        }),
+      ),
+    );
+    const { POST } = await import("@/app/api/auth/logout/route");
+    const res = await POST();
+    expect(res.status).toBe(200);
+    expect(closedWith).toBe("Bearer fxa_new");
+    expect(res.headers.getSetCookie().join("\n")).toMatch(/fixobese_access=;/);
+  });
+
+  it("TC-FND-011-21 a refused refresh token is a 401 refresh_invalid that does not clear the cookies another tab may have just set", async () => {
+    jar.set("fixobese_refresh", "fxr_stale");
+    server.use(
+      http.post(`${V1}auth.refresh`, () =>
+        HttpResponse.json(
+          { error: { code: "REFRESH_INVALID", message: "x" } },
+          { status: 401 },
+        ),
+      ),
+      http.post(`${V1}portal.patient.clinics`, () =>
+        HttpResponse.json({ data: {} }),
+      ),
+    );
+    const { staffCall } = await import("@/lib/auth/staff-call");
+    const thrown = await staffCall("portal.patient.clinics", {}).catch(
+      (error: Response) => error,
+    );
+    const res = thrown as Response;
+    expect(res.status).toBe(401);
+    expect((await res.json()).error.code).toBe("refresh_invalid");
+    expect(res.headers.getSetCookie().join("\n")).not.toMatch(
+      /fixobese_refresh=;/,
+    );
+  });
+
+  it("TC-FND-011-22 other ended-session codes still clear the cookies", async () => {
+    jar.set("fixobese_refresh", "fxr_1");
+    server.use(
+      http.post(`${V1}auth.refresh`, () =>
+        HttpResponse.json(
+          { error: { code: "SESSION_EXPIRED", message: "x" } },
+          { status: 401 },
+        ),
+      ),
+    );
+    const { staffCall } = await import("@/lib/auth/staff-call");
+    const res = (await staffCall("portal.patient.clinics", {}).catch(
+      (error: Response) => error,
+    )) as Response;
+    expect(res.status).toBe(401);
+    expect(res.headers.getSetCookie().join("\n")).toMatch(/fixobese_refresh=;/);
+  });
+});

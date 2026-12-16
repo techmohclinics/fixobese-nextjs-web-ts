@@ -1,18 +1,14 @@
 import { apiSuccess } from "@/lib/api/response";
-import { erpV1 } from "@/lib/erp";
-import {
-  clearChallenge,
-  clearTokens,
-  readTokens,
-} from "@/lib/auth/session-cookies";
+import { staffCall } from "@/lib/auth/staff-call";
+import { clearChallenge, clearTokens } from "@/lib/auth/session-cookies";
 
-/** Ends this session on the server, then always clears the cookies, even if the call failed. */
+/**
+ * Ends this session on the server, then always clears the cookies, even if the call failed.
+ * An expired access token is refreshed once and the call repeated (`staffCall`), so the ERP
+ * session is really closed and not left open until it times out.
+ */
 export async function POST() {
-  const { access } = await readTokens();
-  if (access)
-    await erpV1({ method: "auth.logout", body: {}, accessToken: access }).catch(
-      () => undefined,
-    );
+  await staffCall("auth.logout", {}).catch(() => undefined);
   const res = apiSuccess({ signedOut: true });
   clearTokens(res);
   clearChallenge(res);
