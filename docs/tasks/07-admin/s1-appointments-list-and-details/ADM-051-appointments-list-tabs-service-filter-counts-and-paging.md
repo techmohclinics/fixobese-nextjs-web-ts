@@ -6,7 +6,7 @@
 | Portal | Admin / Support |
 | Type | Feature |
 | Priority | P0 |
-| Initial status | TO DO |
+| Initial status | READY FOR REVIEW |
 | Blocked by | none |
 | Depends on | ADM-050, SHR-011, FND-006 |
 | FRD reference | FRD_Fixobese_Admin_Appointment_Booking_docx.txt 3, 3.1 |
@@ -65,3 +65,5 @@ UI wording: the FRD (copied from the app) says Nutritionist and Gym trainer; the
 | TC-ADM-051-06 | Authz | P0 | User without appointment.view | Open URL; replay API call | Forbidden state; 403 from server | AC-7 |
 | TC-ADM-051-07 | Component | P1 | API fails | Open page | Error state with Try again; counts retained | AC-8 |
 | TC-ADM-051-LBL | Component | P1 | Task finished | Check every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; render the screen with each label replaced by its key | No hard-coded English text is shown; a missing key fails the label check | all label keys |
+
+**Progress notes (2026-12-16)** — Appointments page at `/appointments` (Scheduling menu item, `appointment.view`), from `scheduling.appointments` through `GET /api/appointments?tab&service&clinic&page&pageSize` (a page size over 100 is cut to the ERP's limit; a bad service is 422). Tabs Upcoming / Today / Past / Cancelled with the ERP's counts (kept when a later load fails), service filter (All, Endocrinologist, Dietitian, Personal trainer, Counselling session), server paging, tab and service in the URL, empty state and Try again. The search box of the shared list is hidden (`hideSearch`) because the ERP has no search here. The clinic is the one chosen in the sidebar (all clinics when none), so there is no second clinic filter on the page. The Psychologist option is not shown (the ERP matches nothing for it, open question 4). '+ Book appointment' shows with `appointment.book` and opens the ADM-057 dialog. Not checked in a browser.

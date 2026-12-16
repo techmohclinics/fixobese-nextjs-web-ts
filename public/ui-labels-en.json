@@ -5542,5 +5542,169 @@
   "ADMIN_BOOK_BACK_BUTTON": {
     "type": "STRING",
     "value": "Back"
+  },
+  "ADMIN_APPOINTMENTS_TITLE": {
+    "type": "STRING",
+    "value": "Appointments"
+  },
+  "ADMIN_APPOINTMENTS_BOOK_BUTTON": {
+    "type": "STRING",
+    "value": "+ Book appointment"
+  },
+  "ADMIN_APPOINTMENTS_TAB_UPCOMING": {
+    "type": "STRING",
+    "value": "Upcoming"
+  },
+  "ADMIN_APPOINTMENTS_TAB_TODAY": {
+    "type": "STRING",
+    "value": "Today"
+  },
+  "ADMIN_APPOINTMENTS_TAB_PAST": {
+    "type": "STRING",
+    "value": "Past"
+  },
+  "ADMIN_APPOINTMENTS_TAB_CANCELLED": {
+    "type": "STRING",
+    "value": "Cancelled"
+  },
+  "ADMIN_APPOINTMENTS_SERVICE_LABEL": {
+    "type": "STRING",
+    "value": "Service"
+  },
+  "ADMIN_APPOINTMENTS_SERVICE_ALL": {
+    "type": "STRING",
+    "value": "All"
+  },
+  "ADMIN_APPOINTMENTS_SERVICE_NUTRITIONIST": {
+    "type": "STRING",
+    "value": "Dietitian"
+  },
+  "ADMIN_APPOINTMENTS_SERVICE_TRAINER": {
+    "type": "STRING",
+    "value": "Personal trainer"
+  },
+  "ADMIN_APPOINTMENTS_SERVICE_COUNSELLING": {
+    "type": "STRING",
+    "value": "Counselling session"
+  },
+  "ADMIN_APPOINTMENTS_EMPTY": {
+    "type": "STRING",
+    "value": "No appointments in this tab"
+  },
+  "ADMIN_APPOINTMENTS_TABS_ARIA": {
+    "type": "STRING",
+    "value": "Appointment tabs"
+  },
+  "ADMIN_APPOINTMENTS_COLUMN_PATIENT": {
+    "type": "STRING",
+    "value": "Patient"
+  },
+  "ADMIN_APPOINTMENTS_COLUMN_APPOINTMENT": {
+    "type": "STRING",
+    "value": "Appointment"
+  },
+  "ADMIN_APPOINTMENTS_COLUMN_DATE_TIME": {
+    "type": "STRING",
+    "value": "Date & Time"
+  },
+  "ADMIN_APPOINTMENTS_COLUMN_ATTEND": {
+    "type": "STRING",
+    "value": "Attend"
+  },
+  "ADMIN_APPOINTMENTS_COLUMN_BOOKED_BY": {
+    "type": "STRING",
+    "value": "Booked by"
+  },
+  "ADMIN_APPOINTMENTS_COLUMN_STATUS": {
+    "type": "STRING",
+    "value": "Status"
+  },
+  "ADMIN_APPOINTMENTS_COLUMN_CAN_CHANGE": {
+    "type": "STRING",
+    "value": "Patient can change"
+  },
+  "ADMIN_APPOINTMENTS_NEW_PATIENT_BADGE": {
+    "type": "STRING",
+    "value": "New patient"
+  },
+  "ADMIN_APPOINTMENTS_IN_PERSON_CHIP": {
+    "type": "STRING",
+    "value": "In person"
+  },
+  "ADMIN_APPOINTMENTS_ONLINE_CHIP": {
+    "type": "STRING",
+    "value": "Online"
+  },
+  "ADMIN_APPOINTMENTS_LINK_SENT_CHIP": {
+    "type": "STRING",
+    "value": "{provider} · link sent"
+  },
+  "ADMIN_APPOINTMENTS_LINK_PENDING_CHIP": {
+    "type": "STRING",
+    "value": "Link pending"
+  },
+  "ADMIN_APPOINTMENTS_BOOKED_BY_APP": {
+    "type": "STRING",
+    "value": "App"
+  },
+  "ADMIN_APPOINTMENTS_BOOKED_BY_CLINIC": {
+    "type": "STRING",
+    "value": "Clinic"
+  },
+  "ADMIN_APPOINTMENTS_STATUS_BOOKED": {
+    "type": "STRING",
+    "value": "Booked"
+  },
+  "ADMIN_APPOINTMENTS_STATUS_MOVED": {
+    "type": "STRING",
+    "value": "Moved"
+  },
+  "ADMIN_APPOINTMENTS_STATUS_AWAITING": {
+    "type": "STRING",
+    "value": "Awaiting Outcome"
+  },
+  "ADMIN_APPOINTMENTS_STATUS_COMPLETED": {
+    "type": "STRING",
+    "value": "Completed"
+  },
+  "ADMIN_APPOINTMENTS_STATUS_DID_NOT_ATTEND": {
+    "type": "STRING",
+    "value": "Didn't Attend"
+  },
+  "ADMIN_APPOINTMENTS_STATUS_CANCELLED": {
+    "type": "STRING",
+    "value": "Cancelled"
+  },
+  "ADMIN_APPOINTMENTS_CAN_CHANGE_UNTIL": {
+    "type": "STRING",
+    "value": "Until {datetime}"
+  },
+  "ADMIN_APPOINTMENTS_CAN_CHANGE_CHANGE_ONLY": {
+    "type": "STRING",
+    "value": "Change only · until {datetime}"
+  },
+  "ADMIN_APPOINTMENTS_CAN_CHANGE_CLOSED": {
+    "type": "STRING",
+    "value": "Closed · Patient calls the clinic"
+  },
+  "ADMIN_APPOINTMENTS_CAN_CHANGE_CLINIC_ONLY": {
+    "type": "STRING",
+    "value": "Clinic only"
+  },
+  "ADMIN_APPOINTMENTS_SAME_VISIT": {
+    "type": "STRING",
+    "value": "Same visit · {service} {time}"
+  },
+  "ADMIN_APPOINTMENTS_IN_HOURS": {
+    "type": "STRING",
+    "value": "in {n} h"
+  },
+  "ADMIN_APPOINTMENTS_IN_DAYS": {
+    "type": "STRING",
+    "value": "in {n} days"
+  },
+  "ADMIN_APPOINTMENTS_PAST": {
+    "type": "STRING",
+    "value": "Past"
   }
 }

@@ -1311,3 +1311,45 @@ describe("ADM-131 diet plan route", () => {
     );
   });
 });
+
+describe("ADM-051 appointments route", () => {
+  it("TC-ADM-051-09 sends tab, service, clinic and page to the ERP; a page size over 100 is cut; a bad service is 422", async () => {
+    let asked = "";
+    server.use(
+      http.get(`${V1}portal.scheduling.appointments`, ({ request }) => {
+        asked = new URL(request.url).search;
+        return HttpResponse.json({
+          data: {
+            tab: "past",
+            counts: { upcoming: 1, today: 0, past: 2, cancelled: 0 },
+            needing_outcome: 1,
+            page: 2,
+            page_size: 100,
+            total: 2,
+            rows: [],
+          },
+        });
+      }),
+    );
+    const { GET } = await import("@/app/api/appointments/route");
+    const ok = await (
+      await GET(
+        new Request(
+          "https://p.test/x?tab=past&service=nutritionist&clinic=T1&page=2&pageSize=500",
+        ),
+      )
+    ).json();
+    expect(ok.data).toMatchObject({
+      counts: { past: 2 },
+      needingOutcome: 1,
+      total: 2,
+    });
+    expect(asked).toContain("tab=past");
+    expect(asked).toContain("service=nutritionist");
+    expect(asked).toContain("clinic=T1");
+    expect(asked).toContain("page_size=100");
+    expect(
+      (await GET(new Request("https://p.test/x?service=psychic"))).status,
+    ).toBe(422);
+  });
+});

@@ -59,6 +59,8 @@ export type ListScreenProps<T> = {
   emptyKey?: PlainUiLabelKey;
   /** Suffix for the footer, for example the clinic. */
   footerContext?: string;
+  /** Hides the search box when the data has nothing to search (for example appointments). */
+  hideSearch?: boolean;
   /** Extra filters rendered next to the search box. */
   toolbar?: ReactNode;
 };
@@ -182,14 +184,16 @@ function ListScreenInner<T>(props: ListScreenProps<T>) {
   return (
     <section className="grid grid-cols-[minmax(0,1fr)] gap-3">
       <div className="flex flex-wrap items-center gap-3">
-        <Input
-          aria-label={getUiLabel("COMMON_SEARCH_ARIA")}
-          className="max-w-sm"
-          onChange={(event) => state.setQuery(event.target.value)}
-          placeholder={getUiLabel("COMMON_SEARCH_PLACEHOLDER")}
-          type="search"
-          value={state.query}
-        />
+        {props.hideSearch ? null : (
+          <Input
+            aria-label={getUiLabel("COMMON_SEARCH_ARIA")}
+            className="max-w-sm"
+            onChange={(event) => state.setQuery(event.target.value)}
+            placeholder={getUiLabel("COMMON_SEARCH_PLACEHOLDER")}
+            type="search"
+            value={state.query}
+          />
+        )}
         {props.toolbar}
       </div>
       <div className="rounded-xl border bg-card">

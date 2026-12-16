@@ -6,7 +6,7 @@
 | Portal | Admin / Support |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | TO DO |
+| Initial status | READY FOR REVIEW |
 | Blocked by | none |
 | Depends on | ADM-051 |
 | FRD reference | FRD_Fixobese_Admin_Appointment_Booking_docx.txt 3.2, 3.3, 1.3 |
@@ -78,3 +78,5 @@ UI wording: the FRD (copied from the app) says Nutritionist and Gym trainer; the
 | TC-ADM-052-06 | Authz | P0 | Front desk of clinic A, row of clinic B | Call list with clinic B | No rows (ERP returns none); link url null for non-front-desk | AC-2 |
 | TC-ADM-052-07 | E2E | P1 | Any row | Click Details | Details dialog opens for that appointment | AC-8 |
 | TC-ADM-052-LBL | Component | P1 | Task finished | Check every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; render the screen with each label replaced by its key | No hard-coded English text is shown; a missing key fails the label check | all label keys |
+
+**Progress notes (2026-12-16)** — Row cells: patient name and ID ('New patient' when the record is missing), service and practitioner with 'Same visit · Dietitian 11:45 AM' for a paired visit, date and time in clinic time (Asia/Kolkata) with 'in 3 h' / 'in 5 days' / 'Past', Attend (In person with the clinic; Online with 'Google Meet · link sent' or 'Link pending', the URL never leaves the server), Booked by, status chip with the exact status text, and Patient can change (Until, Change only · until, Closed · Patient calls the clinic, Clinic only). `series_label` and `trial` are not drawn (always null). Not done: the Details button (AC-8), which waits for the details dialog ADM-055. Not checked in a browser.

@@ -57,3 +57,5 @@ ERP guide wins over the FRD: there is no free-slot endpoint (B36), so the user t
 | TC-ADM-060-07 | API | P1 | Time without offset | Submit | Request site time; summary equal | AC-7 |
 | TC-ADM-060-08 | Authz | P0 | Without appointment.book | Replay book | 403 | AC-8 |
 | TC-ADM-060-LBL | Component | P1 | Task finished | Check every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; render the screen with each label replaced by its key | No hard-coded English text is shown; a missing key fails the label check | all label keys |
+
+**ERP questions (2026-12-16)** — Checked the v2 guide: no endpoint lists the appointment types, and `free_days`, `free_slots` and `book` all require `appointment_type` (open question 15). Needed from the ERP team: a list of appointment types per service with default minutes and whether online is allowed, or confirmation that one default type per service is the rule and its ids.
