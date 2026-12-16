@@ -1810,6 +1810,44 @@ export const UI_LABEL = {
   ADMIN_RECORDS_OPEN_ERROR: "We couldn't open this document. Please try again.",
   ADMIN_MEDICINES_PRESCRIBE_BUTTON: "Prescribe",
   ADMIN_RX_PDF_UNAVAILABLE_ERROR: "The prescription file isn't available.",
+  ADMIN_DIETTEMPLATES_TITLE: "Diet templates",
+  ADMIN_DIETTEMPLATES_SUBTITLE:
+    "Starting macro targets a dietitian can apply to a patient. Shared with the Dietitian portal.",
+  ADMIN_DIETTEMPLATES_USED_IN: "Used when a dietitian sets macro targets",
+  ADMIN_DIETTEMPLATES_ADD_BUTTON: "Add template",
+  ADMIN_DIETTEMPLATES_ADD_TITLE: "Add diet template",
+  ADMIN_DIETTEMPLATES_EDIT_TITLE: "Edit diet template",
+  ADMIN_DIETTEMPLATES_EMPTY: "No diet templates yet",
+  ADMIN_DIETTEMPLATES_COLUMN_NAME: "Template",
+  ADMIN_DIETTEMPLATES_COLUMN_CALORIES: "Calories",
+  ADMIN_DIETTEMPLATES_COLUMN_PROTEIN: "Protein (g)",
+  ADMIN_DIETTEMPLATES_COLUMN_CARBOHYDRATE: "Carbohydrate (g)",
+  ADMIN_DIETTEMPLATES_COLUMN_FAT: "Fat (g)",
+  ADMIN_DIETTEMPLATES_COLUMN_FIBRE: "Fibre (g)",
+  ADMIN_DIETTEMPLATES_NAME_LABEL: "Template name",
+  ADMIN_DIETTEMPLATES_NAME_PLACEHOLDER: "e.g. Weight loss 1600",
+  ADMIN_DIETTEMPLATES_CALORIES_LABEL: "Calories",
+  ADMIN_DIETTEMPLATES_CALORIES_PLACEHOLDER: "800 to 4,000",
+  ADMIN_DIETTEMPLATES_PROTEIN_LABEL: "Protein (g)",
+  ADMIN_DIETTEMPLATES_PROTEIN_PLACEHOLDER: "20 to 300",
+  ADMIN_DIETTEMPLATES_CARBOHYDRATE_LABEL: "Carbohydrate (g)",
+  ADMIN_DIETTEMPLATES_CARBOHYDRATE_PLACEHOLDER: "20 to 500",
+  ADMIN_DIETTEMPLATES_FAT_LABEL: "Fat (g)",
+  ADMIN_DIETTEMPLATES_FAT_PLACEHOLDER: "10 to 200",
+  ADMIN_DIETTEMPLATES_FIBRE_LABEL: "Fibre (g)",
+  ADMIN_DIETTEMPLATES_FIBRE_PLACEHOLDER: "5 to 80",
+  ADMIN_DIETTEMPLATES_NAME_REQUIRED: "Template is mandatory.",
+  ADMIN_DIETTEMPLATES_NAME_TOO_LONG: "Template can have at most 60 characters.",
+  ADMIN_DIETTEMPLATES_CALORIES_ERROR:
+    "Calories must be a whole number between 800 and 4,000.",
+  ADMIN_DIETTEMPLATES_PROTEIN_ERROR:
+    "Protein must be a whole number between 20 and 300.",
+  ADMIN_DIETTEMPLATES_CARBOHYDRATE_ERROR:
+    "Carbohydrate must be a whole number between 20 and 500.",
+  ADMIN_DIETTEMPLATES_FAT_ERROR:
+    "Fat must be a whole number between 10 and 200.",
+  ADMIN_DIETTEMPLATES_FIBRE_ERROR:
+    "Fibre must be a whole number between 5 and 80.",
 } as const;
 
 export type UiLabelKey = keyof typeof UI_LABEL;

@@ -6618,5 +6618,133 @@
   "ADMIN_RX_PDF_UNAVAILABLE_ERROR": {
     "type": "STRING",
     "value": "The prescription file isn't available."
+  },
+  "ADMIN_DIETTEMPLATES_TITLE": {
+    "type": "STRING",
+    "value": "Diet templates"
+  },
+  "ADMIN_DIETTEMPLATES_SUBTITLE": {
+    "type": "STRING",
+    "value": "Starting macro targets a dietitian can apply to a patient. Shared with the Dietitian portal."
+  },
+  "ADMIN_DIETTEMPLATES_USED_IN": {
+    "type": "STRING",
+    "value": "Used when a dietitian sets macro targets"
+  },
+  "ADMIN_DIETTEMPLATES_ADD_BUTTON": {
+    "type": "STRING",
+    "value": "Add template"
+  },
+  "ADMIN_DIETTEMPLATES_ADD_TITLE": {
+    "type": "STRING",
+    "value": "Add diet template"
+  },
+  "ADMIN_DIETTEMPLATES_EDIT_TITLE": {
+    "type": "STRING",
+    "value": "Edit diet template"
+  },
+  "ADMIN_DIETTEMPLATES_EMPTY": {
+    "type": "STRING",
+    "value": "No diet templates yet"
+  },
+  "ADMIN_DIETTEMPLATES_COLUMN_NAME": {
+    "type": "STRING",
+    "value": "Template"
+  },
+  "ADMIN_DIETTEMPLATES_COLUMN_CALORIES": {
+    "type": "STRING",
+    "value": "Calories"
+  },
+  "ADMIN_DIETTEMPLATES_COLUMN_PROTEIN": {
+    "type": "STRING",
+    "value": "Protein (g)"
+  },
+  "ADMIN_DIETTEMPLATES_COLUMN_CARBOHYDRATE": {
+    "type": "STRING",
+    "value": "Carbohydrate (g)"
+  },
+  "ADMIN_DIETTEMPLATES_COLUMN_FAT": {
+    "type": "STRING",
+    "value": "Fat (g)"
+  },
+  "ADMIN_DIETTEMPLATES_COLUMN_FIBRE": {
+    "type": "STRING",
+    "value": "Fibre (g)"
+  },
+  "ADMIN_DIETTEMPLATES_NAME_LABEL": {
+    "type": "STRING",
+    "value": "Template name"
+  },
+  "ADMIN_DIETTEMPLATES_NAME_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "e.g. Weight loss 1600"
+  },
+  "ADMIN_DIETTEMPLATES_CALORIES_LABEL": {
+    "type": "STRING",
+    "value": "Calories"
+  },
+  "ADMIN_DIETTEMPLATES_CALORIES_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "800 to 4,000"
+  },
+  "ADMIN_DIETTEMPLATES_PROTEIN_LABEL": {
+    "type": "STRING",
+    "value": "Protein (g)"
+  },
+  "ADMIN_DIETTEMPLATES_PROTEIN_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "20 to 300"
+  },
+  "ADMIN_DIETTEMPLATES_CARBOHYDRATE_LABEL": {
+    "type": "STRING",
+    "value": "Carbohydrate (g)"
+  },
+  "ADMIN_DIETTEMPLATES_CARBOHYDRATE_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "20 to 500"
+  },
+  "ADMIN_DIETTEMPLATES_FAT_LABEL": {
+    "type": "STRING",
+    "value": "Fat (g)"
+  },
+  "ADMIN_DIETTEMPLATES_FAT_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "10 to 200"
+  },
+  "ADMIN_DIETTEMPLATES_FIBRE_LABEL": {
+    "type": "STRING",
+    "value": "Fibre (g)"
+  },
+  "ADMIN_DIETTEMPLATES_FIBRE_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "5 to 80"
+  },
+  "ADMIN_DIETTEMPLATES_NAME_REQUIRED": {
+    "type": "STRING",
+    "value": "Template is mandatory."
+  },
+  "ADMIN_DIETTEMPLATES_NAME_TOO_LONG": {
+    "type": "STRING",
+    "value": "Template can have at most 60 characters."
+  },
+  "ADMIN_DIETTEMPLATES_CALORIES_ERROR": {
+    "type": "STRING",
+    "value": "Calories must be a whole number between 800 and 4,000."
+  },
+  "ADMIN_DIETTEMPLATES_PROTEIN_ERROR": {
+    "type": "STRING",
+    "value": "Protein must be a whole number between 20 and 300."
+  },
+  "ADMIN_DIETTEMPLATES_CARBOHYDRATE_ERROR": {
+    "type": "STRING",
+    "value": "Carbohydrate must be a whole number between 20 and 500."
+  },
+  "ADMIN_DIETTEMPLATES_FAT_ERROR": {
+    "type": "STRING",
+    "value": "Fat must be a whole number between 10 and 200."
+  },
+  "ADMIN_DIETTEMPLATES_FIBRE_ERROR": {
+    "type": "STRING",
+    "value": "Fibre must be a whole number between 5 and 80."
   }
 }

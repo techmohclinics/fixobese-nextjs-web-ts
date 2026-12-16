@@ -6,7 +6,7 @@
 | Portal | Admin / Support (and Super-admin by capability) |
 | Type | Feature |
 | Priority | P2 |
-| Initial status | BACKLOG |
+| Initial status | READY FOR REVIEW |
 | Blocked by | none (`portal.masters.diet_templates`, `save_diet_template`, `delete_diet_template` documented) |
 | Depends on | DIE-026, DIE-027, FND-006, FND-012 |
 | FRD reference | FRD_Fixobese_Admin_Records_Food_docx.txt Part B 9.3 and 13 (no food masters; diet templates stay); capability appendix `masters.diet_templates` |
@@ -43,3 +43,5 @@
 | TC-ADM-135-04 | Component | P1 | Dialog | Save calories 799 | Inline error; no request | AC-4 |
 | TC-ADM-135-05 | API | P1 | Two sessions | Save with stale modified | 409 mapped | AC-5 |
 | TC-ADM-135-LBL | Component | P2 | Label catalogue | Every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; render the screen with each label replaced by its key | No hard-coded English text is shown; a missing key fails the label check | none (labels) |
+
+**Progress notes (2026-12-16)** — DIE-026 and DIE-027 (the Dietitian's list and dialog) are not built yet, so the master itself is built here as the shared screen: `/diet-templates` (menu item 'Diet templates' under Clinic, capability `masters.diet_templates`, built on the same `MasterPage` as the other masters; the Dietitian menu already points to the same address). `GET /api/masters/diet-templates` maps the ERP's `template` to the name; `POST` sends the ERP field names with `id` and `modified` on an edit, so a stale edit is 409 and shows the shared conflict message; `POST .../delete` is never refused as in use. The dialog checks the name (required, at most 60) and the five targets as whole numbers in the ERP's ranges (calories 800 to 4,000, protein 20 to 300, carbohydrate 20 to 500, fat 10 to 200, fibre 5 to 80) before sending; the route refuses anything outside them as well, and an ERP field error (for example a duplicate name) lands on the name field. Because the Dietitian portal will use the same address and routes, DIE-026 and DIE-027 only need their own visuals if they differ. Not tried against the real ERP (it writes). The menu placement (open question 24) is my proposal: under Clinic.

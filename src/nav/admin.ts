@@ -113,6 +113,13 @@ export const adminNav: NavItem[] = [
     groupKey: "SHELL_NAV_GROUP_CLINIC",
   },
   {
+    id: "diet-templates",
+    capability: ["masters.diet_templates"],
+    labelKey: "SHELL_NAV_DIET_TEMPLATES",
+    href: "/diet-templates",
+    groupKey: "SHELL_NAV_GROUP_CLINIC",
+  },
+  {
     id: "masters-prescriptions",
     capability: ["masters.medications"],
     labelKey: "SHELL_NAV_MASTERS_PRESCRIPTIONS",

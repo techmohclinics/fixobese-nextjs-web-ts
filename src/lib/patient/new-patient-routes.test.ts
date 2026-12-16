@@ -2233,3 +2233,124 @@ describe("ADM-111/113 records routes", () => {
     expect((await POST(post({ mode: "view" }), ctx)).status).toBe(404);
   });
 });
+
+describe("ADM-135 diet templates routes", () => {
+  const erpT = (over: object = {}) => ({
+    id: "T1",
+    template: "Weight loss 1600",
+    calories: 1600,
+    protein: 90,
+    carbohydrate: 180,
+    fat: 50,
+    fibre: 25,
+    modified: "m",
+    updated: "u",
+    ...over,
+  });
+  const post = (body: unknown) =>
+    new Request("https://p.test/x", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify(body),
+    });
+  const good = {
+    name: "Weight loss 1600",
+    calories: 1600,
+    protein: 90,
+    carbohydrate: 180,
+    fat: 50,
+    fibre: 25,
+  };
+  it("TC-ADM-135-08 the list maps template to name; save sends the ERP field names; out-of-range and fractions are refused before the ERP; ERP field errors map to the form", async () => {
+    server.use(
+      http.get(`${V1}portal.masters.diet_templates`, () =>
+        HttpResponse.json({ data: { count: 1, diet_templates: [erpT()] } }),
+      ),
+    );
+    const { GET, POST } =
+      await import("@/app/api/masters/diet-templates/route");
+    expect((await (await GET()).json()).data[0]).toMatchObject({
+      id: "T1",
+      name: "Weight loss 1600",
+      calories: 1600,
+    });
+    let sent: Record<string, unknown> = {};
+    server.use(
+      http.post(
+        `${V1}portal.masters.save_diet_template`,
+        async ({ request }) => {
+          sent = (await request.json()) as Record<string, unknown>;
+          return HttpResponse.json({ data: erpT() });
+        },
+      ),
+    );
+    expect(
+      (await POST(post({ ...good, id: "T1", modified: "m" }))).status,
+    ).toBe(200);
+    expect(sent).toEqual({
+      id: "T1",
+      modified: "m",
+      template: "Weight loss 1600",
+      calories: 1600,
+      protein: 90,
+      carbohydrate: 180,
+      fat: 50,
+      fibre: 25,
+    });
+    expect((await POST(post({ ...good, calories: 799 }))).status).toBe(400);
+    expect((await POST(post({ ...good, protein: 90.5 }))).status).toBe(400);
+    server.use(
+      http.post(`${V1}portal.masters.save_diet_template`, () =>
+        HttpResponse.json(
+          {
+            error: {
+              code: "VALIDATION_ERROR",
+              message: "x",
+              fields: { template: "A record with this name already exists." },
+            },
+          },
+          { status: 422 },
+        ),
+      ),
+    );
+    const dup = await POST(post(good));
+    expect(dup.status).toBe(422);
+    expect((await dup.json()).error.fieldErrors.name).toBeTruthy();
+    server.use(
+      http.post(`${V1}portal.masters.save_diet_template`, () =>
+        HttpResponse.json(
+          { error: { code: "CONFLICT", message: "x" } },
+          { status: 409 },
+        ),
+      ),
+    );
+    expect(
+      (await POST(post({ ...good, id: "T1", modified: "old" }))).status,
+    ).toBe(409);
+  });
+  it("TC-ADM-135-09 delete sends id and modified; a stale one is 409", async () => {
+    let sent: Record<string, unknown> = {};
+    server.use(
+      http.post(
+        `${V1}portal.masters.delete_diet_template`,
+        async ({ request }) => {
+          sent = (await request.json()) as Record<string, unknown>;
+          return HttpResponse.json({ data: { id: "T1" } });
+        },
+      ),
+    );
+    const { POST } =
+      await import("@/app/api/masters/diet-templates/delete/route");
+    expect((await POST(post({ id: "T1", modified: "m" }))).status).toBe(200);
+    expect(sent).toEqual({ id: "T1", modified: "m" });
+    server.use(
+      http.post(`${V1}portal.masters.delete_diet_template`, () =>
+        HttpResponse.json(
+          { error: { code: "CONFLICT", message: "x" } },
+          { status: 409 },
+        ),
+      ),
+    );
+    expect((await POST(post({ id: "T1", modified: "old" }))).status).toBe(409);
+  });
+});
