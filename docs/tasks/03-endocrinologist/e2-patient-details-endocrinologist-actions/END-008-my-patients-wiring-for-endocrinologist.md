@@ -6,7 +6,7 @@
 | Portal | Endocrinologist |
 | Type | Feature |
 | Priority | P0 |
-| Initial status | TO DO |
+| Initial status | READY FOR REVIEW |
 | Blocked by | none |
 | Depends on | SHR-001 (patient list), END-001, END-029 (scope endpoint) |
 | FRD reference | Endocrinologist.txt 3, 3.1, 3.2, 2.4; DEVELOPMENT_PLAN 5.B.1 |
@@ -55,3 +55,5 @@
 | TC-END-008-09 | Component | P2 | Filter returning none | Apply | 'No patients match these filters.' | AC-8 |
 | TC-END-008-10 | API | P1 | User moved from A to B mid-session | Refresh list | Only B patients | AC-9 |
 | TC-END-008-LBL | Component | P1 | Labels | Label check | Pass | all |
+
+**Progress notes (2026-12-16)** — The composition already existed from SHR-001 (the shared `/patients` page with the Endocrinologist's text, scope from the server, no Add patient button without `patient.create`, footer 'N of M · clinics', row click to Patient details). This pass checked it against the FRD and fixed one thing: several clinics are now joined with ' / ' (they were joined with a comma). Added tests for the exact subtitle sentence, the 0 / 1 / 2 pending counts, the clinic text and footer, and the missing Add patient button. The 'ENDO_PATIENTS_*' keys of the task table were not added: the existing `PATIENT_LIST_*` keys give the same sentences, and two sets would only drift apart. The replayed create-patient 403 (AC-4) and the scope re-check (AC-9) are the ERP's; the permission suite END-030 covers the portal's side. Not seen in a browser.

@@ -6,7 +6,7 @@
 | Portal | Endocrinologist |
 | Type | Task (test suite) |
 | Priority | P0 |
-| Initial status | BACKLOG |
+| Initial status | READY FOR REVIEW |
 | Blocked by | none (runs against stubs and later the sandbox) |
 | Depends on | END-001..END-028 as they land |
 | FRD reference | Endocrinologist.txt 11, 3.2, 4.2, 4.5, 4.6, 4.12, 4.13, 9; DEVELOPMENT_PLAN 2, 8 (Authorization), 6 |
@@ -72,3 +72,5 @@
 | TC-END-030-16 | Authz | P0 | Dietitian and Trainer tokens | Call Endocrinologist-only endpoints | 403 | AC-8 |
 | TC-END-030-17 | Unit | P1 | New endpoint without matrix row | Run CI check | Fails | AC-9 |
 | TC-END-030-18 | Component | P1 | Endocrinologist UI | Search DOM | No '+ Add patient', no schedule/OASIS/lab/plan/package-CRUD controls | AC-1 |
+
+**Progress notes (2026-12-16)** — Test suite `src/lib/endocrinologist-permissions.test.ts`, no product code. Uses the capabilities the ERP guide gives the role by default and proves: the Endocrinologist's own screens open; other roles' screens (appointments, packages, diet templates, macro targets, counselling, online links, Staff & clinics) do not and their menu items are absent; Add patient needs `patient.create`, which the role lacks; the 'No' writes (assign trainer, meeting link, add call-back, save diet template) come back as a generic 403 with none of the ERP's wording; a patient outside the clinics answers exactly like an unknown one on overview, medicines and records; an in-use master delete is 409; no prescription route exports PUT, PATCH or DELETE; no session is 401. Not covered: the ERP-side refusals themselves (the portal passes them on), deactivated accounts, and the denial audit (the ERP returns no actor, see PENDING).

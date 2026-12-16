@@ -6,7 +6,7 @@
 | Portal | Endocrinologist |
 | Type | Feature |
 | Priority | P0 |
-| Initial status | BACKLOG |
+| Initial status | READY FOR REVIEW |
 | Blocked by | none |
 | Depends on | SHR-002 (details shell), SHR-003..SHR-009, END-001 |
 | FRD reference | Endocrinologist.txt 4, 4.1, 4.4, 4.11, 11 |
@@ -51,3 +51,5 @@
 | TC-END-009-08 | Authz | P0 | Other-clinic patient | Open by URL | Not-found; no data calls | AC-8 |
 | TC-END-009-09 | API | P1 | Revoked permission | Post comment | 403 mapped to ERR_FORBIDDEN | AC-9 |
 | TC-END-009-LBL | Component | P1 | Labels | Label check | Pass | all |
+
+**Progress notes (2026-12-16)** — Added the Endocrinologist's Prescribe buttons: 'Prescribe & Titrate' in the patient header (a link to Prescribe with the patient chosen), 'Prescribe' and 'See dose history' in the Prescriptions card (Prescribe only when the ERP says `can_prescribe`; See dose history switches to the Medicines tab), and an aria-label 'Prescribe for <patient>' on all of them including the Medicines tab's button. The header button shows when the user holds `prescription.issue` in the Endocrinologist portal; it can show for someone the ERP later says cannot prescribe (no linked practitioner), in which case the Prescribe screen explains it. Other roles get none of the buttons. Inactive patients keep them (OD-new-9a proposal). Tests cover each button, the absence without the capability, no edit controls on the Care team card, and the inactive patient. Not covered: '← Patients' keeping the list filters (AC-5) is the existing back behaviour of the shell; replayed prescription POSTs for other roles are the ERP's 403.

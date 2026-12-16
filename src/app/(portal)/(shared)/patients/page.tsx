@@ -10,7 +10,7 @@ export default function Page() {
       {({ me, portals }) => (
         <PatientList
           addHref={can(me, "patient.create") ? "/patients/new" : undefined}
-          clinicLabel={me.clinics.map((c) => c.name).join(", ")}
+          clinicLabel={me.clinics.map((c) => c.name).join(" / ")}
           detailsBase="/patients"
           // The clinic finishes onboarding steps 6-7 in the assessment record (ADM-020).
           pendingBase={portals.includes("admin") ? "/onboarding" : undefined}

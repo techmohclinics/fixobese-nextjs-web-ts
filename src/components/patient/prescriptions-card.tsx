@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 import type { PlainUiLabelKey } from "@/types";
 import useUiLabels from "@/hooks/use-ui-label";
@@ -28,6 +29,10 @@ type Props = {
   patientId: string;
   /** Portal-owned buttons (Prescribe, See dose history); only the Endocrinologist passes them. */
   prescriptionActions?: ReactNode;
+  /** Endocrinologist: "Prescribe" for this patient, shown only when the ERP says `can_prescribe` (END-009). */
+  prescribe?: { href: string; patientName: string };
+  /** Endocrinologist: "See dose history" opens the Medicines tab. */
+  onSeeDoseHistory?: () => void;
   /** Dietitian and trainer: shows "View only — so you know". */
   viewOnly?: boolean;
   /** The trainer reuses the card as "Health notes". */
@@ -42,6 +47,8 @@ type Props = {
 export default function PrescriptionsCard({
   patientId,
   prescriptionActions,
+  prescribe,
+  onSeeDoseHistory,
   titleKey = "PATIENT_RX_TITLE",
   viewOnly = false,
 }: Props) {
@@ -170,7 +177,30 @@ export default function PrescriptionsCard({
     <Card className="grid gap-3 p-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="text-base font-semibold">{getUiLabel(titleKey)}</h2>
-        {prescriptionActions}
+        {prescriptionActions ?? (
+          <div className="flex flex-wrap gap-2">
+            {onSeeDoseHistory ? (
+              <button
+                className="min-h-10 rounded-md border px-3 text-sm hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                onClick={onSeeDoseHistory}
+                type="button"
+              >
+                {getUiLabel("ENDO_PATIENT_SEE_DOSE_HISTORY")}
+              </button>
+            ) : null}
+            {prescribe && data?.canPrescribe ? (
+              <Link
+                aria-label={getUiLabel("ENDO_PATIENT_PRESCRIBE_ARIA", {
+                  patient: prescribe.patientName,
+                })}
+                className="inline-flex min-h-10 items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground shadow-sm hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                href={prescribe.href}
+              >
+                {getUiLabel("ENDO_PATIENT_PRESCRIBE_BUTTON")}
+              </Link>
+            ) : null}
+          </div>
+        )}
       </div>
       {viewOnly ? (
         <p className="text-xs text-muted-foreground">

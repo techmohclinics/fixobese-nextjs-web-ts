@@ -6,7 +6,7 @@
 | Portal | Endocrinologist (shared logic) |
 | Type | Task (pure logic and unit tests) |
 | Priority | P0 |
-| Initial status | TO DO |
+| Initial status | READY FOR REVIEW |
 | Blocked by | Clinical sign-off on the date convention (OD-new-15) and edge decisions OD-new-17/19 before UAT; coding can start |
 | Depends on | none |
 | FRD reference | Endocrinologist.txt 6.3, 6.5, 4.4, 4.11; m5.txt 5; DEVELOPMENT_PLAN 8, 13.3 |
@@ -53,3 +53,5 @@
 | TC-END-023-17 | Unit | P0 | Back-dated start 2026-12-01 + 3 Day, today 2026-12-08 | Status | Finished immediately | AC-4 |
 | TC-END-023-18 | Unit | P1 | Edge OD-new-19: Stop on day current step started | Apply | Documented pending behaviour (rejected until agreed) | AC-3 |
 | TC-END-023-LBL | Unit | P2 | Module source | Lint rule for user-visible string literals | Module has no user-visible strings (returns codes); label check passes trivially | none (N/A, no labels) |
+
+**Progress notes (2026-12-16)** — Most of the engine already existed in `src/lib/medicine` (step end, length, status, labels, schedule) and `src/lib/prescribing/calc.ts` (strength comparison, change suggestion). Added what was missing: `applyPrescriptionLine` (an overlapping step ends the day before; a Stop ends it the day before and marks the course Stopped; earlier steps untouched; a stopped course or a start on or before an existing step is refused) and `weeklyDayOf`, exported from `@/lib/medicine`, and `dose-engine.test.ts` with TC-END-023-01 to 18 including 10,000 seeded random sequences (no overlap, at most one step on any date, nothing after a stop) and the time-zone check. OD-new-19 (a Stop on the day the current step started) is refused until the clinic decides. The weekly text reads 'every Wednesday' (lower case, as used inside a sentence by the existing label), not 'Every Wednesday'. Clinical sign-off on OD-new-15, 17 and 19 is still needed before UAT.

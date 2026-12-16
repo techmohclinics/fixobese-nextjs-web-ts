@@ -6890,5 +6890,21 @@
   "ADMIN_MASTERS_RX_TAB_DURATION": {
     "type": "STRING",
     "value": "Prescription duration"
+  },
+  "ENDO_PATIENT_PRESCRIBE_TITRATE_BUTTON": {
+    "type": "STRING",
+    "value": "Prescribe & Titrate"
+  },
+  "ENDO_PATIENT_PRESCRIBE_BUTTON": {
+    "type": "STRING",
+    "value": "Prescribe"
+  },
+  "ENDO_PATIENT_PRESCRIBE_ARIA": {
+    "type": "STRING",
+    "value": "Prescribe for {patient}"
+  },
+  "ENDO_PATIENT_SEE_DOSE_HISTORY": {
+    "type": "STRING",
+    "value": "See dose history"
   }
 }

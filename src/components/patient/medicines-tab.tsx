@@ -41,6 +41,8 @@ type Props = {
   patientId: string;
   /** Portal-owned "Prescribe" button; only the Endocrinologist passes it. */
   medicinesTabActions?: ReactNode;
+  /** Names the patient in the Prescribe button's aria-label (END-009). */
+  patientName?: string;
   today?: () => string;
 };
 
@@ -76,6 +78,7 @@ function useLoad<T>(url: string) {
  */
 export default function MedicinesTab({
   medicinesTabActions,
+  patientName,
   patientId,
   today = () => clinicDateIso(new Date()),
 }: Props) {
@@ -135,6 +138,13 @@ export default function MedicinesTab({
         {medicinesTabActions ??
           (s?.canPrescribe ? (
             <Link
+              aria-label={
+                patientName
+                  ? getUiLabel("ENDO_PATIENT_PRESCRIBE_ARIA", {
+                      patient: patientName,
+                    })
+                  : undefined
+              }
               className="inline-flex min-h-10 items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground shadow-sm hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none"
               href={`/prescribe?patient=${encodeURIComponent(patientId)}`}
             >

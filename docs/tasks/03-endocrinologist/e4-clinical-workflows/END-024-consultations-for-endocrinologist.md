@@ -6,7 +6,7 @@
 | Portal | Endocrinologist |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | BACKLOG |
+| Initial status | READY FOR REVIEW |
 | Blocked by | none |
 | Depends on | SHR-010 (consultations list), END-001, END-009 |
 | FRD reference | Endocrinologist.txt 5, 5.1, 5.2 |
@@ -49,3 +49,5 @@
 | TC-END-024-07 | Authz | P0 | Tomorrow's visit | POST attended | Rejected; button absent | AC-7 |
 | TC-END-024-08 | Component | P2 | 'Link pending' visit | Inspect | No Join; Open and Mark attended present | AC-8 |
 | TC-END-024-LBL | Component | P1 | Labels | Label check | Pass | all |
+
+**Progress notes (2026-12-16)** — Already built under SHR-010 and wired in `/consultations` for the Endocrinologist (role text, Open to Patient details, join safety, Mark attended rules). This pass added the tests the task asks for: the exact subtitle and info note, and a 'Link pending' visit with no Join and with Open and Mark attended present. Scope (only the signed-in endocrinologist's visits, AC-3) and the future-visit refusal (AC-7) are decided by the ERP; the permission suite END-030 covers the portal's side. Not seen in a browser.

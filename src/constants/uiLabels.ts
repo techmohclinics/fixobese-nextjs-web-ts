@@ -1889,6 +1889,10 @@ export const UI_LABEL = {
   ADMIN_MASTERS_RX_TAB_DOSAGE_FORMS: "Dosage forms",
   ADMIN_MASTERS_RX_TAB_DOSAGE: "Prescription dosage",
   ADMIN_MASTERS_RX_TAB_DURATION: "Prescription duration",
+  ENDO_PATIENT_PRESCRIBE_TITRATE_BUTTON: "Prescribe & Titrate",
+  ENDO_PATIENT_PRESCRIBE_BUTTON: "Prescribe",
+  ENDO_PATIENT_PRESCRIBE_ARIA: "Prescribe for {patient}",
+  ENDO_PATIENT_SEE_DOSE_HISTORY: "See dose history",
 } as const;
 
 export type UiLabelKey = keyof typeof UI_LABEL;

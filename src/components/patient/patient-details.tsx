@@ -67,6 +67,8 @@ type Props = {
   canBook?: boolean;
   /** `trainer.assign`: Change / Assign trainer on the Activity tab. */
   canAssignTrainer?: boolean;
+  /** `prescription.issue` in the Endocrinologist portal: "Prescribe & Titrate" and "Prescribe" (END-009). */
+  canPrescribe?: boolean;
   /** Admin: where staff are linked to clinics (`masters.staff_clinics`); none today. */
   staffClinicsHref?: string;
 };
@@ -94,6 +96,7 @@ export default function PatientDetails({
   canViewWellbeing = false,
   canBook = false,
   canAssignTrainer = false,
+  canPrescribe = false,
   staffClinicsHref,
   viewOnly = false,
   listHref,
@@ -138,6 +141,15 @@ export default function PatientDetails({
 
   const tabParam = search.get("tab") as DetailsTab | null;
   const active = tabParam && tabs.includes(tabParam) ? tabParam : tabs[0];
+
+  const selectTab = (value: string) => {
+    const next = new URLSearchParams(search.toString());
+    if (value === tabs[0]) next.delete("tab");
+    else next.set("tab", value);
+    const qs = next.toString();
+    router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
+  };
+  const prescribeHref = `/prescribe?patient=${encodeURIComponent(patientId)}`;
 
   const back = (
     <button
@@ -225,7 +237,20 @@ export default function PatientDetails({
       ) : null}
       {overview.records ? <RecordsCard records={overview.records} /> : null}
       <CommentsActivity canComment={canComment} patientId={patientId} />
-      <PrescriptionsCard patientId={patientId} viewOnly={viewOnly} />
+      <PrescriptionsCard
+        onSeeDoseHistory={
+          canPrescribe && tabs.includes("medicines")
+            ? () => selectTab("medicines")
+            : undefined
+        }
+        patientId={patientId}
+        prescribe={
+          canPrescribe
+            ? { href: prescribeHref, patientName: header.name }
+            : undefined
+        }
+        viewOnly={viewOnly}
+      />
       {overview.visits ? <UpcomingVisitsCard visits={overview.visits} /> : null}
     </div>
   );
@@ -266,6 +291,17 @@ export default function PatientDetails({
             )}
           </p>
         </div>
+        {canPrescribe ? (
+          <Link
+            aria-label={getUiLabel("ENDO_PATIENT_PRESCRIBE_ARIA", {
+              patient: header.name,
+            })}
+            className={`${canBook ? "" : "ml-auto"}inline-flex min-h-10 items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground shadow-sm hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none`}
+            href={prescribeHref}
+          >
+            {getUiLabel("ENDO_PATIENT_PRESCRIBE_TITRATE_BUTTON")}
+          </Link>
+        ) : null}
         {canBook ? (
           <div className="ml-auto">
             <LabelButton
@@ -286,15 +322,7 @@ export default function PatientDetails({
       </p>
       <Tabs
         ariaLabel={getUiLabel("PATIENT_DETAIL_TABS_ARIA")}
-        onValueChange={(value) => {
-          const next = new URLSearchParams(search.toString());
-          if (value === tabs[0]) next.delete("tab");
-          else next.set("tab", value);
-          const qs = next.toString();
-          router.replace(qs ? `${pathname}?${qs}` : pathname, {
-            scroll: false,
-          });
-        }}
+        onValueChange={selectTab}
         tabs={tabs.map((tab) => ({
           value: tab,
           label: getUiLabel(TAB_LABEL[tab]),
@@ -302,7 +330,10 @@ export default function PatientDetails({
             tab === "overview" ? (
               overviewBody
             ) : tab === "medicines" ? (
-              <MedicinesTab patientId={patientId} />
+              <MedicinesTab
+                patientId={patientId}
+                patientName={canPrescribe ? header.name : undefined}
+              />
             ) : tab === "profile" ? (
               <ProfileTab canEdit={canEditDemographics} patientId={patientId} />
             ) : tab === "activity" ? (

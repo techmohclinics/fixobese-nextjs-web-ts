@@ -28,5 +28,5 @@ Shared conventions for E3 (apply to every task here):
 | [END-020](END-020-prescription-pdf-generation-and-viewer.md) | Prescription PDF generation and viewer | P0 | READY FOR REVIEW | OD-1 (PDF generation owner, storage, Healthcare Practitioner master access) | END-019, FND-016 (PDF viewer) | 14 | 15 |
 | [END-021](END-021-patient-notifications-on-issue-step-and-stop.md) | Patient notifications on issue, step and stop | P1 | WAITING EXTERNAL | OD-9 (owner and timing of scheduled pushes), OD-11 (patient push contract), OD-1 | END-019, END-020 | 11 | 12 |
 | [END-022](END-022-current-prescriptions-and-dose-history-below-the.md) | Current prescriptions and dose history below the form | P1 | READY FOR REVIEW | none | SHR-008 (prescriptions card), SHR-009 (medicines tab/dose hi | 8 | 9 |
-| [END-023](END-023-dose-step-and-status-calculation-correctness-sui.md) | Dose-step and status calculation correctness suite | P0 | TO DO | Clinical sign-off on the date convention (OD-new-15) and edge decisions OD-new-1 | none | 9 | 19 |
+| [END-023](END-023-dose-step-and-status-calculation-correctness-sui.md) | Dose-step and status calculation correctness suite | P0 | READY FOR REVIEW | Clinical sign-off on the date convention (OD-new-15) and edge decisions OD-new-1 | none | 9 | 19 |
 <!-- TASK_TABLE:END -->
