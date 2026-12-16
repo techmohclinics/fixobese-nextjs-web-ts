@@ -10,6 +10,7 @@ import {
   weekOf,
   type ChipStatus,
   type FoodDay,
+  type FoodWeek,
   type Macro,
 } from "@/lib/patient/food-log";
 import { formatFlagDay } from "@/lib/wellbeing/flags";
@@ -48,6 +49,94 @@ const weekday = (day: string) =>
     weekday: "short",
     timeZone: "UTC",
   }).format(new Date(`${day}T00:00:00Z`));
+
+/** Week summary (ADM-130): the ERP's numbers for the Monday-to-Sunday week of `date`. */
+function WeekSummary({ date, patientId }: { date: string; patientId: string }) {
+  const { getUiLabel: t } = useUiLabels();
+  const [week, setWeek] = useState<FoodWeek | null>(null);
+  const [failed, setFailed] = useState(false);
+  const start = weekOf(date)[0];
+  const load = useCallback(async () => {
+    setFailed(false);
+    setWeek(null);
+    try {
+      const { data } = await apiRequest<FoodWeek>(
+        `/api/patients/${encodeURIComponent(patientId)}/food-log/week?date=${start}`,
+      );
+      setWeek(data);
+    } catch {
+      setFailed(true);
+    }
+  }, [patientId, start]);
+  useEffect(() => {
+    const go = setTimeout(() => void load(), 0);
+    return () => clearTimeout(go);
+  }, [load]);
+
+  if (failed)
+    return (
+      <Card className="grid gap-2 p-4">
+        <p className="text-sm text-destructive" role="alert">
+          {t("ADMIN_FOODLOG_WEEK_ERROR")}
+        </p>
+        <div>
+          <LabelButton
+            labelKey="COMMON_BUTTON_TRY_AGAIN"
+            onClick={() => void load()}
+            variant="outline"
+          />
+        </div>
+      </Card>
+    );
+  if (!week) return <Card aria-busy="true" className="min-h-20 p-4" />;
+  const dash = t("ADMIN_FOODLOG_WEEK_NONE");
+  const average = (m: Macro, unit: "kcal" | "g") => {
+    const v = week.averages?.[m];
+    if (v === undefined) return dash;
+    const target = week.averageTargets?.[m];
+    const text = (n: number) => `${num(n)} ${unit}`;
+    return target === undefined
+      ? text(v)
+      : t("ADMIN_FOODLOG_WEEK_AVERAGE_VALUE", {
+          value: text(v),
+          target: text(target),
+        });
+  };
+  const rows: [string, string][] = [
+    [
+      t("ADMIN_FOODLOG_WEEK_DAYS_LABEL"),
+      t("ADMIN_FOODLOG_WEEK_DAYS_VALUE", { logged: week.daysLogged }),
+    ],
+    [t("ADMIN_FOODLOG_CALORIES_LABEL"), average("calories", "kcal")],
+    ...MACROS.map((m): [string, string] => [t(m.label), average(m.id, "g")]),
+    [
+      t("ADMIN_FOODLOG_WEEK_OVER_LABEL"),
+      week.daysLogged ? String(week.mealsOverTarget) : dash,
+    ],
+    [
+      t("ADMIN_FOODLOG_WEEK_PLAN_LABEL"),
+      week.loggedFromPlan ?? t("ADMIN_FOODLOG_NO_PLAN_LABEL"),
+    ],
+  ];
+  return (
+    <Card className="grid gap-3 p-4">
+      <h2 className="text-base font-semibold">
+        {t("ADMIN_FOODLOG_WEEK_TITLE")}
+      </h2>
+      <p className="text-xs text-muted-foreground">
+        {t("ADMIN_FOODLOG_WEEK_AVERAGE_LABEL")}
+      </p>
+      <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        {rows.map(([label, value]) => (
+          <div className="grid gap-0.5" key={label}>
+            <dt className="text-xs text-muted-foreground">{label}</dt>
+            <dd className="text-sm font-medium">{value}</dd>
+          </div>
+        ))}
+      </dl>
+    </Card>
+  );
+}
 
 /**
  * Food log tab (ADM-128, ADM-129): the patient's day as the app's Today screen shows it,
@@ -177,6 +266,8 @@ export default function FoodLogTab({
           />
         </div>
       </Card>
+
+      <WeekSummary date={day.date} patientId={patientId} />
 
       <Card className="grid gap-3 p-4">
         <h2 className="text-base font-semibold">

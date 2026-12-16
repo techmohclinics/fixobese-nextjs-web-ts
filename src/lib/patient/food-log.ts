@@ -123,3 +123,29 @@ export const weekOf = (date: string) => {
 };
 export const localToday = (now = new Date()) =>
   `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+
+const weekSchema = z.object({
+  days_logged: z.number(),
+  averages: values.nullable(),
+  average_targets: values.nullable(),
+  meals_over_target: z.number(),
+  logged_from_plan: z.string().nullable(),
+});
+export type FoodWeek = {
+  daysLogged: number;
+  averages: Record<Macro, number> | null;
+  averageTargets: Record<Macro, number> | null;
+  mealsOverTarget: number;
+  /** The ERP's text, for example "18 of 28 planned meals"; null with no plan. */
+  loggedFromPlan: string | null;
+};
+export const mapFoodWeek = (data: unknown): FoodWeek => {
+  const w = weekSchema.parse(data);
+  return {
+    daysLogged: w.days_logged,
+    averages: w.averages,
+    averageTargets: w.average_targets,
+    mealsOverTarget: w.meals_over_target,
+    loggedFromPlan: w.logged_from_plan,
+  };
+};

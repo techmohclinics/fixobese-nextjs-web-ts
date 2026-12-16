@@ -5310,5 +5310,45 @@
   "ADMIN_FOODLOG_ITEM_CAL": {
     "type": "STRING",
     "value": "{cal} Cal"
+  },
+  "ADMIN_FOODLOG_WEEK_TITLE": {
+    "type": "STRING",
+    "value": "Week summary"
+  },
+  "ADMIN_FOODLOG_WEEK_DAYS_LABEL": {
+    "type": "STRING",
+    "value": "Days logged"
+  },
+  "ADMIN_FOODLOG_WEEK_DAYS_VALUE": {
+    "type": "STRING",
+    "value": "{logged} of 7 days"
+  },
+  "ADMIN_FOODLOG_WEEK_AVERAGE_LABEL": {
+    "type": "STRING",
+    "value": "Average per logged day, against the daily target"
+  },
+  "ADMIN_FOODLOG_WEEK_AVERAGE_VALUE": {
+    "type": "STRING",
+    "value": "{value} vs {target}"
+  },
+  "ADMIN_FOODLOG_WEEK_OVER_LABEL": {
+    "type": "STRING",
+    "value": "Meals over target"
+  },
+  "ADMIN_FOODLOG_WEEK_PLAN_LABEL": {
+    "type": "STRING",
+    "value": "Logged from the plan"
+  },
+  "ADMIN_FOODLOG_WEEK_NONE": {
+    "type": "STRING",
+    "value": "-"
+  },
+  "ADMIN_FOODLOG_NO_PLAN_LABEL": {
+    "type": "STRING",
+    "value": "No diet plan yet"
+  },
+  "ADMIN_FOODLOG_WEEK_ERROR": {
+    "type": "STRING",
+    "value": "The week summary can't be loaded right now."
   }
 }

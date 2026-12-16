@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { cleanup, screen, within } from "@testing-library/react";
+import { cleanup, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { renderWithProviders } from "@/test/render";
 import { AppError } from "@/lib/errors/app-error";
@@ -58,8 +58,21 @@ const erpDay = (over: object = {}) => ({
   ],
   ...over,
 });
-const serve = (day: object, loggedDays = ["2026-12-14", "2026-12-16"]) =>
+const erpWeek = (over: object = {}) => ({
+  daysLogged: 5,
+  averages: v(1500, 70, 160, 50, 20),
+  averageTargets: v(1800, 90, 200, 60, 25),
+  mealsOverTarget: 3,
+  loggedFromPlan: "18 of 28 planned meals",
+  ...over,
+});
+const serve = (
+  day: object,
+  loggedDays = ["2026-12-14", "2026-12-16"],
+  week = erpWeek(),
+) =>
   request.mockImplementation(async (path: string) => {
+    if (path.includes("/food-log/week")) return { data: week };
     const date = /date=([\d-]+)/.exec(path)?.[1];
     return {
       data: {
@@ -184,5 +197,70 @@ describe("ADM-128/129 food log tab", () => {
     );
     open();
     expect(await screen.findByText("No food logged on 16 Dec.")).toBeVisible();
+  });
+
+  it("TC-ADM-130-01 the week summary shows days logged, averages against targets, meals over and the plan text", async () => {
+    serve(erpDay());
+    open();
+    expect(await screen.findByText("5 of 7 days")).toBeVisible();
+    expect(screen.getByText("1,500 kcal vs 1,800 kcal")).toBeVisible();
+    expect(screen.getByText("70 g vs 90 g")).toBeVisible();
+    expect(screen.getByText("3")).toBeVisible();
+    expect(screen.getByText("18 of 28 planned meals")).toBeVisible();
+    expect(
+      request.mock.calls.some((c) =>
+        String(c[0]).endsWith("/food-log/week?date=2026-12-14"),
+      ),
+    ).toBe(true);
+  });
+
+  it("TC-ADM-130-05 an empty week says 0 of 7 days and '-' with no NaN; no plan says 'No diet plan yet'", async () => {
+    serve(
+      erpDay(),
+      [],
+      erpWeek({
+        daysLogged: 0,
+        averages: null,
+        averageTargets: null,
+        mealsOverTarget: 0,
+        loggedFromPlan: null,
+      }),
+    );
+    open();
+    expect(await screen.findByText("0 of 7 days")).toBeVisible();
+    expect(screen.getAllByText("-").length).toBe(6);
+    expect(screen.getByText("No diet plan yet")).toBeVisible();
+    expect(document.body.textContent).not.toMatch(/NaN|undefined/);
+  });
+
+  it("TC-ADM-130-06 moving to the next week asks for that week again; the same week does not", async () => {
+    serve(erpDay());
+    open();
+    const u = userEvent.setup();
+    await screen.findByText("5 of 7 days");
+    const weekCalls = () =>
+      request.mock.calls.filter((c) => String(c[0]).includes("/food-log/week"))
+        .length;
+    await u.click(screen.getByRole("button", { name: "15 Dec" }));
+    await screen.findByRole("button", { name: "15 Dec", pressed: true });
+    expect(weekCalls()).toBe(1);
+    await u.click(screen.getByRole("button", { name: "Previous week" }));
+    await screen.findByRole("button", { name: "13 Dec", pressed: true });
+    await waitFor(() => expect(weekCalls()).toBe(2));
+  });
+
+  it("TC-ADM-130-08 a failed week read shows its own error and Try again without hiding the day", async () => {
+    serve(erpDay());
+    const base = request.getMockImplementation()!;
+    request.mockImplementation(async (path: string) => {
+      if (String(path).includes("/food-log/week"))
+        throw new AppError({ kind: "server", status: 500 });
+      return base(path);
+    });
+    open();
+    expect(
+      await screen.findByText("The week summary can't be loaded right now."),
+    ).toBeVisible();
+    expect(screen.getByText("1,240 / 1,800 kcal")).toBeVisible();
   });
 });

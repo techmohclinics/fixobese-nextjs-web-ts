@@ -1463,6 +1463,17 @@ export const UI_LABEL = {
   ADMIN_FOODLOG_MEAL_EATEN_TARGET: "{eaten} / {target} kcal",
   ADMIN_FOODLOG_MEAL_EMPTY: "Nothing logged",
   ADMIN_FOODLOG_ITEM_CAL: "{cal} Cal",
+  ADMIN_FOODLOG_WEEK_TITLE: "Week summary",
+  ADMIN_FOODLOG_WEEK_DAYS_LABEL: "Days logged",
+  ADMIN_FOODLOG_WEEK_DAYS_VALUE: "{logged} of 7 days",
+  ADMIN_FOODLOG_WEEK_AVERAGE_LABEL:
+    "Average per logged day, against the daily target",
+  ADMIN_FOODLOG_WEEK_AVERAGE_VALUE: "{value} vs {target}",
+  ADMIN_FOODLOG_WEEK_OVER_LABEL: "Meals over target",
+  ADMIN_FOODLOG_WEEK_PLAN_LABEL: "Logged from the plan",
+  ADMIN_FOODLOG_WEEK_NONE: "-",
+  ADMIN_FOODLOG_NO_PLAN_LABEL: "No diet plan yet",
+  ADMIN_FOODLOG_WEEK_ERROR: "The week summary can't be loaded right now.",
 } as const;
 
 export type UiLabelKey = keyof typeof UI_LABEL;

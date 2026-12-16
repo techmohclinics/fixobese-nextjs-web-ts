@@ -6,7 +6,7 @@
 | Portal | Admin / Support (and Super-admin by capability) |
 | Type | Feature |
 | Priority | P2 |
-| Initial status | TO DO |
+| Initial status | READY FOR REVIEW |
 | Blocked by | ERP nutrition tasks C15 to C22 (food log, diet plan and targets endpoints are not in the guide; no endpoint name yet) |
 | Depends on | ADM-128, ADM-129, DIE-008 |
 | FRD reference | FRD_Fixobese_Admin_Records_Food_docx.txt Part B 10.3 |
@@ -54,3 +54,5 @@
 | TC-ADM-130-06 | Component | P2 | Change date to next week | Pick date | Summary reloads | AC-6 |
 | TC-ADM-130-07 | Authz | P0 | User without food_log.view | Call week endpoint | 403 | AC-7 |
 | TC-ADM-130-LBL | Component | P2 | Label catalogue | Every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; render the screen with each label replaced by its key | No hard-coded English text is shown; a missing key fails the label check | none (labels) |
+
+**Progress notes (2026-12-16)** — Week summary card above the day totals on the Food log tab, from `food_log.week` through `GET /api/patients/<id>/food-log/week?date=` (out of scope = 404, bad date = 400). The ERP works out the numbers (the task allowed this), so the portal only shows them: 'N of 7 days', calories and each macro averaged per logged day against the average target ('1,500 kcal vs 1,800 kcal'; just the average when there is no target), meals over target, and the ERP's 'N of M planned meals' text (or 'No diet plan yet' when it sends none). An empty week shows '0 of 7 days' and '-'. It reloads only when the shown week changes, and has its own error with Try again so a failure does not hide the day. Not checked in a browser.

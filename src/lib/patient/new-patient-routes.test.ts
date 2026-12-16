@@ -1111,3 +1111,46 @@ describe("ADM-128 food log route", () => {
     expect((await GET(new Request("https://p.test/x"), ctx)).status).toBe(404);
   });
 });
+
+describe("ADM-130 food log week route", () => {
+  const ctx = { params: Promise.resolve({ id: "FXO-1" }) };
+  it("TC-ADM-130-07 reads the week summary; out of scope is 404; a bad date is 400", async () => {
+    const v = { calories: 1500, protein: 70, carbs: 160, fat: 50, fibre: 20 };
+    server.use(
+      http.get(`${V1}portal.food_log.week`, () =>
+        HttpResponse.json({
+          data: {
+            days: [],
+            days_logged: 5,
+            averages: v,
+            average_targets: null,
+            meals_over_target: 3,
+            logged_from_plan: "18 of 28 planned meals",
+          },
+        }),
+      ),
+    );
+    const { GET } = await import("@/app/api/patients/[id]/food-log/week/route");
+    const ok = await (
+      await GET(new Request("https://p.test/x?date=2026-12-14"), ctx)
+    ).json();
+    expect(ok.data).toMatchObject({
+      daysLogged: 5,
+      mealsOverTarget: 3,
+      loggedFromPlan: "18 of 28 planned meals",
+      averageTargets: null,
+    });
+    expect(
+      (await GET(new Request("https://p.test/x?date=zz"), ctx)).status,
+    ).toBe(400);
+    server.use(
+      http.get(`${V1}portal.food_log.week`, () =>
+        HttpResponse.json(
+          { error: { code: "OUT_OF_SCOPE", message: "x" } },
+          { status: 403 },
+        ),
+      ),
+    );
+    expect((await GET(new Request("https://p.test/x"), ctx)).status).toBe(404);
+  });
+});
