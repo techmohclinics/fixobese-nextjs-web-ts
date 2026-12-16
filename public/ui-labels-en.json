@@ -7926,5 +7926,61 @@
   "ADMIN_SLOTS_EMPTY": {
     "type": "STRING",
     "value": "No medicine slots yet."
+  },
+  "ENDO_REFERRALS_TITLE": {
+    "type": "STRING",
+    "value": "Referrals"
+  },
+  "ENDO_REFERRALS_SUBTITLE": {
+    "type": "STRING",
+    "value": "Counsellor → endocrinologist → dietitian / personal trainer. After reviewing the patient and their OASIS score, advise who else they need. The care team of that role is told."
+  },
+  "ENDO_REFERRALS_SCORE": {
+    "type": "STRING",
+    "value": "{score}% {band}"
+  },
+  "ENDO_REFERRALS_SCORE_NONE": {
+    "type": "STRING",
+    "value": "—"
+  },
+  "ENDO_REFERRALS_HIGHEST_DOMAINS": {
+    "type": "STRING",
+    "value": "Highest domains"
+  },
+  "ENDO_REFERRALS_DOMAIN_VALUE": {
+    "type": "STRING",
+    "value": "{domain} {percent}%"
+  },
+  "ENDO_REFERRALS_REFER_TO": {
+    "type": "STRING",
+    "value": "Refer to"
+  },
+  "ENDO_REFERRALS_DIETITIAN": {
+    "type": "STRING",
+    "value": "Dietitian"
+  },
+  "ENDO_REFERRALS_TRAINER": {
+    "type": "STRING",
+    "value": "Personal trainer"
+  },
+  "ENDO_REFERRALS_SAVE_BUTTON": {
+    "type": "STRING",
+    "value": "Save Referral"
+  },
+  "ENDO_REFERRALS_SAVED_TOAST": {
+    "type": "STRING",
+    "value": "Referral saved for {patient}."
+  },
+  "ENDO_REFERRALS_CLEAR_CONFIRM": {
+    "type": "STRING",
+    "value": "Remove all referrals for {patient}?"
+  },
+  "ENDO_REFERRALS_CLEAR_NOTE": {
+    "type": "STRING",
+    "value": "The patient's referrals will be removed."
+  },
+  "ENDO_REFERRALS_EMPTY": {
+    "type": "STRING",
+    "value": "No patients to refer."
   }
 }

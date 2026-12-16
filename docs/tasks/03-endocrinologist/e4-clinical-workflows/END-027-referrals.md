@@ -6,7 +6,7 @@
 | Portal | Endocrinologist |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | TO DO |
+| Initial status | READY FOR REVIEW |
 | Blocked by | OD-11 (referral destinations, calendar unlock, patient push contract), OD-1 |
 | Depends on | END-001, END-029, SHR-004 (OASIS data) |
 | FRD reference | Endocrinologist.txt 8, 8.1; DEVELOPMENT_PLAN 5.B.6 |
@@ -72,3 +72,5 @@
 | TC-END-027-LBL | Component | P1 | Labels | Label check | Pass | all |
 
 **Update 2026-12-16 (ERP guide v3)** — Unblocked: `referrals.cards` and `save` (C24). Details in [ERP-API-V3-IMPACT.md](../../ERP-API-V3-IMPACT.md).
+
+**Progress notes (2026-12-16)** — Built on `portal.referrals.cards` and `save` (C24). Differences from the task text, from the ERP guide: Psychologist is not offered (the ERP refuses it), the ERP name "Gym coach" shows as "Personal trainer", saves are last-write-wins with no version token (so no stale-save message), and nothing unlocks in the patient app and the patient is not told (P18): the care team of that role gets a bell notice. The subtitle was shortened to say so. Removing every referral asks first. One card per patient, paged by the ERP (20 per page, sorted by name); the list has no search.

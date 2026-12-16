@@ -2174,6 +2174,21 @@ export const UI_LABEL = {
   ADMIN_SLOTS_MEAL_COLUMN: "Meal",
   ADMIN_SLOTS_ORDER_COLUMN: "Order",
   ADMIN_SLOTS_EMPTY: "No medicine slots yet.",
+  ENDO_REFERRALS_TITLE: "Referrals",
+  ENDO_REFERRALS_SUBTITLE:
+    "Counsellor → endocrinologist → dietitian / personal trainer. After reviewing the patient and their OASIS score, advise who else they need. The care team of that role is told.",
+  ENDO_REFERRALS_SCORE: "{score}% {band}",
+  ENDO_REFERRALS_SCORE_NONE: "—",
+  ENDO_REFERRALS_HIGHEST_DOMAINS: "Highest domains",
+  ENDO_REFERRALS_DOMAIN_VALUE: "{domain} {percent}%",
+  ENDO_REFERRALS_REFER_TO: "Refer to",
+  ENDO_REFERRALS_DIETITIAN: "Dietitian",
+  ENDO_REFERRALS_TRAINER: "Personal trainer",
+  ENDO_REFERRALS_SAVE_BUTTON: "Save Referral",
+  ENDO_REFERRALS_SAVED_TOAST: "Referral saved for {patient}.",
+  ENDO_REFERRALS_CLEAR_CONFIRM: "Remove all referrals for {patient}?",
+  ENDO_REFERRALS_CLEAR_NOTE: "The patient's referrals will be removed.",
+  ENDO_REFERRALS_EMPTY: "No patients to refer.",
 } as const;
 
 export type UiLabelKey = keyof typeof UI_LABEL;
