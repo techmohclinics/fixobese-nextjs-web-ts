@@ -6,7 +6,7 @@
 | Portal | Admin / Support (Admin, Super-admin, Counsellor) |
 | Type | Feature |
 | Priority | P3 |
-| Initial status | TO DO |
+| Initial status | READY FOR REVIEW |
 | Blocked by | none (per-patient care-team editing is a contradiction to settle, Open question 1) |
 | Depends on | SHR-003, ADM-005, ADM-046 |
 | FRD reference | FRD_Fixobese_Admin_Super_admin_Portal 7.3 Doctors Linked to a Clinic (Who Can Edit; Effect on Patients) |
@@ -40,3 +40,5 @@
 | TC-ADM-019-03 | API | P2 | care_team null | Render | Card absent | AC-3 |
 | TC-ADM-019-04 | Component | P3 | Empty Gym Trainer group | Render | '—' in that row | AC-4 |
 | TC-ADM-019-LBL | Unit | P2 | none | Label check | Every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; rendering the screen with each label replaced by its key shows no hard-coded English text; a missing key fails the label check | all |
+
+**Progress notes (2026-12-16)** — The Care team card (SHR-003) already had no edit, add or remove control. Added the helper line 'The care team comes from the clinic. Change it in Staff & clinics.' for admin users (shown when the user can book, the admin marker on that page) and an optional link (`staffClinicsHref`), drawn only when an address is given. Not done: the link itself. This portal has no Staff & clinics screen (the Super-admin works in the ERP's portal and ADM-005 forbids one), so the patient page passes no address and the line shows as text for everybody, including users with `masters.staff_clinics`; AC-2's link needs the ERP portal's address from you. Open question 1 stands: no per-patient assignment UI was built. The empty-role dash and the absent card for a null `care_team` were already in place and are tested here and in SHR-003.

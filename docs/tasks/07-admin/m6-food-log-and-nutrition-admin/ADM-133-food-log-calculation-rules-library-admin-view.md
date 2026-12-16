@@ -6,7 +6,7 @@
 | Portal | Admin / Support (and Super-admin by capability) |
 | Type | Task (pure logic and unit tests) |
 | Priority | P0 |
-| Initial status | TO DO |
+| Initial status | READY FOR REVIEW |
 | Blocked by | none (pure logic) |
 | Depends on | none (reuses and extends the DIE-008 library if present) |
 | FRD reference | FRD_Fixobese_Admin_Records_Food_docx.txt Part B 10.1, 10.3, 11.2, 14 |
@@ -41,3 +41,5 @@
 | TC-ADM-133-05 | Unit | P0 | Weekly sets | Days 1000/2000/none; empty week | 1500; null | AC-5 |
 | TC-ADM-133-06 | Unit | P1 | TZ=UTC and Asia/Kolkata | Run all | Identical | AC-6 |
 | TC-ADM-133-LBL | Component | P2 | Label catalogue | Every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; render the screen with each label replaced by its key | No hard-coded English text is shown; a missing key fails the label check | none (labels) |
+
+**Progress notes (2026-12-16)** — Built `src/lib/food-log-rules.ts` (pure, no clock or time zone, returns numbers and codes only): `kcalLeft`, `percent`, `statusChip` (Met 90 to 110 inclusive, Under below, Over above, today In progress, no target NO_TARGET; it takes the unrounded percentage so 89.9 stays Under), `mealTarget` (rounded share, override wins), `sumItems` and `weekSummary`. Decisions taken: Open question 23 as proposed (each item's calories rounded to a whole Cal, then summed; grams and macros to one decimal); a day counts as 'logged' only with at least one entry; averages are over logged days only (calories whole, macros one decimal; null with no logged day); meals over target are strictly above; plan coverage is days with a plan out of the days given (null for an empty week), which is my reading of 'plan coverage ratio' and should be confirmed. The screens built earlier show the ERP's own numbers, so nothing is wired to the library yet; it is the shared reference for ADM-128 to ADM-131 and their tests.

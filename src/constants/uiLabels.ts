@@ -1880,6 +1880,9 @@ export const UI_LABEL = {
   ADMIN_TRAINER_ASSIGN_SAME_ERROR:
     "This trainer is already assigned from that date",
   ADMIN_TRAINER_ASSIGN_NO_CLINIC_ERROR: "The patient has no clinic yet",
+  ADMIN_CARE_TEAM_FROM_CLINIC_HELPER:
+    "The care team comes from the clinic. Change it in Staff & clinics.",
+  ADMIN_CARE_TEAM_FROM_CLINIC_LINK: "Staff & clinics",
 } as const;
 
 export type UiLabelKey = keyof typeof UI_LABEL;

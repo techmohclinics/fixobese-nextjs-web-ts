@@ -18,9 +18,15 @@ const TRAINER_VIEW: ConsultantRole[] = ["ENDOCRINOLOGIST", "DIETITIAN"];
 export default function CareTeamCard({
   team,
   variant = "full",
+  helper = false,
+  staffClinicsHref,
 }: {
   team: CareTeam;
   variant?: "full" | "trainer";
+  /** Admin: "The care team comes from the clinic" line (ADM-019). */
+  helper?: boolean;
+  /** Where staff are linked to clinics; the link shows only when this is given. */
+  staffClinicsHref?: string;
 }) {
   const { getUiLabel } = useUiLabels();
   const roles = variant === "trainer" ? TRAINER_VIEW : FULL;
@@ -47,6 +53,16 @@ export default function CareTeamCard({
           );
         })}
       </dl>
+      {helper ? (
+        <p className="text-xs text-muted-foreground">
+          {getUiLabel("ADMIN_CARE_TEAM_FROM_CLINIC_HELPER")}{" "}
+          {staffClinicsHref ? (
+            <a className="text-primary underline" href={staffClinicsHref}>
+              {getUiLabel("ADMIN_CARE_TEAM_FROM_CLINIC_LINK")}
+            </a>
+          ) : null}
+        </p>
+      ) : null}
     </Card>
   );
 }

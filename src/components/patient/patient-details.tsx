@@ -67,6 +67,8 @@ type Props = {
   canBook?: boolean;
   /** `trainer.assign`: Change / Assign trainer on the Activity tab. */
   canAssignTrainer?: boolean;
+  /** Admin: where staff are linked to clinics (`masters.staff_clinics`); none today. */
+  staffClinicsHref?: string;
 };
 
 const initialsOf = (name: string) =>
@@ -92,6 +94,7 @@ export default function PatientDetails({
   canViewWellbeing = false,
   canBook = false,
   canAssignTrainer = false,
+  staffClinicsHref,
   viewOnly = false,
   listHref,
   patientId,
@@ -184,7 +187,13 @@ export default function PatientDetails({
   const { header } = overview;
   const overviewBody = (
     <div className="grid gap-4 md:grid-cols-2">
-      {overview.careTeam ? <CareTeamCard team={overview.careTeam} /> : null}
+      {overview.careTeam ? (
+        <CareTeamCard
+          helper={canBook}
+          staffClinicsHref={staffClinicsHref}
+          team={overview.careTeam}
+        />
+      ) : null}
       {canManageApp ? <AppAccountCard patientId={patientId} /> : null}
       {overview.assessment ? (
         <AssessmentCard

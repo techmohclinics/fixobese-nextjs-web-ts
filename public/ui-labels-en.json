@@ -6858,5 +6858,13 @@
   "ADMIN_TRAINER_ASSIGN_NO_CLINIC_ERROR": {
     "type": "STRING",
     "value": "The patient has no clinic yet"
+  },
+  "ADMIN_CARE_TEAM_FROM_CLINIC_HELPER": {
+    "type": "STRING",
+    "value": "The care team comes from the clinic. Change it in Staff & clinics."
+  },
+  "ADMIN_CARE_TEAM_FROM_CLINIC_LINK": {
+    "type": "STRING",
+    "value": "Staff & clinics"
   }
 }
