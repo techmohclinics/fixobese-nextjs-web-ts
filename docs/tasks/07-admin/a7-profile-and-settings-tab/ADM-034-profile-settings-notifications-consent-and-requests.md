@@ -6,7 +6,7 @@
 | Portal | Admin / Support (Admin, Super-admin, Counsellor) |
 | Type | Feature |
 | Priority | P3 |
-| Initial status | TO DO |
+| Initial status | READY FOR REVIEW |
 | Blocked by | ERP B33: no endpoint for the patient's notification categories, research-database consent or per-patient requests; request list also needs ADM-035 |
 | Depends on | ADM-029, ADM-035 |
 | FRD reference | FRD_Fixobese_Admin_Home_Profile_Settings 2.5 Notifications & Consent, 2.6 Requests, 6.3 Consents in the App |
@@ -51,3 +51,5 @@
 | TC-ADM-034-LBL | Unit | P2 | none | Label check | Every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; rendering the screen with each label replaced by its key shows no hard-coded English text; a missing key fails the label check | all |
 
 **Update 2026-12-16 (ERP guide v3)** — Unblocked: `profile_settings` (B33); its `requests` card is still null. Details in [ERP-API-V3-IMPACT.md](../../ERP-API-V3-IMPACT.md).
+
+**Progress notes (2026-12-16)** — The Notifications & consent card is built on the `notifications` card of `portal.profile_settings.profile_settings` (B33): Push notifications and each category On or Off under its group, Research database, read-only note, no control. The ERP sends nothing without `notification_choice.view`, so then no card is drawn. `research_consent` is always null today (nothing records it), so the row reads "Not recorded yet" until the ERP fills it. The Requests card is not built: the ERP always sends `requests` as null (Phase 3) and ADM-035/036 are still blocked. The route passes on only the notifications card.

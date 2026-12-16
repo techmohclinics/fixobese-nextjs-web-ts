@@ -16,6 +16,7 @@ import type { PlainUiLabelKey } from "@/types";
 import { useToast } from "@/providers/toast-provider";
 import WellbeingHistoryCard from "@/components/patient/wellbeing-history-card";
 import HealthCard from "@/components/patient/health-card";
+import NotificationsConsentCard from "@/components/patient/notifications-card";
 import PackageCard from "@/components/patient/package-card";
 import { Card } from "@/components/ui/card";
 import DateField from "@/components/ui/date-field";
@@ -438,6 +439,7 @@ export default function ProfileTab({
       {canViewWellbeing ? (
         <WellbeingHistoryCard patientId={rest.patientId} />
       ) : null}
+      <NotificationsConsentCard patientId={rest.patientId} />
     </div>
   );
 }

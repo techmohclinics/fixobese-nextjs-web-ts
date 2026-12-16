@@ -176,3 +176,73 @@ describe("workout plan routes (B21, B24)", () => {
     ).toBe(404);
   });
 });
+
+describe("notifications card route (B33)", () => {
+  it("TC-ADM-034-04 passes on only the notifications card; a null card stays null; out of scope is 404", async () => {
+    const url = `${V1}profile_settings.profile_settings`;
+    const base = {
+      patient: "P1",
+      personal: { can_edit: false },
+      package: {},
+      health: {},
+      wellbeing: null,
+      requests: null,
+    };
+    server.use(
+      http.get(url, () =>
+        HttpResponse.json({
+          data: {
+            ...base,
+            notifications: {
+              push_on: false,
+              research_consent: null,
+              choices: [
+                {
+                  category: "meds",
+                  group: "Reminders",
+                  label: "Medicine reminders",
+                  on: true,
+                },
+              ],
+            },
+          },
+        }),
+      ),
+    );
+    const { GET } = await import("@/app/api/patients/[id]/notifications/route");
+    const body = await (
+      await GET(new Request("https://p.test/x"), ctx({ id: "P1" }))
+    ).json();
+    expect(body.data).toEqual({
+      card: {
+        pushOn: false,
+        researchConsent: null,
+        choices: [
+          {
+            category: "meds",
+            group: "Reminders",
+            label: "Medicine reminders",
+            on: true,
+          },
+        ],
+      },
+    });
+    expect(JSON.stringify(body)).not.toContain("personal");
+    server.use(
+      http.get(url, () =>
+        HttpResponse.json({ data: { ...base, notifications: null } }),
+      ),
+    );
+    expect(
+      (
+        await (
+          await GET(new Request("https://p.test/x"), ctx({ id: "P1" }))
+        ).json()
+      ).data,
+    ).toEqual({ card: null });
+    server.use(http.get(url, denied));
+    expect(
+      (await GET(new Request("https://p.test/x"), ctx({ id: "P9" }))).status,
+    ).toBe(404);
+  });
+});

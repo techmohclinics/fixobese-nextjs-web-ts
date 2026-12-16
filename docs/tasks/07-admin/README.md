@@ -33,7 +33,7 @@ Source of truth: the six Admin FRDs in `D:\fixobese\BA Docs` (Admin & Super-admi
 | [A4 Patient details: admin cards and actions](a4-patient-details-admin-cards/README.md) | 5 | 35 | 5 READY FOR REVIEW |
 | [A5 Onboarding assessment record (OASIS, 7 steps)](a5-onboarding-assessment-record/README.md) | 9 | 64 | 1 TO DO · 8 READY FOR REVIEW |
 | [A6 First consults link to onboarding](a6-first-consults-link/README.md) | 1 | 7 | 1 WAITING EXTERNAL |
-| [A7 Patient details: Profile & settings tab](a7-profile-and-settings-tab/README.md) | 6 | 46 | 1 TO DO · 5 READY FOR REVIEW |
+| [A7 Patient details: Profile & settings tab](a7-profile-and-settings-tab/README.md) | 6 | 46 | 6 READY FOR REVIEW |
 | [A8 Patient requests (data rights, grievances, deletion)](a8-patient-requests/README.md) | 3 | 24 | 3 WAITING EXTERNAL |
 | [A9 Clinic details, reminders and patient content](a9-clinic-and-content-settings/README.md) | 4 | 33 | 4 WAITING EXTERNAL |
 | [Patient medicines (Admin view)](m1-patient-medicines-admin/README.md) | 5 | 33 | 1 BACKLOG · 2 WAITING EXTERNAL · 2 READY FOR REVIEW |

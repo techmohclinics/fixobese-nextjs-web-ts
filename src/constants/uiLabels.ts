@@ -2219,6 +2219,16 @@ export const UI_LABEL = {
   ADMIN_PERSONAL_CHANGED_ON: "Last changed on {date}",
   ADMIN_PERSONAL_OFF_NOTE:
     "The personal plan is switched off in Activity settings. The patient cannot add or change exercises; what they added is kept.",
+  ADMIN_PROFILE_NOTIF_TITLE: "Notifications & consent",
+  ADMIN_PROFILE_NOTIF_ON: "On",
+  ADMIN_PROFILE_NOTIF_OFF: "Off",
+  ADMIN_PROFILE_NOTIF_PUSH_LABEL: "Push notifications",
+  ADMIN_PROFILE_RESEARCH_LABEL: "Research database",
+  ADMIN_PROFILE_CONSENT_GIVEN: "Given",
+  ADMIN_PROFILE_CONSENT_WITHDRAWN: "Withdrawn",
+  ADMIN_PROFILE_CONSENT_NOT_RECORDED: "Not recorded yet",
+  ADMIN_PROFILE_NOTIF_READ_ONLY_NOTE:
+    "Staff cannot change these choices. A patient who wants a consent changed uses Privacy & consent in the app.",
 } as const;
 
 export type UiLabelKey = keyof typeof UI_LABEL;

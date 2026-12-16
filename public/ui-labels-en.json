@@ -8098,5 +8098,41 @@
   "ADMIN_PERSONAL_OFF_NOTE": {
     "type": "STRING",
     "value": "The personal plan is switched off in Activity settings. The patient cannot add or change exercises; what they added is kept."
+  },
+  "ADMIN_PROFILE_NOTIF_TITLE": {
+    "type": "STRING",
+    "value": "Notifications & consent"
+  },
+  "ADMIN_PROFILE_NOTIF_ON": {
+    "type": "STRING",
+    "value": "On"
+  },
+  "ADMIN_PROFILE_NOTIF_OFF": {
+    "type": "STRING",
+    "value": "Off"
+  },
+  "ADMIN_PROFILE_NOTIF_PUSH_LABEL": {
+    "type": "STRING",
+    "value": "Push notifications"
+  },
+  "ADMIN_PROFILE_RESEARCH_LABEL": {
+    "type": "STRING",
+    "value": "Research database"
+  },
+  "ADMIN_PROFILE_CONSENT_GIVEN": {
+    "type": "STRING",
+    "value": "Given"
+  },
+  "ADMIN_PROFILE_CONSENT_WITHDRAWN": {
+    "type": "STRING",
+    "value": "Withdrawn"
+  },
+  "ADMIN_PROFILE_CONSENT_NOT_RECORDED": {
+    "type": "STRING",
+    "value": "Not recorded yet"
+  },
+  "ADMIN_PROFILE_NOTIF_READ_ONLY_NOTE": {
+    "type": "STRING",
+    "value": "Staff cannot change these choices. A patient who wants a consent changed uses Privacy & consent in the app."
   }
 }
