@@ -65,6 +65,8 @@ type Props = {
   canViewWellbeing?: boolean;
   /** `appointment.book`: shows "+ Book appointment" for this patient. */
   canBook?: boolean;
+  /** `trainer.assign`: Change / Assign trainer on the Activity tab. */
+  canAssignTrainer?: boolean;
 };
 
 const initialsOf = (name: string) =>
@@ -89,6 +91,7 @@ export default function PatientDetails({
   canRecordMeasurement = false,
   canViewWellbeing = false,
   canBook = false,
+  canAssignTrainer = false,
   viewOnly = false,
   listHref,
   patientId,
@@ -294,7 +297,7 @@ export default function PatientDetails({
             ) : tab === "profile" ? (
               <ProfileTab canEdit={canEditDemographics} patientId={patientId} />
             ) : tab === "activity" ? (
-              <ActivityTab patientId={patientId} />
+              <ActivityTab canAssign={canAssignTrainer} patientId={patientId} />
             ) : tab === "records" ? (
               <RecordsTab patientId={patientId} />
             ) : tab === "foodlog" ? (

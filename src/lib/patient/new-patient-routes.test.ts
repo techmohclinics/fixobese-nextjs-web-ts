@@ -2463,3 +2463,110 @@ describe("ADM-070 and ADM-080 routes", () => {
     expect((await GET(get("/x"))).status).toBe(403);
   });
 });
+
+describe("ADM-082 trainer assignment routes", () => {
+  const ctx = { params: Promise.resolve({ id: "FXO-1" }) };
+  const post = (body: unknown) =>
+    new Request("https://p.test/x", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify(body),
+    });
+  it("TC-ADM-082-08 options map the ERP's trainers; assign sends keep_plan true and maps the answer", async () => {
+    server.use(
+      http.get(`${V1}portal.activity.trainer_options`, () =>
+        HttpResponse.json({
+          data: { choices: [{ trainer: "S1", name: "Asha Rao" }] },
+        }),
+      ),
+    );
+    const options =
+      await import("@/app/api/patients/[id]/trainer/options/route");
+    expect(
+      (await (await options.GET(new Request("https://p.test/x"), ctx)).json())
+        .data,
+    ).toEqual({ choices: [{ id: "S1", name: "Asha Rao" }] });
+    let sent: Record<string, unknown> = {};
+    const trainer = {
+      trainer: "S1",
+      name: "Asha Rao",
+      clinic: "T1",
+      effective_from: "2099-01-01",
+      ended_on: null,
+    };
+    server.use(
+      http.post(`${V1}portal.activity.assign_trainer`, async ({ request }) => {
+        sent = (await request.json()) as Record<string, unknown>;
+        return HttpResponse.json({
+          data: { assignment: "A1", current: null, upcoming: trainer },
+        });
+      }),
+    );
+    const assign = await import("@/app/api/patients/[id]/trainer/assign/route");
+    const res = await assign.POST(
+      post({ trainer: "S1", effectiveFrom: "2099-01-01" }),
+      ctx,
+    );
+    expect(sent).toEqual({
+      patient: "FXO-1",
+      trainer: "S1",
+      effective_from: "2099-01-01",
+      keep_plan: true,
+    });
+    expect((await res.json()).data.upcoming).toEqual({
+      id: "S1",
+      name: "Asha Rao",
+      effectiveFrom: "2099-01-01",
+    });
+    expect(
+      (
+        await assign.POST(
+          post({ trainer: "S1", effectiveFrom: "tomorrow" }),
+          ctx,
+        )
+      ).status,
+    ).toBe(422);
+  });
+  it("TC-ADM-082-09 refused fields come back as field names only; out-of-scope is 404", async () => {
+    const assign = await import("@/app/api/patients/[id]/trainer/assign/route");
+    server.use(
+      http.post(`${V1}portal.activity.assign_trainer`, () =>
+        HttpResponse.json(
+          {
+            error: {
+              code: "VALIDATION_ERROR",
+              message:
+                "Asha Rao is already the patient's gym trainer from that date.",
+              fields: { trainer: "x" },
+            },
+          },
+          { status: 422 },
+        ),
+      ),
+    );
+    const res = await assign.POST(
+      post({ trainer: "S1", effectiveFrom: "2099-01-01" }),
+      ctx,
+    );
+    expect(res.status).toBe(422);
+    const text = JSON.stringify(await res.json());
+    expect(text).toContain("trainer");
+    expect(text).not.toContain("Asha Rao");
+    server.use(
+      http.post(`${V1}portal.activity.assign_trainer`, () =>
+        HttpResponse.json(
+          { error: { code: "OUT_OF_SCOPE", message: "x" } },
+          { status: 403 },
+        ),
+      ),
+    );
+    expect(
+      (
+        await assign.POST(
+          post({ trainer: "S1", effectiveFrom: "2099-01-01" }),
+          ctx,
+        )
+      ).status,
+    ).toBe(404);
+  });
+});

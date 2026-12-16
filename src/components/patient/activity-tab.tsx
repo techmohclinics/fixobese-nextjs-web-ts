@@ -6,30 +6,27 @@ import { apiRequest } from "@/lib/api/client";
 import { errorToLabelKey } from "@/lib/errors/app-error";
 import type { PatientTrainer } from "@/lib/patient/trainer";
 import { formatFullDay } from "@/lib/appointments";
+import AssignTrainerDialog from "@/components/patient/assign-trainer-dialog";
 import { Card } from "@/components/ui/card";
 import LabelButton from "@/components/ui/label-button";
 
 type Props = {
   patientId: string;
   /** `trainer.assign`: shows Change / Assign trainer, which open the assignment dialog (ADM-082). */
-  onAssign?: () => void;
-  /** Bumped by the parent after an assignment so the header reads again. */
-  refreshKey?: number;
+  canAssign?: boolean;
 };
 
 /**
  * Activity tab (ADM-080): the header's Personal trainer line from `portal.activity.trainer`.
  * Plan badge, last 7 days and the day views come with ADM-081, 083 and 084.
  */
-export default function ActivityTab({
-  onAssign,
-  patientId,
-  refreshKey,
-}: Props) {
+export default function ActivityTab({ canAssign = false, patientId }: Props) {
   const { getUiLabel: t } = useUiLabels();
   const [trainer, setTrainer] = useState<PatientTrainer | null>(null);
   const [error, setError] = useState<unknown>(null);
   const [loading, setLoading] = useState(true);
+  const [assigning, setAssigning] = useState(false);
+  const onAssign = canAssign ? () => setAssigning(true) : undefined;
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -49,7 +46,7 @@ export default function ActivityTab({
   useEffect(() => {
     const go = setTimeout(() => void load(), 0);
     return () => clearTimeout(go);
-  }, [load, refreshKey]);
+  }, [load]);
 
   if (error)
     return (
@@ -104,6 +101,17 @@ export default function ActivityTab({
             trainer: upcoming.name,
           })}
         </p>
+      ) : null}
+      {assigning ? (
+        <AssignTrainerDialog
+          change={Boolean(current)}
+          onClose={() => setAssigning(false)}
+          onDone={(result) => {
+            setAssigning(false);
+            setTrainer(result);
+          }}
+          patientId={patientId}
+        />
       ) : null}
     </Card>
   );

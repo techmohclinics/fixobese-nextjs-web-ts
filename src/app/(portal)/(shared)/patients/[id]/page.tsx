@@ -26,6 +26,7 @@ export default async function Page({
           <PatientDetails
             canEditDemographics={can(me, "patient.edit_demographics")}
             canBook={can(me, "appointment.book")}
+            canAssignTrainer={can(me, "trainer.assign")}
             canViewWellbeing={can(me, "wellbeing.view")}
             canRecordMeasurement={can(me, "measurement.record")}
             canEditAssessment={can(me, "assessment.edit")}

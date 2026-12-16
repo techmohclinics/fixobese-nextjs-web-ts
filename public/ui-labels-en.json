@@ -6798,5 +6798,65 @@
   "ADMIN_AFTERCOUNSEL_EMPTY": {
     "type": "STRING",
     "value": "No patients are waiting for their first appointments"
+  },
+  "ADMIN_TRAINER_ASSIGN_TITLE": {
+    "type": "STRING",
+    "value": "Assign personal trainer"
+  },
+  "ADMIN_TRAINER_ASSIGN_TITLE_CHANGE": {
+    "type": "STRING",
+    "value": "Change personal trainer"
+  },
+  "ADMIN_TRAINER_ASSIGN_TRAINER_LABEL": {
+    "type": "STRING",
+    "value": "Personal trainer"
+  },
+  "ADMIN_TRAINER_ASSIGN_TRAINER_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "Choose a personal trainer"
+  },
+  "ADMIN_TRAINER_ASSIGN_TRAINER_EMPTY": {
+    "type": "STRING",
+    "value": "No active personal trainers at this clinic"
+  },
+  "ADMIN_TRAINER_ASSIGN_FROM_LABEL": {
+    "type": "STRING",
+    "value": "Effective from"
+  },
+  "ADMIN_TRAINER_ASSIGN_FROM_ERROR": {
+    "type": "STRING",
+    "value": "Cannot be a past date"
+  },
+  "ADMIN_TRAINER_ASSIGN_PLAN_LABEL": {
+    "type": "STRING",
+    "value": "Current plan"
+  },
+  "ADMIN_TRAINER_ASSIGN_KEEP": {
+    "type": "STRING",
+    "value": "Keep the current plan"
+  },
+  "ADMIN_TRAINER_ASSIGN_END_TODAY": {
+    "type": "STRING",
+    "value": "End the current plan today"
+  },
+  "ADMIN_TRAINER_ASSIGN_END_HELPER": {
+    "type": "STRING",
+    "value": "Available when plans are enabled"
+  },
+  "ADMIN_TRAINER_ASSIGN_SAVE_BUTTON": {
+    "type": "STRING",
+    "value": "Save"
+  },
+  "ADMIN_TRAINER_ASSIGN_SAVED_TOAST": {
+    "type": "STRING",
+    "value": "Personal trainer assigned"
+  },
+  "ADMIN_TRAINER_ASSIGN_SAME_ERROR": {
+    "type": "STRING",
+    "value": "This trainer is already assigned from that date"
+  },
+  "ADMIN_TRAINER_ASSIGN_NO_CLINIC_ERROR": {
+    "type": "STRING",
+    "value": "The patient has no clinic yet"
   }
 }

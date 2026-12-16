@@ -6,7 +6,7 @@
 | Portal | Admin / Support |
 | Type | Feature |
 | Priority | P0 |
-| Initial status | TO DO |
+| Initial status | READY FOR REVIEW |
 | Blocked by | none ('End the current plan today' needs ERP B2x plan end; see AC-4) |
 | Depends on | ADM-080, SHR-003, ADM-050 |
 | FRD reference | FRD_Fixobese_Admin_Activity_Exercise_docx.txt 3.1, 2.1, 7.1 |
@@ -62,3 +62,5 @@ UI wording: the FRD (copied from the app) says Nutritionist and Gym trainer; the
 | TC-ADM-082-07 | API | P2 | Patient without clinic | Open/Save | Mapped message; options empty | AC-7 |
 | TC-ADM-082-08 | Authz | P0 | Dietitian-only caps; foreign patient | Replay assign_trainer | 403 | AC-8 |
 | TC-ADM-082-LBL | Component | P1 | Task finished | Check every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; render the screen with each label replaced by its key | No hard-coded English text is shown; a missing key fails the label check | all label keys |
+
+**Progress notes (2026-12-16)** — Built the assignment dialog and wired it to the Activity tab: `GET /api/patients/<id>/trainer/options` (`portal.activity.trainer_options`) lists the active trainers of the patient's clinic in the ERP's order (by name); `POST /api/patients/<id>/trainer/assign` sends `patient`, `trainer`, `effective_from` and always `keep_plan: true`. Save is disabled until a trainer is chosen; Effective from defaults to today and a past date is refused inline ('Cannot be a past date') and by the ERP; 'End the current plan today' is disabled with 'Available when plans are enabled'. An ERP refusal comes back as field names only and shows the same-trainer, past-date or no-clinic message; out-of-scope is 404. The dialog closes and the header updates only from the ERP's answer (a later start shows 'From <date>: <trainer>'). 'Change' and 'Assign trainer' show only with `trainer.assign` (the patient page passes it), which completes ADM-080 AC-2 and AC-3. Not done: the Care team card on Overview (SHR-003) does not open this dialog yet. Not tried against the real ERP (it writes and notifies the trainer).

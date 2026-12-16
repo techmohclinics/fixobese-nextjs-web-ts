@@ -1863,6 +1863,23 @@ export const UI_LABEL = {
   ADMIN_AFTERCOUNSEL_BOOKED_BADGE: "Appointments booked",
   ADMIN_AFTERCOUNSEL_EMPTY:
     "No patients are waiting for their first appointments",
+  ADMIN_TRAINER_ASSIGN_TITLE: "Assign personal trainer",
+  ADMIN_TRAINER_ASSIGN_TITLE_CHANGE: "Change personal trainer",
+  ADMIN_TRAINER_ASSIGN_TRAINER_LABEL: "Personal trainer",
+  ADMIN_TRAINER_ASSIGN_TRAINER_PLACEHOLDER: "Choose a personal trainer",
+  ADMIN_TRAINER_ASSIGN_TRAINER_EMPTY:
+    "No active personal trainers at this clinic",
+  ADMIN_TRAINER_ASSIGN_FROM_LABEL: "Effective from",
+  ADMIN_TRAINER_ASSIGN_FROM_ERROR: "Cannot be a past date",
+  ADMIN_TRAINER_ASSIGN_PLAN_LABEL: "Current plan",
+  ADMIN_TRAINER_ASSIGN_KEEP: "Keep the current plan",
+  ADMIN_TRAINER_ASSIGN_END_TODAY: "End the current plan today",
+  ADMIN_TRAINER_ASSIGN_END_HELPER: "Available when plans are enabled",
+  ADMIN_TRAINER_ASSIGN_SAVE_BUTTON: "Save",
+  ADMIN_TRAINER_ASSIGN_SAVED_TOAST: "Personal trainer assigned",
+  ADMIN_TRAINER_ASSIGN_SAME_ERROR:
+    "This trainer is already assigned from that date",
+  ADMIN_TRAINER_ASSIGN_NO_CLINIC_ERROR: "The patient has no clinic yet",
 } as const;
 
 export type UiLabelKey = keyof typeof UI_LABEL;

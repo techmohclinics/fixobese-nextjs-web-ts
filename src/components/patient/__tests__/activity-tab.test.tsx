@@ -25,25 +25,26 @@ const trainer = (
 });
 
 describe("ADM-080 activity tab trainer line", () => {
-  it("TC-ADM-080-01 shows the personal trainer and Change when assignment is allowed", async () => {
-    request.mockResolvedValue({
-      data: { current: trainer("S1", "Ravi Shah"), upcoming: null },
-    });
-    const onAssign = vi.fn();
+  it("TC-ADM-080-01 shows the personal trainer and Change when assignment is allowed; Change opens the dialog", async () => {
+    request.mockImplementation(async (path: string) =>
+      path.endsWith("/options")
+        ? { data: { choices: [{ id: "S2", name: "Meena Joshi" }] } }
+        : { data: { current: trainer("S1", "Ravi Shah"), upcoming: null } },
+    );
     const u = userEvent.setup();
-    renderWithProviders(<ActivityTab onAssign={onAssign} patientId="FXO-1" />);
+    renderWithProviders(<ActivityTab canAssign patientId="FXO-1" />);
     expect(await screen.findByText("Ravi Shah")).toBeVisible();
     expect(screen.getByText("Personal trainer")).toBeVisible();
     await u.click(screen.getByRole("button", { name: "Change" }));
-    expect(onAssign).toHaveBeenCalled();
+    expect(
+      await screen.findByRole("dialog", { name: "Change personal trainer" }),
+    ).toBeVisible();
     expect(request.mock.calls[0][0]).toBe("/api/patients/FXO-1/trainer");
   });
 
   it("TC-ADM-080-02 no trainer says Not assigned; the Assign trainer button needs the capability", async () => {
     request.mockResolvedValue({ data: { current: null, upcoming: null } });
-    renderWithProviders(
-      <ActivityTab onAssign={() => undefined} patientId="FXO-1" />,
-    );
+    renderWithProviders(<ActivityTab canAssign patientId="FXO-1" />);
     expect(await screen.findByText("Not assigned")).toBeVisible();
     expect(
       screen.getByRole("button", { name: "Assign trainer" }),
