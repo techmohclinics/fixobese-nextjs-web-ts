@@ -6,7 +6,7 @@
 | Portal | Admin / Support |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | TO DO |
+| Initial status | READY FOR REVIEW |
 | Blocked by | ERP B19 to B28 |
 | Depends on | ADM-081, END-011, TRN-009, TRN-010, TRN-030 |
 | FRD reference | FRD_Fixobese_Admin_Activity_Exercise_docx.txt 2.4, 2.5, 1.2 |
@@ -70,3 +70,5 @@ The personal plan is view-only for staff; the switch 'Personal plan on/off' live
 | TC-ADM-084-LBL | Component | P1 | Task finished | Check every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; render the screen with each label replaced by its key | No hard-coded English text is shown; a missing key fails the label check | all label keys |
 
 **Update 2026-12-16 (ERP guide v3)** — Unblocked: `workout_plans` and `personal_plan` (B21, B24). Details in [ERP-API-V3-IMPACT.md](../../ERP-API-V3-IMPACT.md).
+
+**Progress notes (2026-12-16)** — Activity tab now shows, under the trainer line, a read-only Trainer plan and Personal plan on `workout_plans`, `workout_plan` and `personal_plan` (B21, B24). Trainer plan: the plan in force opens with name, status, dates, weeks, trainer, created by, published on, week tabs with date ranges and expandable days (focus and count or Rest day, then each exercise with body part, target and note); the other plans are listed with dates, trainer and where they are today (Not started, Running, Finished, Ended early, or Draft) and open the same read-only view. Personal plan: day chips with All days, target, note, added and changed dates, Removed by patient, the empty text, and a note when the Personal plan switch is off. Not built: Edit plan (ADM-085 is still blocked), the completion percentage of past plans (the plans list does not carry it, B25) and the Ending soon badge (needs the settings, ADM-096 view capability only). No write route exists for the personal plan.

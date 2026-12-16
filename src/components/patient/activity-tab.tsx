@@ -7,6 +7,7 @@ import { errorToLabelKey } from "@/lib/errors/app-error";
 import type { PatientTrainer } from "@/lib/patient/trainer";
 import { formatFullDay } from "@/lib/appointments";
 import AssignTrainerDialog from "@/components/patient/assign-trainer-dialog";
+import PlanPanel from "@/components/patient/plan-panel";
 import { Card } from "@/components/ui/card";
 import LabelButton from "@/components/ui/label-button";
 
@@ -65,54 +66,57 @@ export default function ActivityTab({ canAssign = false, patientId }: Props) {
 
   const { current, upcoming } = trainer;
   return (
-    <Card className="grid gap-1 p-4">
-      <div className="flex flex-wrap items-center gap-2">
-        <span className="text-sm text-muted-foreground">
-          {t("ADMIN_ACTIVITY_TRAINER_LABEL")}
-        </span>
-        <span className="text-sm font-medium">
-          {current ? current.name : t("ADMIN_ACTIVITY_TRAINER_NOT_ASSIGNED")}
-        </span>
-        {onAssign ? (
-          current ? (
-            <button
-              className="text-sm text-primary underline"
-              onClick={onAssign}
-              type="button"
-            >
-              {t("ADMIN_ACTIVITY_TRAINER_CHANGE_LINK")}
-            </button>
-          ) : (
-            <LabelButton
-              labelKey="ADMIN_ACTIVITY_TRAINER_ASSIGN_BUTTON"
-              onClick={onAssign}
-              size="sm"
-              variant="outline"
-            />
-          )
+    <div className="grid gap-4">
+      <Card className="grid gap-1 p-4">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="text-sm text-muted-foreground">
+            {t("ADMIN_ACTIVITY_TRAINER_LABEL")}
+          </span>
+          <span className="text-sm font-medium">
+            {current ? current.name : t("ADMIN_ACTIVITY_TRAINER_NOT_ASSIGNED")}
+          </span>
+          {onAssign ? (
+            current ? (
+              <button
+                className="text-sm text-primary underline"
+                onClick={onAssign}
+                type="button"
+              >
+                {t("ADMIN_ACTIVITY_TRAINER_CHANGE_LINK")}
+              </button>
+            ) : (
+              <LabelButton
+                labelKey="ADMIN_ACTIVITY_TRAINER_ASSIGN_BUTTON"
+                onClick={onAssign}
+                size="sm"
+                variant="outline"
+              />
+            )
+          ) : null}
+        </div>
+        {upcoming ? (
+          <p className="text-xs text-muted-foreground">
+            {t("ADMIN_ACTIVITY_TRAINER_UPCOMING", {
+              date: upcoming.effectiveFrom
+                ? formatFullDay(`${upcoming.effectiveFrom}T00:00:00+05:30`)
+                : "",
+              trainer: upcoming.name,
+            })}
+          </p>
         ) : null}
-      </div>
-      {upcoming ? (
-        <p className="text-xs text-muted-foreground">
-          {t("ADMIN_ACTIVITY_TRAINER_UPCOMING", {
-            date: upcoming.effectiveFrom
-              ? formatFullDay(`${upcoming.effectiveFrom}T00:00:00+05:30`)
-              : "",
-            trainer: upcoming.name,
-          })}
-        </p>
-      ) : null}
-      {assigning ? (
-        <AssignTrainerDialog
-          change={Boolean(current)}
-          onClose={() => setAssigning(false)}
-          onDone={(result) => {
-            setAssigning(false);
-            setTrainer(result);
-          }}
-          patientId={patientId}
-        />
-      ) : null}
-    </Card>
+        {assigning ? (
+          <AssignTrainerDialog
+            change={Boolean(current)}
+            onClose={() => setAssigning(false)}
+            onDone={(result) => {
+              setAssigning(false);
+              setTrainer(result);
+            }}
+            patientId={patientId}
+          />
+        ) : null}
+      </Card>
+      <PlanPanel patientId={patientId} />
+    </div>
   );
 }

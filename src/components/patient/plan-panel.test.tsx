@@ -1,0 +1,247 @@
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { cleanup, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { renderWithProviders } from "@/test/render";
+import { AppError } from "@/lib/errors/app-error";
+import PlanPanel from "@/components/patient/plan-panel";
+
+const request = vi.fn();
+vi.mock("@/lib/api/client", async (orig) => ({
+  ...(await orig<object>()),
+  apiRequest: (...args: unknown[]) => request(...args),
+}));
+afterEach(() => {
+  cleanup();
+  vi.clearAllMocks();
+});
+
+const summary = (id: string, over: object = {}) => ({
+  id,
+  name: `Plan ${id}`,
+  status: "Published",
+  startDate: "2020-01-01",
+  endDate: "2099-12-31",
+  weeks: 4,
+  trainer: "Rohan Mehta",
+  publishedOn: "2019-12-30T06:15:20.412Z",
+  endedOn: null,
+  ...over,
+});
+const day = (n: number, over: object = {}) => ({
+  day: n,
+  date: "2020-01-0" + n,
+  weekday: [
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday",
+    "Saturday",
+    "Sunday",
+  ][n - 1],
+  focus: null,
+  rest: false,
+  exercises: [],
+  ...over,
+});
+const detail = (id: string) => ({
+  ...summary(id),
+  createdBy: "Rohan Mehta",
+  weekList: [
+    {
+      week: 1,
+      start: "2020-10-20",
+      end: "2020-10-26",
+      days: [
+        day(1, {
+          focus: "Upper body",
+          exercises: [
+            {
+              name: "Push-up",
+              bodyPart: "Chest",
+              sets: 3,
+              reps: 10,
+              weight: 5,
+              duration: null,
+              note: "Slow down",
+            },
+          ],
+        }),
+        day(2, { rest: true }),
+        day(3),
+        day(4),
+        day(5),
+        day(6),
+        day(7),
+      ],
+    },
+    {
+      week: 2,
+      start: "2020-10-27",
+      end: "2020-11-02",
+      days: [
+        day(1, { focus: "Legs" }),
+        day(2),
+        day(3),
+        day(4),
+        day(5),
+        day(6),
+        day(7),
+      ],
+    },
+  ],
+});
+const serve = (plans: object[], personal?: object) =>
+  request.mockImplementation(async (path: string) => {
+    if (path.includes("/workout-plans/"))
+      return { data: detail(decodeURIComponent(path.split("/").pop()!)) };
+    if (path.endsWith("/workout-plans")) return { data: { plans } };
+    return { data: personal };
+  });
+
+describe("ADM-084 trainer plan view", () => {
+  it("TC-ADM-084-01 the plan in force opens with details, week tabs with date ranges, days with focus and counts", async () => {
+    serve([
+      summary("P2"),
+      summary("P1", { startDate: "2019-01-01", endDate: "2019-01-28" }),
+    ]);
+    renderWithProviders(<PlanPanel patientId="FXO-1" />);
+    expect(
+      await screen.findByRole("heading", { name: "Plan P2" }),
+    ).toBeVisible();
+    expect(screen.getAllByText("Rohan Mehta", { selector: "dd" })).toHaveLength(
+      2,
+    );
+    expect(screen.getByText("4 weeks")).toBeVisible();
+    expect(screen.getByText("Week 1 · 20 – 26 Oct")).toBeVisible();
+    expect(screen.getByText(/Upper body · 1 exercises/)).toBeVisible();
+    expect(screen.getByText(/Rest day/)).toBeVisible();
+    await userEvent.setup().click(screen.getByRole("tab", { name: "W2" }));
+    expect(screen.getByText("Week 2 · 27 Oct – 2 Nov")).toBeVisible();
+  });
+
+  it("TC-ADM-084-02 a day expands to its exercises with body part, target and note", async () => {
+    serve([summary("P2")]);
+    const u = userEvent.setup();
+    renderWithProviders(<PlanPanel patientId="FXO-1" />);
+    const row = (await screen.findByText(/Upper body · 1 exercises/)).closest(
+      "details",
+    )!;
+    await u.click(within(row).getByText(/Upper body/));
+    expect(row).toHaveTextContent("Push-up · Chest · 3 sets × 10 reps · 5 kg");
+    expect(row).toHaveTextContent("Slow down");
+  });
+
+  it("TC-ADM-084-03 other plans are listed with dates and trainer, and open read-only; there is no Edit plan", async () => {
+    serve([
+      summary("P2"),
+      summary("P1", { startDate: "2019-01-01", endDate: "2019-01-28" }),
+    ]);
+    const u = userEvent.setup();
+    renderWithProviders(<PlanPanel patientId="FXO-1" />);
+    await screen.findByRole("heading", { name: "Plan P2" });
+    expect(screen.getByText(/Plan P1/).closest("li")).toHaveTextContent(
+      "Finished",
+    );
+    await u.click(screen.getByRole("button", { name: "View plan Plan P1" }));
+    expect(
+      await screen.findByRole("heading", { name: "Plan P1" }),
+    ).toBeVisible();
+    expect(screen.queryByRole("button", { name: /edit plan/i })).toBeNull();
+    expect(
+      request.mock.calls.some((c) =>
+        String(c[0]).endsWith("/workout-plans/P1"),
+      ),
+    ).toBe(true);
+  });
+
+  it("TC-ADM-084-07 no plan says so, and a failed read shows the error with Try again", async () => {
+    serve([]);
+    renderWithProviders(<PlanPanel patientId="FXO-1" />);
+    expect(await screen.findByText("No exercise plan yet")).toBeVisible();
+    cleanup();
+    request.mockRejectedValue(new AppError({ kind: "server", status: 500 }));
+    renderWithProviders(<PlanPanel patientId="FXO-1" />);
+    expect(
+      await screen.findByRole("button", { name: "Try again" }),
+    ).toBeVisible();
+  });
+});
+
+describe("ADM-084 personal plan view", () => {
+  const item = (
+    id: string,
+    name: string,
+    days: number[],
+    over: object = {},
+  ) => ({
+    id,
+    name,
+    bodyPart: "Legs",
+    sets: null,
+    reps: null,
+    weight: null,
+    duration: 30,
+    note: "After dinner",
+    days,
+    dayNames: days.map((d) => ["Monday", "Tuesday", "Wednesday"][d - 1]),
+    addedOn: "2026-12-01T13:40:11.020Z",
+    changedOn: "2026-12-10T03:42:03.551Z",
+    ...over,
+  });
+  const open = async (personal: object) => {
+    serve([], personal);
+    const u = userEvent.setup();
+    renderWithProviders(<PlanPanel patientId="FXO-1" />);
+    await u.click(await screen.findByRole("tab", { name: "Personal plan" }));
+    return u;
+  };
+
+  it("TC-ADM-084-05 rows show days, target, note and dates; the day chips filter; there is no add or edit control", async () => {
+    const u = await open({
+      enabled: true,
+      exercises: [item("1", "Brisk walk", [1, 3]), item("2", "Cycling", [2])],
+      removed: [],
+    });
+    const walk = (await screen.findByText("Brisk walk")).closest("li")!;
+    expect(walk).toHaveTextContent("Monday, Wednesday");
+    expect(walk).toHaveTextContent("30 min");
+    expect(walk).toHaveTextContent("After dinner");
+    expect(walk).toHaveTextContent("Added on 1 Dec 2026");
+    expect(walk).toHaveTextContent("Last changed on 10 Dec 2026");
+    await u.click(screen.getByRole("button", { name: "Tue" }));
+    expect(screen.queryByText("Brisk walk")).toBeNull();
+    expect(screen.getByText("Cycling")).toBeVisible();
+    await u.click(screen.getByRole("button", { name: "All days" }));
+    expect(screen.getByText("Brisk walk")).toBeVisible();
+    expect(
+      screen.queryByRole("button", { name: /add|edit|delete|remove/i }),
+    ).toBeNull();
+  });
+
+  it("TC-ADM-084-06 removed exercises are listed under Removed by patient with the removal date", async () => {
+    await open({
+      enabled: true,
+      exercises: [],
+      removed: [
+        item("3", "Skipping", [1], { removedOn: "2026-12-12T05:00:00.000Z" }),
+      ],
+    });
+    expect(await screen.findByText("Removed by patient")).toBeVisible();
+    expect(screen.getByText("Skipping").closest("li")).toHaveTextContent(
+      "Removed on 12 Dec 2026",
+    );
+  });
+
+  it("TC-ADM-084-08 nothing added shows the empty text; the switch being off adds a note", async () => {
+    await open({ enabled: false, exercises: [], removed: [] });
+    expect(
+      await screen.findByText(
+        "The patient has not added any exercises of their own.",
+      ),
+    ).toBeVisible();
+    expect(screen.getByRole("status")).toHaveTextContent(
+      "switched off in Activity settings",
+    );
+  });
+});

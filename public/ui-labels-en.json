@@ -7982,5 +7982,121 @@
   "ENDO_REFERRALS_EMPTY": {
     "type": "STRING",
     "value": "No patients to refer."
+  },
+  "ADMIN_PLAN_VIEW_TITLE": {
+    "type": "STRING",
+    "value": "Trainer plan"
+  },
+  "ADMIN_PLAN_DETAILS_START": {
+    "type": "STRING",
+    "value": "Start date"
+  },
+  "ADMIN_PLAN_DETAILS_END": {
+    "type": "STRING",
+    "value": "End date"
+  },
+  "ADMIN_PLAN_DETAILS_TRAINER": {
+    "type": "STRING",
+    "value": "Personal trainer"
+  },
+  "ADMIN_PLAN_DETAILS_CREATED_BY": {
+    "type": "STRING",
+    "value": "Created by"
+  },
+  "ADMIN_PLAN_DETAILS_PUBLISHED_ON": {
+    "type": "STRING",
+    "value": "Published on"
+  },
+  "ADMIN_PLAN_DETAILS_WEEKS": {
+    "type": "STRING",
+    "value": "{weeks} weeks"
+  },
+  "ADMIN_PLAN_WEEK_TAB": {
+    "type": "STRING",
+    "value": "W{number}"
+  },
+  "ADMIN_PLAN_WEEK_RANGE": {
+    "type": "STRING",
+    "value": "Week {number} · {range}"
+  },
+  "ADMIN_PLAN_DAY_REST": {
+    "type": "STRING",
+    "value": "Rest day"
+  },
+  "ADMIN_PLAN_DAY_EXERCISES": {
+    "type": "STRING",
+    "value": "{focus} · {count} exercises"
+  },
+  "ADMIN_PLAN_NO_FOCUS": {
+    "type": "STRING",
+    "value": "No focus"
+  },
+  "ADMIN_PLAN_PAST_TITLE": {
+    "type": "STRING",
+    "value": "Other plans"
+  },
+  "ADMIN_PLAN_OPEN_BUTTON": {
+    "type": "STRING",
+    "value": "View plan"
+  },
+  "ADMIN_PLAN_NONE": {
+    "type": "STRING",
+    "value": "No exercise plan yet"
+  },
+  "ADMIN_PLAN_STATUS_DRAFT": {
+    "type": "STRING",
+    "value": "Draft"
+  },
+  "ADMIN_PLAN_STATUS_PUBLISHED": {
+    "type": "STRING",
+    "value": "Published"
+  },
+  "ADMIN_PLAN_PHASE_QUEUED": {
+    "type": "STRING",
+    "value": "Not started"
+  },
+  "ADMIN_PLAN_PHASE_RUNNING": {
+    "type": "STRING",
+    "value": "Running"
+  },
+  "ADMIN_PLAN_PHASE_FINISHED": {
+    "type": "STRING",
+    "value": "Finished"
+  },
+  "ADMIN_PLAN_PHASE_ENDED_EARLY": {
+    "type": "STRING",
+    "value": "Ended early"
+  },
+  "ADMIN_PERSONAL_TAB": {
+    "type": "STRING",
+    "value": "Personal plan"
+  },
+  "ADMIN_PERSONAL_ALL_DAYS": {
+    "type": "STRING",
+    "value": "All days"
+  },
+  "ADMIN_PERSONAL_REMOVED_TITLE": {
+    "type": "STRING",
+    "value": "Removed by patient"
+  },
+  "ADMIN_PERSONAL_REMOVED_ON": {
+    "type": "STRING",
+    "value": "Removed on {date}"
+  },
+  "ADMIN_PERSONAL_EMPTY": {
+    "type": "STRING",
+    "value": "The patient has not added any exercises of their own."
+  },
+  "ADMIN_PERSONAL_ADDED_ON": {
+    "type": "STRING",
+    "value": "Added on {date}"
+  },
+  "ADMIN_PERSONAL_CHANGED_ON": {
+    "type": "STRING",
+    "value": "Last changed on {date}"
+  },
+  "ADMIN_PERSONAL_OFF_NOTE": {
+    "type": "STRING",
+    "value": "The personal plan is switched off in Activity settings. The patient cannot add or change exercises; what they added is kept."
   }
 }
