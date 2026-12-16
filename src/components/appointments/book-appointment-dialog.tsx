@@ -4,6 +4,11 @@ import { useCallback, useEffect, useState } from "react";
 import useUiLabels from "@/hooks/use-ui-label";
 import { apiRequest } from "@/lib/api/client";
 import type { PatientList } from "@/lib/patient/erp-patients";
+import BookStepService, {
+  OpenTrainersLink,
+  type ServiceChoice,
+} from "@/components/appointments/book-step-service";
+import type { PackageTiles, TileService } from "@/lib/package-tiles";
 import Dialog from "@/components/ui/dialog";
 import Input from "@/components/ui/input";
 import LabelButton from "@/components/ui/label-button";
@@ -22,6 +27,8 @@ type Props = {
   patient?: BookingPatient;
   /** Opened with a clinic already chosen (Book another time). */
   clinicId?: string;
+  /** Opened from the after-counselling card: this tile is chosen first in Step 2 (ADM-058 AC-6). */
+  service?: TileService;
 };
 
 /**
@@ -35,6 +42,7 @@ export default function BookAppointmentDialog({
   onOpenChange,
   open,
   patient: presetPatient,
+  service: presetService,
 }: Props) {
   const { getUiLabel: t } = useUiLabels();
   const context = useClinicContext();
@@ -44,6 +52,8 @@ export default function BookAppointmentDialog({
   );
   const [clinicId, setClinicId] = useState(presetClinic ?? "");
   const [touched, setTouched] = useState(false);
+  const [choice, setChoice] = useState<ServiceChoice | null>(null);
+  const [tiles, setTiles] = useState<PackageTiles | null>(null);
   const [clinics, setClinics] = useState<Clinic[] | null>(null);
   const [clinicsFailed, setClinicsFailed] = useState(false);
   const [query, setQuery] = useState("");
@@ -101,6 +111,8 @@ export default function BookAppointmentDialog({
     onOpenChange(next);
     if (!next) {
       setStep(1);
+      setChoice(null);
+      setTiles(null);
       setTouched(false);
       setQuery("");
       setMatches([]);
@@ -109,13 +121,19 @@ export default function BookAppointmentDialog({
     }
   };
 
-  const ready = Boolean(patient && clinicId);
+  const ready = step === 1 ? Boolean(patient && clinicId) : choice !== null;
+  const trainers =
+    step === 2 &&
+    tiles?.tiles.find((x) => x.service === choice?.service)?.opensTrainers;
   const required = t("ADMIN_BOOK_REQUIRED_ERROR");
   const header = patient
-    ? t("ADMIN_BOOK_STEP_HEADER_NO_PACKAGE", {
-        step,
-        patient: patient.name,
-      })
+    ? tiles?.packageName
+      ? t("ADMIN_BOOK_STEP_HEADER", {
+          step,
+          patient: patient.name,
+          package: tiles.packageName,
+        })
+      : t("ADMIN_BOOK_STEP_HEADER_NO_PACKAGE", { step, patient: patient.name })
     : null;
 
   return (
@@ -130,12 +148,16 @@ export default function BookAppointmentDialog({
               variant="outline"
             />
           ) : null}
-          <LabelButton
-            disabled={!ready}
-            labelKey="COMMON_BUTTON_CONTINUE"
-            onClick={() => (ready ? setStep(step + 1) : setTouched(true))}
-            type="button"
-          />
+          {trainers ? (
+            <OpenTrainersLink />
+          ) : (
+            <LabelButton
+              disabled={!ready}
+              labelKey="COMMON_BUTTON_CONTINUE"
+              onClick={() => (ready ? setStep(step + 1) : setTouched(true))}
+              type="button"
+            />
+          )}
         </div>
       }
       onOpenChange={close}
@@ -252,6 +274,15 @@ export default function BookAppointmentDialog({
               ) : null}
             </fieldset>
           </>
+        ) : null}
+        {step === 2 && patient ? (
+          <BookStepService
+            onChange={setChoice}
+            onLoaded={setTiles}
+            patientId={patient.id}
+            preselect={presetService}
+            value={choice}
+          />
         ) : null}
       </div>
     </Dialog>

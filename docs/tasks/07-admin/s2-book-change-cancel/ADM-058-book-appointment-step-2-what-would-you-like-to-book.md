@@ -6,7 +6,7 @@
 | Portal | Admin / Support |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | TO DO |
+| Initial status | READY FOR REVIEW |
 | Blocked by | ERP B15 to B18 (packages and visits left); trial flag in `scheduling` rows |
 | Depends on | ADM-057, ADM-079 |
 | FRD reference | FRD_Fixobese_Admin_Appointment_Booking_docx.txt 4.2, 9.2, 9.4, 9.5 |
@@ -64,3 +64,5 @@ UI wording: the FRD (copied from the app) says Nutritionist and Gym trainer; the
 | TC-ADM-058-LBL | Component | P1 | Task finished | Check every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; render the screen with each label replaced by its key | No hard-coded English text is shown; a missing key fails the label check | all label keys |
 
 **Update 2026-12-16 (ERP guide v3)** — Unblocked: `scheduling.package_tiles` (B18). Details in [ERP-API-V3-IMPACT.md](../../ERP-API-V3-IMPACT.md).
+
+**Progress notes (2026-12-16)** — Step 2 (`BookStepService`) on `portal.scheduling.package_tiles` (route `/api/appointments/package-tiles`): four tiles with the server's counts, our own wording (visits / sessions / 1 trial session / N of M trial sessions left), disabled tiles with the reason (ended, not in this package, no visits left), combined tile helper, Personal trainer note with "Open Personal trainers" (links to `/personal-trainers`, the existing menu route) replacing Continue, combined tile preselected from the after-counselling card, header shows the package name, no package gives every tile with no counts. Tile names say "Doctor" and "Doctor & Dietitian" (TC-FND-003-08 bans "Endocrinologist" in labels). Step 3 is not built (ADM-059 waits for the practitioner list): Continue on Step 2 moves to an empty Step 3. The `mobile` lookup for other-clinic patients is not offered here. Tests TC-ADM-058-01 to -11.

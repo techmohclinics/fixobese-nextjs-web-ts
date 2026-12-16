@@ -1950,6 +1950,24 @@ export const UI_LABEL = {
   ADMIN_PACKAGE_TRIAL_REASON_NONE: "This package has no dietitian trial.",
   ADMIN_PACKAGE_TRIAL_REASON_USED: "The dietitian trial is already used.",
   ADMIN_PACKAGE_TRIAL_SAVED_TOAST: "Dietitian trial updated",
+  ADMIN_BOOK_STEP2_TITLE: "What would you like to book?",
+  ADMIN_BOOK_TILE_ENDOCRINOLOGIST: "Doctor",
+  ADMIN_BOOK_TILE_NUTRITIONIST: "Dietitian",
+  ADMIN_BOOK_TILE_TRAINER: "Personal trainer",
+  ADMIN_BOOK_TILE_COMBINED: "Doctor & Dietitian",
+  ADMIN_BOOK_TILE_VISITS_LEFT: "{left} of {total} visits left",
+  ADMIN_BOOK_TILE_SESSIONS_LEFT: "{left} of {total} sessions left",
+  ADMIN_BOOK_TILE_TRIAL: "1 trial session",
+  ADMIN_BOOK_TILE_TRIAL_LEFT: "{left} of {total} trial sessions left",
+  ADMIN_BOOK_TILE_NO_VISITS: "No visits left \u2014 update the package first",
+  ADMIN_BOOK_TILE_NOT_INCLUDED: "Not in this package",
+  ADMIN_BOOK_TILE_COMBINED_HELPER:
+    "Same visit. The first free dietitian slot right after the doctor.",
+  ADMIN_BOOK_TRAINER_NOTE:
+    "Personal trainer sessions are planned by the trainer. Open Personal trainers to book.",
+  ADMIN_BOOK_OPEN_GYM_COACHES_BUTTON: "Open Personal trainers",
+  ADMIN_BOOK_PACKAGE_ENDED_HELPER:
+    "The package has ended \u2014 update the package first",
 } as const;
 
 export type UiLabelKey = keyof typeof UI_LABEL;

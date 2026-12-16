@@ -183,6 +183,7 @@ export default function AfterCounsellingCard() {
             void load();
           }}
           open
+          service="endocrinologist_nutritionist"
           patient={{
             id: booking.patient,
             name: booking.name ?? booking.patient,

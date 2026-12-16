@@ -7098,5 +7098,65 @@
   "ADMIN_PACKAGE_TRIAL_SAVED_TOAST": {
     "type": "STRING",
     "value": "Dietitian trial updated"
+  },
+  "ADMIN_BOOK_STEP2_TITLE": {
+    "type": "STRING",
+    "value": "What would you like to book?"
+  },
+  "ADMIN_BOOK_TILE_ENDOCRINOLOGIST": {
+    "type": "STRING",
+    "value": "Doctor"
+  },
+  "ADMIN_BOOK_TILE_NUTRITIONIST": {
+    "type": "STRING",
+    "value": "Dietitian"
+  },
+  "ADMIN_BOOK_TILE_TRAINER": {
+    "type": "STRING",
+    "value": "Personal trainer"
+  },
+  "ADMIN_BOOK_TILE_COMBINED": {
+    "type": "STRING",
+    "value": "Doctor & Dietitian"
+  },
+  "ADMIN_BOOK_TILE_VISITS_LEFT": {
+    "type": "STRING",
+    "value": "{left} of {total} visits left"
+  },
+  "ADMIN_BOOK_TILE_SESSIONS_LEFT": {
+    "type": "STRING",
+    "value": "{left} of {total} sessions left"
+  },
+  "ADMIN_BOOK_TILE_TRIAL": {
+    "type": "STRING",
+    "value": "1 trial session"
+  },
+  "ADMIN_BOOK_TILE_TRIAL_LEFT": {
+    "type": "STRING",
+    "value": "{left} of {total} trial sessions left"
+  },
+  "ADMIN_BOOK_TILE_NO_VISITS": {
+    "type": "STRING",
+    "value": "No visits left \u2014 update the package first"
+  },
+  "ADMIN_BOOK_TILE_NOT_INCLUDED": {
+    "type": "STRING",
+    "value": "Not in this package"
+  },
+  "ADMIN_BOOK_TILE_COMBINED_HELPER": {
+    "type": "STRING",
+    "value": "Same visit. The first free dietitian slot right after the doctor."
+  },
+  "ADMIN_BOOK_TRAINER_NOTE": {
+    "type": "STRING",
+    "value": "Personal trainer sessions are planned by the trainer. Open Personal trainers to book."
+  },
+  "ADMIN_BOOK_OPEN_GYM_COACHES_BUTTON": {
+    "type": "STRING",
+    "value": "Open Personal trainers"
+  },
+  "ADMIN_BOOK_PACKAGE_ENDED_HELPER": {
+    "type": "STRING",
+    "value": "The package has ended \u2014 update the package first"
   }
 }

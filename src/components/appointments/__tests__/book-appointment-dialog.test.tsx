@@ -23,7 +23,9 @@ const serve = (rows: { id: string; name: string }[] = []) =>
   request.mockImplementation(async (path: string) =>
     path.startsWith("/api/patients/clinics")
       ? { data: { clinics } }
-      : { data: { rows } },
+      : path.startsWith("/api/appointments/package-tiles")
+        ? { data: { packageName: null, ended: false, tiles: [] } }
+        : { data: { rows } },
   );
 const show = (props: object = {}) =>
   renderWithProviders(

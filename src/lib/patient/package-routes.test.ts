@@ -306,3 +306,90 @@ describe("packages routes (B16 to B18)", () => {
     expect((await POST(post({ selected: "yes" }), ctx)).status).toBe(422);
   });
 });
+
+describe("ADM-058 package tiles route", () => {
+  it("TC-ADM-058-10 the tiles are mapped without the ERP's texts, the reason becomes a code, and a missing patient is 422", async () => {
+    let query = "";
+    server.use(
+      http.get(`${V1}portal.scheduling.package_tiles`, ({ request }) => {
+        query = new URL(request.url).search;
+        return HttpResponse.json({
+          data: {
+            package: {
+              id: "FXPP-1",
+              name: "Weight Loss 3 Months",
+              state: "ended",
+              ended: true,
+            },
+            tiles: [
+              {
+                service: "endocrinologist",
+                label: "Endocrinologist",
+                included: true,
+                left: 0,
+                total: 3,
+                trial: false,
+                subtitle: "0 of 3 visits left",
+                enabled: false,
+                reason: "No visits left — update the package first",
+                action: "book",
+                with_nutritionist: false,
+              },
+              {
+                service: "gym_trainer",
+                label: "Gym trainer",
+                included: false,
+                left: null,
+                total: null,
+                trial: false,
+                subtitle: null,
+                enabled: false,
+                reason: "Not in this package",
+                action: "open_gym_coaches",
+                with_nutritionist: false,
+              },
+            ],
+          },
+        });
+      }),
+    );
+    const { GET } = await import("@/app/api/appointments/package-tiles/route");
+    const res = await GET(new Request("https://p.test/x?patient=FXO-1"));
+    expect(query).toContain("patient=FXO-1");
+    const { data } = await res.json();
+    expect(data.packageName).toBe("Weight Loss 3 Months");
+    expect(data.ended).toBe(true);
+    expect(data.tiles[0]).toMatchObject({
+      service: "endocrinologist",
+      left: 0,
+      reason: "no_visits",
+      enabled: false,
+    });
+    expect(data.tiles[1]).toMatchObject({
+      reason: "not_included",
+      opensTrainers: true,
+    });
+    expect(JSON.stringify(data)).not.toContain("update the package");
+    expect((await GET(new Request("https://p.test/x"))).status).toBe(422);
+  });
+
+  it("TC-ADM-058-11 without appointment.book the ERP's 403 is passed on and an out-of-scope patient is 404", async () => {
+    const { GET } = await import("@/app/api/appointments/package-tiles/route");
+    server.use(
+      http.get(`${V1}portal.scheduling.package_tiles`, () =>
+        refuse("FORBIDDEN", 403),
+      ),
+    );
+    expect(
+      (await GET(new Request("https://p.test/x?patient=FXO-1"))).status,
+    ).toBe(403);
+    server.use(
+      http.get(`${V1}portal.scheduling.package_tiles`, () =>
+        refuse("OUT_OF_SCOPE", 403),
+      ),
+    );
+    expect(
+      (await GET(new Request("https://p.test/x?patient=FXO-1"))).status,
+    ).toBe(404);
+  });
+});
