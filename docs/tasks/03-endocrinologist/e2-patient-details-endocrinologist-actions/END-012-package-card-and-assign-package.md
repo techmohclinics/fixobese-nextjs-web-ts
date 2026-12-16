@@ -6,7 +6,7 @@
 | Portal | Endocrinologist |
 | Type | Feature |
 | Priority | P2 |
-| Initial status | TO DO |
+| Initial status | READY FOR REVIEW |
 | Blocked by | OD-1 (package endpoints), OD-9 (package-ending reminder owner) |
 | Depends on | SHR-002, END-009, END-029 |
 | FRD reference | Endocrinologist.txt 4.13, 11; DEVELOPMENT_PLAN 2, 13.2 |
@@ -84,3 +84,5 @@
 | TC-END-012-LBL | Component | P1 | Labels | Label check | Pass | all |
 
 **Update 2026-12-16 (ERP guide v3)** — Unblocked: patient_packages (B16 to B18). Details in [ERP-API-V3-IMPACT.md](../../ERP-API-V3-IMPACT.md).
+
+**Progress notes (2026-12-16)** — The same `PackageCard` serves the endocrinologist (Overview, since that role has no Profile tab): usage, Assign package, replace note, end date from the ERP, and the dietitian trial switch (`package.nutritionist_trial`, disabled with the ERP's reason in our words). No package create/edit control exists. The OD-9 reminder is the server's. Label keys are the shared ADMIN_PROFILE_PACKAGE_* and ADMIN_PATIENT_PACKAGE_* sets rather than ENDO_PACKAGE_*. Tests TC-END-012-20 to -23.

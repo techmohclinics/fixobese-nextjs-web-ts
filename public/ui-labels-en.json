@@ -6922,5 +6922,181 @@
   "ADMIN_RECORDS_DELETED_BY_PATIENT_BADGE": {
     "type": "STRING",
     "value": "Deleted by patient"
+  },
+  "ADMIN_PROFILE_PACKAGE_TITLE": {
+    "type": "STRING",
+    "value": "Package"
+  },
+  "ADMIN_PROFILE_PACKAGE_NAME_LABEL": {
+    "type": "STRING",
+    "value": "{name} \u00b7 {months} months"
+  },
+  "ADMIN_PROFILE_PACKAGE_USAGE_ENDO": {
+    "type": "STRING",
+    "value": "Doctor visits"
+  },
+  "ADMIN_PROFILE_PACKAGE_USAGE_DIETITIAN": {
+    "type": "STRING",
+    "value": "Dietitian visits"
+  },
+  "ADMIN_PROFILE_PACKAGE_USAGE_DIETITIAN_TRIAL": {
+    "type": "STRING",
+    "value": "Dietitian trial"
+  },
+  "ADMIN_PROFILE_PACKAGE_USAGE_TRAINER": {
+    "type": "STRING",
+    "value": "Personal trainer sessions"
+  },
+  "ADMIN_PROFILE_PACKAGE_USAGE_TRAINER_TRIAL": {
+    "type": "STRING",
+    "value": "Personal trainer trial"
+  },
+  "ADMIN_PROFILE_PACKAGE_USED_LABEL": {
+    "type": "STRING",
+    "value": "{used} of {total} used"
+  },
+  "ADMIN_PROFILE_PACKAGE_ENDS_IN_LABEL": {
+    "type": "STRING",
+    "value": "Ends in {days} days"
+  },
+  "ADMIN_PROFILE_PACKAGE_ENDS_TODAY": {
+    "type": "STRING",
+    "value": "Ends today"
+  },
+  "ADMIN_PROFILE_PACKAGE_ENDED_ON": {
+    "type": "STRING",
+    "value": "Ended on {date}"
+  },
+  "ADMIN_PROFILE_PACKAGE_STARTS_ON": {
+    "type": "STRING",
+    "value": "Starts on {date}"
+  },
+  "ADMIN_PROFILE_PACKAGE_START_LABEL": {
+    "type": "STRING",
+    "value": "Start"
+  },
+  "ADMIN_PROFILE_PACKAGE_END_LABEL": {
+    "type": "STRING",
+    "value": "End"
+  },
+  "ADMIN_PROFILE_PACKAGE_CHANGE_END_BUTTON": {
+    "type": "STRING",
+    "value": "Change end date"
+  },
+  "ADMIN_PROFILE_PACKAGE_EMPTY": {
+    "type": "STRING",
+    "value": "No package assigned."
+  },
+  "ADMIN_PROFILE_PACKAGE_LOAD_ERROR": {
+    "type": "STRING",
+    "value": "The package can't be loaded right now."
+  },
+  "ADMIN_PATIENT_PACKAGE_ASSIGN_BUTTON": {
+    "type": "STRING",
+    "value": "Assign package"
+  },
+  "ADMIN_PATIENT_PACKAGE_ASSIGN_TITLE": {
+    "type": "STRING",
+    "value": "Assign package"
+  },
+  "ADMIN_PATIENT_PACKAGE_PACKAGE_LABEL": {
+    "type": "STRING",
+    "value": "Package"
+  },
+  "ADMIN_PATIENT_PACKAGE_PACKAGE_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "Choose a package"
+  },
+  "ADMIN_PATIENT_PACKAGE_PACKAGE_EMPTY": {
+    "type": "STRING",
+    "value": "No active packages for this patient's clinic"
+  },
+  "ADMIN_PATIENT_PACKAGE_START_LABEL": {
+    "type": "STRING",
+    "value": "Start date"
+  },
+  "ADMIN_PATIENT_PACKAGE_END_LABEL": {
+    "type": "STRING",
+    "value": "End date"
+  },
+  "ADMIN_PATIENT_PACKAGE_END_HELPER": {
+    "type": "STRING",
+    "value": "Calculated from the package length."
+  },
+  "ADMIN_PATIENT_PACKAGE_REPLACE_NOTE": {
+    "type": "STRING",
+    "value": "This patient already has {package} until {date}. The new package replaces it from its start date."
+  },
+  "ADMIN_PATIENT_PACKAGE_PACKAGE_REQUIRED": {
+    "type": "STRING",
+    "value": "Choose a package."
+  },
+  "ADMIN_PATIENT_PACKAGE_PACKAGE_ERROR": {
+    "type": "STRING",
+    "value": "Choose an active package of the patient's clinic."
+  },
+  "ADMIN_PATIENT_PACKAGE_START_REQUIRED": {
+    "type": "STRING",
+    "value": "Choose a start date."
+  },
+  "ADMIN_PATIENT_PACKAGE_START_ERROR": {
+    "type": "STRING",
+    "value": "This start date can't be used. The package would already have ended, or it starts before the current package did."
+  },
+  "ADMIN_PATIENT_PACKAGE_NO_CLINIC_ERROR": {
+    "type": "STRING",
+    "value": "The patient has no clinic yet"
+  },
+  "ADMIN_PATIENT_PACKAGE_CHANGE_TITLE": {
+    "type": "STRING",
+    "value": "Change end date"
+  },
+  "ADMIN_PATIENT_PACKAGE_NEW_END_LABEL": {
+    "type": "STRING",
+    "value": "New end date"
+  },
+  "ADMIN_PATIENT_PACKAGE_END_ERROR": {
+    "type": "STRING",
+    "value": "The end date cannot be before the start date."
+  },
+  "ADMIN_PATIENT_PACKAGE_END_REFUSED": {
+    "type": "STRING",
+    "value": "This end date can't be used. It is before the start, or it runs into the next package."
+  },
+  "ADMIN_PATIENT_PACKAGE_STALE_ERROR": {
+    "type": "STRING",
+    "value": "This package was changed by someone else. The latest is shown; try again."
+  },
+  "ADMIN_PATIENT_PACKAGE_SAVED_TOAST": {
+    "type": "STRING",
+    "value": "Package saved"
+  },
+  "ADMIN_PACKAGE_TRIAL_SWITCH_LABEL": {
+    "type": "STRING",
+    "value": "Dietitian trial selected"
+  },
+  "ADMIN_PACKAGE_TRIAL_SELECTED_LABEL": {
+    "type": "STRING",
+    "value": "Dietitian trial: Selected"
+  },
+  "ADMIN_PACKAGE_TRIAL_NOT_SELECTED_LABEL": {
+    "type": "STRING",
+    "value": "Dietitian trial: Not selected"
+  },
+  "ADMIN_PACKAGE_TRIAL_REASON_ENDED": {
+    "type": "STRING",
+    "value": "The package has ended."
+  },
+  "ADMIN_PACKAGE_TRIAL_REASON_NONE": {
+    "type": "STRING",
+    "value": "This package has no dietitian trial."
+  },
+  "ADMIN_PACKAGE_TRIAL_REASON_USED": {
+    "type": "STRING",
+    "value": "The dietitian trial is already used."
+  },
+  "ADMIN_PACKAGE_TRIAL_SAVED_TOAST": {
+    "type": "STRING",
+    "value": "Dietitian trial updated"
   }
 }

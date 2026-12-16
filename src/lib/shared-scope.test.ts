@@ -493,6 +493,10 @@ describe("TC-SHR-012-11 only the three allowed mutations exist", () => {
         "/patients/[id]/readings/route.ts",
         // Admin assigns the personal trainer (ADM-082).
         "/patients/[id]/trainer/assign/route.ts",
+        // Package: assign, change the end date, dietitian trial (ADM-078, ADM-031, END-012).
+        "/patients/[id]/package/assign/route.ts",
+        "/patients/[id]/package/end-date/route.ts",
+        "/patients/[id]/package/trial/route.ts",
         // Admin adds a walk-in patient (ADM-013).
         "/patients/route.ts",
       ].sort(),

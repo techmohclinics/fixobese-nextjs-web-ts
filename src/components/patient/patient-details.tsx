@@ -19,6 +19,7 @@ import RecordsCard from "@/components/patient/records-card";
 import ActivityTab from "@/components/patient/activity-tab";
 import CommentsActivity from "@/components/patient/comments-activity";
 import PrescriptionsCard from "@/components/patient/prescriptions-card";
+import PackageCard from "@/components/patient/package-card";
 import ProfileTab from "@/components/patient/profile-tab";
 import BookAppointmentDialog from "@/components/appointments/book-appointment-dialog";
 import FoodLogTab from "@/components/patient/food-log-tab";
@@ -231,6 +232,8 @@ export default function PatientDetails({
           }
         />
       ) : null}
+      {/* Roles without the Profile & settings tab read and use the package here (END-012). */}
+      {tabs.includes("profile") ? null : <PackageCard patientId={patientId} />}
       {overview.diet ? <AdherenceCard diet={overview.diet} /> : null}
       {overview.wellbeing ? (
         <WellbeingCard entries={overview.wellbeing} />

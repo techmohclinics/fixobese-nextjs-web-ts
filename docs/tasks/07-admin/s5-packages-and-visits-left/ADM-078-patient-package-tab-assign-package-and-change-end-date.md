@@ -6,7 +6,7 @@
 | Portal | Admin / Support |
 | Type | Feature |
 | Priority | P2 |
-| Initial status | TO DO |
+| Initial status | READY FOR REVIEW |
 | Blocked by | ERP B15 to B18 (packages) not built; role conflict on `package.assign` (Open question 37) |
 | Depends on | ADM-077, SHR-002, END-012 |
 | FRD reference | FRD_Fixobese_Admin_Appointment_Booking_docx.txt 9.3, 9.2 |
@@ -57,3 +57,5 @@ Contradiction: FRD says Admin / Support, Super-admin or the endocrinologist can 
 | TC-ADM-078-LBL | Component | P1 | Task finished | Check every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; render the screen with each label replaced by its key | No hard-coded English text is shown; a missing key fails the label check | all label keys |
 
 **Update 2026-12-16 (ERP guide v3)** — Unblocked: patient_packages (B16 to B18). Details in [ERP-API-V3-IMPACT.md](../../ERP-API-V3-IMPACT.md).
+
+**Progress notes (2026-12-16)** — Assign package dialog (active packages of the patient's clinic from `offered`, start date default today, past allowed, end date read-only from `package_end_date`, never computed here), replace note when a package is running, change end date shared with ADM-031. Refused fields show our own messages (the ERP's text is not shown). The ERP has no idempotency key on assign, so the button is disabled while saving and the dialog closes only after the answer. Tests TC-ADM-078-01, -04, -08 to -10.

@@ -55,3 +55,5 @@ UI wording: the FRD (copied from the app) says Nutritionist and Gym trainer; the
 | TC-ADM-079-LBL | Component | P1 | Task finished | Check every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; render the screen with each label replaced by its key | No hard-coded English text is shown; a missing key fails the label check | all label keys |
 
 **Update 2026-12-16 (ERP guide v3)** — Unblocked: `trial` and `uses` are filled now (B17). Details in [ERP-API-V3-IMPACT.md](../../ERP-API-V3-IMPACT.md).
+
+**Progress notes (2026-12-16)** — The trial display rules are in `PackageCard`: read-only "Dietitian trial: Selected / Not selected" without `package.nutritionist_trial` (TC-ADM-079-03); the visits-left helper for booking Step 2 stays for ADM-058 (uses `package_tiles`' own `subtitle`). Not marked READY: ADM-079's formatter module is not built because the ERP now sends the texts (`uses`, `subtitle`).

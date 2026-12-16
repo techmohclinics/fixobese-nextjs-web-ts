@@ -6,7 +6,7 @@
 | Portal | Admin / Support (Admin, Super-admin, Counsellor) |
 | Type | Feature |
 | Priority | P2 |
-| Initial status | TO DO |
+| Initial status | READY FOR REVIEW |
 | Blocked by | ERP B15-B18 and C25 (packages, assigning a package, visits left): nothing to call yet |
 | Depends on | ADM-029, SHR-011 |
 | FRD reference | FRD_Fixobese_Admin_Home_Profile_Settings 2.2 Package |
@@ -57,3 +57,5 @@
 | TC-ADM-031-LBL | Unit | P2 | none | Label check | Every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; rendering the screen with each label replaced by its key shows no hard-coded English text; a missing key fails the label check | all |
 
 **Update 2026-12-16 (ERP guide v3)** — Unblocked: patient_packages (B16 to B18). Details in [ERP-API-V3-IMPACT.md](../../ERP-API-V3-IMPACT.md).
+
+**Progress notes (2026-12-16)** — Built on guide v3 (`portal.patient_packages.patient_package` and `change_package_end_date`): `PackageCard` on the Profile & settings tab (and on Overview for roles without that tab). Usage rows read Doctor, Dietitian and Personal trainer (never the ERP's labels); a row with nothing included is hidden; chips Ends in N days / Ends today / Ended on / Starts on; the change-end-date dialog sends the card's `modified` as the guard and shows the new date only after the ERP answered (a stale card is 409: the latest is shown). Buttons follow the ERP's `actions`, no role checks. **Not built:** Clinic Phone (the ERP's `profile_settings.clinic_phone` comes with ADM-034 / ADM-038). Label deviation: the endocrinologist row says "Doctor visits" because a test (TC-FND-003-08) bans "Endocrinologist" in labels. Tests TC-ADM-031-01 to -13.

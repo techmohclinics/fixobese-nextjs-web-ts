@@ -25,6 +25,8 @@ vi.mock("@/components/patient/prescriptions-card", () => ({
 vi.mock("@/components/patient/medicines-tab", () => ({
   default: () => <p>medicines tab body</p>,
 }));
+// The package card has its own tests (package-card.test.tsx).
+vi.mock("@/components/patient/package-card", () => ({ default: () => null }));
 const request = vi.fn();
 vi.mock("@/lib/api/client", async (orig) => ({
   ...(await orig<object>()),

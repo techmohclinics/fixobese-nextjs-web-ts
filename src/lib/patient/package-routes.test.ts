@@ -1,0 +1,308 @@
+// @vitest-environment node
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { http, HttpResponse } from "msw";
+import { setupServer } from "msw/node";
+
+const BASE = "https://erp.fixobese.test";
+const V1 = `${BASE}/api/method/fixobese.api.v1.`;
+const jar = new Map<string, string>();
+vi.mock("next/headers", () => ({
+  cookies: async () => ({
+    get: (n: string) => (jar.has(n) ? { value: jar.get(n) } : undefined),
+  }),
+}));
+vi.mock("server-only", () => ({}));
+const server = setupServer();
+beforeEach(() => {
+  server.listen();
+  vi.resetModules();
+  vi.stubEnv("ERPNEXT_BASE_URL", BASE);
+  jar.set("fixobese_access", "fxa_1");
+  jar.set("fixobese_refresh", "fxr_1");
+});
+afterEach(() => {
+  server.resetHandlers();
+  server.close();
+  vi.unstubAllEnvs();
+});
+
+const ctx = { params: Promise.resolve({ id: "FXO-1" }) };
+const post = (body: unknown) =>
+  new Request("https://p.test/x", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify(body),
+  });
+const card = {
+  id: "FXPP-1",
+  package: "FXP-3",
+  package_name: "Weight Loss 3 Months",
+  months: 3,
+  start_date: "2026-12-01",
+  end_date: "2027-02-28",
+  status: "Running",
+  ends_in_days: 74,
+  nutritionist_trial: false,
+  trial_selectable: true,
+  trial_unavailable: null,
+  updated: "2026-12-01T05:12:40.118Z",
+  modified: "2026-12-01T10:42:40.118203",
+  usage: [
+    {
+      service: "endocrinologist",
+      label: "Endocrinologist",
+      trial: false,
+      included: 3,
+      used: 1,
+      left: 2,
+    },
+    {
+      service: "gym_trainer",
+      label: "Gym trainer",
+      trial: false,
+      included: 0,
+      used: 0,
+      left: 0,
+    },
+    {
+      service: "nutritionist",
+      label: "Nutritionist",
+      trial: true,
+      included: 1,
+      used: 0,
+      left: 1,
+    },
+  ],
+};
+const view = (over: object = {}) => ({
+  data: {
+    today: "2026-12-16",
+    actions: {
+      can_assign: true,
+      can_change_end_date: false,
+      can_set_trial: true,
+    },
+    current: card,
+    history: [card],
+    offered: [
+      {
+        id: "FXP-3",
+        package_name: "Weight Loss 3 Months",
+        months: 3,
+        services: [],
+      },
+    ],
+    ...over,
+  },
+});
+const refuse = (code: string, status: number, fields?: object) =>
+  HttpResponse.json(
+    { error: { code, message: "raw", ...(fields ? { fields } : {}) } },
+    { status },
+  );
+
+describe("packages routes (B16 to B18)", () => {
+  it("TC-ADM-031-08 the card is mapped: our names, rows with nothing included are left out, nothing cached", async () => {
+    server.use(
+      http.get(`${V1}portal.patient_packages.patient_package`, () =>
+        HttpResponse.json(view()),
+      ),
+    );
+    const { GET } = await import("@/app/api/patients/[id]/package/route");
+    const res = await GET(new Request("https://p.test/x"), ctx);
+    expect(res.headers.get("Cache-Control")).toBe("no-store");
+    const { data } = await res.json();
+    expect(data.actions).toEqual({
+      canAssign: true,
+      canChangeEndDate: false,
+      canSetTrial: true,
+    });
+    expect(data.current).toMatchObject({
+      name: "Weight Loss 3 Months",
+      endDate: "2027-02-28",
+      endsInDays: 74,
+      status: "Running",
+      modified: "2026-12-01T10:42:40.118203",
+    });
+    expect(
+      data.current.usage.map((u: { service: string; trial: boolean }) => [
+        u.service,
+        u.trial,
+      ]),
+    ).toEqual([
+      ["endocrinologist", false],
+      ["nutritionist", true],
+    ]);
+    expect(data.offered).toEqual([
+      { id: "FXP-3", name: "Weight Loss 3 Months", months: 3 },
+    ]);
+  });
+
+  it("TC-ADM-031-09 a patient with no package is a card of null, and an out-of-scope patient is 404", async () => {
+    server.use(
+      http.get(`${V1}portal.patient_packages.patient_package`, () =>
+        HttpResponse.json(view({ current: null, history: [] })),
+      ),
+    );
+    const { GET } = await import("@/app/api/patients/[id]/package/route");
+    expect(
+      (await (await GET(new Request("https://p.test/x"), ctx)).json()).data
+        .current,
+    ).toBeNull();
+    server.use(
+      http.get(`${V1}portal.patient_packages.patient_package`, () =>
+        refuse("OUT_OF_SCOPE", 403),
+      ),
+    );
+    expect((await GET(new Request("https://p.test/x"), ctx)).status).toBe(404);
+  });
+
+  it("TC-ADM-078-08 assign sends package and start only, maps the answer, and names the refused fields without the ERP's text", async () => {
+    let sent: Record<string, unknown> = {};
+    server.use(
+      http.post(
+        `${V1}portal.patient_packages.assign_package`,
+        async ({ request }) => {
+          sent = (await request.json()) as Record<string, unknown>;
+          return HttpResponse.json(view());
+        },
+      ),
+    );
+    const { POST } =
+      await import("@/app/api/patients/[id]/package/assign/route");
+    const ok = await POST(
+      post({
+        packageId: "FXP-3",
+        startDate: "2026-12-16",
+        endDate: "2099-01-01",
+      }),
+      ctx,
+    );
+    expect(ok.status).toBe(200);
+    expect(sent).toEqual({
+      patient: "FXO-1",
+      package: "FXP-3",
+      start_date: "2026-12-16",
+    });
+    expect(
+      (await POST(post({ packageId: "FXP-3", startDate: "soon" }), ctx)).status,
+    ).toBe(422);
+    server.use(
+      http.post(`${V1}portal.patient_packages.assign_package`, () =>
+        refuse("VALIDATION_ERROR", 422, {
+          start_date:
+            "The new package must start after the current one started (2026-12-01).",
+        }),
+      ),
+    );
+    const refused = await POST(
+      post({ packageId: "FXP-3", startDate: "2026-12-01" }),
+      ctx,
+    );
+    expect(refused.status).toBe(422);
+    const body = await refused.json();
+    expect(body.error.details).toEqual({ fields: ["start_date"] });
+    expect(JSON.stringify(body)).not.toContain("must start after");
+  });
+
+  it("TC-ADM-078-09 the end-date preview asks the ERP and does not compute it", async () => {
+    let query = "";
+    server.use(
+      http.get(
+        `${V1}portal.patient_packages.package_end_date`,
+        ({ request }) => {
+          query = new URL(request.url).search;
+          return HttpResponse.json({ data: { end_date: "2027-02-27" } });
+        },
+      ),
+    );
+    const { GET } =
+      await import("@/app/api/patients/[id]/package/end-date/route");
+    const res = await GET(
+      new Request("https://p.test/x?packageId=FXP-3&startDate=2027-01-31"),
+      ctx,
+    );
+    expect((await res.json()).data).toEqual({ endDate: "2027-02-27" });
+    expect(query).toContain("patient=FXO-1");
+    expect(query).toContain("package=FXP-3");
+    expect(query).toContain("start_date=2027-01-31");
+    expect(
+      (await GET(new Request("https://p.test/x?packageId=FXP-3"), ctx)).status,
+    ).toBe(422);
+  });
+
+  it("TC-ADM-031-10 change end date sends expected_modified; a stale card is 409 conflict; a refused date names end_date", async () => {
+    let sent: Record<string, unknown> = {};
+    server.use(
+      http.post(
+        `${V1}portal.patient_packages.change_package_end_date`,
+        async ({ request }) => {
+          sent = (await request.json()) as Record<string, unknown>;
+          return HttpResponse.json(view());
+        },
+      ),
+    );
+    const { POST } =
+      await import("@/app/api/patients/[id]/package/end-date/route");
+    const body = {
+      endDate: "2027-03-31",
+      expectedModified: "2026-12-01T10:42:40.118203",
+    };
+    expect((await POST(post(body), ctx)).status).toBe(200);
+    expect(sent).toEqual({
+      patient: "FXO-1",
+      end_date: "2027-03-31",
+      expected_modified: "2026-12-01T10:42:40.118203",
+    });
+    expect((await POST(post({ endDate: "2027-03-31" }), ctx)).status).toBe(422);
+    server.use(
+      http.post(`${V1}portal.patient_packages.change_package_end_date`, () =>
+        refuse("CONFLICT", 409),
+      ),
+    );
+    const stale = await POST(post(body), ctx);
+    expect(stale.status).toBe(409);
+    expect((await stale.json()).error.code).toBe("conflict");
+    server.use(
+      http.post(`${V1}portal.patient_packages.change_package_end_date`, () =>
+        refuse("VALIDATION_ERROR", 422, { end_date: "x" }),
+      ),
+    );
+    expect((await (await POST(post(body), ctx)).json()).error.details).toEqual({
+      fields: ["end_date"],
+    });
+  });
+
+  it("TC-ADM-031-11 without package.change_end_date the ERP's 403 is passed on", async () => {
+    server.use(
+      http.post(`${V1}portal.patient_packages.change_package_end_date`, () =>
+        refuse("FORBIDDEN", 403),
+      ),
+    );
+    const { POST } =
+      await import("@/app/api/patients/[id]/package/end-date/route");
+    const res = await POST(
+      post({ endDate: "2027-03-31", expectedModified: "m" }),
+      ctx,
+    );
+    expect(res.status).toBe(403);
+  });
+
+  it("TC-END-012-20 the trial switch sends the wanted state; a non-boolean is refused before the ERP", async () => {
+    let sent: Record<string, unknown> = {};
+    server.use(
+      http.post(
+        `${V1}portal.patient_packages.set_nutritionist_trial`,
+        async ({ request }) => {
+          sent = (await request.json()) as Record<string, unknown>;
+          return HttpResponse.json(view());
+        },
+      ),
+    );
+    const { POST } =
+      await import("@/app/api/patients/[id]/package/trial/route");
+    expect((await POST(post({ selected: true }), ctx)).status).toBe(200);
+    expect(sent).toEqual({ patient: "FXO-1", selected: true });
+    expect((await POST(post({ selected: "yes" }), ctx)).status).toBe(422);
+  });
+});

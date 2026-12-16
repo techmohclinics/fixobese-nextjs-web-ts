@@ -11,6 +11,8 @@ vi.mock("@/lib/api/client", async (orig) => ({
   ...(await orig<object>()),
   apiRequest: (...args: unknown[]) => request(...args),
 }));
+// The package card has its own tests (package-card.test.tsx).
+vi.mock("@/components/patient/package-card", () => ({ default: () => null }));
 afterEach(() => {
   cleanup();
   vi.clearAllMocks();

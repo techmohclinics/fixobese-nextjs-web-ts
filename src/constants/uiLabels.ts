@@ -1899,6 +1899,57 @@ export const UI_LABEL = {
   ADMIN_SCHED_ERROR_PAIR_REQUIRED:
     "The doctor chose a nutritionist trial for this patient. Book the nutritionist right after the doctor.",
   ADMIN_RECORDS_DELETED_BY_PATIENT_BADGE: "Deleted by patient",
+  ADMIN_PROFILE_PACKAGE_TITLE: "Package",
+  ADMIN_PROFILE_PACKAGE_NAME_LABEL: "{name} \u00b7 {months} months",
+  ADMIN_PROFILE_PACKAGE_USAGE_ENDO: "Doctor visits",
+  ADMIN_PROFILE_PACKAGE_USAGE_DIETITIAN: "Dietitian visits",
+  ADMIN_PROFILE_PACKAGE_USAGE_DIETITIAN_TRIAL: "Dietitian trial",
+  ADMIN_PROFILE_PACKAGE_USAGE_TRAINER: "Personal trainer sessions",
+  ADMIN_PROFILE_PACKAGE_USAGE_TRAINER_TRIAL: "Personal trainer trial",
+  ADMIN_PROFILE_PACKAGE_USED_LABEL: "{used} of {total} used",
+  ADMIN_PROFILE_PACKAGE_ENDS_IN_LABEL: "Ends in {days} days",
+  ADMIN_PROFILE_PACKAGE_ENDS_TODAY: "Ends today",
+  ADMIN_PROFILE_PACKAGE_ENDED_ON: "Ended on {date}",
+  ADMIN_PROFILE_PACKAGE_STARTS_ON: "Starts on {date}",
+  ADMIN_PROFILE_PACKAGE_START_LABEL: "Start",
+  ADMIN_PROFILE_PACKAGE_END_LABEL: "End",
+  ADMIN_PROFILE_PACKAGE_CHANGE_END_BUTTON: "Change end date",
+  ADMIN_PROFILE_PACKAGE_EMPTY: "No package assigned.",
+  ADMIN_PROFILE_PACKAGE_LOAD_ERROR: "The package can't be loaded right now.",
+  ADMIN_PATIENT_PACKAGE_ASSIGN_BUTTON: "Assign package",
+  ADMIN_PATIENT_PACKAGE_ASSIGN_TITLE: "Assign package",
+  ADMIN_PATIENT_PACKAGE_PACKAGE_LABEL: "Package",
+  ADMIN_PATIENT_PACKAGE_PACKAGE_PLACEHOLDER: "Choose a package",
+  ADMIN_PATIENT_PACKAGE_PACKAGE_EMPTY:
+    "No active packages for this patient's clinic",
+  ADMIN_PATIENT_PACKAGE_START_LABEL: "Start date",
+  ADMIN_PATIENT_PACKAGE_END_LABEL: "End date",
+  ADMIN_PATIENT_PACKAGE_END_HELPER: "Calculated from the package length.",
+  ADMIN_PATIENT_PACKAGE_REPLACE_NOTE:
+    "This patient already has {package} until {date}. The new package replaces it from its start date.",
+  ADMIN_PATIENT_PACKAGE_PACKAGE_REQUIRED: "Choose a package.",
+  ADMIN_PATIENT_PACKAGE_PACKAGE_ERROR:
+    "Choose an active package of the patient's clinic.",
+  ADMIN_PATIENT_PACKAGE_START_REQUIRED: "Choose a start date.",
+  ADMIN_PATIENT_PACKAGE_START_ERROR:
+    "This start date can't be used. The package would already have ended, or it starts before the current package did.",
+  ADMIN_PATIENT_PACKAGE_NO_CLINIC_ERROR: "The patient has no clinic yet",
+  ADMIN_PATIENT_PACKAGE_CHANGE_TITLE: "Change end date",
+  ADMIN_PATIENT_PACKAGE_NEW_END_LABEL: "New end date",
+  ADMIN_PATIENT_PACKAGE_END_ERROR:
+    "The end date cannot be before the start date.",
+  ADMIN_PATIENT_PACKAGE_END_REFUSED:
+    "This end date can't be used. It is before the start, or it runs into the next package.",
+  ADMIN_PATIENT_PACKAGE_STALE_ERROR:
+    "This package was changed by someone else. The latest is shown; try again.",
+  ADMIN_PATIENT_PACKAGE_SAVED_TOAST: "Package saved",
+  ADMIN_PACKAGE_TRIAL_SWITCH_LABEL: "Dietitian trial selected",
+  ADMIN_PACKAGE_TRIAL_SELECTED_LABEL: "Dietitian trial: Selected",
+  ADMIN_PACKAGE_TRIAL_NOT_SELECTED_LABEL: "Dietitian trial: Not selected",
+  ADMIN_PACKAGE_TRIAL_REASON_ENDED: "The package has ended.",
+  ADMIN_PACKAGE_TRIAL_REASON_NONE: "This package has no dietitian trial.",
+  ADMIN_PACKAGE_TRIAL_REASON_USED: "The dietitian trial is already used.",
+  ADMIN_PACKAGE_TRIAL_SAVED_TOAST: "Dietitian trial updated",
 } as const;
 
 export type UiLabelKey = keyof typeof UI_LABEL;

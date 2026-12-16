@@ -1,0 +1,232 @@
+"use client";
+
+import { useCallback, useEffect, useState } from "react";
+import useUiLabels from "@/hooks/use-ui-label";
+import { apiRequest } from "@/lib/api/client";
+import { errorToLabelKey } from "@/lib/errors/app-error";
+import {
+  packageDay,
+  trialReasonKey,
+  usageLabelKey,
+  type PackageCardData,
+  type PackageView,
+} from "@/lib/patient/package";
+import { useToast } from "@/providers/toast-provider";
+import AssignPackageDialog from "@/components/patient/assign-package-dialog";
+import ChangeEndDateDialog from "@/components/patient/change-end-date-dialog";
+import Badge from "@/components/ui/badge";
+import { Card } from "@/components/ui/card";
+import LabelButton from "@/components/ui/label-button";
+import Switch from "@/components/ui/switch";
+
+/**
+ * Package card of a patient (ADM-031, ADM-078, END-012): the current package, its usage, the
+ * dietitian trial switch and the buttons the ERP says this caller may use (`actions`, never
+ * a role check). Every change shows only after the ERP confirmed, from the card it returns.
+ */
+export default function PackageCard({ patientId }: { patientId: string }) {
+  const { getUiLabel: t } = useUiLabels();
+  const { toast } = useToast();
+  const base = `/api/patients/${encodeURIComponent(patientId)}/package`;
+  const [view, setView] = useState<PackageView | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [dialog, setDialog] = useState<"assign" | "end" | null>(null);
+  const [trialBusy, setTrialBusy] = useState(false);
+  const [trialError, setTrialError] = useState<string | null>(null);
+
+  const load = useCallback(async () => {
+    setFailed(false);
+    try {
+      const { data } = await apiRequest<PackageView>(base);
+      setView(data);
+    } catch {
+      setFailed(true);
+    }
+  }, [base]);
+  useEffect(() => {
+    const start = setTimeout(() => void load(), 0);
+    return () => clearTimeout(start);
+  }, [load]);
+
+  if (failed)
+    return (
+      <Card className="grid gap-2 p-4">
+        <p className="text-sm text-destructive" role="alert">
+          {t("ADMIN_PROFILE_PACKAGE_LOAD_ERROR")}
+        </p>
+        <div>
+          <LabelButton
+            labelKey="COMMON_BUTTON_TRY_AGAIN"
+            onClick={() => void load()}
+            variant="outline"
+          />
+        </div>
+      </Card>
+    );
+  if (!view) return <Card aria-busy="true" className="min-h-24 p-4" />;
+
+  const { actions, current } = view;
+  const saved = (next: PackageView) => {
+    setView(next);
+    setDialog(null);
+    toast({ message: t("ADMIN_PATIENT_PACKAGE_SAVED_TOAST"), tone: "success" });
+  };
+
+  const setTrial = async (selected: boolean) => {
+    if (trialBusy) return;
+    setTrialBusy(true);
+    setTrialError(null);
+    try {
+      const { data } = await apiRequest<PackageView>(`${base}/trial`, {
+        method: "POST",
+        body: { selected },
+      });
+      setView(data);
+      toast({
+        message: t("ADMIN_PACKAGE_TRIAL_SAVED_TOAST"),
+        tone: "success",
+      });
+    } catch (failure) {
+      setTrialError(t(errorToLabelKey(failure)));
+      void load();
+    } finally {
+      setTrialBusy(false);
+    }
+  };
+
+  const endChip = (c: PackageCardData) =>
+    c.status === "Ended" ? (
+      <Badge variant="neutral">
+        {t("ADMIN_PROFILE_PACKAGE_ENDED_ON", { date: packageDay(c.endDate) })}
+      </Badge>
+    ) : c.status === "Not started" ? (
+      <Badge variant="info">
+        {t("ADMIN_PROFILE_PACKAGE_STARTS_ON", {
+          date: packageDay(c.startDate),
+        })}
+      </Badge>
+    ) : c.endsInDays === 0 ? (
+      <Badge variant="warning">{t("ADMIN_PROFILE_PACKAGE_ENDS_TODAY")}</Badge>
+    ) : c.endsInDays !== null ? (
+      <Badge variant="info">
+        {t("ADMIN_PROFILE_PACKAGE_ENDS_IN_LABEL", { days: c.endsInDays })}
+      </Badge>
+    ) : null;
+
+  const hasTrialRow =
+    !!current &&
+    (current.nutritionistTrial ||
+      current.usage.some((u) => u.service === "nutritionist" && u.trial));
+  const reason = current ? trialReasonKey(current.trialUnavailable) : null;
+  const trialOn = !!current?.nutritionistTrial;
+  const trialEnabled = !!current && (trialOn || current.trialSelectable);
+
+  return (
+    <Card className="grid gap-4 p-4">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h2 className="text-base font-semibold">
+          {t("ADMIN_PROFILE_PACKAGE_TITLE")}
+        </h2>
+        <div className="flex gap-2">
+          {current && actions.canChangeEndDate ? (
+            <LabelButton
+              labelKey="ADMIN_PROFILE_PACKAGE_CHANGE_END_BUTTON"
+              onClick={() => setDialog("end")}
+              variant="outline"
+            />
+          ) : null}
+          {actions.canAssign ? (
+            <LabelButton
+              labelKey="ADMIN_PATIENT_PACKAGE_ASSIGN_BUTTON"
+              onClick={() => setDialog("assign")}
+              variant="outline"
+            />
+          ) : null}
+        </div>
+      </div>
+      {current ? (
+        <div className="grid gap-3 text-sm">
+          <p className="flex flex-wrap items-center gap-2">
+            <span className="font-medium">
+              {t("ADMIN_PROFILE_PACKAGE_NAME_LABEL", {
+                name: current.name,
+                months: current.months,
+              })}
+            </span>
+            {endChip(current)}
+          </p>
+          <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
+            <dt className="text-muted-foreground">
+              {t("ADMIN_PROFILE_PACKAGE_START_LABEL")}
+            </dt>
+            <dd>{packageDay(current.startDate)}</dd>
+            <dt className="text-muted-foreground">
+              {t("ADMIN_PROFILE_PACKAGE_END_LABEL")}
+            </dt>
+            <dd>{packageDay(current.endDate)}</dd>
+            {current.usage.map((u) => (
+              <div className="contents" key={`${u.service}-${u.trial}`}>
+                <dt className="text-muted-foreground">{t(usageLabelKey(u))}</dt>
+                <dd>
+                  {t("ADMIN_PROFILE_PACKAGE_USED_LABEL", {
+                    used: u.used,
+                    total: u.included,
+                  })}
+                </dd>
+              </div>
+            ))}
+          </dl>
+          {hasTrialRow ? (
+            actions.canSetTrial ? (
+              <div className="grid gap-1">
+                <Switch
+                  checked={trialOn}
+                  disabled={trialBusy || !trialEnabled}
+                  label={t("ADMIN_PACKAGE_TRIAL_SWITCH_LABEL")}
+                  onChange={(e) => void setTrial(e.target.checked)}
+                />
+                {!trialEnabled && reason ? (
+                  <p className="text-xs text-muted-foreground">{t(reason)}</p>
+                ) : null}
+                {trialError ? (
+                  <p className="text-xs text-destructive" role="alert">
+                    {trialError}
+                  </p>
+                ) : null}
+              </div>
+            ) : (
+              <p>
+                {t(
+                  trialOn
+                    ? "ADMIN_PACKAGE_TRIAL_SELECTED_LABEL"
+                    : "ADMIN_PACKAGE_TRIAL_NOT_SELECTED_LABEL",
+                )}
+              </p>
+            )
+          ) : null}
+        </div>
+      ) : (
+        <p className="text-sm text-muted-foreground">
+          {t("ADMIN_PROFILE_PACKAGE_EMPTY")}
+        </p>
+      )}
+      {dialog === "assign" ? (
+        <AssignPackageDialog
+          base={base}
+          onClose={() => setDialog(null)}
+          onDone={saved}
+          view={view}
+        />
+      ) : null}
+      {dialog === "end" && current ? (
+        <ChangeEndDateDialog
+          base={base}
+          current={current}
+          onClose={() => setDialog(null)}
+          onDone={saved}
+          onStale={(next) => setView(next)}
+        />
+      ) : null}
+    </Card>
+  );
+}
