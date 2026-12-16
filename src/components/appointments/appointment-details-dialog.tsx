@@ -17,6 +17,7 @@ import {
   CancelPanel,
   MovePanel,
 } from "@/components/appointments/appointment-actions";
+import MeetingLinkDialog from "@/components/appointments/meeting-link-dialog";
 import Badge from "@/components/ui/badge";
 import Dialog from "@/components/ui/dialog";
 import LabelButton from "@/components/ui/label-button";
@@ -81,6 +82,7 @@ export default function AppointmentDetailsDialog({
   const [choice, setChoice] = useState<Outcome | null>(null);
   const [panel, setPanel] = useState<"move" | "cancel" | null>(null);
   const [note, setNote] = useState<string | null>(null);
+  const [linkOpen, setLinkOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [refusal, setRefusal] = useState<string | null>(null);
   const key = useRef<string | null>(null);
@@ -356,6 +358,24 @@ export default function AppointmentDetailsDialog({
           </p>
         ) : null}
 
+        {linkOpen ? (
+          <MeetingLinkDialog
+            appointmentId={visit.id}
+            mode="save"
+            onClose={() => setLinkOpen(false)}
+            onDone={() => {
+              setLinkOpen(false);
+              onChanged?.();
+              void load();
+            }}
+            onRefused={(text) => {
+              setLinkOpen(false);
+              setRefusal(text);
+              void load();
+            }}
+            update={Boolean(visit.provider)}
+          />
+        ) : null}
         {note ? <p role="status">{note}</p> : null}
 
         {panel === "move" ? (
@@ -423,6 +443,18 @@ export default function AppointmentDetailsDialog({
           <div className="flex flex-wrap gap-2">
             {changeable ? (
               <>
+                {visit.online ? (
+                  <LabelButton
+                    labelKey={
+                      visit.provider
+                        ? "ADMIN_VISITLINKS_UPDATE_BUTTON"
+                        : "ADMIN_VISITLINKS_ADD_BUTTON"
+                    }
+                    onClick={() => setLinkOpen(true)}
+                    type="button"
+                    variant="outline"
+                  />
+                ) : null}
                 <div className="grid gap-0.5">
                   <LabelButton
                     labelKey="ADMIN_APPT_DETAILS_CHANGE_BUTTON"

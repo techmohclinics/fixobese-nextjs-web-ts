@@ -6,7 +6,7 @@
 | Portal | Admin / Support |
 | Type | Task |
 | Priority | P0 |
-| Initial status | TO DO |
+| Initial status | READY FOR REVIEW |
 | Blocked by | none |
 | Depends on | FND-001, SHR-011 (shared scheduling adapter base) |
 | FRD reference | FRD_Fixobese_Admin_Appointment_Booking_docx.txt 3, 4, 6, 7, 12 (plus ERP guide scheduling endpoints) |
@@ -55,3 +55,5 @@ UI wording: the FRD (copied from the app) says Nutritionist and Gym trainer; the
 | TC-ADM-050-05 | API | P1 | Stub delays then times out | Call move | Result 'unknown', no success returned, refetch triggered | AC-7 |
 | TC-ADM-050-06 | Unit | P2 | Error table | Iterate all codes | Every code in ERP-ENDPOINTS 'Domain error codes' has a key | AC-3 |
 | TC-ADM-050-LBL | Component | P1 | Task finished | Check every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; render the screen with each label replaced by its key | No hard-coded English text is shown; a missing key fails the label check | all label keys |
+
+**Progress notes (2026-12-16)** — The scheduling adapters are in place as routes under `src/app/api/appointments` and `src/app/api/scheduling` (appointments, day_view, appointment, free_days, free_slots, move, cancel, record_outcome, set_meeting_link), each with the Idempotency-Key forwarded. `src/lib/scheduling-errors.ts` maps every domain refusal (SLOT_TAKEN, NO_NUTRITIONIST, VISIT_NOT_OPEN, VISIT_NOT_STARTED, OUTCOME_RECORDED, NOT_ONLINE, NO_MEETING_LINK, CALLBACK_NOT_OPEN) to a 409 with its lower-case code and the one value the text needs, OUT_OF_SCOPE to the same 404 as an unknown id, CONFLICT to 409 `conflict`; `src/components/appointments/refusal.ts` turns each code into its label (the three missing ones were added now). 429 goes through the shared `ERR_RATE_LIMITED` mapping. The idempotency key is one per dialog attempt, kept on a network failure and renewed after a refusal or an edit. Not done here: `book`, `book_counselling`, `after_counselling`, `nutritionist_after` (blocked with ADM-058 to ADM-063) and the call-back endpoints (ADM-066 to ADM-069); they will use the same mapping.

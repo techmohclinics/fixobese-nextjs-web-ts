@@ -1655,6 +1655,39 @@ export const UI_LABEL = {
   ADMIN_DAYVIEW_DAYS_ARIA: "Choose a day",
   ADMIN_DAYVIEW_TILE_ARIA: "{time}, {patient}, {mode}",
   ADMIN_DAYVIEW_LOAD_ERROR: "The day view can't be loaded right now.",
+  ADMIN_VISITLINKS_TITLE: "Online visit links",
+  ADMIN_VISITLINKS_TABS_ARIA: "Link status",
+  ADMIN_VISITLINKS_TAB_NEEDED: "Needed",
+  ADMIN_VISITLINKS_TAB_ADDED: "Added",
+  ADMIN_VISITLINKS_COLUMN_PATIENT: "Patient",
+  ADMIN_VISITLINKS_COLUMN_PRACTITIONER: "Practitioner",
+  ADMIN_VISITLINKS_COLUMN_DATE_TIME: "Date & Time",
+  ADMIN_VISITLINKS_COLUMN_LINK: "Link",
+  ADMIN_VISITLINKS_COLUMN_ACTIONS: "Actions",
+  ADMIN_VISITLINKS_ADD_BUTTON: "Add meeting link",
+  ADMIN_VISITLINKS_UPDATE_BUTTON: "Update link",
+  ADMIN_VISITLINKS_REMOVE_BUTTON: "Remove link",
+  ADMIN_VISITLINKS_SAVE_BUTTON: "Save link",
+  ADMIN_VISITLINKS_REMOVE_TITLE: "Remove the meeting link?",
+  ADMIN_VISITLINKS_REMOVE_BODY:
+    "The visit goes back to Needed. The patient is not told that the link was removed.",
+  ADMIN_VISITLINKS_LINK_LABEL: "Meeting link",
+  ADMIN_VISITLINKS_LINK_PLACEHOLDER: "Paste the Google Meet or Zoom link",
+  ADMIN_VISITLINKS_LINK_HELPER:
+    "Create the call in Google Meet or Zoom outside FIXOBESE. The patient gets the link by email.",
+  ADMIN_VISITLINKS_LINK_ERROR:
+    "Enter a valid Google Meet or Zoom link (https).",
+  ADMIN_VISITLINKS_SAVED_TOAST: "Meeting link saved",
+  ADMIN_VISITLINKS_NO_CHANGES: "No changes to save",
+  ADMIN_VISITLINKS_REMOVED_TOAST: "Meeting link removed",
+  ADMIN_VISITLINKS_NEEDED_EMPTY: "Every online visit has a link",
+  ADMIN_VISITLINKS_ADDED_EMPTY: "No links added yet",
+  ADMIN_VISITLINKS_TRUNCATED:
+    "Only the next 500 visits of each tab are listed.",
+  ADMIN_SCHED_ERROR_NOT_ONLINE: "This appointment is not an online visit.",
+  ADMIN_SCHED_ERROR_NO_MEETING_LINK:
+    "This online visit has no meeting link yet.",
+  ADMIN_SCHED_ERROR_CALLBACK_NOT_OPEN: "This request is already {status}.",
 } as const;
 
 export type UiLabelKey = keyof typeof UI_LABEL;

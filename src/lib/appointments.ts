@@ -411,3 +411,30 @@ export const mapDayView = (data: unknown): DayView => {
 /** Today's date (YYYY-MM-DD) in clinic time. */
 export const clinicToday = (now = new Date()) =>
   new Intl.DateTimeFormat("en-CA", { timeZone: CLINIC_TZ }).format(now);
+
+/**
+ * Local check of a pasted meeting link (ADM-072). The ERP checks again and rebuilds the link;
+ * this only saves a round trip for the obvious mistakes. Returns true when it looks usable.
+ */
+export const isMeetingLink = (value: string): boolean => {
+  const text = value.trim();
+  if (
+    text.length === 0 ||
+    text.length > 500 ||
+    /\s/.test(text) ||
+    text.includes(String.fromCharCode(92))
+  )
+    return false;
+  let url: URL;
+  try {
+    url = new URL(text);
+  } catch {
+    return false;
+  }
+  if (url.protocol !== "https:" || url.port || url.username) return false;
+  if (url.hostname === "meet.google.com")
+    return /^\/[a-z-]+$/i.test(url.pathname);
+  if (url.hostname === "zoom.us" || url.hostname.endsWith(".zoom.us"))
+    return /^\/j\/\d+\/?$/.test(url.pathname);
+  return false;
+};

@@ -6,7 +6,7 @@
 | Portal | Admin / Support |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | TO DO |
+| Initial status | READY FOR REVIEW |
 | Blocked by | none (screen layout from the earlier agreed design is not in the FRD: Open question 26) |
 | Depends on | ADM-050, ADM-051 |
 | FRD reference | FRD_Fixobese_Admin_Appointment_Booking_docx.txt 8, 4.7, 5.2 |
@@ -67,3 +67,5 @@ Open question 26: the FRD says this screen is 'already agreed and not changed' b
 | TC-ADM-072-07 | API | P2 | Stub 422 fields.link | Save | Generic label | AC-7 |
 | TC-ADM-072-08 | Authz | P0 | No appointment.book; other clinic visit | Replay | 403/not-found | AC-8 |
 | TC-ADM-072-LBL | Component | P1 | Task finished | Check every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; render the screen with each label replaced by its key | No hard-coded English text is shown; a missing key fails the label check | all label keys |
+
+**Progress notes (2026-12-16)** — `/online-visit-links` (menu item with `appointment.view`; Add, Update and Remove need `appointment.book`). Tabs Needed and Added with counts, columns Patient, Practitioner, Date & Time, Link (provider, never the URL), soonest first. The ERP has no online filter on `appointments`, so `GET /api/appointments/online-links` reads the `today` and `upcoming` tabs (up to 5 pages of 100 each, a notice shows if there were more), keeps open (Booked or Moved) online visits and splits them by link. The dialog checks the pasted link locally (https, meet.google.com or zoom.us, Zoom `/j/<digits>`, at most 500 characters, no spaces) and keeps Save disabled until it passes; `POST /api/appointments/<id>/meeting-link` sends it with an Idempotency-Key, and a rejected link shows the one generic label (the ERP's sentence is never passed on). `changed: false` shows 'No changes to save'; removal asks first and says the patient is not told (open question 28 answered in the text); NOT_ONLINE and VISIT_NOT_OPEN show their messages and the list reloads. The same dialog is offered from the appointment details dialog for online visits that have not started. Not tried against the real ERP (it e-mails patients).

@@ -1718,3 +1718,171 @@ describe("ADM-054 day view route", () => {
     );
   });
 });
+
+describe("ADM-072 / ADM-050 meeting-link and online-links routes", () => {
+  const ctx = { params: Promise.resolve({ id: "HLC-APP-1" }) };
+  const post = (body: unknown) =>
+    new Request("https://p.test/x", {
+      method: "POST",
+      headers: { "content-type": "application/json", "Idempotency-Key": "lk" },
+      body: JSON.stringify(body),
+    });
+  const visit = (
+    id: string,
+    mode: string,
+    link: object | null,
+    status = "Booked",
+    at = "2099-12-15T05:30:00.000Z",
+  ) => ({
+    appointment: id,
+    patient: { id: "FXO-1", name: "P" },
+    service: "Consultation",
+    practitioner: {
+      id: "P",
+      name: "Dr",
+      role: "Endocrinologist",
+      service: "endocrinologist",
+    },
+    starts_at: at,
+    minutes: 30,
+    attend: { mode, clinic: { id: "T1", name: "S" }, link },
+    booked_by: "Clinic",
+    status,
+    patient_can_change: null,
+    same_visit: null,
+  });
+  it("TC-ADM-072-10 online-links keeps open online visits, splits them by link, orders by time and never returns a URL", async () => {
+    server.use(
+      http.get(`${V1}portal.scheduling.appointments`, ({ request }) => {
+        const tab = new URL(request.url).searchParams.get("tab");
+        const rows =
+          tab === "today"
+            ? [
+                visit(
+                  "T-NOLINK",
+                  "online",
+                  null,
+                  "Booked",
+                  "2099-12-15T03:00:00.000Z",
+                ),
+              ]
+            : [
+                visit("U-LINK", "online", {
+                  url: "https://zoom.us/j/1",
+                  provider: "zoom",
+                }),
+                visit("U-INPERSON", "in_person", null),
+                visit("U-STARTED", "online", null, "Awaiting Outcome"),
+              ];
+        return HttpResponse.json({
+          data: {
+            counts: { upcoming: 3, today: 1, past: 0, cancelled: 0 },
+            needing_outcome: 0,
+            page: 1,
+            page_size: 100,
+            total: rows.length,
+            rows,
+          },
+        });
+      }),
+    );
+    const { GET } = await import("@/app/api/appointments/online-links/route");
+    const res = await GET(new Request("https://p.test/x"));
+    const body = await res.json();
+    expect(body.data.needed.map((r: { id: string }) => r.id)).toEqual([
+      "T-NOLINK",
+    ]);
+    expect(body.data.added.map((r: { id: string }) => r.id)).toEqual([
+      "U-LINK",
+    ]);
+    expect(body.data.truncated).toBe(false);
+    expect(JSON.stringify(body)).not.toContain("zoom.us/j");
+  });
+  it("TC-ADM-072-11 meeting-link sends the link and key, answers provider and changed, and maps refusals", async () => {
+    let sent: Record<string, unknown> = {};
+    let key: string | null = null;
+    server.use(
+      http.post(
+        `${V1}portal.scheduling.set_meeting_link`,
+        async ({ request }) => {
+          sent = (await request.json()) as Record<string, unknown>;
+          key = request.headers.get("Idempotency-Key");
+          return HttpResponse.json({
+            data: { appointment: "HLC-APP-1", provider: "zoom", changed: true },
+          });
+        },
+      ),
+    );
+    const { POST } =
+      await import("@/app/api/appointments/[id]/meeting-link/route");
+    const ok = await (
+      await POST(post({ link: "https://zoom.us/j/12345678901" }), ctx)
+    ).json();
+    expect(sent).toEqual({
+      appointment: "HLC-APP-1",
+      link: "https://zoom.us/j/12345678901",
+    });
+    expect(key).toBe("lk");
+    expect(ok.data).toEqual({ provider: "zoom", changed: true });
+    await POST(post({ link: null }), ctx);
+    expect(sent.link).toBeNull();
+    expect((await POST(post({ link: "" }), ctx)).status).toBe(422);
+    for (const [code, expected, status] of [
+      ["NOT_ONLINE", "not_online", 409],
+      ["VISIT_NOT_OPEN", "visit_not_open", 409],
+    ] as const) {
+      server.use(
+        http.post(`${V1}portal.scheduling.set_meeting_link`, () =>
+          HttpResponse.json({ error: { code, message: "raw" } }, { status }),
+        ),
+      );
+      const res = await POST(post({ link: "https://zoom.us/j/1" }), ctx);
+      expect(res.status).toBe(409);
+      expect((await res.json()).error.code).toBe(expected);
+    }
+    server.use(
+      http.post(`${V1}portal.scheduling.set_meeting_link`, () =>
+        HttpResponse.json(
+          {
+            error: {
+              code: "VALIDATION_ERROR",
+              message: "Only Google Meet and Zoom links can be used.",
+              fields: { link: "Only Google Meet and Zoom links can be used." },
+            },
+          },
+          { status: 422 },
+        ),
+      ),
+    );
+    const bad = await POST(post({ link: "https://x.com/a" }), ctx);
+    expect(bad.status).toBe(422);
+    expect(JSON.stringify(await bad.json())).not.toContain("Only Google Meet");
+  });
+  it("TC-ADM-050-06 every domain refusal the ERP has maps to its own words, with no raw text", async () => {
+    const { failScheduling } = await import("@/lib/scheduling-errors");
+    const { V1Error } = await import("@/lib/erp/v1-client");
+    for (const code of [
+      "SLOT_TAKEN",
+      "NO_NUTRITIONIST",
+      "VISIT_NOT_OPEN",
+      "VISIT_NOT_STARTED",
+      "OUTCOME_RECORDED",
+      "NOT_ONLINE",
+      "NO_MEETING_LINK",
+      "CALLBACK_NOT_OPEN",
+    ]) {
+      const res = failScheduling(
+        new V1Error({
+          code,
+          status: 409,
+          message: "raw text",
+          details: { current: "Completed", status: "Done" },
+        }),
+      );
+      const body = await res.json();
+      expect(res.status).toBe(409);
+      expect(body.error.code).toBe(code.toLowerCase());
+      expect(JSON.stringify(body)).not.toContain("raw text");
+    }
+  });
+});
