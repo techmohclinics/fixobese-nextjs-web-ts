@@ -174,7 +174,7 @@ describe("TC-FND-016-04 PDF viewer", () => {
       http.get("http://localhost:3000/api/rx/42/pdf", () => {
         calls += 1;
         return calls === 1
-          ? new HttpResponse(null, { status: 404 })
+          ? new HttpResponse(null, { status: 503 })
           : new HttpResponse("not a pdf", { status: 200 });
       }),
     );

@@ -6,7 +6,7 @@
 | Portal | Admin / Support (and Super-admin by capability) |
 | Type | Feature |
 | Priority | P0 |
-| Initial status | BACKLOG |
+| Initial status | READY FOR REVIEW |
 | Blocked by | none (endpoints documented: portal.medicines.summary/card/day/history) |
 | Depends on | SHR-002, SHR-009, SHR-009b, SHR-009c, SHR-011, FND-006, FND-012 |
 | FRD reference | FRD_Fixobese_Admin_Medicines_Dose_Titration_docx.txt 1.3, 2, 2.1, 2.4, 3 |
@@ -49,3 +49,5 @@
 | TC-ADM-100-06 | Component | P1 | Patient with no medicines | Open tab | Empty message shown once | AC-6 |
 | TC-ADM-100-07 | Component | P1 | Medicines endpoint returns 500 | Open tab; press Try again with success | Inline error, other tabs fine, retry loads data | AC-7 |
 | TC-ADM-100-LBL | Component | P2 | Label catalogue | Every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; render the screen with each label replaced by its key | No hard-coded English text is shown; a missing key fails the label check | none (labels) |
+
+**Progress notes (2026-12-16)** — The shared Medicines tab (SHR-009, SHR-009b) was already in the patient details for every portal; what this task added: the tab is now offered only with `prescription.view` (server page, so a `?tab=medicines` without it falls back to Overview), and the Prescribe link shows only when the ERP's `can_prescribe` is true (goes to `/prescribe?patient=<id>`; false for every admin role today, so no button for them; a portal's own slot passed as `medicinesTabActions` still wins). Out-of-scope and unknown patients already give the same not-found state, and a failed load shows Try again (existing behaviour, covered by the SHR-009 tests). Open question 1 (should admin roles prescribe) is unchanged: the ERP says no.

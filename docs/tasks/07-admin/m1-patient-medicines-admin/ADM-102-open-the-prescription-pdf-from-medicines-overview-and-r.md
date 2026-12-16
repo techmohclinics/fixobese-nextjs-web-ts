@@ -6,7 +6,7 @@
 | Portal | Admin / Support (and Super-admin by capability) |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | BACKLOG |
+| Initial status | READY FOR REVIEW |
 | Blocked by | none (`portal.prescriptions.pdf` documented) |
 | Depends on | ADM-100, SHR-008, SHR-009, SHR-009b, FND-016, FND-015, END-020 |
 | FRD reference | FRD_Fixobese_Admin_Medicines_Dose_Titration_docx.txt 1.3 (Open prescription PDF), 2.1 (Last prescription), 2.3 (Prescription link), 6.2 (audit) |
@@ -47,3 +47,5 @@
 | TC-ADM-102-06 | Authz | P0 | Clinic A admin | Call pdf for clinic B prescription id | 403 OUT_OF_SCOPE; generic not-found state | AC-6 |
 | TC-ADM-102-07 | API | P1 | Staging | Open a PDF then read audit log | One audit entry with user, role, patient, prescription | AC-7 |
 | TC-ADM-102-LBL | Component | P2 | Label catalogue | Every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; render the screen with each label replaced by its key | No hard-coded English text is shown; a missing key fails the label check | none (labels) |
+
+**Progress notes (2026-12-16)** — The PDF links were already in place from SHR-008/SHR-009b (Last prescription in the summary, each dose step and the card's link in Dose history), each fetching a fresh link through `/api/prescriptions/<id>/pdf`, which streams the bytes so no storage URL reaches the browser. What this task added: a 404 or 403 from that route now shows 'The prescription file isn't available.' with no frame (before, it showed the generic load error with Try again); other failures keep the generic error and Try again, which asks for a new link. The existing viewer test for the error and retry now uses a 503.

@@ -6610,5 +6610,13 @@
   "ADMIN_RECORDS_OPEN_ERROR": {
     "type": "STRING",
     "value": "We couldn't open this document. Please try again."
+  },
+  "ADMIN_MEDICINES_PRESCRIBE_BUTTON": {
+    "type": "STRING",
+    "value": "Prescribe"
+  },
+  "ADMIN_RX_PDF_UNAVAILABLE_ERROR": {
+    "type": "STRING",
+    "value": "The prescription file isn't available."
   }
 }

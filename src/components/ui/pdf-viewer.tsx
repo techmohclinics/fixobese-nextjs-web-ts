@@ -19,7 +19,8 @@ type PdfViewerProps = {
 
 type Loaded =
   | { key: string; status: "ready"; url: string }
-  | { key: string; status: "error" };
+  | { key: string; status: "error" }
+  | { key: string; status: "unavailable" };
 
 const PDF_MAGIC = [0x25, 0x50, 0x44, 0x46, 0x2d];
 
@@ -45,6 +46,8 @@ export default function PdfViewer({
     let objectUrl: string | null = null;
     fetch(src, { credentials: "same-origin", signal: controller.signal })
       .then(async (response) => {
+        if (response.status === 404 || response.status === 403)
+          throw new Error("unavailable");
         if (!response.ok) throw new Error("status");
         const bytes = new Uint8Array(await response.arrayBuffer());
         if (!PDF_MAGIC.every((byte, index) => bytes[index] === byte))
@@ -54,8 +57,12 @@ export default function PdfViewer({
         );
         setLoaded({ key, status: "ready", url: objectUrl });
       })
-      .catch(() => {
-        if (!controller.signal.aborted) setLoaded({ key, status: "error" });
+      .catch((failure: Error) => {
+        if (!controller.signal.aborted)
+          setLoaded({
+            key,
+            status: failure.message === "unavailable" ? "unavailable" : "error",
+          });
       });
     return () => {
       controller.abort();
@@ -103,6 +110,10 @@ export default function PdfViewer({
           />
           <span className="sr-only">{getUiLabel("COMMON_LOADING_ARIA")}</span>
         </div>
+      ) : current.status === "unavailable" ? (
+        <p className="py-8 text-center text-sm text-destructive" role="alert">
+          {getUiLabel("ADMIN_RX_PDF_UNAVAILABLE_ERROR")}
+        </p>
       ) : current.status === "error" ? (
         <div
           className="grid justify-items-center gap-3 py-8 text-center"

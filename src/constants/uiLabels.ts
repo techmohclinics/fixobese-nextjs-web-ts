@@ -1808,6 +1808,8 @@ export const UI_LABEL = {
   ADMIN_RECORDS_HEADER_META_LABEL: "{category} · {uploader} · {date}",
   ADMIN_RECORDS_UNAVAILABLE_ERROR: "This document isn't available.",
   ADMIN_RECORDS_OPEN_ERROR: "We couldn't open this document. Please try again.",
+  ADMIN_MEDICINES_PRESCRIBE_BUTTON: "Prescribe",
+  ADMIN_RX_PDF_UNAVAILABLE_ERROR: "The prescription file isn't available.",
 } as const;
 
 export type UiLabelKey = keyof typeof UI_LABEL;

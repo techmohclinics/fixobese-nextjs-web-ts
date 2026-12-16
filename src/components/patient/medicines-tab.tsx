@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import Link from "next/link";
 import useUiLabels from "@/hooks/use-ui-label";
 import { apiRequest } from "@/lib/api/client";
 import { errorToLabelKey } from "@/lib/errors/app-error";
@@ -131,7 +132,15 @@ export default function MedicinesTab({
         <h2 className="text-lg font-semibold">
           {getUiLabel("MEDICINE_TAB_TITLE")}
         </h2>
-        {medicinesTabActions}
+        {medicinesTabActions ??
+          (s?.canPrescribe ? (
+            <Link
+              className="inline-flex min-h-10 items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground shadow-sm hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none"
+              href={`/prescribe?patient=${encodeURIComponent(patientId)}`}
+            >
+              {getUiLabel("ADMIN_MEDICINES_PRESCRIBE_BUTTON")}
+            </Link>
+          ) : null)}
       </div>
       <Card className="grid gap-3 p-4">
         <h3 className="text-base font-semibold">

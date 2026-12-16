@@ -90,13 +90,12 @@ describe("SHR-009 medicines tab", () => {
     expect(screen.getByText("Semaglutide · ends 15 Dec")).toBeVisible();
   });
 
-  it("TC-SHR-009-04 no Prescribe control unless the portal passes the slot", async () => {
+  it("TC-SHR-009-04 the portal's own Prescribe slot is shown when it passes one", async () => {
     navigation.reset("/p");
-    serve(() => day("2026-12-08", [morning]));
-    show();
-    await screen.findByText(/Semaglutide, Metformin/);
-    expect(screen.queryByRole("button", { name: /prescribe/i })).toBeNull();
-    cleanup();
+    serve(() => day("2026-12-08", [morning]), {
+      ...summary,
+      can_prescribe: false,
+    });
     renderWithProviders(
       <MedicinesTab
         medicinesTabActions={<button>Prescribe</button>}
@@ -107,6 +106,41 @@ describe("SHR-009 medicines tab", () => {
     expect(
       await screen.findByRole("button", { name: "Prescribe" }),
     ).toBeVisible();
+  });
+
+  it("TC-ADM-100-05 the Prescribe link shows only when the ERP says can_prescribe, and goes to the prescribe screen for this patient", async () => {
+    navigation.reset("/p");
+    serve(() => day("2026-12-08", [morning]), {
+      ...summary,
+      can_prescribe: false,
+    });
+    show();
+    await screen.findByText(/Semaglutide, Metformin/);
+    expect(screen.queryByRole("link", { name: "Prescribe" })).toBeNull();
+    cleanup();
+    serve(() => day("2026-12-08", [morning]));
+    show();
+    expect(
+      await screen.findByRole("link", { name: "Prescribe" }),
+    ).toHaveAttribute("href", "/prescribe?patient=F1");
+  });
+
+  it("TC-ADM-102-05 a prescription file the ERP says is missing shows 'The prescription file isn't available.' and no frame", async () => {
+    navigation.reset("/p");
+    serve(() => day("2026-12-08", [morning]));
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => new Response("{}", { status: 404 })),
+    );
+    show();
+    await userEvent.click(
+      await screen.findByRole("button", { name: /RX-2026-0042/ }),
+    );
+    expect(
+      await screen.findByText("The prescription file isn't available."),
+    ).toBeVisible();
+    expect(document.querySelector("iframe")).toBeNull();
+    vi.unstubAllGlobals();
   });
 
   it("TC-SHR-009-06 groups doses by slot heading with the window and shows strength, frequency and form", async () => {
