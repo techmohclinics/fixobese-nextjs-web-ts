@@ -8134,5 +8134,85 @@
   "ADMIN_PROFILE_NOTIF_READ_ONLY_NOTE": {
     "type": "STRING",
     "value": "Staff cannot change these choices. A patient who wants a consent changed uses Privacy & consent in the app."
+  },
+  "ADMIN_OASIS_S1_SECTION_NAME": {
+    "type": "STRING",
+    "value": "About you"
+  },
+  "ADMIN_OASIS_S2_SECTION_NAME": {
+    "type": "STRING",
+    "value": "Your health"
+  },
+  "ADMIN_OASIS_S3_SECTION_NAME": {
+    "type": "STRING",
+    "value": "Daily habits"
+  },
+  "ADMIN_OASIS_S4_SECTION_NAME": {
+    "type": "STRING",
+    "value": "How you're feeling"
+  },
+  "ADMIN_OASIS_S5_SECTION_NAME": {
+    "type": "STRING",
+    "value": "Daily life"
+  },
+  "ADMIN_OASIS_S6_SECTION_NAME": {
+    "type": "STRING",
+    "value": "Clinic only"
+  },
+  "ADMIN_OASIS_S1_DOMAIN_NAME": {
+    "type": "STRING",
+    "value": "Body measurements & weight history"
+  },
+  "ADMIN_OASIS_S2_DOMAIN_NAME": {
+    "type": "STRING",
+    "value": "Obesity-related health conditions"
+  },
+  "ADMIN_OASIS_S3_DOMAIN_NAME": {
+    "type": "STRING",
+    "value": "Physical function, lifestyle & eating behaviours"
+  },
+  "ADMIN_OASIS_S4_DOMAIN_NAME": {
+    "type": "STRING",
+    "value": "Mental health & motivation"
+  },
+  "ADMIN_OASIS_S5_DOMAIN_NAME": {
+    "type": "STRING",
+    "value": "Quality of life impact"
+  },
+  "ADMIN_OASIS_S6_DOMAIN_NAME": {
+    "type": "STRING",
+    "value": "Body composition (Fittr report)"
+  },
+  "ADMIN_OASIS_S7_DOMAIN_NAME": {
+    "type": "STRING",
+    "value": "Metabolic lab results"
+  },
+  "ADMIN_OASIS_S1_TAB": {
+    "type": "STRING",
+    "value": "1 About you"
+  },
+  "ADMIN_OASIS_S2_TAB": {
+    "type": "STRING",
+    "value": "2 Your health"
+  },
+  "ADMIN_OASIS_S3_TAB": {
+    "type": "STRING",
+    "value": "3 Daily habits"
+  },
+  "ADMIN_OASIS_S4_TAB": {
+    "type": "STRING",
+    "value": "4 How you're feeling"
+  },
+  "ADMIN_OASIS_S5_TAB": {
+    "type": "STRING",
+    "value": "5 Daily life"
+  },
+  "ADMIN_OASIS_S6_TAB": {
+    "type": "STRING",
+    "value": "6 Body composition"
+  },
+  "ADMIN_OASIS_S7_TAB": {
+    "type": "STRING",
+    "value": "7 Lab results"
   }
 }

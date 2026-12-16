@@ -6,7 +6,7 @@
 | Portal | Admin / Support (Admin, Super-admin, Counsellor) |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | TO DO |
+| Initial status | READY FOR REVIEW |
 | Blocked by | none |
 | Depends on | FND-003 |
 | FRD reference | FRD_Fixobese_Admin_Super_admin_Portal 9 App - Portal Naming Reference, 1.3 Onboarding Status |
@@ -42,3 +42,5 @@
 | TC-ADM-027-04 | Unit | P2 | Catalogue | Diff with SHR-004 keys | Documented list; no duplicate values | AC-4 |
 | TC-ADM-027-05 | Unit | P1 | Catalogue | Scan for forbidden words | None found | AC-5 |
 | TC-ADM-027-LBL | Unit | P2 | none | Label check | Every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; rendering the screen with each label replaced by its key shows no hard-coded English text; a missing key fails the label check | all |
+
+**Progress notes (2026-12-16)** — `src/lib/patient/oasis-naming.ts` maps ERP section numbers 1 to 7 to label keys (`oasisNaming(n)` gives section, domain and tab; any other number throws). 20 new keys `ADMIN_OASIS_S1..S7_*` hold the exact FRD wording; section 7 reuses section 6's name (Clinic only) so no value sits under two keys. Difference from SHR-004's shared card keys (`PATIENT_OASIS_DOMAIN_*`): Body measurements & weight history vs Body & weight history; Obesity-related health conditions vs Comorbidities; Physical function, lifestyle & eating behaviours vs Lifestyle & eating; Mental health & motivation vs Mental health; Quality of life impact vs Quality of life; Body composition (Fittr report) vs Body composition; Metabolic lab results vs Metabolic labs. The record screen still takes the section names from the ERP; switching it to these keys is left for when ADM-020 to ADM-025 are revisited.

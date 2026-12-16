@@ -2229,6 +2229,27 @@ export const UI_LABEL = {
   ADMIN_PROFILE_CONSENT_NOT_RECORDED: "Not recorded yet",
   ADMIN_PROFILE_NOTIF_READ_ONLY_NOTE:
     "Staff cannot change these choices. A patient who wants a consent changed uses Privacy & consent in the app.",
+  ADMIN_OASIS_S1_SECTION_NAME: "About you",
+  ADMIN_OASIS_S2_SECTION_NAME: "Your health",
+  ADMIN_OASIS_S3_SECTION_NAME: "Daily habits",
+  ADMIN_OASIS_S4_SECTION_NAME: "How you're feeling",
+  ADMIN_OASIS_S5_SECTION_NAME: "Daily life",
+  ADMIN_OASIS_S6_SECTION_NAME: "Clinic only",
+  ADMIN_OASIS_S1_DOMAIN_NAME: "Body measurements & weight history",
+  ADMIN_OASIS_S2_DOMAIN_NAME: "Obesity-related health conditions",
+  ADMIN_OASIS_S3_DOMAIN_NAME:
+    "Physical function, lifestyle & eating behaviours",
+  ADMIN_OASIS_S4_DOMAIN_NAME: "Mental health & motivation",
+  ADMIN_OASIS_S5_DOMAIN_NAME: "Quality of life impact",
+  ADMIN_OASIS_S6_DOMAIN_NAME: "Body composition (Fittr report)",
+  ADMIN_OASIS_S7_DOMAIN_NAME: "Metabolic lab results",
+  ADMIN_OASIS_S1_TAB: "1 About you",
+  ADMIN_OASIS_S2_TAB: "2 Your health",
+  ADMIN_OASIS_S3_TAB: "3 Daily habits",
+  ADMIN_OASIS_S4_TAB: "4 How you're feeling",
+  ADMIN_OASIS_S5_TAB: "5 Daily life",
+  ADMIN_OASIS_S6_TAB: "6 Body composition",
+  ADMIN_OASIS_S7_TAB: "7 Lab results",
 } as const;
 
 export type UiLabelKey = keyof typeof UI_LABEL;
