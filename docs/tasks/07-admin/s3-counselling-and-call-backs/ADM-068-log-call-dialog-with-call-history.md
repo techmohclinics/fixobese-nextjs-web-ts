@@ -6,7 +6,7 @@
 | Portal | Admin / Support |
 | Type | Feature |
 | Priority | P0 |
-| Initial status | TO DO |
+| Initial status | READY FOR REVIEW |
 | Blocked by | none |
 | Depends on | ADM-066, ADM-050 |
 | FRD reference | FRD_Fixobese_Admin_Appointment_Booking_docx.txt 2.3 |
@@ -59,3 +59,5 @@ ERP guide: `called_by` is the staff e-mail, not a display name, while the appoin
 | TC-ADM-068-07 | API | P2 | Stub 422 note | Save | Error under note | AC-7 |
 | TC-ADM-068-08 | Authz | P0 | Request of another clinic; no callback.work | Call | 403/not-found | AC-8 |
 | TC-ADM-068-LBL | Component | P1 | Task finished | Check every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; render the screen with each label replaced by its key | No hard-coded English text is shown; a missing key fails the label check | all label keys |
+
+**Progress notes (2026-12-16)** — 'Log call' dialog: four outcomes with the exact ERP texts (em dash), optional note with a 300-character counter, Save disabled until an outcome is chosen, earlier calls from `callback_details` (date, outcome, note, 'Staff' — the e-mail is never sent to the browser, open question 21). `POST /api/callbacks/<id>/log-call` sends the key; the list reloads after the ERP confirmed, and CALLBACK_NOT_OPEN shows 'This request is already <status>.' and reloads. Not done: the hand-off to 'Book counselling session' after 'Reached' (AC-5), which needs ADM-069. Not tried against the real ERP (it logs calls).

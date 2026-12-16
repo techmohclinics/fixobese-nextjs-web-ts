@@ -6,7 +6,7 @@
 | Portal | Admin / Support |
 | Type | Feature |
 | Priority | P0 |
-| Initial status | TO DO |
+| Initial status | READY FOR REVIEW |
 | Blocked by | none |
 | Depends on | ADM-050, FND-006, FND-012 |
 | FRD reference | FRD_Fixobese_Admin_Appointment_Booking_docx.txt 2, 2.2, 13 |
@@ -73,3 +73,5 @@ ERP guide vs FRD: the ERP `source` values are App call-back, WhatsApp, Phone cal
 | TC-ADM-066-08 | Authz | P0 | Clinic of another user | Call with clinic id | 403 not-found state | AC-8 |
 | TC-ADM-066-09 | Component | P1 | ERP 500 | Open | Error + Try again | AC-9 |
 | TC-ADM-066-LBL | Component | P1 | Task finished | Check every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; render the screen with each label replaced by its key | No hard-coded English text is shown; a missing key fails the label check | all label keys |
+
+**Progress notes (2026-12-16)** — `/counselling-sessions` (menu item with `callback.work`, which also opens every action on it). `GET /api/callbacks` calls `callbacks_list` with status, clinic (the sidebar one), page and page size; the heading shows 'N new' from `new`. Columns Patient (name, phone, received time, note), Preferred clinic (name from the clinics list), Help with, Best time, Source, Status (with 'N calls') and Actions; Log call only for New, Called, Call later and Not reachable. The ERP gives no total, so the pager stays on while a page comes back full. An out-of-scope clinic is a 404 (not-found text), a failed load offers Try again. Not built: 'Book session' (needs ADM-069, blocked on the ERP's practitioner and appointment-type lists) and Psychologist requests (open question 18).

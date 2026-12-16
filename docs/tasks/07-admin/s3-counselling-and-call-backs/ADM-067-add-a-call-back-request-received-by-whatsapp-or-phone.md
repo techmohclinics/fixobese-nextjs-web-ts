@@ -6,7 +6,7 @@
 | Portal | Admin / Support |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | TO DO |
+| Initial status | READY FOR REVIEW |
 | Blocked by | none |
 | Depends on | ADM-066, ADM-050 |
 | FRD reference | FRD_Fixobese_Admin_Appointment_Booking_docx.txt 2.1, 2.2 |
@@ -65,3 +65,5 @@
 | TC-ADM-067-06 | API | P1 | Timeout then retry | Retry | Same key; one row | AC-7 |
 | TC-ADM-067-07 | Authz | P0 | Role without callback.work | Replay add_callback | 403 | AC-8 |
 | TC-ADM-067-LBL | Component | P1 | Task finished | Check every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; render the screen with each label replaced by its key | No hard-coded English text is shown; a missing key fails the label check | all label keys |
+
+**Progress notes (2026-12-16)** — 'Add request' on the page: dialog with clinic (shown when the user has several), name, mobile, source (WhatsApp or Phone call), help with, best time and note. Name, mobile and note are checked here first (Save stays disabled); `POST /api/callbacks` validates again, sends the ERP's field names with an Idempotency-Key (kept on a network failure, renewed after a refusal or an edit), and an ERP field rejection shows our text under that field (never the ERP's sentence). The list reloads after the ERP confirmed. Help with and best time stay optional (open question 20 unchanged). Not tried against the real ERP (it notifies clinic admins).

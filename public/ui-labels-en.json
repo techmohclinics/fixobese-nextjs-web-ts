@@ -6138,5 +6138,249 @@
   "ADMIN_SCHED_ERROR_CALLBACK_NOT_OPEN": {
     "type": "STRING",
     "value": "This request is already {status}."
+  },
+  "ADMIN_CALLBACKS_TITLE": {
+    "type": "STRING",
+    "value": "Counselling sessions"
+  },
+  "ADMIN_CALLBACKS_TABLE_TITLE": {
+    "type": "STRING",
+    "value": "Call-back requests"
+  },
+  "ADMIN_CALLBACKS_NEW_COUNT": {
+    "type": "STRING",
+    "value": "{count} new"
+  },
+  "ADMIN_CALLBACKS_COLUMN_PATIENT": {
+    "type": "STRING",
+    "value": "Patient"
+  },
+  "ADMIN_CALLBACKS_COLUMN_CLINIC": {
+    "type": "STRING",
+    "value": "Preferred clinic"
+  },
+  "ADMIN_CALLBACKS_COLUMN_HELP_WITH": {
+    "type": "STRING",
+    "value": "Help with"
+  },
+  "ADMIN_CALLBACKS_COLUMN_BEST_TIME": {
+    "type": "STRING",
+    "value": "Best time"
+  },
+  "ADMIN_CALLBACKS_COLUMN_SOURCE": {
+    "type": "STRING",
+    "value": "Source"
+  },
+  "ADMIN_CALLBACKS_COLUMN_STATUS": {
+    "type": "STRING",
+    "value": "Status"
+  },
+  "ADMIN_CALLBACKS_COLUMN_ACTIONS": {
+    "type": "STRING",
+    "value": "Actions"
+  },
+  "ADMIN_CALLBACKS_STATUS_NEW": {
+    "type": "STRING",
+    "value": "New"
+  },
+  "ADMIN_CALLBACKS_STATUS_CALLED": {
+    "type": "STRING",
+    "value": "Called"
+  },
+  "ADMIN_CALLBACKS_STATUS_CALL_LATER": {
+    "type": "STRING",
+    "value": "Call later"
+  },
+  "ADMIN_CALLBACKS_STATUS_NOT_REACHABLE": {
+    "type": "STRING",
+    "value": "Not reachable"
+  },
+  "ADMIN_CALLBACKS_STATUS_SESSION_BOOKED": {
+    "type": "STRING",
+    "value": "Session booked"
+  },
+  "ADMIN_CALLBACKS_STATUS_CLOSED": {
+    "type": "STRING",
+    "value": "Closed"
+  },
+  "ADMIN_CALLBACKS_STATUS_ALL": {
+    "type": "STRING",
+    "value": "All"
+  },
+  "ADMIN_CALLBACKS_CALLS_COUNT": {
+    "type": "STRING",
+    "value": "{count} calls"
+  },
+  "ADMIN_CALLBACKS_SOURCE_APP": {
+    "type": "STRING",
+    "value": "App call-back"
+  },
+  "ADMIN_CALLBACKS_SOURCE_WHATSAPP": {
+    "type": "STRING",
+    "value": "WhatsApp"
+  },
+  "ADMIN_CALLBACKS_SOURCE_PHONE": {
+    "type": "STRING",
+    "value": "Phone call"
+  },
+  "ADMIN_CALLBACKS_LOG_CALL_BUTTON": {
+    "type": "STRING",
+    "value": "Log call"
+  },
+  "ADMIN_CALLBACKS_BOOK_SESSION_BUTTON": {
+    "type": "STRING",
+    "value": "Book session"
+  },
+  "ADMIN_CALLBACKS_EMPTY": {
+    "type": "STRING",
+    "value": "No call-back requests"
+  },
+  "ADMIN_CALLBACKS_STATUS_FILTER_LABEL": {
+    "type": "STRING",
+    "value": "Status"
+  },
+  "ADMIN_CALLBACK_ADD_BUTTON": {
+    "type": "STRING",
+    "value": "Add request"
+  },
+  "ADMIN_CALLBACK_ADD_TITLE": {
+    "type": "STRING",
+    "value": "Add call-back request"
+  },
+  "ADMIN_CALLBACK_ADD_NAME_LABEL": {
+    "type": "STRING",
+    "value": "Name"
+  },
+  "ADMIN_CALLBACK_ADD_MOBILE_LABEL": {
+    "type": "STRING",
+    "value": "Mobile number"
+  },
+  "ADMIN_CALLBACK_ADD_MOBILE_HELPER": {
+    "type": "STRING",
+    "value": "+91 followed by 10 digits"
+  },
+  "ADMIN_CALLBACK_ADD_SOURCE_LABEL": {
+    "type": "STRING",
+    "value": "Source"
+  },
+  "ADMIN_CALLBACK_ADD_HELP_LABEL": {
+    "type": "STRING",
+    "value": "What would they like help with?"
+  },
+  "ADMIN_CALLBACK_HELP_WEIGHT": {
+    "type": "STRING",
+    "value": "Weight loss"
+  },
+  "ADMIN_CALLBACK_HELP_DIABETES": {
+    "type": "STRING",
+    "value": "Diabetes / metabolic"
+  },
+  "ADMIN_CALLBACK_HELP_PCOS": {
+    "type": "STRING",
+    "value": "PCOS / hormones"
+  },
+  "ADMIN_CALLBACK_HELP_NOT_SURE": {
+    "type": "STRING",
+    "value": "Not sure yet"
+  },
+  "ADMIN_CALLBACK_ADD_BEST_TIME_LABEL": {
+    "type": "STRING",
+    "value": "Best time to call"
+  },
+  "ADMIN_CALLBACK_TIME_MORNING": {
+    "type": "STRING",
+    "value": "Morning"
+  },
+  "ADMIN_CALLBACK_TIME_AFTERNOON": {
+    "type": "STRING",
+    "value": "Afternoon"
+  },
+  "ADMIN_CALLBACK_TIME_EVENING": {
+    "type": "STRING",
+    "value": "Evening"
+  },
+  "ADMIN_CALLBACK_ADD_NOTE_LABEL": {
+    "type": "STRING",
+    "value": "Anything else? (Optional)"
+  },
+  "ADMIN_CALLBACK_NOTE_HELPER": {
+    "type": "STRING",
+    "value": "Maximum 300 characters"
+  },
+  "ADMIN_CALLBACK_MOBILE_ERROR": {
+    "type": "STRING",
+    "value": "Enter a 10-digit mobile number starting with 6, 7, 8 or 9."
+  },
+  "ADMIN_CALLBACK_NAME_ERROR": {
+    "type": "STRING",
+    "value": "Enter a name of up to 50 letters."
+  },
+  "ADMIN_CALLBACK_NOTE_ERROR": {
+    "type": "STRING",
+    "value": "The note can have at most 300 characters."
+  },
+  "ADMIN_CALLBACK_ADDED_TOAST": {
+    "type": "STRING",
+    "value": "Request added"
+  },
+  "ADMIN_LOGCALL_TITLE": {
+    "type": "STRING",
+    "value": "Log call"
+  },
+  "ADMIN_LOGCALL_OUTCOME_LABEL": {
+    "type": "STRING",
+    "value": "Outcome"
+  },
+  "ADMIN_LOGCALL_OUTCOME_REACHED": {
+    "type": "STRING",
+    "value": "Reached — booking the session"
+  },
+  "ADMIN_LOGCALL_OUTCOME_NO_ANSWER": {
+    "type": "STRING",
+    "value": "No answer — try again"
+  },
+  "ADMIN_LOGCALL_OUTCOME_CALL_LATER": {
+    "type": "STRING",
+    "value": "Asked to call later"
+  },
+  "ADMIN_LOGCALL_OUTCOME_NOT_INTERESTED": {
+    "type": "STRING",
+    "value": "Not interested"
+  },
+  "ADMIN_LOGCALL_NOTE_LABEL": {
+    "type": "STRING",
+    "value": "Note"
+  },
+  "ADMIN_LOGCALL_NOTE_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "Shared the charges; wants a Saturday slot"
+  },
+  "ADMIN_LOGCALL_PREVIOUS_TITLE": {
+    "type": "STRING",
+    "value": "Earlier calls"
+  },
+  "ADMIN_LOGCALL_PREVIOUS_EMPTY": {
+    "type": "STRING",
+    "value": "No calls logged yet"
+  },
+  "ADMIN_LOGCALL_SAVED_TOAST": {
+    "type": "STRING",
+    "value": "Call logged"
+  },
+  "ADMIN_LOGCALL_BY_STAFF": {
+    "type": "STRING",
+    "value": "Staff"
+  },
+  "ADMIN_CALLBACK_NAME_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "Full name"
+  },
+  "ADMIN_CALLBACK_MOBILE_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "10-digit mobile number"
+  },
+  "ADMIN_CALLBACK_NOTE_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "Anything the team should know"
   }
 }

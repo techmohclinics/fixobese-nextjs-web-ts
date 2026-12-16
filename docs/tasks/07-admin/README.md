@@ -46,7 +46,7 @@ Source of truth: the six Admin FRDs in `D:\fixobese\BA Docs` (Admin & Super-admi
 | [Diet gaps monthly view](m8-diet-gaps-monthly/README.md) | 1 | 5 | 1 BACKLOG |
 | [S1 Appointments list and details](s1-appointments-list-and-details/README.md) | 7 | 56 | 7 READY FOR REVIEW |
 | [S2 Book, change and cancel](s2-book-change-cancel/README.md) | 9 | 82 | 4 TO DO · 2 WAITING EXTERNAL · 3 READY FOR REVIEW |
-| [S3 Counselling sessions and call-backs](s3-counselling-and-call-backs/README.md) | 6 | 54 | 4 TO DO · 2 WAITING EXTERNAL |
+| [S3 Counselling sessions and call-backs](s3-counselling-and-call-backs/README.md) | 6 | 54 | 1 TO DO · 2 WAITING EXTERNAL · 3 READY FOR REVIEW |
 | [S4 Online visit links, practitioner schedules and booking rules](s4-online-links-schedules-rules/README.md) | 4 | 30 | 2 WAITING EXTERNAL · 1 READY FOR REVIEW · 1 CANCELLED |
 | [S5 Packages and visits left](s5-packages-and-visits-left/README.md) | 4 | 32 | 2 WAITING EXTERNAL · 2 READY FOR REVIEW |
 | [S6 Patient activity, trainer and plan on behalf](s6-activity-patient-and-trainer-plan/README.md) | 12 | 97 | 2 TO DO · 10 WAITING EXTERNAL |

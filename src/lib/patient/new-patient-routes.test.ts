@@ -1886,3 +1886,200 @@ describe("ADM-072 / ADM-050 meeting-link and online-links routes", () => {
     }
   });
 });
+
+describe("ADM-066/067/068 call-back routes", () => {
+  const erp = (over: object = {}) => ({
+    id: "FXCB-1",
+    patient: null,
+    name: "Asha",
+    mobile: "+919876543210",
+    clinic: "T1",
+    help_with: null,
+    best_time: "Evening",
+    note: null,
+    source: "WhatsApp",
+    status: "New",
+    booked_visit: null,
+    calls: 0,
+    received_at: "2099-12-15T05:30:00.000Z",
+    last_sent_at: "2099-12-15T05:30:00.000Z",
+    ...over,
+  });
+  const post = (body: unknown, key = "ck") =>
+    new Request("https://p.test/x", {
+      method: "POST",
+      headers: { "content-type": "application/json", "Idempotency-Key": key },
+      body: JSON.stringify(body),
+    });
+  const ctx = { params: Promise.resolve({ id: "FXCB-1" }) };
+  it("TC-ADM-066-07 the list asks with status, clinic and page, and maps the count of new ones", async () => {
+    let asked = "";
+    server.use(
+      http.get(`${V1}portal.scheduling.callbacks_list`, ({ request }) => {
+        asked = new URL(request.url).search;
+        return HttpResponse.json({
+          data: { items: [erp()], new: 3, page: 2, page_size: 25 },
+        });
+      }),
+    );
+    const { GET } = await import("@/app/api/callbacks/route");
+    const body = await (
+      await GET(
+        new Request(
+          "https://p.test/x?status=Called&clinic=T1&page=2&pageSize=25",
+        ),
+      )
+    ).json();
+    expect(asked).toContain("status=Called");
+    expect(asked).toContain("clinic=T1");
+    expect(asked).toContain("page=2");
+    expect(body.data.newCount).toBe(3);
+    expect(body.data.items[0]).toMatchObject({
+      id: "FXCB-1",
+      helpWith: null,
+      bestTime: "Evening",
+    });
+    expect(
+      (await GET(new Request("https://p.test/x?status=Weird"))).status,
+    ).toBe(422);
+    server.use(
+      http.get(`${V1}portal.scheduling.callbacks_list`, () =>
+        HttpResponse.json(
+          { error: { code: "OUT_OF_SCOPE", message: "x" } },
+          { status: 403 },
+        ),
+      ),
+    );
+    expect((await GET(new Request("https://p.test/x?clinic=T9"))).status).toBe(
+      404,
+    );
+  });
+  it("TC-ADM-067-08 add sends the ERP field names and key; bad input is refused before the ERP; ERP field errors become field names only", async () => {
+    let sent: Record<string, unknown> = {};
+    let key: string | null = null;
+    server.use(
+      http.post(`${V1}portal.scheduling.add_callback`, async ({ request }) => {
+        sent = (await request.json()) as Record<string, unknown>;
+        key = request.headers.get("Idempotency-Key");
+        return HttpResponse.json({ data: erp() });
+      }),
+    );
+    const { POST } = await import("@/app/api/callbacks/route");
+    const good = {
+      clinic: "T1",
+      name: "Asha Mehta",
+      mobile: "9876543210",
+      source: "WhatsApp",
+    };
+    expect((await POST(post(good))).status).toBe(200);
+    expect(sent).toEqual({
+      clinic: "T1",
+      person_name: "Asha Mehta",
+      mobile: "9876543210",
+      source: "WhatsApp",
+      help_with: null,
+      best_time: null,
+      note: null,
+    });
+    expect(key).toBe("ck");
+    const bad = await POST(
+      post({ ...good, mobile: "5123456789", source: "App call-back" }),
+    );
+    expect(bad.status).toBe(422);
+    server.use(
+      http.post(`${V1}portal.scheduling.add_callback`, () =>
+        HttpResponse.json(
+          {
+            error: {
+              code: "VALIDATION_ERROR",
+              message: "Keep it to 300 characters.",
+              fields: { note: "Keep it to 300 characters." },
+            },
+          },
+          { status: 422 },
+        ),
+      ),
+    );
+    const res = await POST(post(good));
+    expect(res.status).toBe(422);
+    const text = JSON.stringify(await res.json());
+    expect(text).toContain("note");
+    expect(text).not.toContain("Keep it to");
+  });
+  it("TC-ADM-068-09 details and log-call map the call log, send the exact outcome and key, and CALLBACK_NOT_OPEN keeps the status", async () => {
+    server.use(
+      http.get(`${V1}portal.scheduling.callback_details`, () =>
+        HttpResponse.json({
+          data: erp({
+            call_log: [
+              {
+                called_at: "2099-12-15T06:00:00.000Z",
+                called_by: "priya@x.example",
+                outcome: "Asked to call later",
+                note: "x",
+              },
+            ],
+          }),
+        }),
+      ),
+    );
+    const detail = await import("@/app/api/callbacks/[id]/route");
+    const d = await (
+      await detail.GET(new Request("https://p.test/x"), ctx)
+    ).json();
+    expect(d.data.callLog).toEqual([
+      {
+        calledAt: "2099-12-15T06:00:00.000Z",
+        outcome: "Asked to call later",
+        note: "x",
+      },
+    ]);
+    expect(JSON.stringify(d)).not.toContain("priya");
+    let sent: Record<string, unknown> = {};
+    server.use(
+      http.post(`${V1}portal.scheduling.log_call`, async ({ request }) => {
+        sent = (await request.json()) as Record<string, unknown>;
+        return HttpResponse.json({
+          data: erp({ status: "Called", calls: 1, call_log: [] }),
+        });
+      }),
+    );
+    const { POST } = await import("@/app/api/callbacks/[id]/log-call/route");
+    const ok = await (
+      await POST(
+        post({ outcome: "Reached \u2014 booking the session", note: " hi " }),
+        ctx,
+      )
+    ).json();
+    expect(sent).toEqual({
+      callback_id: "FXCB-1",
+      outcome: "Reached \u2014 booking the session",
+      note: "hi",
+    });
+    expect(ok.data.status).toBe("Called");
+    expect(
+      (await POST(post({ outcome: "Reached - booking the session" }), ctx))
+        .status,
+    ).toBe(422);
+    server.use(
+      http.post(`${V1}portal.scheduling.log_call`, () =>
+        HttpResponse.json(
+          {
+            error: {
+              code: "CALLBACK_NOT_OPEN",
+              message: "x",
+              details: { status: "Closed" },
+            },
+          },
+          { status: 409 },
+        ),
+      ),
+    );
+    const closed = await POST(post({ outcome: "Not interested" }), ctx);
+    expect(closed.status).toBe(409);
+    expect((await closed.json()).error).toMatchObject({
+      code: "callback_not_open",
+      details: { status: "Closed" },
+    });
+  });
+});
