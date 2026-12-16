@@ -14,6 +14,7 @@ import AppAccountCard from "@/components/patient/app-account-card";
 import AdherenceCard from "@/components/patient/adherence-card";
 import WellbeingCard from "@/components/patient/wellbeing-card";
 import ValuesCard from "@/components/patient/values-card";
+import RecordsTab from "@/components/records/records-tab";
 import RecordsCard from "@/components/patient/records-card";
 import CommentsActivity from "@/components/patient/comments-activity";
 import PrescriptionsCard from "@/components/patient/prescriptions-card";
@@ -29,13 +30,14 @@ import Tabs from "@/components/ui/tabs";
 import { SkeletonTable } from "@/components/ui/skeleton-variants";
 
 export type DetailsTab =
-  "overview" | "activity" | "medicines" | "profile" | "foodlog";
+  "overview" | "activity" | "medicines" | "profile" | "foodlog" | "records";
 const TAB_LABEL = {
   overview: "PATIENT_DETAIL_TAB_OVERVIEW",
   activity: "PATIENT_DETAIL_TAB_ACTIVITY",
   medicines: "PATIENT_DETAIL_TAB_MEDICINES",
   profile: "ADMIN_PROFILE_TAB",
   foodlog: "ADMIN_FOODLOG_TAB",
+  records: "PATIENT_RECORDS_TITLE",
 } as const;
 
 type Props = {
@@ -290,6 +292,8 @@ export default function PatientDetails({
               <MedicinesTab patientId={patientId} />
             ) : tab === "profile" ? (
               <ProfileTab canEdit={canEditDemographics} patientId={patientId} />
+            ) : tab === "records" ? (
+              <RecordsTab patientId={patientId} />
             ) : tab === "foodlog" ? (
               <FoodLogTab patientId={patientId} />
             ) : (

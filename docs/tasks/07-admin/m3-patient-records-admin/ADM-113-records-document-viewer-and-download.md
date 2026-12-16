@@ -6,7 +6,7 @@
 | Portal | Admin / Support (and Super-admin by capability) |
 | Type | Feature |
 | Priority | P0 |
-| Initial status | BACKLOG |
+| Initial status | READY FOR REVIEW |
 | Blocked by | none (`portal.records.view`, `portal.records.download` documented) |
 | Depends on | ADM-111, FND-016, FND-015 |
 | FRD reference | FRD_Fixobese_Admin_Records_Food_docx.txt Part A 2.3 (View, Download), 4, 7 (audit) |
@@ -57,3 +57,5 @@
 | TC-ADM-113-07 | A11y | P2 | Keyboard | Open viewer, press Escape/Close | Closes; focus back on row | AC-7 |
 | TC-ADM-113-08 | API | P1 | Staging | View then download; read audit | Two audit entries | AC-8 |
 | TC-ADM-113-LBL | Component | P2 | Label catalogue | Every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; render the screen with each label replaced by its key | No hard-coded English text is shown; a missing key fails the label check | none (labels) |
+
+**Progress notes (2026-12-16)** — View and Download open the document through `POST /api/records/<id>/open`: the route asks the ERP for a fresh signed link (`records.view`, which marks a patient upload as seen, or `records.download`, which does not), fetches the bytes on the server and streams them, so the browser never sees the storage URL; the file name and the document header travel in headers. The viewer shows the header (category · uploader · date), the preview (PDF in the browser's own viewer in a frame, images fit to width with zoom in and out), the patient's note with line breaks, Download and Close; opening refreshes the list so the row reads Seen and the New tile drops. Download saves under the ERP's `file_name`. 404 and out-of-scope show 'This document isn't available.', a network failure offers Try again with a new link. Not built: the 'Page n of m' pager with previous and next, because the ERP always returns `pages` null and the frame's own viewer pages the PDF. Not tried against the real ERP (opening marks uploads as seen and is audited).

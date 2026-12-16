@@ -2083,3 +2083,153 @@ describe("ADM-066/067/068 call-back routes", () => {
     });
   });
 });
+
+describe("ADM-111/113 records routes", () => {
+  const erpDoc = (over: object = {}) => ({
+    id: "D1",
+    name: "Lab",
+    category: "Reports",
+    document_type: "Blood test",
+    format: "Document",
+    source: "app",
+    uploaded_by: "x",
+    uploaded_at: "2099-12-15T05:30:00.000Z",
+    note: "n",
+    size: 10,
+    pages: null,
+    new: true,
+    seen: null,
+    ...over,
+  });
+  const post = (body: unknown) =>
+    new Request("https://p.test/x", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify(body),
+    });
+  const ctx = { params: Promise.resolve({ id: "FXO-1" }) };
+  it("TC-ADM-111-08 the list asks with the patient and filters, maps tiles, refuses a bad range and an out-of-scope patient is 404", async () => {
+    let asked = "";
+    server.use(
+      http.get(`${V1}portal.records.documents`, ({ request }) => {
+        asked = new URL(request.url).search;
+        return HttpResponse.json({
+          data: {
+            documents: [erpDoc()],
+            page: 1,
+            page_size: 20,
+            total: 1,
+            tiles: { prescriptions: 1, reports: 2, new_from_patient: 3 },
+          },
+        });
+      }),
+    );
+    const { GET } = await import("@/app/api/patients/[id]/records/route");
+    const body = await (
+      await GET(
+        new Request(
+          "https://p.test/x?category=Reports&format=Image&uploadedBy=patient&search=%20lab%20&dateFrom=2099-01-01&dateTo=2099-02-01&pageSize=100",
+        ),
+        ctx,
+      )
+    ).json();
+    for (const part of [
+      "patient=FXO-1",
+      "category=Reports",
+      "format=Image",
+      "uploaded_by=patient",
+      "search=lab",
+      "date_from=2099-01-01",
+      "date_to=2099-02-01",
+      "page_size=100",
+    ])
+      expect(asked).toContain(part);
+    expect(body.data.tiles).toEqual({
+      prescriptions: 1,
+      reports: 2,
+      newFromPatient: 3,
+    });
+    expect(body.data.rows[0]).toMatchObject({
+      id: "D1",
+      isNew: true,
+      source: "app",
+      seen: false,
+    });
+    expect(
+      (
+        await GET(
+          new Request("https://p.test/x?dateFrom=2099-03-01&dateTo=2099-02-01"),
+          ctx,
+        )
+      ).status,
+    ).toBe(422);
+    expect(
+      (await GET(new Request("https://p.test/x?pageSize=50"), ctx)).status,
+    ).toBe(422);
+    server.use(
+      http.get(`${V1}portal.records.documents`, () =>
+        HttpResponse.json(
+          { error: { code: "OUT_OF_SCOPE", message: "x" } },
+          { status: 403 },
+        ),
+      ),
+    );
+    expect((await GET(new Request("https://p.test/x"), ctx)).status).toBe(404);
+  });
+  it("TC-ADM-113-10 open streams the bytes from this origin, hides the storage URL, view and download call different ERP methods, and refusals are 404", async () => {
+    const calls: string[] = [];
+    const link = {
+      document: erpDoc(),
+      file_name: "Lab.pdf",
+      url: "https://files.test/key-123.pdf",
+      url_expires_in: 300,
+    };
+    server.use(
+      http.post(`${V1}portal.records.view`, () => {
+        calls.push("view");
+        return HttpResponse.json({ data: link });
+      }),
+      http.post(`${V1}portal.records.download`, () => {
+        calls.push("download");
+        return HttpResponse.json({ data: link });
+      }),
+      http.get(
+        "https://files.test/key-123.pdf",
+        () =>
+          new HttpResponse("%PDF-1.4", {
+            headers: { "content-type": "application/pdf" },
+          }),
+      ),
+    );
+    const { POST } = await import("@/app/api/records/[id]/open/route");
+    const view = await POST(post({ mode: "view" }), ctx);
+    expect(view.status).toBe(200);
+    expect(await view.text()).toBe("%PDF-1.4");
+    expect(view.headers.get("content-type")).toBe("application/pdf");
+    expect(decodeURIComponent(view.headers.get("X-File-Name") ?? "")).toBe(
+      "Lab.pdf",
+    );
+    expect(JSON.stringify([...view.headers])).not.toContain("files.test");
+    await POST(post({ mode: "download" }), ctx);
+    expect(calls).toEqual(["view", "download"]);
+    expect((await POST(post({ mode: "peek" }), ctx)).status).toBe(400);
+    server.use(
+      http.post(`${V1}portal.records.view`, () =>
+        HttpResponse.json(
+          { error: { code: "OUT_OF_SCOPE", message: "x" } },
+          { status: 403 },
+        ),
+      ),
+    );
+    expect((await POST(post({ mode: "view" }), ctx)).status).toBe(404);
+    server.use(
+      http.post(`${V1}portal.records.view`, () =>
+        HttpResponse.json(
+          { error: { code: "NOT_FOUND", message: "x" } },
+          { status: 404 },
+        ),
+      ),
+    );
+    expect((await POST(post({ mode: "view" }), ctx)).status).toBe(404);
+  });
+});

@@ -6,7 +6,7 @@
 | Portal | Admin / Support (and Super-admin by capability) |
 | Type | Feature |
 | Priority | P0 |
-| Initial status | BACKLOG |
+| Initial status | READY FOR REVIEW |
 | Blocked by | none (`portal.records.documents` documented) |
 | Depends on | SHR-002, SHR-007, SHR-011, FND-013, FND-012 |
 | FRD reference | FRD_Fixobese_Admin_Records_Food_docx.txt Part A 1.3, 2, 2.1 |
@@ -64,3 +64,5 @@
 | TC-ADM-111-06 | Authz | P0 | User without document.view; clinic B patient | Open tab; call documents | Tab hidden; 403 OUT_OF_SCOPE; generic not-found | AC-7 |
 | TC-ADM-111-07 | API | P1 | Mock 500 | Open tab; retry | Inline error; retry loads | AC-8 |
 | TC-ADM-111-LBL | Component | P2 | Label catalogue | Every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; render the screen with each label replaced by its key | No hard-coded English text is shown; a missing key fails the label check | none (labels) |
+
+**Progress notes (2026-12-16)** — A 'Records' tab on the patient details for the Admin portal with `document.view` (other portals keep the Records card on Overview). `GET /api/patients/<id>/records` calls `portal.records.documents` (patient, filters, page, page size 20/100/500/2500); an out-of-scope patient is a 404. Columns Name (Image or PDF tag), Category (with the type below), Uploaded by (staff name, System or Patient (app)), Date (DD MMM YYYY, time on hover), Note, Size (`420 KB`, `-` when null; pages are always null so none are shown), Seen by Clinic (New or Seen · name, patient uploads only) and Actions (View, Download; the three-dot menu is ADM-116 to 119). The three tiles come from `tiles` and keep their last values while filters change. Empty message when there are no documents at all, a different one when filters match nothing; a failed load shows Try again and no rows. The Upload button of AC-6 comes with ADM-114.

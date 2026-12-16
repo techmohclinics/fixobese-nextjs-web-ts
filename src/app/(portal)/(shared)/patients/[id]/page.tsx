@@ -36,6 +36,9 @@ export default async function Page({
             tabs={[
               ...view.tabs,
               ...(can(me, "food_log.view") ? (["foodlog"] as const) : []),
+              ...(can(me, "document.view") && portals.includes("admin")
+                ? (["records"] as const)
+                : []),
             ]}
             viewOnly={view.viewOnly}
           />

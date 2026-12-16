@@ -7,9 +7,9 @@ Module: Admin / Support Portal
 
 | ID | Task | Pri | Status | Blocked by | Depends on | AC | TC |
 | -- | ---- | --- | ------ | ---------- | ---------- | -- | -- |
-| [ADM-111](ADM-111-records-tab-list-columns-and-category-tiles.md) | Records tab: list, columns and category tiles | P0 | BACKLOG | none (portal.records.documents documented) | SHR-002, SHR-007, SHR-011, FND-013, FND-012 | 8 | 8 |
-| [ADM-112](ADM-112-records-tabs-search-and-filters.md) | Records: tabs, search and filters | P1 | BACKLOG | none | ADM-111, FND-013 | 7 | 9 |
-| [ADM-113](ADM-113-records-document-viewer-and-download.md) | Records: document viewer and download | P0 | BACKLOG | none (portal.records.view, portal.records.download documented) | ADM-111, FND-016, FND-015 | 8 | 9 |
+| [ADM-111](ADM-111-records-tab-list-columns-and-category-tiles.md) | Records tab: list, columns and category tiles | P0 | READY FOR REVIEW | none (portal.records.documents documented) | SHR-002, SHR-007, SHR-011, FND-013, FND-012 | 8 | 8 |
+| [ADM-112](ADM-112-records-tabs-search-and-filters.md) | Records: tabs, search and filters | P1 | READY FOR REVIEW | none | ADM-111, FND-013 | 7 | 9 |
+| [ADM-113](ADM-113-records-document-viewer-and-download.md) | Records: document viewer and download | P0 | READY FOR REVIEW | none (portal.records.view, portal.records.download documented) | ADM-111, FND-016, FND-015 | 8 | 9 |
 | [ADM-114](ADM-114-upload-dialog-for-a-patient-fields-and-validation.md) | Upload dialog for a patient: fields and validation | P0 | BACKLOG | none for the fields; saved note and document date depend on an ERP answer (Open  | ADM-111, FND-013, FND-017, FND-016, ADM-125 | 8 | 9 |
 | [ADM-115](ADM-115-upload-transfer-progress-errors-and-retry.md) | Upload transfer: progress, errors and retry | P0 | BACKLOG | none (files.init_upload, signed PUT, files.complete documented) | ADM-114, FND-016, FND-017, FND-001 | 8 | 9 |
 | [ADM-116](ADM-116-rename-a-document.md) | Rename a document | P1 | WAITING EXTERNAL | ERP C29 (Records rename/move/delete not built; capability document.manage exists | ADM-111, FND-013, FND-015 | 6 | 7 |

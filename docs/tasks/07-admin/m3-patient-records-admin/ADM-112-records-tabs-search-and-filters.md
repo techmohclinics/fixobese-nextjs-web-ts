@@ -6,7 +6,7 @@
 | Portal | Admin / Support (and Super-admin by capability) |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | BACKLOG |
+| Initial status | READY FOR REVIEW |
 | Blocked by | none |
 | Depends on | ADM-111, FND-013 |
 | FRD reference | FRD_Fixobese_Admin_Records_Food_docx.txt Part A 2.2 |
@@ -59,3 +59,5 @@
 | TC-ADM-112-07 | E2E | P2 | Filters applied | Reload page | Filters restored | AC-7 |
 | TC-ADM-112-08 | Authz | P0 | Out-of-scope patient | Call documents with filters | 403 OUT_OF_SCOPE, no rows | AC-6 |
 | TC-ADM-112-LBL | Component | P2 | Label catalogue | Every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; render the screen with each label replaced by its key | No hard-coded English text is shown; a missing key fails the label check | none (labels) |
+
+**Progress notes (2026-12-16)** — Search (300 ms, trimmed, at most 140), format tabs All, Documents and Images (they and the Format select write the same `rformat`, so they always agree — the proposal for open question 10), Document type, Uploaded by, From and To dates, Clear. Everything lives in the address (`q`, `rtype`, `rformat`, `rby`, `rfrom`, `rto`) so a reload or a shared link restores it, and any change goes back to page 1. A From date after the To date shows 'The From date can't be after the To date.' and sends nothing (the route also refuses it with 422). No-match state with Clear.

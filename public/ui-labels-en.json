@@ -6426,5 +6426,189 @@
   "ADMIN_SCHEDULE_ROW_ARIA": {
     "type": "STRING",
     "value": "{time}, {patient}, {role}, {mode}, {status}"
+  },
+  "ADMIN_RECORDS_NAME_COLUMN": {
+    "type": "STRING",
+    "value": "Name"
+  },
+  "ADMIN_RECORDS_CATEGORY_COLUMN": {
+    "type": "STRING",
+    "value": "Category"
+  },
+  "ADMIN_RECORDS_UPLOADED_BY_COLUMN": {
+    "type": "STRING",
+    "value": "Uploaded by"
+  },
+  "ADMIN_RECORDS_DATE_COLUMN": {
+    "type": "STRING",
+    "value": "Date"
+  },
+  "ADMIN_RECORDS_NOTE_COLUMN": {
+    "type": "STRING",
+    "value": "Note"
+  },
+  "ADMIN_RECORDS_SIZE_COLUMN": {
+    "type": "STRING",
+    "value": "Size and pages"
+  },
+  "ADMIN_RECORDS_SEEN_COLUMN": {
+    "type": "STRING",
+    "value": "Seen by Clinic"
+  },
+  "ADMIN_RECORDS_ACTIONS_COLUMN": {
+    "type": "STRING",
+    "value": "Actions"
+  },
+  "ADMIN_RECORDS_IMAGE_BADGE": {
+    "type": "STRING",
+    "value": "Image"
+  },
+  "ADMIN_RECORDS_PDF_BADGE": {
+    "type": "STRING",
+    "value": "PDF"
+  },
+  "ADMIN_RECORDS_SOURCE_SYSTEM_LABEL": {
+    "type": "STRING",
+    "value": "System"
+  },
+  "ADMIN_RECORDS_SOURCE_PATIENT_LABEL": {
+    "type": "STRING",
+    "value": "Patient (app)"
+  },
+  "ADMIN_RECORDS_SEEN_NEW_BADGE": {
+    "type": "STRING",
+    "value": "New"
+  },
+  "ADMIN_RECORDS_SEEN_BY_LABEL": {
+    "type": "STRING",
+    "value": "Seen · {name}"
+  },
+  "ADMIN_RECORDS_TILE_PRESCRIPTIONS": {
+    "type": "STRING",
+    "value": "Prescriptions"
+  },
+  "ADMIN_RECORDS_TILE_REPORTS": {
+    "type": "STRING",
+    "value": "Reports"
+  },
+  "ADMIN_RECORDS_TILE_NEW_FROM_PATIENT": {
+    "type": "STRING",
+    "value": "New from patient"
+  },
+  "ADMIN_RECORDS_EMPTY": {
+    "type": "STRING",
+    "value": "No documents yet. Upload one for the patient or ask them to add it in the app."
+  },
+  "ADMIN_RECORDS_LOAD_ERROR": {
+    "type": "STRING",
+    "value": "Documents can't be loaded right now."
+  },
+  "ADMIN_RECORDS_SEARCH_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "Search documents"
+  },
+  "ADMIN_RECORDS_TAB_ALL": {
+    "type": "STRING",
+    "value": "All"
+  },
+  "ADMIN_RECORDS_TAB_DOCUMENTS": {
+    "type": "STRING",
+    "value": "Documents"
+  },
+  "ADMIN_RECORDS_TAB_IMAGES": {
+    "type": "STRING",
+    "value": "Images"
+  },
+  "ADMIN_RECORDS_TABS_ARIA": {
+    "type": "STRING",
+    "value": "Document format"
+  },
+  "ADMIN_RECORDS_FILTER_TYPE_LABEL": {
+    "type": "STRING",
+    "value": "Document type"
+  },
+  "ADMIN_RECORDS_FILTER_FORMAT_LABEL": {
+    "type": "STRING",
+    "value": "Format"
+  },
+  "ADMIN_RECORDS_FILTER_UPLOADED_BY_LABEL": {
+    "type": "STRING",
+    "value": "Uploaded by"
+  },
+  "ADMIN_RECORDS_FILTER_ANYONE_OPTION": {
+    "type": "STRING",
+    "value": "Anyone"
+  },
+  "ADMIN_RECORDS_FILTER_CLINIC_OPTION": {
+    "type": "STRING",
+    "value": "Clinic"
+  },
+  "ADMIN_RECORDS_FILTER_PATIENT_OPTION": {
+    "type": "STRING",
+    "value": "Patient"
+  },
+  "ADMIN_RECORDS_FILTER_FROM_LABEL": {
+    "type": "STRING",
+    "value": "From"
+  },
+  "ADMIN_RECORDS_FILTER_TO_LABEL": {
+    "type": "STRING",
+    "value": "To"
+  },
+  "ADMIN_RECORDS_DATE_RANGE_ERROR": {
+    "type": "STRING",
+    "value": "The From date can't be after the To date."
+  },
+  "ADMIN_RECORDS_CLEAR_BUTTON": {
+    "type": "STRING",
+    "value": "Clear"
+  },
+  "ADMIN_RECORDS_NO_MATCH_EMPTY": {
+    "type": "STRING",
+    "value": "No documents match these filters."
+  },
+  "ADMIN_RECORDS_VIEW_BUTTON": {
+    "type": "STRING",
+    "value": "View"
+  },
+  "ADMIN_RECORDS_DOWNLOAD_BUTTON": {
+    "type": "STRING",
+    "value": "Download"
+  },
+  "ADMIN_RECORDS_CLOSE_BUTTON": {
+    "type": "STRING",
+    "value": "Close"
+  },
+  "ADMIN_RECORDS_ZOOM_IN_BUTTON": {
+    "type": "STRING",
+    "value": "+"
+  },
+  "ADMIN_RECORDS_ZOOM_OUT_BUTTON": {
+    "type": "STRING",
+    "value": "−"
+  },
+  "ADMIN_RECORDS_ZOOM_IN_ARIA": {
+    "type": "STRING",
+    "value": "Zoom in"
+  },
+  "ADMIN_RECORDS_ZOOM_OUT_ARIA": {
+    "type": "STRING",
+    "value": "Zoom out"
+  },
+  "ADMIN_RECORDS_PATIENT_NOTE_LABEL": {
+    "type": "STRING",
+    "value": "Patient's note"
+  },
+  "ADMIN_RECORDS_HEADER_META_LABEL": {
+    "type": "STRING",
+    "value": "{category} · {uploader} · {date}"
+  },
+  "ADMIN_RECORDS_UNAVAILABLE_ERROR": {
+    "type": "STRING",
+    "value": "This document isn't available."
+  },
+  "ADMIN_RECORDS_OPEN_ERROR": {
+    "type": "STRING",
+    "value": "We couldn't open this document. Please try again."
   }
 }

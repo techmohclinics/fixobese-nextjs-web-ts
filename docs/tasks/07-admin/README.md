@@ -38,7 +38,7 @@ Source of truth: the six Admin FRDs in `D:\fixobese\BA Docs` (Admin & Super-admi
 | [A9 Clinic details, reminders and patient content](a9-clinic-and-content-settings/README.md) | 4 | 33 | 4 WAITING EXTERNAL |
 | [Patient medicines (Admin view)](m1-patient-medicines-admin/README.md) | 5 | 33 | 3 BACKLOG · 2 WAITING EXTERNAL |
 | [Prescription masters and medication settings](m2-prescription-masters-and-settings/README.md) | 6 | 38 | 1 BACKLOG · 1 WAITING EXTERNAL · 4 CANCELLED |
-| [Patient records and documents (Admin)](m3-patient-records-admin/README.md) | 12 | 90 | 6 BACKLOG · 6 WAITING EXTERNAL |
+| [Patient records and documents (Admin)](m3-patient-records-admin/README.md) | 12 | 90 | 3 BACKLOG · 6 WAITING EXTERNAL · 3 READY FOR REVIEW |
 | [Lab values and body composition entry (Admin)](m4-lab-and-body-composition-entry/README.md) | 2 | 16 | 1 BACKLOG · 1 READY FOR REVIEW |
 | [Records masters and upload settings](m5-records-masters-and-upload-settings/README.md) | 3 | 24 | 3 CANCELLED |
 | [Food log and nutrition (Admin)](m6-food-log-and-nutrition-admin/README.md) | 9 | 66 | 2 BACKLOG · 1 TO DO · 1 WAITING EXTERNAL · 5 READY FOR REVIEW |
