@@ -1353,3 +1353,129 @@ describe("ADM-051 appointments route", () => {
     ).toBe(422);
   });
 });
+
+describe("ADM-055/056 appointment detail and outcome routes", () => {
+  const ctx = { params: Promise.resolve({ id: "HLC-APP-1" }) };
+  const post = (body: unknown, key = "k1") =>
+    new Request("https://p.test/x", {
+      method: "POST",
+      headers: { "content-type": "application/json", "Idempotency-Key": key },
+      body: JSON.stringify(body),
+    });
+  it("TC-ADM-055-10 reads a visit; out of scope is a 404", async () => {
+    server.use(
+      http.get(`${V1}portal.scheduling.appointment`, () =>
+        HttpResponse.json({
+          data: {
+            appointment: "HLC-APP-1",
+            patient: { id: "FXO-1", name: "A", mobile: "+91" },
+            service: "Follow-up",
+            practitioner: {
+              id: "P",
+              name: "Dr",
+              role: "Endocrinologist",
+              service: "endocrinologist",
+            },
+            starts_at: "2099-01-01T00:00:00.000Z",
+            ends_at: null,
+            minutes: 30,
+            attend: {
+              mode: "online",
+              clinic: { id: "T", name: "S" },
+              link: { provider: "zoom", url: null },
+            },
+            booked_by: "App",
+            status: "Booked",
+            patient_can_change: null,
+            same_visit: null,
+            cancelled: null,
+            history: [],
+          },
+        }),
+      ),
+    );
+    const { GET } = await import("@/app/api/appointments/[id]/route");
+    const ok = await (await GET(new Request("https://p.test/x"), ctx)).json();
+    expect(ok.data).toMatchObject({
+      online: true,
+      provider: "zoom",
+      linkUrl: null,
+      bookedBy: "App",
+    });
+    server.use(
+      http.get(`${V1}portal.scheduling.appointment`, () =>
+        HttpResponse.json(
+          { error: { code: "OUT_OF_SCOPE", message: "x" } },
+          { status: 403 },
+        ),
+      ),
+    );
+    expect((await GET(new Request("https://p.test/x"), ctx)).status).toBe(404);
+  });
+  it("TC-ADM-056-08 the outcome goes to the ERP with replaces and the key; refusals map to codes; a bad outcome is 400", async () => {
+    let sent: Record<string, unknown> = {};
+    let key: string | null = null;
+    server.use(
+      http.post(
+        `${V1}portal.scheduling.record_outcome`,
+        async ({ request }) => {
+          sent = (await request.json()) as Record<string, unknown>;
+          key = request.headers.get("Idempotency-Key");
+          return HttpResponse.json({
+            data: { appointment: "HLC-APP-1", status: "Didn't Attend" },
+          });
+        },
+      ),
+    );
+    const { POST } = await import("@/app/api/appointments/[id]/outcome/route");
+    expect(
+      (
+        await POST(
+          post({ outcome: "Didn't Attend", replaces: "Completed" }, "abc"),
+          ctx,
+        )
+      ).status,
+    ).toBe(200);
+    expect(sent).toEqual({
+      appointment: "HLC-APP-1",
+      outcome: "Didn't Attend",
+      replaces: "Completed",
+    });
+    expect(key).toBe("abc");
+    expect((await POST(post({ outcome: "Gone" }), ctx)).status).toBe(400);
+    for (const [code, expected] of [
+      ["VISIT_NOT_STARTED", "visit_not_started"],
+      ["VISIT_NOT_OPEN", "visit_not_open"],
+      ["OUTCOME_RECORDED", "outcome_recorded"],
+    ] as const) {
+      server.use(
+        http.post(`${V1}portal.scheduling.record_outcome`, () =>
+          HttpResponse.json(
+            {
+              error: {
+                code,
+                message: "raw text",
+                details: { current: "Completed" },
+              },
+            },
+            { status: 409 },
+          ),
+        ),
+      );
+      const res = await POST(post({ outcome: "Completed" }), ctx);
+      const json = await res.json();
+      expect(res.status).toBe(409);
+      expect(json.error.code).toBe(expected);
+      expect(JSON.stringify(json)).not.toContain("raw text");
+    }
+    server.use(
+      http.post(`${V1}portal.scheduling.record_outcome`, () =>
+        HttpResponse.json(
+          { error: { code: "OUT_OF_SCOPE", message: "x" } },
+          { status: 403 },
+        ),
+      ),
+    );
+    expect((await POST(post({ outcome: "Completed" }), ctx)).status).toBe(404);
+  });
+});

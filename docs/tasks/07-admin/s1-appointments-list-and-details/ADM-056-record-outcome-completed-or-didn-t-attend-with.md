@@ -6,7 +6,7 @@
 | Portal | Admin / Support |
 | Type | Feature |
 | Priority | P0 |
-| Initial status | TO DO |
+| Initial status | READY FOR REVIEW |
 | Blocked by | none |
 | Depends on | ADM-055, ADM-050 |
 | FRD reference | FRD_Fixobese_Admin_Appointment_Booking_docx.txt 5.2, 1.3, 12 |
@@ -55,3 +55,5 @@ Open question 9: can staff correct an outcome (Completed to Didn't Attend and ba
 | TC-ADM-056-07 | Component | P1 | Slow network | Double click | One request | AC-7 |
 | TC-ADM-056-08 | Authz | P0 | Practitioner without appointment.book | Replay API | 403 | AC-8 |
 | TC-ADM-056-LBL | Component | P1 | Task finished | Check every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; render the screen with each label replaced by its key | No hard-coded English text is shown; a missing key fails the label check | all label keys |
+
+**Progress notes (2026-12-16)** — Record outcome inside the details dialog: 'Mark Completed' / 'Mark Didn't Attend' on a visit that has started and is Booked, Moved or Awaiting Outcome, then a confirm panel with Save outcome. `POST /api/appointments/<id>/outcome` calls `record_outcome` with the browser's Idempotency-Key (one per attempt, kept on a network failure, reset after an ERP refusal), so a double click is one request. On a visit already Completed or Didn't Attend the other outcome is offered with the 'already marked X, saving will change it to Y' text and `replaces`. Success shows the toast and reloads the visit and the list; VISIT_NOT_OPEN, VISIT_NOT_STARTED and OUTCOME_RECORDED (with the current outcome) show their own text and refresh the visit. The shared ERP error mapping is `src/lib/scheduling-errors.ts` (part of ADM-050, which still needs the other writes). The 7-day correction window of the task is not applied: the ERP decides (open question 9). Not tried against the real ERP (it records outcomes).

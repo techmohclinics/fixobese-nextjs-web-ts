@@ -149,3 +149,138 @@ export const untilStart = (iso: string, now: Date) => {
     return { unit: "h" as const, n: Math.max(1, Math.round(minutes / 60)) };
   return { unit: "d" as const, n: Math.round(minutes / (60 * 24)) };
 };
+
+const detail = z.object({
+  appointment: z.string(),
+  patient: z.object({
+    id: z.string(),
+    name: z.string().nullable(),
+    mobile: z.string().nullish(),
+  }),
+  practitioner: person,
+  starts_at: z.string(),
+  ends_at: z.string().nullish(),
+  minutes: z.number(),
+  attend: z.object({
+    mode: z.string(),
+    clinic: z.object({ id: z.string(), name: z.string() }),
+    link: z
+      .object({
+        provider: z.string().nullish(),
+        url: z.string().nullish(),
+      })
+      .nullable(),
+  }),
+  booked_by: z.string(),
+  status: z.string(),
+  patient_can_change: z
+    .object({ state: z.string(), until: z.string().nullable() })
+    .nullable(),
+  same_visit: z
+    .object({ practitioner: person, starts_at: z.string() })
+    .nullable(),
+  cancelled: z
+    .object({ by: z.string(), reason: z.string().nullable() })
+    .nullable(),
+  history: z.array(
+    z.object({
+      at: z.string(),
+      by: z.string().nullable(),
+      through: z.string(),
+      action: z.string(),
+      from_time: z.string().nullable(),
+      to_time: z.string().nullable(),
+    }),
+  ),
+});
+
+export type ApptDetail = {
+  id: string;
+  patient: { id: string; name: string | null; mobile: string | null };
+  service: string | null;
+  practitionerName: string;
+  startsAt: string;
+  minutes: number;
+  online: boolean;
+  clinic: string;
+  provider: "google_meet" | "zoom" | "other" | null;
+  /** Only the front desk of the clinic (or the visit's own practitioner) gets it from the ERP. */
+  linkUrl: string | null;
+  bookedBy: "App" | "Clinic";
+  status: string;
+  canChange: { state: string; until: string | null } | null;
+  sameVisit: {
+    service: string | null;
+    practitionerName: string;
+    startsAt: string;
+  } | null;
+  cancelled: { by: string; reason: string | null } | null;
+  history: {
+    at: string;
+    by: string | null;
+    through: string;
+    action: string;
+    fromTime: string | null;
+    toTime: string | null;
+  }[];
+};
+
+export const mapAppointmentDetail = (data: unknown): ApptDetail => {
+  const d = detail.parse(data);
+  return {
+    id: d.appointment,
+    patient: {
+      id: d.patient.id,
+      name: d.patient.name,
+      mobile: d.patient.mobile ?? null,
+    },
+    service: d.practitioner.service ?? null,
+    practitionerName: d.practitioner.name ?? d.practitioner.id,
+    startsAt: d.starts_at,
+    minutes: d.minutes,
+    online: d.attend.mode === "online",
+    clinic: d.attend.clinic.name,
+    provider: d.attend.link
+      ? d.attend.link.provider === "zoom"
+        ? "zoom"
+        : d.attend.link.provider === "google_meet"
+          ? "google_meet"
+          : "other"
+      : null,
+    linkUrl: d.attend.link?.url ?? null,
+    bookedBy: d.booked_by === "App" ? "App" : "Clinic",
+    status: d.status,
+    canChange: d.patient_can_change,
+    sameVisit: d.same_visit && {
+      service: d.same_visit.practitioner.service ?? null,
+      practitionerName:
+        d.same_visit.practitioner.name ?? d.same_visit.practitioner.id,
+      startsAt: d.same_visit.starts_at,
+    },
+    cancelled: d.cancelled,
+    history: d.history.map((h) => ({
+      at: h.at,
+      by: h.by,
+      through: h.through,
+      action: h.action,
+      fromTime: h.from_time,
+      toTime: h.to_time,
+    })),
+  };
+};
+
+/** "Mon, 5 Oct 2026" in clinic time. */
+export const formatFullDay = (iso: string) => {
+  const parts = Object.fromEntries(
+    new Intl.DateTimeFormat("en-GB", {
+      weekday: "short",
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+      timeZone: CLINIC_TZ,
+    })
+      .formatToParts(new Date(iso))
+      .map((p) => [p.type, p.value]),
+  );
+  return `${parts.weekday}, ${parts.day} ${parts.month} ${parts.year}`;
+};

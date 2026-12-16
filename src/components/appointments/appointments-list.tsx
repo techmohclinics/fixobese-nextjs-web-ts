@@ -18,6 +18,7 @@ import {
 import type { ListParams } from "@/lib/list-state";
 import type { PlainUiLabelKey } from "@/types";
 import { cn } from "@/lib/utils";
+import AppointmentDetailsDialog from "@/components/appointments/appointment-details-dialog";
 import BookAppointmentDialog from "@/components/appointments/book-appointment-dialog";
 import { useClinicContext } from "@/components/shell/clinic-context";
 import Badge from "@/components/ui/badge";
@@ -90,6 +91,8 @@ export default function AppointmentsList({ canBook }: { canBook: boolean }) {
   const latest = useRef(0);
   const last = useRef<ListParams | null>(null);
   const clinic = context.clinicId;
+  // The open visit lives in the URL (`?appointment=<id>`) so a link opens it.
+  const openId = search.get("appointment");
 
   const load = useCallback(
     async (params: ListParams) => {
@@ -136,6 +139,15 @@ export default function AppointmentsList({ canBook }: { canBook: boolean }) {
     const qs = query.toString();
     router.push(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
   };
+
+  const openDetails = (id: string | null) => {
+    const query = new URLSearchParams(search.toString());
+    if (id) query.set("appointment", id);
+    else query.delete("appointment");
+    const qs = query.toString();
+    router.push(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
+  };
+  const reload = () => last.current && void load(last.current);
 
   const now = new Date();
   const serviceName = (s: string | null) =>
@@ -263,6 +275,19 @@ export default function AppointmentsList({ canBook }: { canBook: boolean }) {
         return t("ADMIN_APPOINTMENTS_CAN_CHANGE_CLINIC_ONLY");
       },
     },
+    {
+      id: "details",
+      header: "ADMIN_APPOINTMENTS_COLUMN_DETAILS",
+      cell: (r) => (
+        <LabelButton
+          aria-label={`${t("ADMIN_APPOINTMENTS_DETAILS_BUTTON")} ${r.patient.name ?? r.id}`}
+          labelKey="ADMIN_APPOINTMENTS_DETAILS_BUTTON"
+          onClick={() => openDetails(r.id)}
+          type="button"
+          variant="outline"
+        />
+      ),
+    },
   ];
 
   return (
@@ -282,6 +307,26 @@ export default function AppointmentsList({ canBook }: { canBook: boolean }) {
           </>
         ) : null}
       </header>
+      {data && data.needingOutcome > 0 ? (
+        <div
+          className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-warning-border bg-warning/10 p-3 text-sm"
+          role="status"
+        >
+          <span>
+            {data.needingOutcome === 1
+              ? t("ADMIN_APPOINTMENTS_OUTCOME_BANNER_ONE")
+              : t("ADMIN_APPOINTMENTS_OUTCOME_BANNER", {
+                  count: data.needingOutcome,
+                })}
+          </span>
+          <LabelButton
+            labelKey="ADMIN_APPOINTMENTS_OUTCOME_SHOW_BUTTON"
+            onClick={() => setParam("tab", "past")}
+            type="button"
+            variant="outline"
+          />
+        </div>
+      ) : null}
       <div
         aria-label={t("ADMIN_APPOINTMENTS_TABS_ARIA")}
         className="flex flex-wrap gap-1 border-b"
@@ -306,6 +351,12 @@ export default function AppointmentsList({ canBook }: { canBook: boolean }) {
           </button>
         ))}
       </div>
+      <AppointmentDetailsDialog
+        appointmentId={openId}
+        canBook={canBook}
+        onChanged={reload}
+        onClose={() => openDetails(null)}
+      />
       <div role="tabpanel">
         <ListScreen
           columns={columns}

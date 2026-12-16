@@ -5706,5 +5706,145 @@
   "ADMIN_APPOINTMENTS_PAST": {
     "type": "STRING",
     "value": "Past"
+  },
+  "ADMIN_APPT_DETAILS_TITLE": {
+    "type": "STRING",
+    "value": "Appointment details"
+  },
+  "ADMIN_APPT_DETAILS_LOAD_ERROR": {
+    "type": "STRING",
+    "value": "The appointment can't be loaded right now."
+  },
+  "ADMIN_APPT_DETAILS_LENGTH": {
+    "type": "STRING",
+    "value": "{time} · {relative} · {minutes} min"
+  },
+  "ADMIN_APPT_DETAILS_VIDEO_CALL": {
+    "type": "STRING",
+    "value": "Video call · {provider} · {link}"
+  },
+  "ADMIN_APPT_DETAILS_LINK_HIDDEN": {
+    "type": "STRING",
+    "value": "link added"
+  },
+  "ADMIN_APPT_DETAILS_LINK_NOT_ADDED": {
+    "type": "STRING",
+    "value": "Link not added yet"
+  },
+  "ADMIN_APPT_DETAILS_SAME_DAY_LABEL": {
+    "type": "STRING",
+    "value": "Same day"
+  },
+  "ADMIN_APPT_DETAILS_BOOKED_BY_LABEL": {
+    "type": "STRING",
+    "value": "Booked by"
+  },
+  "ADMIN_APPT_DETAILS_BOOKED_BY_PATIENT": {
+    "type": "STRING",
+    "value": "Patient (app)"
+  },
+  "ADMIN_APPT_DETAILS_CANCELLED_LABEL": {
+    "type": "STRING",
+    "value": "Cancelled"
+  },
+  "ADMIN_APPT_DETAILS_CANCELLED_BY": {
+    "type": "STRING",
+    "value": "Cancelled by {who}"
+  },
+  "ADMIN_APPT_DETAILS_HISTORY_TITLE": {
+    "type": "STRING",
+    "value": "History"
+  },
+  "ADMIN_APPT_DETAILS_HISTORY_ENTRY": {
+    "type": "STRING",
+    "value": "{action}"
+  },
+  "ADMIN_APPT_DETAILS_HISTORY_MOVED": {
+    "type": "STRING",
+    "value": "Changed in the {through}: {from} → {to}"
+  },
+  "ADMIN_APPT_DETAILS_THROUGH_PORTAL": {
+    "type": "STRING",
+    "value": "portal"
+  },
+  "ADMIN_APPT_DETAILS_THROUGH_APP": {
+    "type": "STRING",
+    "value": "app"
+  },
+  "ADMIN_APPT_DETAILS_THROUGH_DESK": {
+    "type": "STRING",
+    "value": "clinic desk"
+  },
+  "ADMIN_APPT_DETAILS_STAFF_FALLBACK": {
+    "type": "STRING",
+    "value": "Staff"
+  },
+  "ADMIN_APPT_DETAILS_COMPLETED_BUTTON": {
+    "type": "STRING",
+    "value": "Mark Completed"
+  },
+  "ADMIN_APPT_DETAILS_DID_NOT_ATTEND_BUTTON": {
+    "type": "STRING",
+    "value": "Mark Didn't Attend"
+  },
+  "ADMIN_APPT_DETAILS_CALL_BUTTON": {
+    "type": "STRING",
+    "value": "Call the patient"
+  },
+  "ADMIN_OUTCOME_TITLE": {
+    "type": "STRING",
+    "value": "Record outcome"
+  },
+  "ADMIN_OUTCOME_COMPLETED_BUTTON": {
+    "type": "STRING",
+    "value": "Completed"
+  },
+  "ADMIN_OUTCOME_DID_NOT_ATTEND_BUTTON": {
+    "type": "STRING",
+    "value": "Didn't attend"
+  },
+  "ADMIN_OUTCOME_CONFIRM_BUTTON": {
+    "type": "STRING",
+    "value": "Save outcome"
+  },
+  "ADMIN_OUTCOME_SAVED_TOAST": {
+    "type": "STRING",
+    "value": "Outcome saved"
+  },
+  "ADMIN_OUTCOME_CORRECT_HELPER": {
+    "type": "STRING",
+    "value": "This visit is already marked {current}. Saving will change it to {new}."
+  },
+  "ADMIN_SCHED_ERROR_VISIT_NOT_OPEN": {
+    "type": "STRING",
+    "value": "This appointment can no longer be changed."
+  },
+  "ADMIN_SCHED_ERROR_VISIT_NOT_STARTED": {
+    "type": "STRING",
+    "value": "This appointment has not started yet."
+  },
+  "ADMIN_SCHED_ERROR_OUTCOME_RECORDED": {
+    "type": "STRING",
+    "value": "An outcome is already recorded: {current}."
+  },
+  "ADMIN_APPOINTMENTS_DETAILS_BUTTON": {
+    "type": "STRING",
+    "value": "Details"
+  },
+  "ADMIN_APPOINTMENTS_COLUMN_DETAILS": {
+    "type": "STRING",
+    "value": "Details"
+  },
+  "ADMIN_APPOINTMENTS_OUTCOME_BANNER": {
+    "type": "STRING",
+    "value": "{count} past appointments need an outcome — open it and mark Completed or Didn't attend"
+  },
+  "ADMIN_APPOINTMENTS_OUTCOME_BANNER_ONE": {
+    "type": "STRING",
+    "value": "1 past appointment needs an outcome — open it and mark Completed or Didn't attend"
+  },
+  "ADMIN_APPOINTMENTS_OUTCOME_SHOW_BUTTON": {
+    "type": "STRING",
+    "value": "Show"
   }
 }

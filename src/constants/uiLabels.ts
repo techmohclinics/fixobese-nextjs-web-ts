@@ -1564,6 +1564,46 @@ export const UI_LABEL = {
   ADMIN_APPOINTMENTS_IN_HOURS: "in {n} h",
   ADMIN_APPOINTMENTS_IN_DAYS: "in {n} days",
   ADMIN_APPOINTMENTS_PAST: "Past",
+  ADMIN_APPT_DETAILS_TITLE: "Appointment details",
+  ADMIN_APPT_DETAILS_LOAD_ERROR: "The appointment can't be loaded right now.",
+  ADMIN_APPT_DETAILS_LENGTH: "{time} · {relative} · {minutes} min",
+  ADMIN_APPT_DETAILS_VIDEO_CALL: "Video call · {provider} · {link}",
+  ADMIN_APPT_DETAILS_LINK_HIDDEN: "link added",
+  ADMIN_APPT_DETAILS_LINK_NOT_ADDED: "Link not added yet",
+  ADMIN_APPT_DETAILS_SAME_DAY_LABEL: "Same day",
+  ADMIN_APPT_DETAILS_BOOKED_BY_LABEL: "Booked by",
+  ADMIN_APPT_DETAILS_BOOKED_BY_PATIENT: "Patient (app)",
+  ADMIN_APPT_DETAILS_CANCELLED_LABEL: "Cancelled",
+  ADMIN_APPT_DETAILS_CANCELLED_BY: "Cancelled by {who}",
+  ADMIN_APPT_DETAILS_HISTORY_TITLE: "History",
+  ADMIN_APPT_DETAILS_HISTORY_ENTRY: "{action}",
+  ADMIN_APPT_DETAILS_HISTORY_MOVED: "Changed in the {through}: {from} → {to}",
+  ADMIN_APPT_DETAILS_THROUGH_PORTAL: "portal",
+  ADMIN_APPT_DETAILS_THROUGH_APP: "app",
+  ADMIN_APPT_DETAILS_THROUGH_DESK: "clinic desk",
+  ADMIN_APPT_DETAILS_STAFF_FALLBACK: "Staff",
+  ADMIN_APPT_DETAILS_COMPLETED_BUTTON: "Mark Completed",
+  ADMIN_APPT_DETAILS_DID_NOT_ATTEND_BUTTON: "Mark Didn't Attend",
+  ADMIN_APPT_DETAILS_CALL_BUTTON: "Call the patient",
+  ADMIN_OUTCOME_TITLE: "Record outcome",
+  ADMIN_OUTCOME_COMPLETED_BUTTON: "Completed",
+  ADMIN_OUTCOME_DID_NOT_ATTEND_BUTTON: "Didn't attend",
+  ADMIN_OUTCOME_CONFIRM_BUTTON: "Save outcome",
+  ADMIN_OUTCOME_SAVED_TOAST: "Outcome saved",
+  ADMIN_OUTCOME_CORRECT_HELPER:
+    "This visit is already marked {current}. Saving will change it to {new}.",
+  ADMIN_SCHED_ERROR_VISIT_NOT_OPEN:
+    "This appointment can no longer be changed.",
+  ADMIN_SCHED_ERROR_VISIT_NOT_STARTED: "This appointment has not started yet.",
+  ADMIN_SCHED_ERROR_OUTCOME_RECORDED:
+    "An outcome is already recorded: {current}.",
+  ADMIN_APPOINTMENTS_DETAILS_BUTTON: "Details",
+  ADMIN_APPOINTMENTS_COLUMN_DETAILS: "Details",
+  ADMIN_APPOINTMENTS_OUTCOME_BANNER:
+    "{count} past appointments need an outcome — open it and mark Completed or Didn't attend",
+  ADMIN_APPOINTMENTS_OUTCOME_BANNER_ONE:
+    "1 past appointment needs an outcome — open it and mark Completed or Didn't attend",
+  ADMIN_APPOINTMENTS_OUTCOME_SHOW_BUTTON: "Show",
 } as const;
 
 export type UiLabelKey = keyof typeof UI_LABEL;

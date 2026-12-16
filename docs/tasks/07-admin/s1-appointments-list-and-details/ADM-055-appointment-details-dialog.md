@@ -6,7 +6,7 @@
 | Portal | Admin / Support |
 | Type | Feature |
 | Priority | P0 |
-| Initial status | TO DO |
+| Initial status | READY FOR REVIEW |
 | Blocked by | none |
 | Depends on | ADM-050, ADM-052 |
 | FRD reference | FRD_Fixobese_Admin_Appointment_Booking_docx.txt 5, 5.1, 5.2 |
@@ -73,3 +73,5 @@ UI wording: the FRD (copied from the app) says Nutritionist and Gym trainer; the
 | TC-ADM-055-07 | Authz | P0 | Appointment of another clinic | Open by id | 403 -> not-found state | AC-7 |
 | TC-ADM-055-08 | Authz | P0 | Role with only appointment.view | Open details; replay move API | Buttons hidden; server 403 | AC-8 |
 | TC-ADM-055-LBL | Component | P1 | Task finished | Check every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; render the screen with each label replaced by its key | No hard-coded English text is shown; a missing key fails the label check | all label keys |
+
+**Progress notes (2026-12-16)** — `AppointmentDetailsDialog`, opened from a Details button on each row; the open visit is in the URL (`?appointment=<id>`), so a link opens it. Reads `scheduling.appointment` through `GET /api/appointments/<id>` (out of scope = 404, shown as the not-found text). Shows the patient, the practitioner card (service and name, In person / Online, status chip, full date 'Tue, 15 Dec 2099', '11:00 AM · in 5 days · 30 min'), the clinic or the video call row ('Link not added yet'; the URL only when the ERP sends it), the paired visit, booked by, who cancelled and why, and the history in time order ('Changed in the app: 15 Dec · 11:00 AM → 17 Dec · 11:00 AM · Staff'). 'Call the patient' reveals the mobile number; nothing is dialled. Outcome buttons need `appointment.book` and a visit that has started. Not built yet (they belong to other tasks): Change date or time (ADM-064), Cancel appointment (ADM-065), Add / Update the meeting link (ADM-072) and Book another time (ADM-063), so their buttons and the 'patient can also do this until' lines are not drawn. `uses` and the package line are hidden (ERP gives null). Not checked in a browser.

@@ -267,3 +267,74 @@ describe("ADM-052 appointment rows", () => {
     ).toBeVisible();
   });
 });
+
+describe("ADM-053 outcome banner", () => {
+  it("TC-ADM-053-01 three visits needing an outcome show the plural banner; Show opens the Past tab", async () => {
+    request.mockResolvedValue(answer([erpRow()], { needing_outcome: 3 }));
+    show();
+    expect(
+      await screen.findByText(
+        "3 past appointments need an outcome — open it and mark Completed or Didn't attend",
+      ),
+    ).toBeVisible();
+    await userEvent.click(screen.getByRole("button", { name: "Show" }));
+    await waitFor(() => expect(navigation.url).toContain("tab=past"));
+  });
+
+  it("TC-ADM-053-02 one visit uses the singular wording", async () => {
+    request.mockResolvedValue(answer([erpRow()], { needing_outcome: 1 }));
+    show();
+    expect(
+      await screen.findByText(
+        "1 past appointment needs an outcome — open it and mark Completed or Didn't attend",
+      ),
+    ).toBeVisible();
+  });
+
+  it("TC-ADM-053-04 with none needing an outcome there is no banner", async () => {
+    request.mockResolvedValue(answer([erpRow()]));
+    show();
+    await screen.findByRole("tab", { name: "Upcoming (12)" });
+    expect(screen.queryByRole("button", { name: "Show" })).toBeNull();
+  });
+});
+
+describe("ADM-055 details from the list", () => {
+  it("TC-ADM-055-09 the Details button puts the visit in the URL, and the dialog asks for it", async () => {
+    request.mockImplementation(async (path: string) =>
+      path === "/api/appointments"
+        ? answer([erpRow()])
+        : {
+            data: {
+              id: "HLC-APP-1",
+              patient: { id: "FXO-0012", name: "Rohan Desai", mobile: null },
+              service: "endocrinologist",
+              practitionerName: "Dr Rao",
+              startsAt: "2099-12-15T05:30:00.000Z",
+              minutes: 30,
+              online: false,
+              clinic: "S",
+              provider: null,
+              linkUrl: null,
+              bookedBy: "Clinic",
+              status: "Booked",
+              canChange: null,
+              sameVisit: null,
+              cancelled: null,
+              history: [],
+            },
+          },
+    );
+    show();
+    await userEvent.click(
+      await screen.findByRole("button", { name: "Details Rohan Desai" }),
+    );
+    await waitFor(() =>
+      expect(navigation.url).toContain("appointment=HLC-APP-1"),
+    );
+    expect(await screen.findByRole("dialog")).toBeVisible();
+    expect(
+      request.mock.calls.some((c) => c[0] === "/api/appointments/HLC-APP-1"),
+    ).toBe(true);
+  });
+});

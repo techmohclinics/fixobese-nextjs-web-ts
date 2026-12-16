@@ -6,7 +6,7 @@
 | Portal | Admin / Support |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | TO DO |
+| Initial status | READY FOR REVIEW |
 | Blocked by | none |
 | Depends on | ADM-051 |
 | FRD reference | FRD_Fixobese_Admin_Appointment_Booking_docx.txt 3.5, 1.3 |
@@ -46,3 +46,5 @@ Open question 7: ERP guide says the relationship between the Past tab and 'Await
 | TC-ADM-053-05 | E2E | P1 | Banner 1 | Save an outcome | Banner disappears after refetch | AC-5 |
 | TC-ADM-053-06 | Authz | P0 | No appointment.view | Call list | 403, no banner | AC-6 |
 | TC-ADM-053-LBL | Component | P1 | Task finished | Check every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; render the screen with each label replaced by its key | No hard-coded English text is shown; a missing key fails the label check | all label keys |
+
+**Progress notes (2026-12-16)** — Banner above the tabs from the ERP's `needing_outcome` ('N past appointments need an outcome — open it and mark Completed or Didn't attend', singular for one, nothing for zero). Show opens the Past tab. After an outcome is saved the list is read again, so the count comes from the server. Not checked in a browser.
