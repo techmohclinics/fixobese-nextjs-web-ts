@@ -6,7 +6,7 @@
 | Portal | Admin / Support (and Super-admin by capability) |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | BACKLOG |
+| Initial status | READY FOR REVIEW |
 | Blocked by | none (masters endpoints documented) |
 | Depends on | END-002, END-003, END-004, END-005, END-006, FND-006, FND-012, FND-013 |
 | FRD reference | FRD_Fixobese_Admin_Medicines_Dose_Titration_docx.txt 5, 5.1, 5.2 |
@@ -54,3 +54,5 @@
 | TC-ADM-105-06 | API | P1 | Medication in use; dosage form in use | Delete each | Correct in-use message per master | AC-6 |
 | TC-ADM-105-07 | E2E | P2 | Endocrinologist edits a medication | Reload admin list | Change visible | AC-7 |
 | TC-ADM-105-LBL | Component | P2 | Label catalogue | Every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; render the screen with each label replaced by its key | No hard-coded English text is shown; a missing key fails the label check | none (labels) |
+
+**Progress notes (2026-12-16)** — The menu item 'Masters - Prescriptions' (`masters.medications`, Clinic group) already existed but its page did not, so it led to a 404. Built `/masters-prescriptions`: one page with tabs Medications, Dosage forms, Prescription dosage and Prescription duration (the first is the default; the tab is in the URL as `?tab=`), each reusing the Endocrinologist's screen, so both roles read and write the same data. The route is reachable only with `masters.medications`, and the menu item follows it. The shared screens already handle search in the browser, the stale-edit conflict and the in-use refusal with their own wording; I did not add the three ADMIN_MASTERS_* messages in this task's label table, because that would show two different sentences for the same event — say if you want the task's wording used instead. Not done: the Medicine slots tab (ADM-106, needs `masters.medicine_slots`). AC-7 (another session's edit shows after reload) holds because the data source is shared; not tried against the real ERP.

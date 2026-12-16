@@ -1883,6 +1883,12 @@ export const UI_LABEL = {
   ADMIN_CARE_TEAM_FROM_CLINIC_HELPER:
     "The care team comes from the clinic. Change it in Staff & clinics.",
   ADMIN_CARE_TEAM_FROM_CLINIC_LINK: "Staff & clinics",
+  ADMIN_MASTERS_RX_TITLE: "Masters - Prescriptions",
+  ADMIN_MASTERS_RX_TABS_ARIA: "Prescription masters",
+  ADMIN_MASTERS_RX_TAB_MEDICATIONS: "Medications",
+  ADMIN_MASTERS_RX_TAB_DOSAGE_FORMS: "Dosage forms",
+  ADMIN_MASTERS_RX_TAB_DOSAGE: "Prescription dosage",
+  ADMIN_MASTERS_RX_TAB_DURATION: "Prescription duration",
 } as const;
 
 export type UiLabelKey = keyof typeof UI_LABEL;

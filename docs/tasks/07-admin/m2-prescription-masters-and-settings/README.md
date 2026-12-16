@@ -7,7 +7,7 @@ Module: Admin / Support Portal
 
 | ID | Task | Pri | Status | Blocked by | Depends on | AC | TC |
 | -- | ---- | --- | ------ | ---------- | ---------- | -- | -- |
-| [ADM-105](ADM-105-masters-prescriptions-page-for-admin-and-super-admin.md) | Masters - Prescriptions page for Admin and Super-admin | P1 | BACKLOG | none (masters endpoints documented) | END-002, END-003, END-004, END-005, END-006, FND-006, FND-01 | 7 | 8 |
+| [ADM-105](ADM-105-masters-prescriptions-page-for-admin-and-super-admin.md) | Masters - Prescriptions page for Admin and Super-admin | P1 | READY FOR REVIEW | none (masters endpoints documented) | END-002, END-003, END-004, END-005, END-006, FND-006, FND-01 | 7 | 8 |
 | [ADM-106](ADM-106-medicine-slots-master-list-super-admin.md) | Medicine slots master: list (Super-admin) | P1 | CANCELLED | ERP: no Medicine slots endpoint in the 74 documented endpoints (capability maste | ADM-105, END-002, END-005, SHR-009 | 5 | 5 |
 | [ADM-107](ADM-107-medicine-slot-validation-rules-overlap-and-24-hour-cove.md) | Medicine slot validation rules (overlap and 24-hour coverage) | P1 | CANCELLED | none (pure logic) | none | 6 | 7 |
 | [ADM-108](ADM-108-medicine-slots-master-edit-table-and-save-super-admin.md) | Medicine slots master: edit table and save (Super-admin) | P1 | CANCELLED | ERP: no Medicine slots save endpoint (no ERP task id yet); ADM-106 | ADM-106, ADM-107, FND-013, FND-015, FND-017 | 6 | 7 |

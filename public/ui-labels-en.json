@@ -6866,5 +6866,29 @@
   "ADMIN_CARE_TEAM_FROM_CLINIC_LINK": {
     "type": "STRING",
     "value": "Staff & clinics"
+  },
+  "ADMIN_MASTERS_RX_TITLE": {
+    "type": "STRING",
+    "value": "Masters - Prescriptions"
+  },
+  "ADMIN_MASTERS_RX_TABS_ARIA": {
+    "type": "STRING",
+    "value": "Prescription masters"
+  },
+  "ADMIN_MASTERS_RX_TAB_MEDICATIONS": {
+    "type": "STRING",
+    "value": "Medications"
+  },
+  "ADMIN_MASTERS_RX_TAB_DOSAGE_FORMS": {
+    "type": "STRING",
+    "value": "Dosage forms"
+  },
+  "ADMIN_MASTERS_RX_TAB_DOSAGE": {
+    "type": "STRING",
+    "value": "Prescription dosage"
+  },
+  "ADMIN_MASTERS_RX_TAB_DURATION": {
+    "type": "STRING",
+    "value": "Prescription duration"
   }
 }

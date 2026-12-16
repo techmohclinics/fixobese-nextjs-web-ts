@@ -6,7 +6,7 @@
 | Portal | Admin / Support (Admin, Super-admin, Counsellor) |
 | Type | Feature |
 | Priority | P0 |
-| Initial status | TO DO |
+| Initial status | READY FOR REVIEW |
 | Blocked by | none |
 | Depends on | FND-012, ADM-005, ADM-006, SHR-012 |
 | FRD reference | FRD_Fixobese_Admin_Super_admin_Portal 1.4 Who Does What; FRD_Fixobese_Admin_Home_Profile_Settings 1.4 Who Can Do What |
@@ -40,3 +40,5 @@ none introduced.
 | TC-ADM-008-05 | Authz | P0 | No/expired session | Call each mutation route | 401 | AC-5 |
 | TC-ADM-008-06 | Component | P1 | ERP mock delays 3 s | Submit any admin form | No success state until response | AC-6 |
 | TC-ADM-008-LBL | Unit | P2 | none | Label check | Every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; rendering the screen with each label replaced by its key shows no hard-coded English text; a missing key fails the label check | all |
+
+**Progress notes (2026-12-16)** — Test suite only, no product code. `src/lib/admin-authorization.test.ts` runs the real BFF routes against a fake ERP and proves: with no session no mutation route (every POST route found under `src/app/api` except sign-in) succeeds, none reaches the ERP, and some answer 401 (AC-5); a patient outside the user's clinics answers exactly like an unknown one on the admin patient reads (records, trainer, trainer options) with no ERP wording or patient id in the body (AC-1); data comes back for each clinic the ERP allows (AC-2); an ERP FORBIDDEN is a generic 403 on admin reads and writes, and a refused write is never a success (AC-3, AC-4 as built); `src/components/patient/__tests__/never-optimistic.test.tsx` shows the assign-trainer and meeting-link dialogs stay open and silent while the save is pending (AC-6). Differences from the task text, because of how the portal is built: there is no Super-admin and no `/api/admin/*` prefix (routes are flat), and the BFF does not pre-check capabilities — the ERP decides and the BFF passes its 403 on — so 'zero ERP calls for a consultant' and 'refused before the ERP' (AC-3, AC-4 as worded) cannot hold and were not asserted; the privacy editor and notifications routes are not built here.

@@ -6,7 +6,7 @@
 | Portal | Admin / Support (Admin, Super-admin, Counsellor) |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | TO DO |
+| Initial status | READY FOR REVIEW |
 | Blocked by | none |
 | Depends on | ADM-009, ADM-011, ADM-013, ADM-015, ADM-016, ADM-020, ADM-026 |
 | FRD reference | FRD_Fixobese_Admin_Super_admin_Portal 1 Onboarding Journey, 1.2 Two Ways a Patient Starts, 1.3 Onboarding Status |
@@ -38,3 +38,5 @@ none introduced.
 | TC-ADM-017-04 | Component | P2 | Rendered pages | Search for status inputs | None exist | AC-4 |
 | TC-ADM-017-05 | Authz | P0 | Admin A; patient in B; Super-admin | Open URL | Forbidden / data | AC-5 |
 | TC-ADM-017-LBL | Unit | P2 | none | Label check | Every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; rendering the screen with each label replaced by its key shows no hard-coded English text; a missing key fails the label check | all |
+
+**Progress notes (2026-12-16)** — Built as a Vitest journey (`src/lib/patient/__tests__/onboarding-journey.test.tsx`), not Playwright. The portal derives the status from the steps saved, so the suite walks the sequence over the real rules and labels: nothing saved 'Awaiting patient (0/5)' and the card badge 'Invited'; steps 1-5 'Pending clinic · 6–7' with the Provisional score badge; steps 6 and 7 'Onboarding complete' and the toast 'Saved · OASIS N% (<band>)'; and a scan of the components and routes proving nothing sends or edits the onboarding status (AC-4). Each screen in the journey already has its own component tests (new patient, assessment save, app account). Not done: a browser run against a mock ERP (AC-1 to AC-3 as E2E) needs a second server standing in for the ERP and the OTP sign-in, and would use the dev server and `.env.local`, so I left it; say if you want it. AC-5 (Admin of A cannot open a patient of B) is covered by ADM-008 and SHR-012.

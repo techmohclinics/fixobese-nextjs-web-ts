@@ -28,16 +28,16 @@ Source of truth: the six Admin FRDs in `D:\fixobese\BA Docs` (Admin & Super-admi
 | [A1 Today and home](a1-today-and-home/README.md) | 4 | 32 | 1 BACKLOG · 1 TO DO · 2 READY FOR REVIEW |
 | [A10 Super-admin settings: privacy, terms, clinics, care team, staff](a10-super-admin-settings/README.md) | 6 | 51 | 6 CANCELLED |
 | [A11 Admin notifications and audit](a11-notifications-and-audit/README.md) | 2 | 15 | 2 TO DO |
-| [A2 Roles, capabilities and portal access](a2-roles-and-portal-access/README.md) | 4 | 29 | 1 BACKLOG · 1 TO DO · 2 READY FOR REVIEW |
+| [A2 Roles, capabilities and portal access](a2-roles-and-portal-access/README.md) | 4 | 29 | 1 BACKLOG · 3 READY FOR REVIEW |
 | [A3 Patients list extras and Add patient](a3-patients-and-add-patient/README.md) | 6 | 52 | 1 TO DO · 5 READY FOR REVIEW |
-| [A4 Patient details: admin cards and actions](a4-patient-details-admin-cards/README.md) | 5 | 35 | 1 TO DO · 4 READY FOR REVIEW |
+| [A4 Patient details: admin cards and actions](a4-patient-details-admin-cards/README.md) | 5 | 35 | 5 READY FOR REVIEW |
 | [A5 Onboarding assessment record (OASIS, 7 steps)](a5-onboarding-assessment-record/README.md) | 9 | 64 | 1 TO DO · 8 READY FOR REVIEW |
 | [A6 First consults link to onboarding](a6-first-consults-link/README.md) | 1 | 7 | 1 WAITING EXTERNAL |
 | [A7 Patient details: Profile & settings tab](a7-profile-and-settings-tab/README.md) | 6 | 46 | 2 WAITING EXTERNAL · 4 READY FOR REVIEW |
 | [A8 Patient requests (data rights, grievances, deletion)](a8-patient-requests/README.md) | 3 | 24 | 3 WAITING EXTERNAL |
 | [A9 Clinic details, reminders and patient content](a9-clinic-and-content-settings/README.md) | 4 | 33 | 4 WAITING EXTERNAL |
 | [Patient medicines (Admin view)](m1-patient-medicines-admin/README.md) | 5 | 33 | 1 BACKLOG · 2 WAITING EXTERNAL · 2 READY FOR REVIEW |
-| [Prescription masters and medication settings](m2-prescription-masters-and-settings/README.md) | 6 | 38 | 1 BACKLOG · 1 WAITING EXTERNAL · 4 CANCELLED |
+| [Prescription masters and medication settings](m2-prescription-masters-and-settings/README.md) | 6 | 38 | 1 WAITING EXTERNAL · 1 READY FOR REVIEW · 4 CANCELLED |
 | [Patient records and documents (Admin)](m3-patient-records-admin/README.md) | 12 | 90 | 3 BACKLOG · 6 WAITING EXTERNAL · 3 READY FOR REVIEW |
 | [Lab values and body composition entry (Admin)](m4-lab-and-body-composition-entry/README.md) | 2 | 16 | 1 BACKLOG · 1 READY FOR REVIEW |
 | [Records masters and upload settings](m5-records-masters-and-upload-settings/README.md) | 3 | 24 | 3 CANCELLED |
