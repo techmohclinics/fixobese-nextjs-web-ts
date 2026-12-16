@@ -797,3 +797,75 @@ describe("ADM-029/030 personal details routes", () => {
     });
   });
 });
+
+describe("ADM-032 health route", () => {
+  const ctx = { params: Promise.resolve({ id: "FXO-1" }) };
+  const rd = (value: number) => ({
+    added_by: "clinic",
+    measured_on: "2026-12-10",
+    unit: "kg",
+    value,
+  });
+  it("TC-ADM-032-08 reads the five measurements and sends each kind to its own ERP method", async () => {
+    server.use(
+      http.get(`${V1}portal.health.summary`, () =>
+        HttpResponse.json({
+          data: {
+            items: [
+              {
+                kind: "weight",
+                unit: "kg",
+                latest: rd(80),
+                recent: [rd(80)],
+                trend: null,
+                check_at_next_visit: null,
+              },
+            ],
+          },
+        }),
+      ),
+    );
+    const { GET, POST } = await import("@/app/api/patients/[id]/health/route");
+    const got = await (await GET(new Request("https://p.test/x"), ctx)).json();
+    expect(got.data.items[0]).toMatchObject({
+      kind: "weight",
+      recent: [{ value: 80, by: "clinic" }],
+    });
+    const sent: Record<string, Record<string, unknown>> = {};
+    for (const method of ["record", "record_body_comp"])
+      server.use(
+        http.post(`${V1}portal.health.${method}`, async ({ request }) => {
+          sent[method] = (await request.json()) as Record<string, unknown>;
+          return HttpResponse.json({
+            data: { care_team_told: false, item: {} },
+          });
+        }),
+      );
+    const call = (body: unknown, key: string | null = "k1") =>
+      POST(
+        new Request("https://p.test/x", {
+          method: "POST",
+          headers: {
+            "content-type": "application/json",
+            ...(key ? { "Idempotency-Key": key } : {}),
+          },
+          body: JSON.stringify(body),
+        }),
+        ctx,
+      );
+    expect((await call({ kind: "weight", value: 72.4 })).status).toBe(200);
+    expect((await call({ kind: "body_fat", value: 30 })).status).toBe(200);
+    expect(sent.record).toEqual({
+      kind: "weight",
+      patient: "FXO-1",
+      value: 72.4,
+    });
+    expect(sent.record_body_comp).toEqual({
+      kind: "body_fat",
+      patient: "FXO-1",
+      value: 30,
+    });
+    expect((await call({ kind: "weight", value: 400 })).status).toBe(422);
+    expect((await call({ kind: "weight", value: 72 }, null)).status).toBe(400);
+  });
+});

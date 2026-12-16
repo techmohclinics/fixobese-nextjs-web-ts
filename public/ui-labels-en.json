@@ -4914,5 +4914,101 @@
   "ADMIN_PROFILE_EDIT_ERROR": {
     "type": "STRING",
     "value": "We could not save the details. Try again."
+  },
+  "ADMIN_HEALTH_TITLE": {
+    "type": "STRING",
+    "value": "Health data"
+  },
+  "ADMIN_HEALTH_HEIGHT_CLINIC": {
+    "type": "STRING",
+    "value": "Height {value} cm · recorded at clinic {date}"
+  },
+  "ADMIN_HEALTH_HEIGHT_PATIENT": {
+    "type": "STRING",
+    "value": "Height {value} cm · changed by the patient {date}"
+  },
+  "ADMIN_HEALTH_CHECK_NEXT_VISIT_CHIP": {
+    "type": "STRING",
+    "value": "Check at next visit"
+  },
+  "ADMIN_HEALTH_WEIGHT_TITLE": {
+    "type": "STRING",
+    "value": "Weight"
+  },
+  "ADMIN_HEALTH_WAIST_TITLE": {
+    "type": "STRING",
+    "value": "Waist"
+  },
+  "ADMIN_HEALTH_BODY_FAT_TITLE": {
+    "type": "STRING",
+    "value": "Body Fat"
+  },
+  "ADMIN_HEALTH_MUSCLE_MASS_TITLE": {
+    "type": "STRING",
+    "value": "Muscle Mass"
+  },
+  "ADMIN_HEALTH_SOURCE_PATIENT": {
+    "type": "STRING",
+    "value": "Added by you"
+  },
+  "ADMIN_HEALTH_SOURCE_CLINIC": {
+    "type": "STRING",
+    "value": "Recorded at clinic"
+  },
+  "ADMIN_HEALTH_RECORD_BUTTON": {
+    "type": "STRING",
+    "value": "Record a reading"
+  },
+  "ADMIN_HEALTH_RECORD_TITLE": {
+    "type": "STRING",
+    "value": "Record a reading"
+  },
+  "ADMIN_HEALTH_MEASUREMENT_LABEL": {
+    "type": "STRING",
+    "value": "Measurement"
+  },
+  "ADMIN_HEALTH_VALUE_LABEL": {
+    "type": "STRING",
+    "value": "Value"
+  },
+  "ADMIN_HEALTH_KIND_WEIGHT": {
+    "type": "STRING",
+    "value": "Weight (kg)"
+  },
+  "ADMIN_HEALTH_KIND_WAIST": {
+    "type": "STRING",
+    "value": "Waist (cm)"
+  },
+  "ADMIN_HEALTH_KIND_HEIGHT": {
+    "type": "STRING",
+    "value": "Height (cm)"
+  },
+  "ADMIN_HEALTH_KIND_BODY_FAT": {
+    "type": "STRING",
+    "value": "Body fat (%)"
+  },
+  "ADMIN_HEALTH_KIND_MUSCLE_MASS": {
+    "type": "STRING",
+    "value": "Muscle mass (%)"
+  },
+  "ADMIN_HEALTH_RANGE_ERROR": {
+    "type": "STRING",
+    "value": "Enter a value from {low} to {high} {unit}."
+  },
+  "ADMIN_HEALTH_DECIMAL_ERROR": {
+    "type": "STRING",
+    "value": "Use at most one decimal place."
+  },
+  "ADMIN_HEALTH_SAVED_TOAST": {
+    "type": "STRING",
+    "value": "Reading recorded."
+  },
+  "ADMIN_HEALTH_EMPTY": {
+    "type": "STRING",
+    "value": "No readings yet."
+  },
+  "ADMIN_HEALTH_LOAD_ERROR": {
+    "type": "STRING",
+    "value": "We could not load the health data."
   }
 }

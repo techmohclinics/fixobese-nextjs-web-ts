@@ -6,7 +6,7 @@
 | Portal | Admin / Support (and Super-admin by capability) |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | TO DO |
+| Initial status | READY FOR REVIEW |
 | Blocked by | ERP: no body-composition readings endpoint (END-010 note: use `portal.assessment.save` only if the ERP confirms; no ERP task id yet) |
 | Depends on | SHR-005, END-010, ADM-123, FND-013 |
 | FRD reference | FRD_Fixobese_Admin_Records_Food_docx.txt Part A 3 (last paragraph); capability appendix `measurement.record_body_comp` |
@@ -43,3 +43,5 @@
 | TC-ADM-124-04 | Component | P2 | Endpoint absent | Open card | Button hidden; no fake success | AC-4 |
 | TC-ADM-124-05 | Authz | P0 | Other clinic patient | Call save | 403; not-found state | AC-5 |
 | TC-ADM-124-LBL | Component | P2 | Label catalogue | Every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; render the screen with each label replaced by its key | No hard-coded English text is shown; a missing key fails the label check | none (labels) |
+
+**Progress notes (2026-12-16)** — Already delivered with END-010 and SHR-005: the Overview card 'Lab & body-composition values' shows '+ Record reading' for holders of `measurement.record_body_comp` (seen in the browser with the admin test account) and uses the same `portal.health.record_body_comp` route; ADM-032 adds the same two measurements to the Health data card of Profile & settings. No separate work was needed. Authorization and validation are covered by TC-END-010-* and TC-ADM-032-05/06.

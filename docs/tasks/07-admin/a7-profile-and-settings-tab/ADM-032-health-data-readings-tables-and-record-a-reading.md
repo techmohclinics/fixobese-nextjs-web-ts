@@ -6,7 +6,7 @@
 | Portal | Admin / Support (Admin, Super-admin, Counsellor) |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | TO DO |
+| Initial status | READY FOR REVIEW |
 | Blocked by | ERP B31 (health data): no readings endpoint; weight and waist go with B31 (guide) |
 | Depends on | ADM-029, ADM-021, SHR-005, FND-017 |
 | FRD reference | FRD_Fixobese_Admin_Home_Profile_Settings 2.3 Health Data, 7.1 Measurements |
@@ -63,3 +63,5 @@
 | TC-ADM-032-06 | Authz | P0 | Neither capability | Render; POST | No button; 403 | AC-6 |
 | TC-ADM-032-07 | Component | P2 | No readings | Render | Empty text | AC-7 |
 | TC-ADM-032-LBL | Unit | P2 | none | Label check | Every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; rendering the screen with each label replaced by its key shows no hard-coded English text; a missing key fails the label check | all |
+
+**Progress notes (2026-12-16)** — Health data card added to the Profile & settings tab: height line (clinic or patient wording, with the 'Check at next visit' tag), Weight, Waist, Body Fat and Muscle Mass tables with the last six readings and 'Added by you' / 'Recorded at clinic', and 'Record a reading' for weight, waist, height (`measurement.record` -> `portal.health.record`) and body fat, muscle mass (`measurement.record_body_comp`). Only the measurements the user may record are offered; with neither capability there is no button. Values are checked before sending (ranges of the ERP, one decimal) and added only after the ERP answers; one idempotency key per opening of the dialog. Route `/api/patients/<id>/health`. A weight or waist reading updating the OASIS answer, and the one-reading-per-day rule, are the ERP's. The ERP's ranges (weight 30-250, height 120-220, waist 50-200) are used; the OASIS ranges differ (open question 1). Tests TC-ADM-032-01..08. Not tried against the real ERP (it writes health data).

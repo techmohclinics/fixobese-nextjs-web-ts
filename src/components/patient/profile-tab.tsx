@@ -14,6 +14,7 @@ import {
 } from "@/lib/patient/personal-details";
 import type { PlainUiLabelKey } from "@/types";
 import { useToast } from "@/providers/toast-provider";
+import HealthCard from "@/components/patient/health-card";
 import { Card } from "@/components/ui/card";
 import DateField from "@/components/ui/date-field";
 import FormDialog from "@/components/ui/form-dialog";
@@ -60,10 +61,16 @@ type Props = {
   patientId: string;
   /** `patient.edit_demographics`: shows Edit. Other roles read the card only. */
   canEdit: boolean;
+  /** `measurement.record` and `measurement.record_body_comp`: Record a reading (ADM-032). */
+  canRecord?: boolean;
+  canRecordBodyComp?: boolean;
 };
 
 /** Tab "Profile & settings": the Personal details card (ADM-029) and its edit dialog (ADM-030). */
-export default function ProfileTab({ canEdit, patientId }: Props) {
+function PersonalDetailsCard({
+  canEdit,
+  patientId,
+}: Pick<Props, "canEdit" | "patientId">) {
   const { getUiLabel } = useUiLabels();
   const { toast } = useToast();
   const base = `/api/patients/${encodeURIComponent(patientId)}/details`;
@@ -405,5 +412,23 @@ export default function ProfileTab({ canEdit, patientId }: Props) {
         </FormDialog>
       ) : null}
     </Card>
+  );
+}
+
+/** Tab "Profile & settings": Personal details (ADM-029/030) and Health data (ADM-032). */
+export default function ProfileTab({
+  canRecord = false,
+  canRecordBodyComp = false,
+  ...rest
+}: Props) {
+  return (
+    <div className="grid gap-4">
+      <PersonalDetailsCard canEdit={rest.canEdit} patientId={rest.patientId} />
+      <HealthCard
+        canRecord={canRecord}
+        canRecordBodyComp={canRecordBodyComp}
+        patientId={rest.patientId}
+      />
+    </div>
   );
 }

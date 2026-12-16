@@ -52,6 +52,8 @@ type Props = {
   canEditAssessment?: boolean;
   /** Shows Edit on the Personal details card (`patient.edit_demographics`). */
   canEditDemographics?: boolean;
+  /** Weight, waist and height readings (`measurement.record`). */
+  canRecordMeasurement?: boolean;
 };
 
 const initialsOf = (name: string) =>
@@ -73,6 +75,7 @@ export default function PatientDetails({
   canManageApp = false,
   canEditAssessment = false,
   canEditDemographics = false,
+  canRecordMeasurement = false,
   viewOnly = false,
   listHref,
   patientId,
