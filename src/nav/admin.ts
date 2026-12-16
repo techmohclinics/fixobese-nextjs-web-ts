@@ -106,6 +106,13 @@ export const adminNav: NavItem[] = [
     groupKey: "SHELL_NAV_GROUP_CLINIC",
   },
   {
+    id: "packages",
+    capability: ["package.edit"],
+    labelKey: "SHELL_NAV_PACKAGES",
+    href: "/packages",
+    groupKey: "SHELL_NAV_GROUP_CLINIC",
+  },
+  {
     id: "masters-prescriptions",
     capability: ["masters.medications"],
     labelKey: "SHELL_NAV_MASTERS_PRESCRIPTIONS",

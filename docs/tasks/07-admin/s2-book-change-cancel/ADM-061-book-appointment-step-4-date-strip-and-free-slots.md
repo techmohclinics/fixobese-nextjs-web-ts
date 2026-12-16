@@ -55,3 +55,5 @@ Blocked until the ERP builds a free-slot endpoint (B36). The task defines the ad
 | TC-ADM-061-06 | API | P1 | Endpoint 500 | Open | Fallback typed time + notice | AC-7 |
 | TC-ADM-061-07 | Authz | P0 | Foreign practitioner | Call | 403 not-found state | AC-8 |
 | TC-ADM-061-LBL | Component | P1 | Task finished | Check every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; render the screen with each label replaced by its key | No hard-coded English text is shown; a missing key fails the label check | all label keys |
+
+**Progress notes (2026-12-16)** — Not started. It replaces Step 4 of the booking wizard (ADM-057 to ADM-060), and none of the wizard exists in the portal yet (no booking screens, no `scheduling.book` call). The ERP endpoints (`free_days`, `free_slots`) are ready; build it with the wizard.

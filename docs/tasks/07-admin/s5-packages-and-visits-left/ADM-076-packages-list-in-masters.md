@@ -6,7 +6,7 @@
 | Portal | Admin / Support |
 | Type | Feature |
 | Priority | P2 |
-| Initial status | TO DO |
+| Initial status | READY FOR REVIEW |
 | Blocked by | ERP B15 to B18 (packages) not built; no package endpoints in the 74 documented endpoints |
 | Depends on | FND-006, ADM-050 |
 | FRD reference | FRD_Fixobese_Admin_Appointment_Booking_docx.txt 9, 9.1 |
@@ -59,3 +59,5 @@ Open question 36: package endpoints (list, save, deactivate) and error codes are
 | TC-ADM-076-06 | Authz | P0 | Endocrinologist | Open URL; replay save | Forbidden; 403 | AC-6 |
 | TC-ADM-076-07 | Component | P1 | ERP 500 | Open | Error state | AC-7 |
 | TC-ADM-076-LBL | Component | P1 | Task finished | Check every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; render the screen with each label replaced by its key | No hard-coded English text is shown; a missing key fails the label check | all label keys |
+
+**Progress notes (2026-12-16)** — Packages list under Clinic in the Admin menu (capability `package.edit`, route `/packages`), built on the shared master page: name, clinics (the user's own, plus '+N other clinics'), 'N months', services with sessions and free trials, status, last updated; sort, search and the shared empty and error states ('No packages yet' with + New package; Try again). A row or + New package opens the builder. The list is the ERP's (scope by clinic, inactive ones too); a Business Admin sees every clinic. Packages are never deleted, so the master page got a `canDelete` switch (default on) and the dialog has no Delete here. Not checked in a browser.

@@ -1396,6 +1396,46 @@ export const UI_LABEL = {
   ADMIN_WELLBEING_HUNGER_DECREASED: "Decreased",
   ADMIN_WELLBEING_EMPTY: "Nothing logged yet.",
   ADMIN_WELLBEING_LOAD_ERROR: "We could not load wellbeing history.",
+  SHELL_NAV_PACKAGES: "Packages",
+  ADMIN_PACKAGES_TITLE: "Packages",
+  ADMIN_PACKAGES_SUBTITLE:
+    "What a package includes and how long it lasts. There is no price. An Inactive package is not offered for new patients.",
+  ADMIN_PACKAGES_USED_IN: "Used when a package is assigned to a patient.",
+  ADMIN_PACKAGES_ADD_BUTTON: "+ New package",
+  ADMIN_PACKAGES_EMPTY: "No packages yet",
+  ADMIN_PACKAGES_COLUMN_NAME: "Package",
+  ADMIN_PACKAGES_COLUMN_CLINICS: "Clinics",
+  ADMIN_PACKAGES_COLUMN_DURATION: "Duration",
+  ADMIN_PACKAGES_COLUMN_SERVICES: "Services",
+  ADMIN_PACKAGES_MONTHS: "{n} months",
+  ADMIN_PACKAGES_OTHER_CLINICS: "+{n} other clinics",
+  ADMIN_PACKAGES_SESSIONS_COUNT: "{label} × {n}",
+  ADMIN_PACKAGES_TRIALS_COUNT: "{n} free trial",
+  ADMIN_PACKAGE_FORM_TITLE_NEW: "New package",
+  ADMIN_PACKAGE_FORM_TITLE_EDIT: "Edit package",
+  ADMIN_PACKAGE_NAME_LABEL: "Package name",
+  ADMIN_PACKAGE_NAME_PLACEHOLDER: "e.g. Basic package",
+  ADMIN_PACKAGE_NAME_ERROR:
+    "Enter a unique package name of up to 60 characters.",
+  ADMIN_PACKAGE_CLINICS_LABEL: "Clinics",
+  ADMIN_PACKAGE_CLINICS_ERROR: "Choose at least one clinic.",
+  ADMIN_PACKAGE_DURATION_LABEL: "Duration (months)",
+  ADMIN_PACKAGE_DURATION_PLACEHOLDER: "1 to 24",
+  ADMIN_PACKAGE_DURATION_ERROR: "Enter a whole number from 1 to 24.",
+  ADMIN_PACKAGE_SERVICES_LABEL: "Services",
+  ADMIN_PACKAGE_SESSIONS_LABEL: "Sessions",
+  ADMIN_PACKAGE_TRIAL_LABEL: "Free trial",
+  ADMIN_PACKAGE_SERVICES_ERROR:
+    "Add at least one service with 1 or more sessions or trials.",
+  ADMIN_PACKAGE_SERVICES_RANGE_ERROR:
+    "Sessions are 0 to 50 and free trials 0 to 3, whole numbers.",
+  ADMIN_PACKAGE_SERVICE_NO_PRACTITIONER:
+    "No practitioner of this role is linked to the selected clinics.",
+  ADMIN_PACKAGE_SERVICE_NUTRITIONIST: "Dietitian",
+  ADMIN_PACKAGE_SERVICE_GYM_TRAINER: "Personal trainer",
+  ADMIN_PACKAGE_READ_ONLY_NOTE:
+    "This package also belongs to clinics you do not manage, so only a Business Admin can change it.",
+  ADMIN_PACKAGE_SAVED_TOAST: "Package saved",
 } as const;
 
 export type UiLabelKey = keyof typeof UI_LABEL;

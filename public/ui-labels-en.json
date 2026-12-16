@@ -5066,5 +5066,141 @@
   "ADMIN_WELLBEING_LOAD_ERROR": {
     "type": "STRING",
     "value": "We could not load wellbeing history."
+  },
+  "SHELL_NAV_PACKAGES": {
+    "type": "STRING",
+    "value": "Packages"
+  },
+  "ADMIN_PACKAGES_TITLE": {
+    "type": "STRING",
+    "value": "Packages"
+  },
+  "ADMIN_PACKAGES_SUBTITLE": {
+    "type": "STRING",
+    "value": "What a package includes and how long it lasts. There is no price. An Inactive package is not offered for new patients."
+  },
+  "ADMIN_PACKAGES_USED_IN": {
+    "type": "STRING",
+    "value": "Used when a package is assigned to a patient."
+  },
+  "ADMIN_PACKAGES_ADD_BUTTON": {
+    "type": "STRING",
+    "value": "+ New package"
+  },
+  "ADMIN_PACKAGES_EMPTY": {
+    "type": "STRING",
+    "value": "No packages yet"
+  },
+  "ADMIN_PACKAGES_COLUMN_NAME": {
+    "type": "STRING",
+    "value": "Package"
+  },
+  "ADMIN_PACKAGES_COLUMN_CLINICS": {
+    "type": "STRING",
+    "value": "Clinics"
+  },
+  "ADMIN_PACKAGES_COLUMN_DURATION": {
+    "type": "STRING",
+    "value": "Duration"
+  },
+  "ADMIN_PACKAGES_COLUMN_SERVICES": {
+    "type": "STRING",
+    "value": "Services"
+  },
+  "ADMIN_PACKAGES_MONTHS": {
+    "type": "STRING",
+    "value": "{n} months"
+  },
+  "ADMIN_PACKAGES_OTHER_CLINICS": {
+    "type": "STRING",
+    "value": "+{n} other clinics"
+  },
+  "ADMIN_PACKAGES_SESSIONS_COUNT": {
+    "type": "STRING",
+    "value": "{label} × {n}"
+  },
+  "ADMIN_PACKAGES_TRIALS_COUNT": {
+    "type": "STRING",
+    "value": "{n} free trial"
+  },
+  "ADMIN_PACKAGE_FORM_TITLE_NEW": {
+    "type": "STRING",
+    "value": "New package"
+  },
+  "ADMIN_PACKAGE_FORM_TITLE_EDIT": {
+    "type": "STRING",
+    "value": "Edit package"
+  },
+  "ADMIN_PACKAGE_NAME_LABEL": {
+    "type": "STRING",
+    "value": "Package name"
+  },
+  "ADMIN_PACKAGE_NAME_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "e.g. Basic package"
+  },
+  "ADMIN_PACKAGE_NAME_ERROR": {
+    "type": "STRING",
+    "value": "Enter a unique package name of up to 60 characters."
+  },
+  "ADMIN_PACKAGE_CLINICS_LABEL": {
+    "type": "STRING",
+    "value": "Clinics"
+  },
+  "ADMIN_PACKAGE_CLINICS_ERROR": {
+    "type": "STRING",
+    "value": "Choose at least one clinic."
+  },
+  "ADMIN_PACKAGE_DURATION_LABEL": {
+    "type": "STRING",
+    "value": "Duration (months)"
+  },
+  "ADMIN_PACKAGE_DURATION_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "1 to 24"
+  },
+  "ADMIN_PACKAGE_DURATION_ERROR": {
+    "type": "STRING",
+    "value": "Enter a whole number from 1 to 24."
+  },
+  "ADMIN_PACKAGE_SERVICES_LABEL": {
+    "type": "STRING",
+    "value": "Services"
+  },
+  "ADMIN_PACKAGE_SESSIONS_LABEL": {
+    "type": "STRING",
+    "value": "Sessions"
+  },
+  "ADMIN_PACKAGE_TRIAL_LABEL": {
+    "type": "STRING",
+    "value": "Free trial"
+  },
+  "ADMIN_PACKAGE_SERVICES_ERROR": {
+    "type": "STRING",
+    "value": "Add at least one service with 1 or more sessions or trials."
+  },
+  "ADMIN_PACKAGE_SERVICES_RANGE_ERROR": {
+    "type": "STRING",
+    "value": "Sessions are 0 to 50 and free trials 0 to 3, whole numbers."
+  },
+  "ADMIN_PACKAGE_SERVICE_NO_PRACTITIONER": {
+    "type": "STRING",
+    "value": "No practitioner of this role is linked to the selected clinics."
+  },
+  "ADMIN_PACKAGE_SERVICE_NUTRITIONIST": {
+    "type": "STRING",
+    "value": "Dietitian"
+  },
+  "ADMIN_PACKAGE_SERVICE_GYM_TRAINER": {
+    "type": "STRING",
+    "value": "Personal trainer"
+  },
+  "ADMIN_PACKAGE_READ_ONLY_NOTE": {
+    "type": "STRING",
+    "value": "This package also belongs to clinics you do not manage, so only a Business Admin can change it."
+  },
+  "ADMIN_PACKAGE_SAVED_TOAST": {
+    "type": "STRING",
+    "value": "Package saved"
   }
 }

@@ -1,4 +1,5 @@
 import {
+  Package,
   Activity,
   Building2,
   Bell,
@@ -43,6 +44,7 @@ const NAV_ICONS: Record<string, LucideIcon> = {
   "medication-settings": Pill,
   "clinic-details": Building2,
   "masters-prescriptions": ScrollText,
+  packages: Package,
   "my-patients": Users,
   consultations: Calendar,
   prescribe: Pill,

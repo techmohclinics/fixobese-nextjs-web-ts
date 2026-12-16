@@ -6,7 +6,7 @@
 | Portal | Admin / Support |
 | Type | Feature |
 | Priority | P2 |
-| Initial status | TO DO |
+| Initial status | READY FOR REVIEW |
 | Blocked by | ERP B15 to B18 (packages) not built |
 | Depends on | ADM-076, FND-017 |
 | FRD reference | FRD_Fixobese_Admin_Appointment_Booking_docx.txt 9.1 |
@@ -61,3 +61,5 @@
 | TC-ADM-077-06 | API | P0 | Valid; then stale token | Save twice | Saved after OK; conflict on stale | AC-6 |
 | TC-ADM-077-07 | E2E | P2 | Inactive package | Open assign dialog | Not offered | AC-7 |
 | TC-ADM-077-LBL | Component | P1 | Task finished | Check every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; render the screen with each label replaced by its key | No hard-coded English text is shown; a missing key fails the label check | all label keys |
+
+**Progress notes (2026-12-16)** — Builder dialog on the same page: name (required, 60), clinics (check boxes from `package_options`, so a Clinic Admin sees only their own), duration 1-24 whole months, one row per service (Endocrinologist, Dietitian, Personal trainer) with Sessions 0-50 and Free trial 0-3, Status Active / Inactive. A service row is disabled with the reason when none of the chosen clinics has staff for it. At least one row needs a session or trial. Save sends all three rows (the ERP drops empty ones) and `modified` on an edit; the ERP's messages (duplicate name, clinic outside scope, staff check) come back on the field or the form; 409 for a stale token. A package that also belongs to clinics the user does not manage (`can_edit` false) opens read only with an explanation. The success toast of the task is the dialog closing and the list reloading (the shared master page has no toast). Not tried against the real ERP (it writes packages). Assigning a package (ADM-078) and the in-use rule of the app stay with the ERP (B16 to B18).

@@ -52,6 +52,8 @@ type Props<Row extends Base, Draft, Options> = {
   toBody: (draft: Draft, row: Row | null) => unknown;
   fields: (args: FieldsArgs<Row, Draft, Options>) => ReactNode;
   now?: () => Date;
+  /** False for records that are never deleted, only made Inactive (packages). Default true. */
+  canDelete?: boolean;
 };
 
 /**
@@ -69,6 +71,7 @@ export default function MasterPage<Row extends Base, Draft, Options>({
   getName,
   labels,
   now = () => new Date(),
+  canDelete = true,
   select,
   toBody,
   toDraft,
@@ -161,7 +164,7 @@ export default function MasterPage<Row extends Base, Draft, Options>({
       <FormDialog
         mode={editing ? "edit" : "add"}
         onDelete={
-          editing
+          editing && canDelete
             ? async () => {
                 try {
                   await apiRequest(`${base}/delete`, {

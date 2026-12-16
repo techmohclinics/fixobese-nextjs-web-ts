@@ -922,3 +922,143 @@ describe("ADM-033 wellbeing history route", () => {
     expect((await GET(new Request("https://p.test/x"), ctx)).status).toBe(404);
   });
 });
+
+describe("ADM-076/077 packages route", () => {
+  const erpPkg = (over: object = {}) => ({
+    id: "FXP-00001",
+    package_name: "Basic package",
+    months: 3,
+    active: true,
+    can_edit: true,
+    clinics: [{ id: "T1", name: "Fixobese Surat" }],
+    other_clinics: 0,
+    services: [
+      {
+        service: "endocrinologist",
+        label: "Endocrinologist",
+        sessions: 2,
+        free_trials: 1,
+      },
+    ],
+    modified: "m1",
+    updated: "2026-12-10T10:00:00Z",
+    ...over,
+  });
+  it("TC-ADM-077-07 lists the packages with the builder options; a save sends the ERP's field names; a stale token is 409 and a foreign clinic 403", async () => {
+    server.use(
+      http.get(`${V1}portal.packages.packages`, () =>
+        HttpResponse.json({ data: { count: 1, packages: [erpPkg()] } }),
+      ),
+      http.get(`${V1}portal.packages.package_options`, () =>
+        HttpResponse.json({
+          data: {
+            clinics: [
+              {
+                id: "T1",
+                name: "Fixobese Surat",
+                is_live: true,
+                services: ["endocrinologist"],
+              },
+            ],
+            services: [
+              {
+                service: "endocrinologist",
+                label: "Endocrinologist",
+                sessions: 0,
+                free_trials: 0,
+              },
+            ],
+          },
+        }),
+      ),
+    );
+    const { GET, POST } = await import("@/app/api/masters/packages/route");
+    const got = await (await GET()).json();
+    expect(got.data.rows[0]).toMatchObject({
+      id: "FXP-00001",
+      name: "Basic package",
+      canEdit: true,
+      services: [{ freeTrials: 1 }],
+    });
+    expect(got.data.options.clinics[0]).toMatchObject({
+      id: "T1",
+      services: ["endocrinologist"],
+    });
+    let sent: Record<string, unknown> = {};
+    server.use(
+      http.post(`${V1}portal.packages.save_package`, async ({ request }) => {
+        sent = (await request.json()) as Record<string, unknown>;
+        return HttpResponse.json({ data: erpPkg() });
+      }),
+    );
+    const call = (body: unknown) =>
+      POST(
+        new Request("https://p.test/x", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify(body),
+        }),
+      );
+    const body = {
+      id: "FXP-00001",
+      modified: "m1",
+      name: "Basic package",
+      months: 3,
+      clinics: ["T1"],
+      active: true,
+      services: [{ service: "endocrinologist", sessions: 2, freeTrials: 1 }],
+    };
+    expect((await call(body)).status).toBe(200);
+    expect(sent).toEqual({
+      id: "FXP-00001",
+      modified: "m1",
+      package_name: "Basic package",
+      months: 3,
+      clinics: ["T1"],
+      active: true,
+      services: [{ service: "endocrinologist", sessions: 2, free_trials: 1 }],
+    });
+    server.use(
+      http.post(`${V1}portal.packages.save_package`, () =>
+        HttpResponse.json(
+          { error: { code: "CONFLICT", message: "x" } },
+          { status: 409 },
+        ),
+      ),
+    );
+    expect((await call(body)).status).toBe(409);
+    server.use(
+      http.post(`${V1}portal.packages.save_package`, () =>
+        HttpResponse.json(
+          {
+            error: {
+              code: "OUT_OF_SCOPE",
+              message: "Choose only clinics you manage.",
+            },
+          },
+          { status: 403 },
+        ),
+      ),
+    );
+    expect((await call(body)).status).toBe(403);
+    server.use(
+      http.post(`${V1}portal.packages.save_package`, () =>
+        HttpResponse.json(
+          {
+            error: {
+              code: "VALIDATION_ERROR",
+              message: "x",
+              fields: {
+                package_name: "A package with this name already exists.",
+              },
+            },
+          },
+          { status: 422 },
+        ),
+      ),
+    );
+    expect((await (await call(body)).json()).error.fieldErrors).toEqual({
+      name: ["A package with this name already exists."],
+    });
+  });
+});

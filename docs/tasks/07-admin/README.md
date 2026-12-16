@@ -48,7 +48,7 @@ Source of truth: the six Admin FRDs in `D:\fixobese\BA Docs` (Admin & Super-admi
 | [S2 Book, change and cancel](s2-book-change-cancel/README.md) | 9 | 82 | 7 TO DO · 2 WAITING EXTERNAL |
 | [S3 Counselling sessions and call-backs](s3-counselling-and-call-backs/README.md) | 6 | 54 | 4 TO DO · 2 WAITING EXTERNAL |
 | [S4 Online visit links, practitioner schedules and booking rules](s4-online-links-schedules-rules/README.md) | 4 | 30 | 1 TO DO · 2 WAITING EXTERNAL · 1 CANCELLED |
-| [S5 Packages and visits left](s5-packages-and-visits-left/README.md) | 4 | 32 | 2 TO DO · 2 WAITING EXTERNAL |
+| [S5 Packages and visits left](s5-packages-and-visits-left/README.md) | 4 | 32 | 2 WAITING EXTERNAL · 2 READY FOR REVIEW |
 | [S6 Patient activity, trainer and plan on behalf](s6-activity-patient-and-trainer-plan/README.md) | 12 | 97 | 2 TO DO · 10 WAITING EXTERNAL |
 | [S7 Activity masters and settings](s7-activity-masters-and-settings/README.md) | 5 | 43 | 5 WAITING EXTERNAL |
 | [S8 Scheduling and activity quality suites](s8-scheduling-activity-quality/README.md) | 3 | 24 | 3 BACKLOG |
