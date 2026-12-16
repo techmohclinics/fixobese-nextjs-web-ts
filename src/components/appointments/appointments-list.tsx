@@ -19,6 +19,7 @@ import type { ListParams } from "@/lib/list-state";
 import type { PlainUiLabelKey } from "@/types";
 import { cn } from "@/lib/utils";
 import AppointmentDetailsDialog from "@/components/appointments/appointment-details-dialog";
+import DayView from "@/components/appointments/day-view";
 import BookAppointmentDialog from "@/components/appointments/book-appointment-dialog";
 import { useClinicContext } from "@/components/shell/clinic-context";
 import Badge from "@/components/ui/badge";
@@ -394,6 +395,7 @@ export default function AppointmentsList({ canBook }: { canBook: boolean }) {
           total={data?.total ?? 0}
         />
       </div>
+      {canBook ? <DayView onOpen={openDetails} /> : null}
     </div>
   );
 }

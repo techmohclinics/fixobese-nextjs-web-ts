@@ -6,7 +6,7 @@
 | Portal | Admin / Support |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | TO DO |
+| Initial status | READY FOR REVIEW |
 | Blocked by | none |
 | Depends on | ADM-051, ADM-050 |
 | FRD reference | FRD_Fixobese_Admin_Appointment_Booking_docx.txt 3.4, 8 |
@@ -55,3 +55,5 @@ UI wording: the FRD (copied from the app) says Nutritionist and Gym trainer; the
 | TC-ADM-054-06 | Authz | P0 | Clinic id of another clinic | Call day_view | 403, not-found state | AC-7 |
 | TC-ADM-054-07 | Authz | P0 | Counsellor without appointment.book | Open page | Day view hidden, API 403 | AC-8 |
 | TC-ADM-054-LBL | Component | P1 | Task finished | Check every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; render the screen with each label replaced by its key | No hard-coded English text is shown; a missing key fails the label check | all label keys |
+
+**Progress notes (2026-12-16)** — The day view sits under the Appointments table, drawn only with `appointment.book`. `GET /api/appointments/day-view` calls `portal.scheduling.day_view` (clinic and day optional); an out-of-scope clinic is a 404 and the UI shows the not-found text. Day chips come from the ERP's `days` (at most 6, today shown as 'Today'); one column per practitioner (service name plus practitioner), tiles ordered by time with patient and mode, 'link pending' badge, and a tile opens the details dialog through the same `?appointment=` URL as the list. The clinic is the sidebar one when chosen, else the user's only clinic, with a selector when there are several. Empty day shows 'No appointments on this day'. Not verified in a browser.

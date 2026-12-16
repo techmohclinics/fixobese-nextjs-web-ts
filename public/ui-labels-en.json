@@ -5994,5 +5994,37 @@
   "ADMIN_SCHED_ERROR_NO_NUTRITIONIST": {
     "type": "STRING",
     "value": "No dietitian free right after — pick another time"
+  },
+  "ADMIN_DAYVIEW_TITLE": {
+    "type": "STRING",
+    "value": "Day view"
+  },
+  "ADMIN_DAYVIEW_TODAY_CHIP": {
+    "type": "STRING",
+    "value": "Today"
+  },
+  "ADMIN_DAYVIEW_CLINIC_LABEL": {
+    "type": "STRING",
+    "value": "Clinic"
+  },
+  "ADMIN_DAYVIEW_LINK_PENDING_BADGE": {
+    "type": "STRING",
+    "value": "link pending"
+  },
+  "ADMIN_DAYVIEW_EMPTY": {
+    "type": "STRING",
+    "value": "No appointments on this day"
+  },
+  "ADMIN_DAYVIEW_DAYS_ARIA": {
+    "type": "STRING",
+    "value": "Choose a day"
+  },
+  "ADMIN_DAYVIEW_TILE_ARIA": {
+    "type": "STRING",
+    "value": "{time}, {patient}, {mode}"
+  },
+  "ADMIN_DAYVIEW_LOAD_ERROR": {
+    "type": "STRING",
+    "value": "The day view can't be loaded right now."
   }
 }

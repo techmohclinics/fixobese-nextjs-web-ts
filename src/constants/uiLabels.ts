@@ -1647,6 +1647,14 @@ export const UI_LABEL = {
   ADMIN_SCHED_ERROR_SLOT_TAKEN: "That slot was just taken — pick another time",
   ADMIN_SCHED_ERROR_NO_NUTRITIONIST:
     "No dietitian free right after — pick another time",
+  ADMIN_DAYVIEW_TITLE: "Day view",
+  ADMIN_DAYVIEW_TODAY_CHIP: "Today",
+  ADMIN_DAYVIEW_CLINIC_LABEL: "Clinic",
+  ADMIN_DAYVIEW_LINK_PENDING_BADGE: "link pending",
+  ADMIN_DAYVIEW_EMPTY: "No appointments on this day",
+  ADMIN_DAYVIEW_DAYS_ARIA: "Choose a day",
+  ADMIN_DAYVIEW_TILE_ARIA: "{time}, {patient}, {mode}",
+  ADMIN_DAYVIEW_LOAD_ERROR: "The day view can't be loaded right now.",
 } as const;
 
 export type UiLabelKey = keyof typeof UI_LABEL;

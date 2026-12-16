@@ -342,3 +342,72 @@ export const CANCEL_REASONS = [
   "Doctor unavailable",
   "Clinic closed that day",
 ] as const;
+
+const dayView = z.object({
+  clinic: z.string(),
+  days: z.array(z.string()),
+  day: z.string(),
+  columns: z.array(
+    z.object({
+      practitioner: person,
+      visits: z.array(
+        z.object({
+          appointment: z.string(),
+          starts_at: z.string(),
+          minutes: z.number(),
+          patient: z.object({ id: z.string(), name: z.string().nullable() }),
+          mode: z.string(),
+          status: z.string(),
+          link_pending: z.boolean(),
+        }),
+      ),
+    }),
+  ),
+});
+export type DayView = {
+  clinic: string;
+  days: string[];
+  day: string;
+  columns: {
+    practitionerId: string;
+    practitionerName: string;
+    service: string | null;
+    visits: {
+      id: string;
+      startsAt: string;
+      minutes: number;
+      patientName: string | null;
+      online: boolean;
+      status: string;
+      linkPending: boolean;
+    }[];
+  }[];
+};
+export const mapDayView = (data: unknown): DayView => {
+  const d = dayView.parse(data);
+  return {
+    clinic: d.clinic,
+    days: d.days,
+    day: d.day,
+    columns: d.columns.map((c) => ({
+      practitionerId: c.practitioner.id,
+      practitionerName: c.practitioner.name ?? c.practitioner.id,
+      service: c.practitioner.service ?? null,
+      visits: [...c.visits]
+        .sort((a, b) => a.starts_at.localeCompare(b.starts_at))
+        .map((v) => ({
+          id: v.appointment,
+          startsAt: v.starts_at,
+          minutes: v.minutes,
+          patientName: v.patient.name,
+          online: v.mode === "online",
+          status: v.status,
+          linkPending: v.link_pending,
+        })),
+    })),
+  };
+};
+
+/** Today's date (YYYY-MM-DD) in clinic time. */
+export const clinicToday = (now = new Date()) =>
+  new Intl.DateTimeFormat("en-CA", { timeZone: CLINIC_TZ }).format(now);

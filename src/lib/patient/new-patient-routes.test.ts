@@ -1646,3 +1646,75 @@ describe("ADM-064/065 move, cancel and free-time routes", () => {
     expect((await POST(post({}), ctx)).status).toBe(404);
   });
 });
+
+describe("ADM-054 day view route", () => {
+  it("TC-ADM-054-08 asks for the clinic and day, orders each column's visits by time, and an out-of-scope clinic is 404", async () => {
+    let asked = "";
+    server.use(
+      http.get(`${V1}portal.scheduling.day_view`, ({ request }) => {
+        asked = new URL(request.url).search;
+        return HttpResponse.json({
+          data: {
+            clinic: "T1",
+            days: ["2099-12-15"],
+            day: "2099-12-15",
+            columns: [
+              {
+                practitioner: {
+                  id: "P",
+                  name: "Dr Rao",
+                  role: "Endocrinologist",
+                  service: "endocrinologist",
+                },
+                visits: [
+                  {
+                    appointment: "B",
+                    starts_at: "2099-12-15T07:00:00.000Z",
+                    minutes: 30,
+                    patient: { id: "FXO-2", name: "B" },
+                    mode: "in_person",
+                    status: "Booked",
+                    link_pending: false,
+                  },
+                  {
+                    appointment: "A",
+                    starts_at: "2099-12-15T05:00:00.000Z",
+                    minutes: 30,
+                    patient: { id: "FXO-1", name: "A" },
+                    mode: "online",
+                    status: "Booked",
+                    link_pending: true,
+                  },
+                ],
+              },
+            ],
+          },
+        });
+      }),
+    );
+    const { GET } = await import("@/app/api/appointments/day-view/route");
+    const ok = await (
+      await GET(new Request("https://p.test/x?clinic=T1&day=2099-12-15"))
+    ).json();
+    expect(asked).toContain("clinic=T1");
+    expect(asked).toContain("day=2099-12-15");
+    expect(ok.data.columns[0].visits.map((v: { id: string }) => v.id)).toEqual([
+      "A",
+      "B",
+    ]);
+    expect((await GET(new Request("https://p.test/x?day=soon"))).status).toBe(
+      422,
+    );
+    server.use(
+      http.get(`${V1}portal.scheduling.day_view`, () =>
+        HttpResponse.json(
+          { error: { code: "OUT_OF_SCOPE", message: "x" } },
+          { status: 403 },
+        ),
+      ),
+    );
+    expect((await GET(new Request("https://p.test/x?clinic=T9"))).status).toBe(
+      404,
+    );
+  });
+});

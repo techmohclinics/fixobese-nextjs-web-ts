@@ -5,7 +5,8 @@ import { renderWithProviders } from "@/test/render";
 import { navigation } from "@/test/mock-navigation";
 import { AppError } from "@/lib/errors/app-error";
 import AppointmentsList from "@/components/appointments/appointments-list";
-import { mapAppointments } from "@/lib/appointments";
+import { clinicToday, mapAppointments, mapDayView } from "@/lib/appointments";
+const clinicTodayText = () => clinicToday();
 
 vi.mock("next/navigation", async () => await import("@/test/mock-navigation"));
 const request = vi.fn();
@@ -14,6 +15,7 @@ vi.mock("@/lib/api/client", async (orig) => ({
   apiRequest: (...args: unknown[]) => request(...args),
 }));
 afterEach(() => {
+  dayView = dayViewAnswer();
   navigation.reset("/appointments");
   cleanup();
   vi.clearAllMocks();
@@ -62,12 +64,30 @@ const answer = (rows: object[], over: object = {}) => ({
     ...over,
   }),
 });
+
+const dayViewAnswer = (over: object = {}) => ({
+  clinic: "T1",
+  days: ["2099-12-15", "2099-12-16"],
+  day: "2099-12-15",
+  columns: [],
+  ...over,
+});
+let dayView: object = dayViewAnswer();
+/** The list answer for the list, the day view's own answer for the day view. */
+const serveList = (listAnswer: unknown) =>
+  request.mockImplementation(async (path: string) => {
+    if (path === "/api/appointments/day-view")
+      return { data: mapDayView(dayView) };
+    if (path === "/api/patients/clinics")
+      return { data: { clinics: [{ id: "T1", name: "Fixobese Surat" }] } };
+    return listAnswer;
+  });
 const show = (canBook = true) =>
   renderWithProviders(<AppointmentsList canBook={canBook} />);
 
 describe("ADM-051 appointments list", () => {
   it("TC-ADM-051-01 opens on Upcoming, each tab shows its count, and the ERP is asked for the tab", async () => {
-    request.mockResolvedValue(answer([erpRow()]));
+    serveList(answer([erpRow()]));
     show();
     expect(
       await screen.findByRole("tab", { name: "Upcoming (12)" }),
@@ -82,7 +102,7 @@ describe("ADM-051 appointments list", () => {
   });
 
   it("TC-ADM-051-02 choosing a tab keeps it in the URL and loads that tab", async () => {
-    request.mockResolvedValue(answer([erpRow()]));
+    serveList(answer([erpRow()]));
     show();
     await userEvent.click(
       await screen.findByRole("tab", { name: "Past (40)" }),
@@ -94,7 +114,7 @@ describe("ADM-051 appointments list", () => {
   });
 
   it("TC-ADM-051-03 the service filter is sent to the ERP and kept in the URL", async () => {
-    request.mockResolvedValue(answer([erpRow()]));
+    serveList(answer([erpRow()]));
     show();
     await userEvent.selectOptions(
       await screen.findByRole("combobox", { name: "Service" }),
@@ -111,7 +131,7 @@ describe("ADM-051 appointments list", () => {
   });
 
   it("TC-ADM-051-06 a tab with no rows says 'No appointments in this tab'", async () => {
-    request.mockResolvedValue(answer([]));
+    serveList(answer([]));
     show();
     expect(
       await screen.findByText("No appointments in this tab"),
@@ -119,7 +139,7 @@ describe("ADM-051 appointments list", () => {
   });
 
   it("TC-ADM-051-07 the Book button shows only with appointment.book", async () => {
-    request.mockResolvedValue(answer([erpRow()]));
+    serveList(answer([erpRow()]));
     show(false);
     await screen.findByRole("tab", { name: "Upcoming (12)" });
     expect(
@@ -133,7 +153,7 @@ describe("ADM-051 appointments list", () => {
   });
 
   it("TC-ADM-051-08 a failed load shows Try again and the tab counts keep their last values", async () => {
-    request.mockResolvedValueOnce(answer([erpRow()]));
+    serveList(answer([erpRow()]));
     show();
     await screen.findByRole("tab", { name: "Upcoming (12)" });
     request.mockRejectedValueOnce(
@@ -149,7 +169,7 @@ describe("ADM-051 appointments list", () => {
 
 describe("ADM-052 appointment rows", () => {
   it("TC-ADM-052-01 a row shows the patient, appointment, time, attend, booked by, status and what the patient can change", async () => {
-    request.mockResolvedValue(answer([erpRow()]));
+    serveList(answer([erpRow()]));
     show();
     const row = (await screen.findByText("Rohan Desai")).closest("tr")!;
     expect(row).toHaveTextContent("FXO-0012");
@@ -163,7 +183,7 @@ describe("ADM-052 appointment rows", () => {
   });
 
   it("TC-ADM-052-02 an online row says link sent or Link pending and never prints the URL", async () => {
-    request.mockResolvedValue(
+    serveList(
       answer([
         erpRow({
           appointment: "A1",
@@ -191,9 +211,7 @@ describe("ADM-052 appointment rows", () => {
   });
 
   it("TC-ADM-052-03 a missing patient record says 'New patient'", async () => {
-    request.mockResolvedValue(
-      answer([erpRow({ patient: { id: "FXO-9", name: null } })]),
-    );
+    serveList(answer([erpRow({ patient: { id: "FXO-9", name: null } })]));
     show();
     expect(await screen.findByText("New patient")).toBeVisible();
   });
@@ -207,7 +225,7 @@ describe("ADM-052 appointment rows", () => {
       "Didn't Attend",
       "Cancelled",
     ];
-    request.mockResolvedValue(
+    serveList(
       answer(
         statuses.map((status, i) =>
           erpRow({ appointment: `A${i}`, status, patient_can_change: null }),
@@ -230,7 +248,7 @@ describe("ADM-052 appointment rows", () => {
           can_cancel: false,
         },
       });
-    request.mockResolvedValue(
+    serveList(
       answer([
         c("until", "2099-12-14T05:30:00.000Z"),
         c("closed", null),
@@ -250,7 +268,7 @@ describe("ADM-052 appointment rows", () => {
   });
 
   it("TC-ADM-052-06 a paired visit shows 'Same visit' with the other half's service and time", async () => {
-    request.mockResolvedValue(
+    serveList(
       answer([
         erpRow({
           same_visit: {
@@ -270,7 +288,7 @@ describe("ADM-052 appointment rows", () => {
 
 describe("ADM-053 outcome banner", () => {
   it("TC-ADM-053-01 three visits needing an outcome show the plural banner; Show opens the Past tab", async () => {
-    request.mockResolvedValue(answer([erpRow()], { needing_outcome: 3 }));
+    serveList(answer([erpRow()], { needing_outcome: 3 }));
     show();
     expect(
       await screen.findByText(
@@ -282,7 +300,7 @@ describe("ADM-053 outcome banner", () => {
   });
 
   it("TC-ADM-053-02 one visit uses the singular wording", async () => {
-    request.mockResolvedValue(answer([erpRow()], { needing_outcome: 1 }));
+    serveList(answer([erpRow()], { needing_outcome: 1 }));
     show();
     expect(
       await screen.findByText(
@@ -292,7 +310,7 @@ describe("ADM-053 outcome banner", () => {
   });
 
   it("TC-ADM-053-04 with none needing an outcome there is no banner", async () => {
-    request.mockResolvedValue(answer([erpRow()]));
+    serveList(answer([erpRow()]));
     show();
     await screen.findByRole("tab", { name: "Upcoming (12)" });
     expect(screen.queryByRole("button", { name: "Show" })).toBeNull();
@@ -302,28 +320,36 @@ describe("ADM-053 outcome banner", () => {
 describe("ADM-055 details from the list", () => {
   it("TC-ADM-055-09 the Details button puts the visit in the URL, and the dialog asks for it", async () => {
     request.mockImplementation(async (path: string) =>
-      path === "/api/appointments"
-        ? answer([erpRow()])
-        : {
-            data: {
-              id: "HLC-APP-1",
-              patient: { id: "FXO-0012", name: "Rohan Desai", mobile: null },
-              service: "endocrinologist",
-              practitionerName: "Dr Rao",
-              startsAt: "2099-12-15T05:30:00.000Z",
-              minutes: 30,
-              online: false,
-              clinic: "S",
-              provider: null,
-              linkUrl: null,
-              bookedBy: "Clinic",
-              status: "Booked",
-              canChange: null,
-              sameVisit: null,
-              cancelled: null,
-              history: [],
-            },
-          },
+      path === "/api/appointments/day-view"
+        ? { data: mapDayView(dayView) }
+        : path === "/api/patients/clinics"
+          ? { data: { clinics: [{ id: "T1", name: "S" }] } }
+          : path === "/api/appointments"
+            ? answer([erpRow()])
+            : {
+                data: {
+                  id: "HLC-APP-1",
+                  patient: {
+                    id: "FXO-0012",
+                    name: "Rohan Desai",
+                    mobile: null,
+                  },
+                  service: "endocrinologist",
+                  practitionerName: "Dr Rao",
+                  startsAt: "2099-12-15T05:30:00.000Z",
+                  minutes: 30,
+                  online: false,
+                  clinic: "S",
+                  provider: null,
+                  linkUrl: null,
+                  bookedBy: "Clinic",
+                  status: "Booked",
+                  canChange: null,
+                  sameVisit: null,
+                  cancelled: null,
+                  history: [],
+                },
+              },
     );
     show();
     await userEvent.click(
@@ -336,5 +362,153 @@ describe("ADM-055 details from the list", () => {
     expect(
       request.mock.calls.some((c) => c[0] === "/api/appointments/HLC-APP-1"),
     ).toBe(true);
+  });
+});
+
+describe("ADM-054 day view", () => {
+  const visit = (over: object = {}) => ({
+    appointment: "HLC-APP-7",
+    starts_at: "2099-12-15T05:30:00.000Z",
+    minutes: 30,
+    patient: { id: "FXO-1", name: "Asha Rao" },
+    mode: "online",
+    status: "Booked",
+    link_pending: true,
+    ...over,
+  });
+  const column = (service: string, name: string, visits: object[]) => ({
+    practitioner: { id: `P-${name}`, name, role: "x", service },
+    visits,
+  });
+
+  it("TC-ADM-054-01 shows day chips with Today first and one column per practitioner with ordered tiles", async () => {
+    dayView = dayViewAnswer({
+      days: [clinicTodayText(), "2099-12-16"],
+      day: clinicTodayText(),
+      columns: [
+        column("endocrinologist", "Dr Rao", [
+          visit({
+            appointment: "B",
+            starts_at: "2099-12-15T06:30:00.000Z",
+            patient: { id: "FXO-2", name: "Late Patient" },
+            mode: "in_person",
+            link_pending: false,
+          }),
+          visit(),
+        ]),
+        column("nutritionist", "Hetal", [
+          visit({ appointment: "C", link_pending: false, mode: "in_person" }),
+        ]),
+      ],
+    });
+    serveList(answer([erpRow()]));
+    show();
+    const chips = await screen.findByRole("list", { name: "Choose a day" });
+    expect(
+      within(chips).getByRole("button", { name: "Today" }),
+    ).toHaveAttribute("aria-pressed", "true");
+    expect(
+      await screen.findByRole("heading", { name: "Endocrinologist · Dr Rao" }),
+    ).toBeVisible();
+    expect(
+      screen.getByRole("heading", { name: "Dietitian · Hetal" }),
+    ).toBeVisible();
+    const tiles = screen.getAllByRole("button", {
+      name: /, (In person|Online)$/,
+    });
+    expect(tiles[0]).toHaveAccessibleName("11:00 AM, Asha Rao, Online");
+    expect(tiles[1]).toHaveAccessibleName("12:00 PM, Late Patient, In person");
+  });
+
+  it("TC-ADM-054-02 an online visit without a link shows 'link pending'", async () => {
+    dayView = dayViewAnswer({
+      columns: [column("endocrinologist", "Dr Rao", [visit()])],
+    });
+    serveList(answer([erpRow()]));
+    show();
+    expect(await screen.findByText("link pending")).toBeVisible();
+  });
+
+  it("TC-ADM-054-03 clicking a tile opens that visit's details", async () => {
+    dayView = dayViewAnswer({
+      columns: [column("endocrinologist", "Dr Rao", [visit()])],
+    });
+    request.mockImplementation(async (path: string) => {
+      if (path === "/api/appointments/day-view")
+        return { data: mapDayView(dayView) };
+      if (path === "/api/patients/clinics")
+        return { data: { clinics: [{ id: "T1", name: "S" }] } };
+      if (path.startsWith("/api/appointments/HLC"))
+        return new Promise(() => {});
+      return answer([erpRow()]);
+    });
+    show();
+    await userEvent.click(
+      await screen.findByRole("button", { name: "11:00 AM, Asha Rao, Online" }),
+    );
+    await waitFor(() =>
+      expect(navigation.url).toContain("appointment=HLC-APP-7"),
+    );
+  });
+
+  it("TC-ADM-054-05 a day with no visits says so", async () => {
+    serveList(answer([erpRow()]));
+    show();
+    expect(
+      await screen.findByText("No appointments on this day"),
+    ).toBeVisible();
+  });
+
+  it("TC-ADM-054-06 a clinic outside the user's scope shows the not-found text", async () => {
+    request.mockImplementation(async (path: string) => {
+      if (path === "/api/appointments/day-view")
+        throw new AppError({ kind: "not_found", status: 404 });
+      if (path === "/api/patients/clinics")
+        return { data: { clinics: [{ id: "T1", name: "S" }] } };
+      return answer([erpRow()]);
+    });
+    show();
+    expect(
+      await screen.findByText("We couldn't find what you were looking for."),
+    ).toBeVisible();
+  });
+
+  it("TC-ADM-054-04 with several clinics a selector shows and the day view is asked for the chosen clinic", async () => {
+    request.mockImplementation(async (path: string) => {
+      if (path === "/api/appointments/day-view")
+        return { data: mapDayView(dayView) };
+      if (path === "/api/patients/clinics")
+        return {
+          data: {
+            clinics: [
+              { id: "T1", name: "Fixobese Surat" },
+              { id: "T2", name: "Fixobese Pune" },
+            ],
+          },
+        };
+      return answer([erpRow()]);
+    });
+    show();
+    const select = await screen.findByRole("combobox", { name: "Clinic" });
+    await userEvent.selectOptions(select, "Fixobese Pune");
+    await waitFor(() =>
+      expect(
+        request.mock.calls.some(
+          (c) =>
+            c[0] === "/api/appointments/day-view" &&
+            c[1]?.params?.clinic === "T2",
+        ),
+      ).toBe(true),
+    );
+  });
+
+  it("TC-ADM-054-07 without appointment.book the day view is not drawn and not asked for", async () => {
+    serveList(answer([erpRow()]));
+    show(false);
+    await screen.findByRole("tab", { name: "Upcoming (12)" });
+    expect(screen.queryByText("Day view")).toBeNull();
+    expect(
+      request.mock.calls.some((c) => c[0] === "/api/appointments/day-view"),
+    ).toBe(false);
   });
 });
