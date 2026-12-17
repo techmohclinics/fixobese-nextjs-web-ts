@@ -29,6 +29,7 @@ This folder holds the work breakdown. Every task is self-contained: description,
 - In-use master deletion: archive/deactivate instead of delete until the client confirms.
 - Backend is ERPNext. Endpoint contracts are pending, so tasks that call ERPNext use typed adapters against a contract placeholder and are marked `WAITING EXTERNAL` for the contract piece.
 - Never show a success state unless the server confirmed it.
+- **Responsive range (decided 2026-12-17): every portal screen works from phone to desktop, and tablets (768 px portrait and 1024 px landscape) are a supported size.** Below 1024 px the side menu becomes a drawer; the page must never scroll sideways except inside a data table; buttons are 40 px high (44 px on Trainer marking, which is a phone and tablet screen). Every new screen is checked at 360, 768 and 1024 px before it is marked READY FOR REVIEW (see `RESPONSIVE-CHECK.md`).
 
 ## UI labels rule (mandatory, every task)
 

@@ -49,6 +49,10 @@ Written after building against `web-portal-api-guide-v3.md`. Each question says 
 - The task text lists Psychologist and says saving unlocks calendars in the patient app. The guide says Psychologist is refused and nothing unlocks (P18). Confirm both are intended.
 - `cards` has no search or filter and includes inactive patients. Can it take a name search and an active-only filter? With many patients the doctor has to page through all of them.
 
+### 12. Uploading a document from the portal (ADM-114, ADM-115)
+- The browser sends the file straight to the signed link from `files.init_upload`. Is CORS on the S3 bucket set to allow a PUT from the portal's address (the guide says it is not verified from code)? Can we have a test patient and bucket to try one real upload?
+- Same for `files.get_url` downloads: confirm the bucket allows the portal's address.
+
 ## C. Screens with no endpoint at all
 - Clinic details, Reminder rules, Messages to patients, Resources & videos (ADM-038 to 041).
 - Medication settings (ADM-109).
