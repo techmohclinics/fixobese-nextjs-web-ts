@@ -8358,5 +8358,57 @@
   "ADMIN_LABS_EMPTY": {
     "type": "STRING",
     "value": "No lab tests are set up yet."
+  },
+  "ADMIN_KPI_STRIP_ARIA": {
+    "type": "STRING",
+    "value": "Today at a glance"
+  },
+  "ADMIN_KPI_APPOINTMENTS_TODAY_LABEL": {
+    "type": "STRING",
+    "value": "Appointments today"
+  },
+  "ADMIN_KPI_FIRST_CONSULT_REQUESTS_LABEL": {
+    "type": "STRING",
+    "value": "First-consult requests"
+  },
+  "ADMIN_KPI_RED_FLAGS_OPEN_LABEL": {
+    "type": "STRING",
+    "value": "Red flags open"
+  },
+  "ADMIN_KPI_COUNSELLOR_CONSULTS_OPEN_LABEL": {
+    "type": "STRING",
+    "value": "Counsellor consults open"
+  },
+  "ADMIN_KPI_VALUE_ARIA": {
+    "type": "STRING",
+    "value": "{label}: {value}"
+  },
+  "ADMIN_KPI_ERROR": {
+    "type": "STRING",
+    "value": "Could not load. Try again."
+  },
+  "ADMIN_ACTIVITY_EVENT_PATIENT_CREATED": {
+    "type": "STRING",
+    "value": "Added patient {patient}"
+  },
+  "ADMIN_ACTIVITY_EVENT_APP_LINK_SENT": {
+    "type": "STRING",
+    "value": "Sent the app link to {patient} by WhatsApp"
+  },
+  "ADMIN_ACTIVITY_EVENT_ASSESSMENT_SECTIONS": {
+    "type": "STRING",
+    "value": "Updated assessment sections: {sections}"
+  },
+  "ADMIN_ACTIVITY_EVENT_PROFILE_CHANGED": {
+    "type": "STRING",
+    "value": "Changed personal details"
+  },
+  "ADMIN_ACTIVITY_EVENT_SET_ACTIVE": {
+    "type": "STRING",
+    "value": "Marked {patient} {state}"
+  },
+  "ADMIN_ACTIVITY_EVENT_UNKNOWN": {
+    "type": "STRING",
+    "value": "Updated the record"
   }
 }

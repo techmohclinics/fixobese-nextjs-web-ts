@@ -7,6 +7,7 @@ import useUiLabels from "@/hooks/use-ui-label";
 import { apiRequest } from "@/lib/api/client";
 import { clockTime, type ApptList, type ApptRow } from "@/lib/appointments";
 import type { PlainUiLabelKey } from "@/types";
+import KpiStrip from "@/components/home/kpi-strip";
 import BookAppointmentDialog from "@/components/appointments/book-appointment-dialog";
 import { useClinicContext } from "@/components/shell/clinic-context";
 import Badge from "@/components/ui/badge";
@@ -39,10 +40,16 @@ type Match = { id: string; name: string | null };
 export default function AdminToday({
   canBook,
   canCreate,
+  canCallbacks = false,
+  canFlags = false,
   canView,
 }: {
   canBook: boolean;
   canCreate: boolean;
+  /** `callback.work`: the First-consult requests tile. */
+  canCallbacks?: boolean;
+  /** `wellbeing.view`: the Red flags open tile. */
+  canFlags?: boolean;
   canView: boolean;
 }) {
   const { getUiLabel: t } = useUiLabels();
@@ -161,6 +168,12 @@ export default function AdminToday({
           open={bookOpen}
         />
       ) : null}
+
+      <KpiStrip
+        canAppointments={canView}
+        canCallbacks={canCallbacks}
+        canFlags={canFlags}
+      />
 
       <div className="grid max-w-xl gap-2">
         <Input

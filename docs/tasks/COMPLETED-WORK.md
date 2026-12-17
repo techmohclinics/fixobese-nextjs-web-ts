@@ -9,11 +9,11 @@ Generated 2026-12-17 from the task files (`python docs/tasks/build-completed.py`
 | Foundation and sign-in (all portals) | 19 | 18 | 1 | 0 | 0 | 0 | 225 |
 | Shared patient screens (used by all portals) | 15 | 13 | 1 | 0 | 1 | 0 | 195 |
 | Endocrinologist portal | 31 | 24 | 3 | 2 | 2 | 0 | 291 |
-| Admin / Support portal | 141 | 84 | 0 | 26 | 15 | 16 | 671 |
+| Admin / Support portal | 141 | 85 | 1 | 26 | 13 | 16 | 679 |
 | Hardening and release (all portals) | 11 | 0 | 2 | 1 | 8 | 0 | 0 |
 | Dietitian portal | 30 | 0 | 0 | 17 | 13 | 0 | 0 |
 | Personal Trainer portal | 32 | 0 | 0 | 9 | 23 | 0 | 0 |
-| **Total** | **279** | **139** | **7** | **55** | **62** | **16** | **1382** |
+| **Total** | **279** | **140** | **8** | **55** | **60** | **16** | **1390** |
 
 The Dietitian and Personal Trainer portals have not been started (by decision). Their screens are listed in the task files but nothing is built yet.
 
@@ -153,7 +153,7 @@ The Dietitian and Personal Trainer portals have not been started (by decision). 
 
 | Module | Built | Of | Test cases |
 | --- | --: | --: | --: |
-| A1 Today and home | 2 | 4 | 17 |
+| A1 Today and home | 3 | 4 | 25 |
 | A2 Roles, capabilities and portal access | 3 | 4 | 24 |
 | A3 Patients list extras and Add patient | 5 | 6 | 45 |
 | A4 Patient details: admin cards and actions | 5 | 5 | 35 |
@@ -177,6 +177,7 @@ The Dietitian and Personal Trainer portals have not been started (by decision). 
 | ID | What was built | Priority | Test cases | Delivery note |
 | --- | --- | --- | --: | --- |
 | ADM-001 | Today header, patient search and quick actions | P1 | 9 | /home for the Admin portal now shows the Today screen (other roles keep their start). |
+| ADM-002 | Today KPI strip | P1 | 8 | Built kpi-strip.tsx on the Today home. |
 | ADM-003 | Today's schedule timeline | P1 | 8 | The 'Today's schedule' panel under the search, drawn only with appointment.view. |
 
 #### A2 Roles, capabilities and portal access
@@ -357,6 +358,7 @@ The Dietitian and Personal Trainer portals have not been started (by decision). 
 | Endocrinologist portal | END-029 | Endocrinologist ERPNext adapters |  |
 | Hardening and release (all portals) | HRD-003 | Accessibility audit and fixes | Automated part, first pass (jsdom axe, contrast and region rules off because jsdom cannot measure them): 0 violations on the screens built since the last pass: session requests (ADM-088), exercise… |
 | Hardening and release (all portals) | HRD-011 | UI-label audit (full-codebase scan) | Script scripts/audit-ui-labels.mjs (npm run labels:audit) and the first report in LABEL-AUDIT.md: AC-1, AC-2 (code side), AC-3 (list), AC-5 and AC-6 hold. |
+| Admin / Support portal | ADM-049 | Admin audit events and activity-log entries | Built the portal side. |
 
 ## 4. Waiting on the ERP team or a decision
 

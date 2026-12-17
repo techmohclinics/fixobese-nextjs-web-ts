@@ -6,7 +6,7 @@
 | Portal | Admin / Support (Admin, Super-admin, Counsellor) |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | TO DO |
+| Initial status | READY FOR REVIEW |
 | Blocked by | Red flags tile needs ERP C23/C26/C27 (wellbeing flags, `flag` always null); the tile shows '—' until then |
 | Depends on | FND-005, SHR-011, ADM-001, ADM-005 |
 | FRD reference | No FRD section covers the Today dashboard; source is the Figma 'Admin home' design and src/nav/admin.ts (see Open question); ERP guide 'What isn't built yet' |
@@ -50,3 +50,5 @@
 | TC-ADM-002-06 | Component | P2 | Fake timers | Advance 60 s visible, then hidden | Refetch once; no refetch while hidden | AC-6 |
 | TC-ADM-002-07 | Component | P2 | Zero visits | Load strip | '0' shown | AC-7 |
 | TC-ADM-002-LBL | Unit | P2 | none | Label check | Every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; rendering the screen with each label replaced by its key shows no hard-coded English text; a missing key fails the label check | all |
+
+**Progress notes (2026-12-17)** — Built `kpi-strip.tsx` on the Today home. Appointments today (`counts.today` of the appointments list), First-consult requests (`new` count of callbacks_list, links to /counselling-sessions) and Counsellor consults open (today's counselling visits that are Booked, Moved or Awaiting Outcome; Open question 1 assumed today only) each load and fail on their own with a Try again button. Red flags open shows '—' and is not a link until ERP C23/C26/C27 exist. A tile is drawn, and requested, only with its capability (`appointment.view`, `callback.work`, `wellbeing.view`). Tiles refetch every 60 s while the tab is visible. Tests TC-ADM-002-01 to 08 pass. Open: Open questions 1 and 2 need an answer; the flags count needs the ERP.

@@ -2291,6 +2291,21 @@ export const UI_LABEL = {
   ADMIN_LABS_CONFLICT_ERROR:
     "This record was changed by someone else. Reload and enter the values again.",
   ADMIN_LABS_EMPTY: "No lab tests are set up yet.",
+  ADMIN_KPI_STRIP_ARIA: "Today at a glance",
+  ADMIN_KPI_APPOINTMENTS_TODAY_LABEL: "Appointments today",
+  ADMIN_KPI_FIRST_CONSULT_REQUESTS_LABEL: "First-consult requests",
+  ADMIN_KPI_RED_FLAGS_OPEN_LABEL: "Red flags open",
+  ADMIN_KPI_COUNSELLOR_CONSULTS_OPEN_LABEL: "Counsellor consults open",
+  ADMIN_KPI_VALUE_ARIA: "{label}: {value}",
+  ADMIN_KPI_ERROR: "Could not load. Try again.",
+  ADMIN_ACTIVITY_EVENT_PATIENT_CREATED: "Added patient {patient}",
+  ADMIN_ACTIVITY_EVENT_APP_LINK_SENT:
+    "Sent the app link to {patient} by WhatsApp",
+  ADMIN_ACTIVITY_EVENT_ASSESSMENT_SECTIONS:
+    "Updated assessment sections: {sections}",
+  ADMIN_ACTIVITY_EVENT_PROFILE_CHANGED: "Changed personal details",
+  ADMIN_ACTIVITY_EVENT_SET_ACTIVE: "Marked {patient} {state}",
+  ADMIN_ACTIVITY_EVENT_UNKNOWN: "Updated the record",
 } as const;
 
 export type UiLabelKey = keyof typeof UI_LABEL;

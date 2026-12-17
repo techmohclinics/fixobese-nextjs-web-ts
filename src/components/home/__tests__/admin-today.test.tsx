@@ -222,7 +222,10 @@ describe("ADM-003 today's schedule", () => {
     expect(
       await screen.findByText("We could not load today's schedule."),
     ).toBeVisible();
-    expect(screen.getByRole("button", { name: "Try again" })).toBeVisible();
+    // The KPI tiles fail too (the mock fails every call); the schedule card is the last block.
+    expect(
+      screen.getAllByRole("button", { name: "Try again" }).at(-1),
+    ).toBeVisible();
   });
 
   it("TC-ADM-003-06 without appointment.view the panel is not drawn and nothing is requested", async () => {

@@ -6,7 +6,7 @@
 | Portal | Admin / Support (Admin, Super-admin, Counsellor) |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | TO DO |
+| Initial status | IN PROGRESS (portal side done; ERP contract checklist and the Activity panel wait on ERP B34) |
 | Blocked by | Showing the entries in the Comments & Activity panel needs ERP B34; the portal-side audit and the tests are buildable now |
 | Depends on | FND-015, SHR-007, ADM-008 |
 | FRD reference | FRD_Fixobese_Admin_Super_admin_Portal 8 (Every create, update and send action ... audit trail); FRD_Fixobese_Admin_Home_Profile_Settings 8.2 Audit |
@@ -48,3 +48,5 @@
 | TC-ADM-049-05 | Component | P2 | Events incl. unknown type | Render activity | Labels; fallback for unknown | AC-5 |
 | TC-ADM-049-06 | Unit | P0 | Canary secrets in request | Log through helper | Canaries absent | AC-6 |
 | TC-ADM-049-LBL | Unit | P2 | none | Label check | Every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; rendering the screen with each label replaced by its key shows no hard-coded English text; a missing key fails the label check | all |
+
+**Progress notes (2026-12-17)** — Built the portal side. `src/lib/audit/denied.ts` is called from `staffCall`, so every route that the ERP refuses (FORBIDDEN or OUT_OF_SCOPE) writes one audit entry with user, role, endpoint, one record id, outcome 'denied' and a UTC ms timestamp; no body, query values, tokens or ERP text. It never changes the answer to the browser. `src/lib/audit/admin-events.ts` maps the Admin event types to the six labels, with 'Updated the record' for an unknown type. Tests TC-ADM-049-01, 05 and 06 pass (canary secrets absent). Still open: AC-2 to AC-4 need the ERP sandbox contract run and ERP B34 for the panel.

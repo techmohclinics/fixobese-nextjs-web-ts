@@ -20,6 +20,8 @@ async function Start({
       <AdminToday
         canBook={can(me, "appointment.book")}
         canCreate={can(me, "patient.create")}
+        canCallbacks={can(me, "callback.work")}
+        canFlags={can(me, "wellbeing.view")}
         canView={can(me, "appointment.view")}
       />
     );
