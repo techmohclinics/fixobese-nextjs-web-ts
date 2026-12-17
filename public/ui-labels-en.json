@@ -8410,5 +8410,85 @@
   "ADMIN_ACTIVITY_EVENT_UNKNOWN": {
     "type": "STRING",
     "value": "Updated the record"
+  },
+  "ADMIN_PLAN_END_BUTTON": {
+    "type": "STRING",
+    "value": "End plan"
+  },
+  "ADMIN_PLAN_END_TITLE": {
+    "type": "STRING",
+    "value": "End plan"
+  },
+  "ADMIN_PLAN_END_REASON_LABEL": {
+    "type": "STRING",
+    "value": "Reason"
+  },
+  "ADMIN_PLAN_END_REASON_STOPPED": {
+    "type": "STRING",
+    "value": "Patient stopped training"
+  },
+  "ADMIN_PLAN_END_REASON_REPLACED": {
+    "type": "STRING",
+    "value": "Replaced by new plan"
+  },
+  "ADMIN_PLAN_END_REASON_MEDICAL": {
+    "type": "STRING",
+    "value": "Medical advice"
+  },
+  "ADMIN_PLAN_END_REASON_OTHER": {
+    "type": "STRING",
+    "value": "Other"
+  },
+  "ADMIN_PLAN_END_OTHER_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "Tell us why"
+  },
+  "ADMIN_PLAN_END_REASON_ERROR": {
+    "type": "STRING",
+    "value": "Choose a reason."
+  },
+  "ADMIN_PLAN_END_OTHER_ERROR": {
+    "type": "STRING",
+    "value": "Tell us why."
+  },
+  "ADMIN_PLAN_END_OTHER_MAX_ERROR": {
+    "type": "STRING",
+    "value": "Use 200 characters or fewer."
+  },
+  "ADMIN_PLAN_END_DONE_TOAST": {
+    "type": "STRING",
+    "value": "Plan ended"
+  },
+  "ADMIN_PLAN_END_ERROR": {
+    "type": "STRING",
+    "value": "We could not end the plan. Try again."
+  },
+  "ADMIN_PLAN_EXTEND_BUTTON": {
+    "type": "STRING",
+    "value": "Extend plan"
+  },
+  "ADMIN_PLAN_EXTEND_TITLE": {
+    "type": "STRING",
+    "value": "Extend plan"
+  },
+  "ADMIN_PLAN_EXTEND_WEEKS_LABEL": {
+    "type": "STRING",
+    "value": "Weeks to add (1 to 4)"
+  },
+  "ADMIN_PLAN_EXTEND_WEEKS_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "For example 2"
+  },
+  "ADMIN_PLAN_EXTEND_WEEKS_ERROR": {
+    "type": "STRING",
+    "value": "Enter a number from 1 to 4."
+  },
+  "ADMIN_PLAN_EXTEND_DONE_TOAST": {
+    "type": "STRING",
+    "value": "Plan extended"
+  },
+  "ADMIN_PLAN_EXTEND_ERROR": {
+    "type": "STRING",
+    "value": "We could not extend the plan. Try again."
   }
 }

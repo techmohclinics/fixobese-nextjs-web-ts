@@ -71,6 +71,8 @@ type Props = {
   canBook?: boolean;
   /** `trainer.assign`: Change / Assign trainer on the Activity tab. */
   canAssignTrainer?: boolean;
+  canEndPlan?: boolean;
+  canExtendPlan?: boolean;
   /** `document.manage`: rename, move, delete or remove a document in Records. */
   canManageDocuments?: boolean;
   /** `document.upload`: the Records tab shows + Upload document. */
@@ -105,6 +107,8 @@ export default function PatientDetails({
   canViewWellbeing = false,
   canBook = false,
   canAssignTrainer = false,
+  canEndPlan = false,
+  canExtendPlan = false,
   canManageDocuments = false,
   canUploadDocuments = false,
   canPrescribe = false,
@@ -355,7 +359,12 @@ export default function PatientDetails({
             ) : tab === "profile" ? (
               <ProfileTab canEdit={canEditDemographics} patientId={patientId} />
             ) : tab === "activity" ? (
-              <ActivityTab canAssign={canAssignTrainer} patientId={patientId} />
+              <ActivityTab
+                canAssign={canAssignTrainer}
+                canEndPlan={canEndPlan}
+                canExtendPlan={canExtendPlan}
+                patientId={patientId}
+              />
             ) : tab === "records" ? (
               <RecordsTab
                 canManage={canManageDocuments}

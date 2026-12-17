@@ -9,11 +9,11 @@ Generated 2026-12-17 from the task files (`python docs/tasks/build-completed.py`
 | Foundation and sign-in (all portals) | 19 | 18 | 1 | 0 | 0 | 0 | 225 |
 | Shared patient screens (used by all portals) | 15 | 13 | 1 | 0 | 1 | 0 | 195 |
 | Endocrinologist portal | 31 | 24 | 3 | 2 | 2 | 0 | 291 |
-| Admin / Support portal | 141 | 85 | 1 | 26 | 13 | 16 | 679 |
+| Admin / Support portal | 141 | 86 | 1 | 25 | 13 | 16 | 686 |
 | Hardening and release (all portals) | 11 | 0 | 2 | 1 | 8 | 0 | 0 |
 | Dietitian portal | 30 | 0 | 0 | 17 | 13 | 0 | 0 |
 | Personal Trainer portal | 32 | 0 | 0 | 9 | 23 | 0 | 0 |
-| **Total** | **279** | **140** | **8** | **55** | **60** | **16** | **1390** |
+| **Total** | **279** | **141** | **8** | **54** | **60** | **16** | **1397** |
 
 The Dietitian and Personal Trainer portals have not been started (by decision). Their screens are listed in the task files but nothing is built yet.
 
@@ -169,7 +169,7 @@ The Dietitian and Personal Trainer portals have not been started (by decision). 
 | S3 Counselling sessions and call-backs | 4 | 6 | 36 |
 | S4 Online visit links, practitioner schedules and booking rules | 1 | 4 | 9 |
 | S5 Packages and visits left | 4 | 4 | 32 |
-| S6 Patient activity, trainer and plan on behalf | 5 | 12 | 42 |
+| S6 Patient activity, trainer and plan on behalf | 6 | 12 | 49 |
 | S7 Activity masters and settings | 5 | 5 | 43 |
 
 #### A1 Today and home
@@ -334,6 +334,7 @@ The Dietitian and Personal Trainer portals have not been started (by decision). 
 | ADM-080 | Activity tab on patient details: trainer card and assignment status | P1 | 7 | With ADM-082 built, 'Change' and 'Assign trainer' now show for users with trainer.assign, so AC-2 and AC-3 are complete. |
 | ADM-082 | Assign or change personal trainer dialog | P0 | 9 | "End the current plan today" is now enabled and sends keep_plan: false (route takes keepPlan, default true). |
 | ADM-084 | Admin Activity tab: trainer plan view, past plans and personal plan | P1 | 10 | Activity tab now shows, under the trainer line, a read-only Trainer plan and Personal plan on workout_plans, workout_plan and personal_plan (B21, B24). |
+| ADM-086 | End a plan with a reason and extend a plan | P1 | 7 | Unblocked by the ERP answers of 2026-12-17 (B22 ready). |
 | ADM-088 | Personal trainer session requests queue | P1 | 8 | The queue is built on portal.session_requests.session_requests (B29): newest first, default filter Open (New and Contacted), status filter and paging sent to the ERP, the New count in the title,… |
 | ADM-089 | Session request actions: book session, mark contacted, close with note | P1 | 8 | Row actions use the three B29 endpoints with an Idempotency-Key each: Mark contacted (New only), Mark session booked (the ERP's interim button, replaces the Book session hand-off until the Session… |
 
@@ -385,7 +386,6 @@ Details and the exact questions are in `ERP-QUESTIONS.md`.
 | Admin / Support portal | ADM-081 | Activity tab header: plan status badge, last 7 days and last activity | ERP B19 to B28 (workout plans and exercise logs not built); settings values from ADM-096 (OD-8) |
 | Admin / Support portal | ADM-083 | Admin Activity tab: day view, exercise log and week summary | ERP B19 to B28 (workout plans, exercises, exercise logs); OD-8 (settings) |
 | Admin / Support portal | ADM-085 | Create or edit a trainer plan on the trainer's behalf | ERP B21 (plan editing and editor attribution not built); contract OD-1 |
-| Admin / Support portal | ADM-086 | End a plan with a reason and extend a plan | ERP B19 to B28 (plan end and extend) |
 | Admin / Support portal | ADM-087 | Patients list: Activity plan column and filter (Admin) | ERP B19 to B28; patient.patients has no activity-plan data or filter (chips are all, pending, complete, active, inactive, flagged only) |
 | Admin / Support portal | ADM-090 | Personal trainers screen: specification spike and trainer list | BA: screen 'Personal trainers' (existing agreed design) is not described in the two FRDs; ERP: no list of trainers, availability or trial booking endpoint (only per-patient trainer_options); OD-10 spe |
 | Admin / Support portal | ADM-091 | Activity alerts for Admin: ending soon, finished, inactivity and audit view | OD-9 (owner of scheduled pushes and alerts); ERP B19 to B28; wellbeing/flag endpoints C23/C26/C27 not built |

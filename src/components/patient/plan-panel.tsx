@@ -17,6 +17,10 @@ import {
   type PlanSummary,
 } from "@/lib/patient/workout-plan";
 import type { LabelTranslator, PlainUiLabelKey } from "@/types";
+import {
+  EndPlanDialog,
+  ExtendPlanDialog,
+} from "@/components/patient/plan-actions";
 import Badge from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import LabelButton from "@/components/ui/label-button";
@@ -97,9 +101,21 @@ function Day({ day, t }: { day: PlanDay; t: T }) {
   );
 }
 
-function PlanView({ id }: { id: string }) {
+function PlanView({
+  canEnd,
+  canExtend,
+  id,
+  onChanged,
+}: {
+  id: string;
+  canEnd: boolean;
+  canExtend: boolean;
+  /** After an end or extend was confirmed: the list and the plan reload. */
+  onChanged: () => void;
+}) {
   const { getUiLabel: t } = useUiLabels();
   const [plan, setPlan] = useState<PlanDetail | null>(null);
+  const [dialog, setDialog] = useState<"end" | "extend" | null>(null);
   const [error, setError] = useState<unknown>(null);
   const [week, setWeek] = useState(1);
   const load = useCallback(async () => {
@@ -121,6 +137,13 @@ function PlanView({ id }: { id: string }) {
   if (!plan) return <div aria-busy="true" className="min-h-24" />;
   const current =
     plan.weekList.find((w) => w.week === week) ?? plan.weekList[0];
+  // Only a plan in force (Active or Ending soon) can be ended or extended.
+  const inForce =
+    plan.status === "Published" && planPhase(plan, localToday()) === "running";
+  const done = () => {
+    setDialog(null);
+    onChanged();
+  };
   return (
     <Card className="grid gap-3 p-4">
       <div className="flex flex-wrap items-center gap-2">
@@ -132,7 +155,47 @@ function PlanView({ id }: { id: string }) {
               : "ADMIN_PLAN_STATUS_PUBLISHED",
           )}
         </Badge>
+        {inForce && (canEnd || canExtend) ? (
+          <span className="ml-auto flex flex-wrap gap-2">
+            {canExtend ? (
+              <LabelButton
+                labelKey="ADMIN_PLAN_EXTEND_BUTTON"
+                onClick={() => setDialog("extend")}
+                size="sm"
+                type="button"
+                variant="outline"
+              />
+            ) : null}
+            {canEnd ? (
+              <LabelButton
+                labelKey="ADMIN_PLAN_END_BUTTON"
+                onClick={() => setDialog("end")}
+                size="sm"
+                type="button"
+                variant="outline"
+              />
+            ) : null}
+          </span>
+        ) : null}
       </div>
+      {dialog === "end" ? (
+        <EndPlanDialog
+          modified={plan.modified}
+          onClose={() => setDialog(null)}
+          onDone={done}
+          planId={plan.id}
+          planName={plan.name}
+        />
+      ) : null}
+      {dialog === "extend" ? (
+        <ExtendPlanDialog
+          modified={plan.modified}
+          onClose={() => setDialog(null)}
+          onDone={done}
+          planId={plan.id}
+          planName={plan.name}
+        />
+      ) : null}
       <dl className="grid gap-x-6 gap-y-1 text-sm sm:grid-cols-2">
         <div>
           <dt className="inline text-muted-foreground">
@@ -211,11 +274,20 @@ const PHASE: Record<string, PlainUiLabelKey> = {
 };
 
 /** Trainer plan, read only (ADM-084): the current plan in full and the other plans to open. */
-function TrainerPlan({ patientId }: { patientId: string }) {
+function TrainerPlan({
+  canEnd,
+  canExtend,
+  patientId,
+}: {
+  patientId: string;
+  canEnd: boolean;
+  canExtend: boolean;
+}) {
   const { getUiLabel: t } = useUiLabels();
   const [plans, setPlans] = useState<PlanSummary[] | null>(null);
   const [error, setError] = useState<unknown>(null);
   const [chosen, setChosen] = useState<string | null>(null);
+  const [version, setVersion] = useState(0);
   const today = localToday();
   const load = useCallback(async () => {
     try {
@@ -249,7 +321,16 @@ function TrainerPlan({ patientId }: { patientId: string }) {
   const others = plans.filter((p) => p.id !== shown);
   return (
     <div className="grid gap-4">
-      <PlanView id={shown} key={shown} />
+      <PlanView
+        canEnd={canEnd}
+        canExtend={canExtend}
+        id={shown}
+        key={`${shown}-${version}`}
+        onChanged={() => {
+          setVersion((v) => v + 1);
+          void load();
+        }}
+      />
       {others.length ? (
         <section className="grid gap-2">
           <h3 className="font-medium">{t("ADMIN_PLAN_PAST_TITLE")}</h3>
@@ -403,7 +484,15 @@ function PersonalPlanView({ patientId }: { patientId: string }) {
 }
 
 /** The Activity tab's plan area: Trainer plan and Personal plan, both read only. */
-export default function PlanPanel({ patientId }: { patientId: string }) {
+export default function PlanPanel({
+  canEnd = false,
+  canExtend = false,
+  patientId,
+}: {
+  patientId: string;
+  canEnd?: boolean;
+  canExtend?: boolean;
+}) {
   const { getUiLabel: t } = useUiLabels();
   const [tab, setTab] = useState<"trainer" | "personal">("trainer");
   return (
@@ -429,7 +518,11 @@ export default function PlanPanel({ patientId }: { patientId: string }) {
       </div>
       <div role="tabpanel">
         {tab === "trainer" ? (
-          <TrainerPlan patientId={patientId} />
+          <TrainerPlan
+            canEnd={canEnd}
+            canExtend={canExtend}
+            patientId={patientId}
+          />
         ) : (
           <PersonalPlanView patientId={patientId} />
         )}

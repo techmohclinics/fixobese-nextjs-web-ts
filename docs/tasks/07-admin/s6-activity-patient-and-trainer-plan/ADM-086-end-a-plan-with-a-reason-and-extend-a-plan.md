@@ -6,7 +6,7 @@
 | Portal | Admin / Support |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | WAITING EXTERNAL |
+| Initial status | READY FOR REVIEW |
 | Blocked by | ERP B19 to B28 (plan end and extend) |
 | Depends on | ADM-084, TRN-021 |
 | FRD reference | FRD_Fixobese_Admin_Activity_Exercise_docx.txt 3.3, 4 |
@@ -62,3 +62,5 @@ UI wording: the FRD (copied from the app) says Nutritionist and Gym trainer; the
 | TC-ADM-086-LBL | Component | P1 | Task finished | Check every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; render the screen with each label replaced by its key | No hard-coded English text is shown; a missing key fails the label check | all label keys |
 
 **Update 2026-12-16 (ERP guide v3)** — Still waiting for B22 (end with a reason, extend). Ending through `assign_trainer` with `keep_plan: false` works now.
+
+**Progress notes (2026-12-17)** — Unblocked by the ERP answers of 2026-12-17 (B22 ready). Built on the Activity tab's Trainer plan: **End plan** (`end_workout_plan`: reason, `note` only with Other, up to 200 characters per open question 44) and **Extend plan** (`extend_workout_plan`, 1 to 4 weeks; the ERP caps the total at 12). Both send the plan's `modified` (a stale one is 409) and an Idempotency-Key, close only after the ERP confirmed, then reload the plan and list. Buttons show only with `workout_plan.end` / `workout_plan.edit` and only for a published plan in force (open question 45 assumed: not queued, finished or ended). The dialogs use the shared `ActionDialog`. Tests TC-ADM-086-01 to 08 pass. Open: the response shape of end and extend is not in the guide (the portal ignores it and reloads); the audit entry (AC-3) is the ERP's.

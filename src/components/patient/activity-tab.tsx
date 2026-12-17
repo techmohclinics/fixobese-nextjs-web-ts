@@ -15,13 +15,22 @@ type Props = {
   patientId: string;
   /** `trainer.assign`: shows Change / Assign trainer, which open the assignment dialog (ADM-082). */
   canAssign?: boolean;
+  /** `workout_plan.end`: End plan. */
+  canEndPlan?: boolean;
+  /** `workout_plan.edit`: Extend plan. */
+  canExtendPlan?: boolean;
 };
 
 /**
  * Activity tab (ADM-080): the header's Personal trainer line from `portal.activity.trainer`.
  * Plan badge, last 7 days and the day views come with ADM-081, 083 and 084.
  */
-export default function ActivityTab({ canAssign = false, patientId }: Props) {
+export default function ActivityTab({
+  canAssign = false,
+  canEndPlan = false,
+  canExtendPlan = false,
+  patientId,
+}: Props) {
   const { getUiLabel: t } = useUiLabels();
   const [trainer, setTrainer] = useState<PatientTrainer | null>(null);
   const [error, setError] = useState<unknown>(null);
@@ -116,7 +125,11 @@ export default function ActivityTab({ canAssign = false, patientId }: Props) {
           />
         ) : null}
       </Card>
-      <PlanPanel patientId={patientId} />
+      <PlanPanel
+        canEnd={canEndPlan}
+        canExtend={canExtendPlan}
+        patientId={patientId}
+      />
     </div>
   );
 }

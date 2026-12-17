@@ -101,7 +101,7 @@ export function RecordRowMenu({
 }
 
 /** Shared frame: a dialog that closes only after the ERP confirmed; failures stay inside it. */
-function ActionDialog({
+export function ActionDialog({
   busy,
   children,
   confirmKey,
@@ -166,7 +166,7 @@ type Props = {
 };
 
 /** Refusals (forbidden, not found, conflict, rate limit) read as such; anything else gets the action's own sentence. */
-const failText = (
+export const failText = (
   t: LabelTranslator,
   failure: unknown,
   fallback: PlainUiLabelKey,

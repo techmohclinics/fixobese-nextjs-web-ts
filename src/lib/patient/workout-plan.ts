@@ -24,6 +24,7 @@ const exercise = z.object({
 });
 const planFull = z.object({
   ...summary,
+  modified: z.string(),
   created_by: z.string().nullable(),
   edited_by: z.string().nullable(),
   plan_weeks: z.array(
@@ -76,6 +77,8 @@ export type PlanDay = {
 };
 export type PlanDetail = PlanSummary & {
   createdBy: string | null;
+  /** The version to send back when ending or extending. */
+  modified: string;
   weekList: { week: number; start: string; end: string; days: PlanDay[] }[];
 };
 
@@ -110,6 +113,7 @@ export const mapPlan = (data: unknown): PlanDetail => {
   return {
     ...toSummary(p),
     createdBy: p.created_by,
+    modified: p.modified,
     weekList: p.plan_weeks.map((w) => ({
       week: w.week,
       start: w.start,
