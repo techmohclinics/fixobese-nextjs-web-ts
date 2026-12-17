@@ -1,5 +1,7 @@
 # Questions for the ERP team (2026-12-17)
 
+> **Answered 2026-12-17** by the ERP team: see `ERP-ANSWERS-2026-12-17.md` (Ready, Gap and Dhruv labels per item).
+
 Written after building against `web-portal-api-guide-v3.md`. Each question says what we need, which task it blocks or limits, and what the portal does meanwhile. Items 1 to 4 block whole features; the rest are gaps that make a screen weaker than its spec.
 
 ## A. Blocks a feature
