@@ -36,10 +36,10 @@ Source of truth: the six Admin FRDs in `D:\fixobese\BA Docs` (Admin & Super-admi
 | [A7 Patient details: Profile & settings tab](a7-profile-and-settings-tab/README.md) | 6 | 46 | 6 READY FOR REVIEW |
 | [A8 Patient requests (data rights, grievances, deletion)](a8-patient-requests/README.md) | 3 | 24 | 3 WAITING EXTERNAL |
 | [A9 Clinic details, reminders and patient content](a9-clinic-and-content-settings/README.md) | 4 | 33 | 4 WAITING EXTERNAL |
-| [Patient medicines (Admin view)](m1-patient-medicines-admin/README.md) | 5 | 33 | 1 BACKLOG · 2 WAITING EXTERNAL · 2 READY FOR REVIEW |
+| [Patient medicines (Admin view)](m1-patient-medicines-admin/README.md) | 5 | 33 | 2 WAITING EXTERNAL · 3 READY FOR REVIEW |
 | [Prescription masters and medication settings](m2-prescription-masters-and-settings/README.md) | 6 | 38 | 1 WAITING EXTERNAL · 2 READY FOR REVIEW · 3 CANCELLED |
-| [Patient records and documents (Admin)](m3-patient-records-admin/README.md) | 12 | 90 | 1 BACKLOG · 2 WAITING EXTERNAL · 9 READY FOR REVIEW |
-| [Lab values and body composition entry (Admin)](m4-lab-and-body-composition-entry/README.md) | 2 | 16 | 1 BACKLOG · 1 READY FOR REVIEW |
+| [Patient records and documents (Admin)](m3-patient-records-admin/README.md) | 12 | 90 | 2 WAITING EXTERNAL · 10 READY FOR REVIEW |
+| [Lab values and body composition entry (Admin)](m4-lab-and-body-composition-entry/README.md) | 2 | 16 | 2 READY FOR REVIEW |
 | [Records masters and upload settings](m5-records-masters-and-upload-settings/README.md) | 3 | 24 | 3 CANCELLED |
 | [Food log and nutrition (Admin)](m6-food-log-and-nutrition-admin/README.md) | 9 | 66 | 1 BACKLOG · 1 WAITING EXTERNAL · 7 READY FOR REVIEW |
 | [Nutrition settings (meal slots and photo scan)](m7-nutrition-settings/README.md) | 3 | 25 | 3 CANCELLED |
@@ -48,7 +48,7 @@ Source of truth: the six Admin FRDs in `D:\fixobese\BA Docs` (Admin & Super-admi
 | [S2 Book, change and cancel](s2-book-change-cancel/README.md) | 9 | 82 | 4 TO DO · 1 WAITING EXTERNAL · 4 READY FOR REVIEW |
 | [S3 Counselling sessions and call-backs](s3-counselling-and-call-backs/README.md) | 6 | 54 | 2 WAITING EXTERNAL · 4 READY FOR REVIEW |
 | [S4 Online visit links, practitioner schedules and booking rules](s4-online-links-schedules-rules/README.md) | 4 | 30 | 2 WAITING EXTERNAL · 1 READY FOR REVIEW · 1 CANCELLED |
-| [S5 Packages and visits left](s5-packages-and-visits-left/README.md) | 4 | 32 | 1 TO DO · 3 READY FOR REVIEW |
+| [S5 Packages and visits left](s5-packages-and-visits-left/README.md) | 4 | 32 | 4 READY FOR REVIEW |
 | [S6 Patient activity, trainer and plan on behalf](s6-activity-patient-and-trainer-plan/README.md) | 12 | 97 | 7 WAITING EXTERNAL · 5 READY FOR REVIEW |
 | [S7 Activity masters and settings](s7-activity-masters-and-settings/README.md) | 5 | 43 | 5 READY FOR REVIEW |
 | [S8 Scheduling and activity quality suites](s8-scheduling-activity-quality/README.md) | 3 | 24 | 3 BACKLOG |

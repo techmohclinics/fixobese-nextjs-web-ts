@@ -18,5 +18,5 @@ Module: Admin / Support Portal
 | [ADM-119](ADM-119-remove-a-patient-upload-with-a-reason.md) | Remove a patient upload with a reason | P1 | READY FOR REVIEW | ERP C29 (Records rename/move/delete not built; capability document.manage 'remov | ADM-111, ADM-118, FND-013, FND-015 | 7 | 8 |
 | [ADM-120](ADM-120-records-notifications-and-audit-expectations.md) | Records notifications and audit expectations | P2 | WAITING EXTERNAL | ERP: notification event for 'patient uploaded a document' and confirmation of au | FND-014, FND-015, ADM-113, ADM-114, ADM-115 | 5 | 5 |
 | [ADM-121](ADM-121-patient-deleted-uploads-archived-copy-and-history.md) | Patient-deleted uploads: archived copy and history | P2 | WAITING EXTERNAL | ERP C29 (records lifecycle) and the patient app delete flow; no ERP task id for  | ADM-111, ADM-113, ADM-127 | 4 | 5 |
-| [ADM-122](ADM-122-records-authorization-and-scope-test-suite.md) | Records authorization and scope test suite | P0 | BACKLOG | none | ADM-111, ADM-113, ADM-114, ADM-115, SHR-012, FND-012 | 5 | 6 |
+| [ADM-122](ADM-122-records-authorization-and-scope-test-suite.md) | Records authorization and scope test suite | P0 | READY FOR REVIEW | none | ADM-111, ADM-113, ADM-114, ADM-115, SHR-012, FND-012 | 5 | 6 |
 <!-- TASK_TABLE:END -->

@@ -6,7 +6,7 @@
 | Portal | Admin / Support (and Super-admin by capability) |
 | Type | Task (test suite) |
 | Priority | P0 |
-| Initial status | BACKLOG |
+| Initial status | READY FOR REVIEW |
 | Blocked by | none |
 | Depends on | ADM-100, ADM-102, SHR-012, FND-012 |
 | FRD reference | FRD_Fixobese_Admin_Medicines_Dose_Titration_docx.txt 1.3, 2, 2.4 |
@@ -40,3 +40,5 @@
 | TC-ADM-103-04 | Authz | P1 | Admin session; clinic link removed | Reload the patient page | Not found state | AC-4 |
 | TC-ADM-103-05 | Component | P2 | Overview with null cards | Render | Null cards absent | AC-5 |
 | TC-ADM-103-LBL | Component | P2 | Label catalogue | Every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; render the screen with each label replaced by its key | No hard-coded English text is shown; a missing key fails the label check | none (labels) |
+
+**Progress notes (2026-12-17)** — Portal side done: `records-medicines-authz.test.ts` checks that a refused role gets 403 and a foreign or unknown patient gets the same 404 on the four medicines calls, with no ERP text (TC-ADM-103-01, 02, 04). Not covered here: the role matrix itself (which role gets 200 or 403) is the ERP's and needs a sandbox with seeded users (E2E, HRD-001); the Prescribe button (TC-ADM-103-03) and null cards (05) are covered by the medicines-tab and overview tests.

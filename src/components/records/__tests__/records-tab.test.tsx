@@ -380,3 +380,28 @@ describe("ADM-113 viewer and download", () => {
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
   });
 });
+
+describe("upload entry (ADM-122)", () => {
+  const list = () =>
+    request.mockResolvedValue({
+      data: {
+        rows: [],
+        total: 0,
+        page: 1,
+        tiles: { prescriptions: 0, reports: 0, newFromPatient: 0 },
+      },
+    });
+  it("TC-ADM-122-02 the Upload button is drawn only with document.upload", async () => {
+    list();
+    const first = renderWithProviders(<RecordsTab patientId="FXO-1" />);
+    await screen.findByText("Records");
+    expect(
+      screen.queryByRole("button", { name: /Upload document/ }),
+    ).toBeNull();
+    first.unmount();
+    renderWithProviders(<RecordsTab canUpload patientId="FXO-1" />);
+    expect(
+      await screen.findByRole("button", { name: /Upload document/ }),
+    ).toBeTruthy();
+  });
+});

@@ -6,7 +6,7 @@
 | Portal | Admin / Support |
 | Type | Task |
 | Priority | P2 |
-| Initial status | TO DO |
+| Initial status | READY FOR REVIEW |
 | Blocked by | ERP B15 to B18 (packages) not built (visits-left counts, `uses`, `trial` are always null) |
 | Depends on | ADM-076 |
 | FRD reference | FRD_Fixobese_Admin_Appointment_Booking_docx.txt 9.2, 9.4, 9.5 |
@@ -57,3 +57,5 @@ UI wording: the FRD (copied from the app) says Nutritionist and Gym trainer; the
 **Update 2026-12-16 (ERP guide v3)** — Unblocked: `trial` and `uses` are filled now (B17). Details in [ERP-API-V3-IMPACT.md](../../ERP-API-V3-IMPACT.md).
 
 **Progress notes (2026-12-16)** — The trial display rules are in `PackageCard`: read-only "Dietitian trial: Selected / Not selected" without `package.nutritionist_trial` (TC-ADM-079-03); the visits-left helper for booking Step 2 stays for ADM-058 (uses `package_tiles`' own `subtitle`). Not marked READY: ADM-079's formatter module is not built because the ERP now sends the texts (`uses`, `subtitle`).
+
+**Progress notes (2026-12-17)** — Closed without a formatter module: the ERP sends the finished texts (`uses`, `subtitle`), so a helper that formats counts would only recompute what the server already says (AC-6 dropped on purpose). AC-2/AC-3/AC-6 trial display: `PackageCard` (TC-ADM-079-03). AC-5: the list and the details dialog draw the Uses line only when `uses` is not null (tests in `appointments-list.test.tsx` and `appointment-details-dialog.test.tsx`). Counselling shows the ERP's own 'Not counted against the package'.

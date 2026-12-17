@@ -6,7 +6,7 @@
 | Portal | Admin / Support (and Super-admin by capability) |
 | Type | Task (test suite) |
 | Priority | P0 |
-| Initial status | BACKLOG |
+| Initial status | READY FOR REVIEW |
 | Blocked by | none |
 | Depends on | ADM-111, ADM-113, ADM-114, ADM-115, SHR-012, FND-012 |
 | FRD reference | FRD_Fixobese_Admin_Records_Food_docx.txt Part A 1.3 |
@@ -39,3 +39,5 @@
 | TC-ADM-122-04 | E2E | P1 | Clinic Admin session | Open upload dialog | Types list loads (per Open question 12 outcome) | AC-4 |
 | TC-ADM-122-05 | Authz | P1 | Trainer session | Open patient; call documents | No tab; 403 | AC-5 |
 | TC-ADM-122-LBL | Component | P2 | Label catalogue | Every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; render the screen with each label replaced by its key | No hard-coded English text is shown; a missing key fails the label check | none (labels) |
+
+**Progress notes (2026-12-17)** — Portal side done: `records-medicines-authz.test.ts` (foreign and unknown patient answer the same, 403 passes through for list and both upload steps, no ERP text) and the Upload button test in `records-tab.test.tsx` (TC-ADM-122-02, 03). Not covered here: the role matrix against real roles, the Trainer having no Records tab, and Clinic Admin reading the type list (the upload options call needs only `document.upload`, so Open question 12 no longer applies) need a sandbox with seeded users (HRD-001).
