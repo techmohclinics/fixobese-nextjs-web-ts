@@ -20,7 +20,7 @@ Rules every screen follows:
 1. Open the screen at 360, 768 and 1024 px (browser dev tools, or the script below).
 2. No horizontal scroll on the page (`document.documentElement.scrollWidth` equals the window width).
 3. Nothing is cut off: titles, buttons and table headers are readable, dialogs open fully.
-4. Open each dialog on the screen at 768 px: buttons reachable without scrolling the page.
+4. Open each dialog on the screen at 768 px: buttons reachable without scrolling the page. Open the menu drawer and the notifications panel too, then widen the window past 1024 px: the drawer must close.
 5. Add the result to the task's progress notes.
 
 Sweep used for this report: sign in with the test account, open every route at each size, record page width against window width, and review screenshots.
@@ -45,5 +45,10 @@ Notes:
 - Tall dialogs (Add medication) scroll inside themselves; the footer buttons stay in view.
 - The Care team card on patient details takes half the width at 768 px, leaving empty space beside it. Cosmetic, not changed.
 - Two requests timed out on the dev server once and passed on a rerun.
+
+Found by the team in dev-tools at 561 px and 1055 px, then fixed (the script sweep above did not open the menu drawer):
+- The mobile menu drawer had no background for the Admin and Endocrinologist look (their side menu is transparent on a navy frame, and the drawer sits outside that frame), so the page showed through and the text overlapped. The drawer now carries the portal theme and a solid background, and its close icon uses the panel's text colour.
+- The drawer stayed open when the window was widened past 1024 px, so it covered the side menu. It now closes by itself.
+- Lesson for the checklist: open every overlay (menu drawer, notifications panel, dialogs) at 768 px and then widen the window to 1280 px.
 
 Not covered by the sweep: screens the test account cannot open (some masters and Referrals content), and the Dietitian and Personal Trainer portals (not built).

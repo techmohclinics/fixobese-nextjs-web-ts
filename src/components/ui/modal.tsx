@@ -27,6 +27,8 @@ export type ModalProps = {
   /** `alertdialog` for confirmations. */
   role?: "dialog" | "alertdialog";
   className?: string;
+  /** Portal theme (`data-portal-theme`) for a panel that must carry the shell colours outside the shell element. */
+  theme?: string;
 };
 
 /**
@@ -44,6 +46,7 @@ export default function Modal({
   open,
   placement = "right",
   role = "dialog",
+  theme,
   title,
   variant = "dialog",
 }: ModalProps) {
@@ -69,6 +72,7 @@ export default function Modal({
           : "items-center justify-center",
       )}
       data-modal-root=""
+      data-portal-theme={theme}
       onMouseDown={(event) => {
         if (dismissOnBackdrop && event.target === event.currentTarget) {
           onOpenChange(false);
@@ -109,7 +113,7 @@ export default function Modal({
           </div>
           <Button
             aria-label={close}
-            className="size-11"
+            className="size-11 text-inherit"
             onClick={() => onOpenChange(false)}
             size="icon"
             variant="ghost"

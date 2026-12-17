@@ -190,6 +190,17 @@ export default function PortalShell({
   const { getUiLabel } = useUiLabels();
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  // The drawer is for narrow screens only: when the window grows to the desktop size (where the
+  // side menu is always shown) it closes by itself instead of covering the menu.
+  useEffect(() => {
+    if (typeof window.matchMedia !== "function") return;
+    const wide = window.matchMedia("(min-width: 1024px)");
+    const close = () => {
+      if (wide.matches) setMenuOpen(false);
+    };
+    wide.addEventListener("change", close);
+    return () => wide.removeEventListener("change", close);
+  }, []);
   const saved = useSyncExternalStore(subscribeClinic, readClinic, () => 0);
   const activeClinic = saved < user.clinics.length ? saved : 0;
   const storedContext = useSyncExternalStore(
@@ -269,11 +280,12 @@ export default function PortalShell({
         {sidebar()}
       </aside>
       <Drawer
-        className="bg-sidebar text-sidebar-foreground"
+        className="text-sidebar-foreground [background:var(--shell-bg)]"
         closeLabel={getUiLabel("SHELL_MENU_CLOSE_ARIA")}
         onOpenChange={setMenuOpen}
         open={menuOpen}
         placement="left"
+        theme={user.role}
         title={getUiLabel("SHELL_SIDEBAR_ARIA")}
       >
         {sidebar(() => setMenuOpen(false))}
