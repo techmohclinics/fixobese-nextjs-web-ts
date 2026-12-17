@@ -6,7 +6,7 @@
 | Portal | All three (Trainer marking on phone/tablet) |
 | Type | Task |
 | Priority | P1 |
-| Initial status | BACKLOG |
+| Initial status | IN PROGRESS |
 | Blocked by | none (runs as screens land) |
 | Depends on | FND-004, FND-005, FND-006, FND-007, FND-008 and portal screens |
 | FRD reference | DEVELOPMENT_PLAN.md section 3.8 and section 8 (Accessibility/regression); Trainer FRD 6 (marking on phone/tablet) |
@@ -49,3 +49,5 @@
 | TC-HRD-003-09 | A11y | P1 | Chart page | Focus a point with keyboard; read table | Tooltip on focus; table lists all values | AC-9 |
 | TC-HRD-003-10 | Manual | P1 | Findings log | Review before release | No open critical/serious; owners for others | AC-10 |
 | TC-HRD-003-LBL | Unit | P2 | Catalogue | Every aria-label added in this task exists in both label files | Pass | All |
+
+**Progress notes (2026-12-17)** — Automated part, first pass (jsdom axe, contrast and region rules off because jsdom cannot measure them): 0 violations on the screens built since the last pass: session requests (ADM-088), exercise masters (ADM-092), medicine slots (ADM-106), referrals (END-027), trainer plan and personal plan (ADM-084), notifications card (ADM-034), the upload dialog (ADM-114/115) and the record lab values dialog (ADM-123). Earlier screens already had axe checks (auth, shell, lists, dialogs, charts). No finding needed a fix, so the findings log is empty for this pass. NOT done, needs a real browser or device: contrast measurement (AC-5), keyboard walkthrough of the new dialogs (AC-2, AC-3 in a browser), reduced motion (AC-6), zoom and 360 px reflow (AC-7), screen-reader passes (TC-HRD-003-04, 08), and the Trainer marking checks (AC-8, the Trainer portal is not built). Left IN PROGRESS.

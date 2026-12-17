@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { axe } from "vitest-axe";
 import { cleanup, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { renderWithProviders } from "@/test/render";
@@ -59,7 +60,7 @@ const serve = (
 const posts = () => request.mock.calls.filter((c) => c[1]?.method === "POST");
 
 describe("END-027 referrals", () => {
-  it("TC-END-027-01 a card shows score and band, onboarding status, the top domains and the ticked referrals", async () => {
+  it("TC-END-027-01 (axe, no violations) a card shows score and band, onboarding status, the top domains and the ticked referrals", async () => {
     serve([
       card("A", { referTo: ["dietitian"] }),
       card("B", {
@@ -90,6 +91,16 @@ describe("END-027 referrals", () => {
     expect(b).toHaveTextContent("—");
     expect(b).toHaveTextContent("Awaiting patient (3/5)");
     expect(screen.queryByText("Psychologist")).toBeNull();
+    expect(
+      (
+        await axe(document.body, {
+          rules: {
+            "color-contrast": { enabled: false },
+            region: { enabled: false },
+          },
+        })
+      ).violations.map((v) => v.id),
+    ).toEqual([]);
   });
 
   it("TC-END-027-05 Save Referral sends the ticked consultants once and shows the toast", async () => {

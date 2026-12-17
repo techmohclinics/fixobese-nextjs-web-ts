@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { axe } from "vitest-axe";
 import { cleanup, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { renderWithProviders } from "@/test/render";
@@ -67,7 +68,7 @@ const serve = (
 const posts = () => request.mock.calls.filter((c) => c[1]?.method === "POST");
 
 describe("ADM-088 personal trainer session requests", () => {
-  it("TC-ADM-088-01 lists the columns with our wording, and the title carries the New count", async () => {
+  it("TC-ADM-088-01 (axe, no violations) lists the columns with our wording, and the title carries the New count", async () => {
     serve([
       row("A"),
       row("B", {
@@ -96,6 +97,16 @@ describe("ADM-088 personal trainer session requests", () => {
     expect(
       within(screen.getByRole("table")).getByText("Contacted"),
     ).toBeVisible();
+    expect(
+      (
+        await axe(document.body, {
+          rules: {
+            "color-contrast": { enabled: false },
+            region: { enabled: false },
+          },
+        })
+      ).violations.map((v) => v.id),
+    ).toEqual([]);
   });
 
   it("TC-ADM-088-02 the filter is the ERP's: Open by default, then the chosen status", async () => {

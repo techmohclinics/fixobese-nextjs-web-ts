@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { axe } from "vitest-axe";
 import { cleanup, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { renderWithProviders } from "@/test/render";
@@ -100,7 +101,7 @@ const serve = (plans: object[], personal?: object) =>
   });
 
 describe("ADM-084 trainer plan view", () => {
-  it("TC-ADM-084-01 the plan in force opens with details, week tabs with date ranges, days with focus and counts", async () => {
+  it("TC-ADM-084-01 (axe, no violations) the plan in force opens with details, week tabs with date ranges, days with focus and counts", async () => {
     serve([
       summary("P2"),
       summary("P1", { startDate: "2019-01-01", endDate: "2019-01-28" }),
@@ -118,6 +119,16 @@ describe("ADM-084 trainer plan view", () => {
     expect(screen.getByText(/Rest day/)).toBeVisible();
     await userEvent.setup().click(screen.getByRole("tab", { name: "W2" }));
     expect(screen.getByText("Week 2 · 27 Oct – 2 Nov")).toBeVisible();
+    expect(
+      (
+        await axe(document.body, {
+          rules: {
+            "color-contrast": { enabled: false },
+            region: { enabled: false },
+          },
+        })
+      ).violations.map((v) => v.id),
+    ).toEqual([]);
   });
 
   it("TC-ADM-084-02 a day expands to its exercises with body part, target and note", async () => {
@@ -197,7 +208,7 @@ describe("ADM-084 personal plan view", () => {
     return u;
   };
 
-  it("TC-ADM-084-05 rows show days, target, note and dates; the day chips filter; there is no add or edit control", async () => {
+  it("TC-ADM-084-05 (axe, no violations) rows show days, target, note and dates; the day chips filter; there is no add or edit control", async () => {
     const u = await open({
       enabled: true,
       exercises: [item("1", "Brisk walk", [1, 3]), item("2", "Cycling", [2])],
@@ -217,6 +228,16 @@ describe("ADM-084 personal plan view", () => {
     expect(
       screen.queryByRole("button", { name: /add|edit|delete|remove/i }),
     ).toBeNull();
+    expect(
+      (
+        await axe(document.body, {
+          rules: {
+            "color-contrast": { enabled: false },
+            region: { enabled: false },
+          },
+        })
+      ).violations.map((v) => v.id),
+    ).toEqual([]);
   });
 
   it("TC-ADM-084-06 removed exercises are listed under Removed by patient with the removal date", async () => {

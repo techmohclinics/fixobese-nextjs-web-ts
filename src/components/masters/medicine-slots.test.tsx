@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { axe } from "vitest-axe";
 import { cleanup, screen } from "@testing-library/react";
 import { renderWithProviders } from "@/test/render";
 import { navigation } from "@/test/mock-navigation";
@@ -25,7 +26,7 @@ const slot = (
 ) => ({ id: name, name, from, to, meal, order });
 
 describe("ADM-106 medicine slots", () => {
-  it("TC-ADM-106-01 the ERP's slots are listed in Order with From, To and Meal, and there is no edit control", async () => {
+  it("TC-ADM-106-01 (axe, no violations) the ERP's slots are listed in Order with From, To and Meal, and there is no edit control", async () => {
     request.mockResolvedValue({
       data: {
         rows: [
@@ -43,6 +44,16 @@ describe("ADM-106 medicine slots", () => {
     expect(rows[0]).toHaveTextContent("Morning");
     expect(rows[1]).toHaveTextContent("Night");
     expect(screen.queryByRole("button", { name: /new|add|edit/i })).toBeNull();
+    expect(
+      (
+        await axe(document.body, {
+          rules: {
+            "color-contrast": { enabled: false },
+            region: { enabled: false },
+          },
+        })
+      ).violations.map((v) => v.id),
+    ).toEqual([]);
   });
   it("TC-ADM-106-05 no slots shows the empty text", async () => {
     request.mockResolvedValue({ data: { rows: [] } });

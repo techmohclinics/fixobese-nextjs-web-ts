@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { axe } from "vitest-axe";
 import { cleanup, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { renderWithProviders } from "@/test/render";
@@ -38,7 +39,7 @@ const file = (name: string, size = 100) =>
   new File([new Uint8Array(size)], name, { type: "application/pdf" });
 
 describe("upload dialog (ADM-114)", () => {
-  it("TC-ADM-114-01 type stays disabled until a category is chosen", async () => {
+  it("TC-ADM-114-01 (axe, no violations) type stays disabled until a category is chosen", async () => {
     await open();
     expect(screen.getByLabelText(/Document type/)).toBeDisabled();
     await userEvent.selectOptions(
@@ -46,6 +47,16 @@ describe("upload dialog (ADM-114)", () => {
       "Reports",
     );
     expect(screen.getByLabelText(/Document type/)).toBeEnabled();
+    expect(
+      (
+        await axe(document.body, {
+          rules: {
+            "color-contrast": { enabled: false },
+            region: { enabled: false },
+          },
+        })
+      ).violations.map((v) => v.id),
+    ).toEqual([]);
   });
 
   it("TC-ADM-114-02 only the chosen category's types are offered and the type clears on change", async () => {

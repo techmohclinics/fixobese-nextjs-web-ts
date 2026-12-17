@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { axe } from "vitest-axe";
 import { cleanup, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { renderWithProviders } from "@/test/render";
@@ -58,7 +59,7 @@ const posts = () => request.mock.calls.filter((c) => c[1]?.method === "POST");
 const OPTS = { bodyParts: ["Arms", "Legs"] };
 
 describe("ADM-092 exercises list", () => {
-  it("TC-ADM-092-01 columns, the default target by tracking, Added by wording", async () => {
+  it("TC-ADM-092-01 (axe, no violations) columns, the default target by tracking, Added by wording", async () => {
     serve(
       [
         exercise(),
@@ -99,6 +100,16 @@ describe("ADM-092 exercises list", () => {
     expect(screen.getByText("Skip").closest("tr")).toHaveTextContent(
       "Inactive",
     );
+    expect(
+      (
+        await axe(document.body, {
+          rules: {
+            "color-contrast": { enabled: false },
+            region: { enabled: false },
+          },
+        })
+      ).violations.map((v) => v.id),
+    ).toEqual([]);
   });
 
   it("TC-ADM-092-02 the filters narrow the list", async () => {

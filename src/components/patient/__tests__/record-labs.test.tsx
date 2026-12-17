@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { axe } from "vitest-axe";
 import { cleanup, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { renderWithProviders } from "@/test/render";
@@ -46,11 +47,21 @@ const open = async (rec = record()) => {
 };
 
 describe("record lab values (ADM-123)", () => {
-  it("TC-ADM-123-01 only labs that are set up are shown", async () => {
+  it("TC-ADM-123-01 (axe, no violations) only labs that are set up are shown", async () => {
     await open();
     expect(screen.getByLabelText(/Old test/)).toHaveAttribute("readonly");
     expect(screen.queryByLabelText(/none/i)).toBeNull();
     expect(screen.getAllByText(/Normal: 4 to 5.6/).length).toBe(2);
+    expect(
+      (
+        await axe(document.body, {
+          rules: {
+            "color-contrast": { enabled: false },
+            region: { enabled: false },
+          },
+        })
+      ).violations.map((v) => v.id),
+    ).toEqual([]);
   });
 
   it("TC-ADM-123-03 a non-number is refused and an emptied box sends null", async () => {

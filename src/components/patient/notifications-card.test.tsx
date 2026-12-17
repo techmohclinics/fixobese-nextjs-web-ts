@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { axe } from "vitest-axe";
 import { cleanup, screen, waitFor } from "@testing-library/react";
 import { renderWithProviders } from "@/test/render";
 import { AppError } from "@/lib/errors/app-error";
@@ -35,7 +36,7 @@ const card = (over: object = {}) => ({
 });
 
 describe("ADM-034 notifications and consent card", () => {
-  it("TC-ADM-034-01 shows push, every category On or Off under its group, the research consent state and the read-only note, with no control", async () => {
+  it("TC-ADM-034-01 (axe, no violations) shows push, every category On or Off under its group, the research consent state and the read-only note, with no control", async () => {
     request.mockResolvedValue({ data: { card: card() } });
     renderWithProviders(<NotificationsConsentCard patientId="FXO-1" />);
     expect(
@@ -58,6 +59,16 @@ describe("ADM-034 notifications and consent card", () => {
     expect(screen.getByText(/Staff cannot change these choices/)).toBeVisible();
     expect(screen.queryByRole("switch")).toBeNull();
     expect(screen.queryByRole("checkbox")).toBeNull();
+    expect(
+      (
+        await axe(document.body, {
+          rules: {
+            "color-contrast": { enabled: false },
+            region: { enabled: false },
+          },
+        })
+      ).violations.map((v) => v.id),
+    ).toEqual([]);
   });
 
   it("TC-ADM-034-02 research consent shows Given or Withdrawn once the ERP sends it", async () => {
