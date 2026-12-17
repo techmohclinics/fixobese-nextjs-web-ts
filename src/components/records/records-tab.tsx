@@ -1,5 +1,6 @@
 "use client";
 
+import UploadDialog from "@/components/records/upload-dialog";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import useUiLabels from "@/hooks/use-ui-label";
@@ -68,9 +69,12 @@ function ActionDialogFor({
 
 export default function RecordsTab({
   canManage = false,
+  canUpload = false,
   patientId,
 }: {
   patientId: string;
+  /** `document.upload`: the + Upload document button. The ERP decides again on every call. */
+  canUpload?: boolean;
   /** `document.manage`: the row menu (rename, move, delete or remove). The ERP decides again on every call. */
   canManage?: boolean;
 }) {
@@ -96,6 +100,7 @@ export default function RecordsTab({
     kind: RecordAction;
     row: RecordDoc;
   } | null>(null);
+  const [uploading, setUploading] = useState(false);
   const [downloadFailed, setDownloadFailed] = useState<string | null>(null);
   const [text, setText] = useState(q);
   const latest = useRef(0);
@@ -302,7 +307,16 @@ export default function RecordsTab({
 
   return (
     <div className="grid gap-4">
-      <h2 className="text-lg font-semibold">{t("PATIENT_RECORDS_TITLE")}</h2>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h2 className="text-lg font-semibold">{t("PATIENT_RECORDS_TITLE")}</h2>
+        {canUpload ? (
+          <LabelButton
+            labelKey="ADMIN_RECORDS_UPLOAD_BUTTON"
+            onClick={() => setUploading(true)}
+            type="button"
+          />
+        ) : null}
+      </div>
       <ul className="grid gap-3 sm:grid-cols-3">
         {tileList.map(([label, count]) => (
           <li className="rounded-lg border p-3" key={label}>
@@ -441,6 +455,16 @@ export default function RecordsTab({
         rows={data?.rows ?? []}
         total={data?.total ?? 0}
       />
+      {uploading ? (
+        <UploadDialog
+          onClose={() => setUploading(false)}
+          onDone={() => {
+            setUploading(false);
+            reload();
+          }}
+          patientId={patientId}
+        />
+      ) : null}
       {action ? (
         <ActionDialogFor
           kind={action.kind}

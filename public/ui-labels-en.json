@@ -8214,5 +8214,121 @@
   "ADMIN_OASIS_S7_TAB": {
     "type": "STRING",
     "value": "7 Lab results"
+  },
+  "ADMIN_RECORDS_UPLOAD_BUTTON": {
+    "type": "STRING",
+    "value": "+ Upload document"
+  },
+  "ADMIN_RECORDS_UPLOAD_TITLE": {
+    "type": "STRING",
+    "value": "Upload a document"
+  },
+  "ADMIN_RECORDS_UPLOAD_CATEGORY_LABEL": {
+    "type": "STRING",
+    "value": "What are you uploading?"
+  },
+  "ADMIN_RECORDS_CATEGORY_PRESCRIPTION_OPTION": {
+    "type": "STRING",
+    "value": "Prescription"
+  },
+  "ADMIN_RECORDS_CATEGORY_REPORT_OPTION": {
+    "type": "STRING",
+    "value": "Report"
+  },
+  "ADMIN_RECORDS_UPLOAD_TYPE_LABEL": {
+    "type": "STRING",
+    "value": "Document type"
+  },
+  "ADMIN_RECORDS_UPLOAD_FILE_LABEL": {
+    "type": "STRING",
+    "value": "File"
+  },
+  "ADMIN_RECORDS_UPLOAD_FILE_HELPER": {
+    "type": "STRING",
+    "value": "{formats}. Maximum {max} MB."
+  },
+  "ADMIN_RECORDS_UPLOAD_NAME_LABEL": {
+    "type": "STRING",
+    "value": "Document name"
+  },
+  "ADMIN_RECORDS_UPLOAD_NAME_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "e.g. blood report"
+  },
+  "ADMIN_RECORDS_UPLOAD_NOTE_LABEL": {
+    "type": "STRING",
+    "value": "Note for the patient (optional)"
+  },
+  "ADMIN_RECORDS_UPLOAD_NOTE_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "Anything the patient should know"
+  },
+  "ADMIN_RECORDS_UPLOAD_DATE_LABEL": {
+    "type": "STRING",
+    "value": "Document date"
+  },
+  "ADMIN_RECORDS_UPLOAD_CATEGORY_ERROR": {
+    "type": "STRING",
+    "value": "Choose Prescription or Report."
+  },
+  "ADMIN_RECORDS_UPLOAD_TYPE_ERROR": {
+    "type": "STRING",
+    "value": "Choose a document type."
+  },
+  "ADMIN_RECORDS_UPLOAD_FILE_ERROR": {
+    "type": "STRING",
+    "value": "Choose a file."
+  },
+  "ADMIN_RECORDS_UPLOAD_NAME_ERROR": {
+    "type": "STRING",
+    "value": "Enter a document name."
+  },
+  "ADMIN_RECORDS_UPLOAD_NAME_MAX_ERROR": {
+    "type": "STRING",
+    "value": "Document name can be at most 60 characters."
+  },
+  "ADMIN_RECORDS_UPLOAD_NOTE_MAX_ERROR": {
+    "type": "STRING",
+    "value": "Note can be at most 300 characters."
+  },
+  "ADMIN_RECORDS_UPLOAD_DATE_FUTURE_ERROR": {
+    "type": "STRING",
+    "value": "The document date can't be in the future."
+  },
+  "ADMIN_RECORDS_UPLOAD_TOO_LARGE_ERROR": {
+    "type": "STRING",
+    "value": "The file is too large. The limit is {max} MB."
+  },
+  "ADMIN_RECORDS_UPLOAD_FORMAT_ERROR": {
+    "type": "STRING",
+    "value": "This file type isn't allowed. Use {formats}."
+  },
+  "ADMIN_RECORDS_UPLOAD_EMPTY_ERROR": {
+    "type": "STRING",
+    "value": "This file is empty."
+  },
+  "ADMIN_RECORDS_UPLOAD_SUBMIT_BUTTON": {
+    "type": "STRING",
+    "value": "Upload"
+  },
+  "ADMIN_RECORDS_UPLOAD_PROGRESS_ARIA": {
+    "type": "STRING",
+    "value": "Upload progress"
+  },
+  "ADMIN_RECORDS_UPLOAD_PROGRESS_LABEL": {
+    "type": "STRING",
+    "value": "Uploading {percent}%"
+  },
+  "ADMIN_RECORDS_UPLOAD_FAILED_ERROR": {
+    "type": "STRING",
+    "value": "Upload failed. Please try again."
+  },
+  "ADMIN_RECORDS_UPLOAD_ADDED_TOAST": {
+    "type": "STRING",
+    "value": "Document added."
+  },
+  "ADMIN_RECORDS_UPLOAD_CANCEL_UPLOAD_BUTTON": {
+    "type": "STRING",
+    "value": "Cancel upload"
   }
 }

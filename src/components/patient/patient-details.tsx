@@ -70,6 +70,8 @@ type Props = {
   canAssignTrainer?: boolean;
   /** `document.manage`: rename, move, delete or remove a document in Records. */
   canManageDocuments?: boolean;
+  /** `document.upload`: the Records tab shows + Upload document. */
+  canUploadDocuments?: boolean;
   /** `prescription.issue` in the Endocrinologist portal: "Prescribe & Titrate" and "Prescribe" (END-009). */
   canPrescribe?: boolean;
   /** Admin: where staff are linked to clinics (`masters.staff_clinics`); none today. */
@@ -100,6 +102,7 @@ export default function PatientDetails({
   canBook = false,
   canAssignTrainer = false,
   canManageDocuments = false,
+  canUploadDocuments = false,
   canPrescribe = false,
   staffClinicsHref,
   viewOnly = false,
@@ -347,6 +350,7 @@ export default function PatientDetails({
             ) : tab === "records" ? (
               <RecordsTab
                 canManage={canManageDocuments}
+                canUpload={canUploadDocuments}
                 patientId={patientId}
               />
             ) : tab === "foodlog" ? (

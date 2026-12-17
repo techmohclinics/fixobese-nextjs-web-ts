@@ -6,7 +6,7 @@
 | Portal | Admin / Support (and Super-admin by capability) |
 | Type | Feature |
 | Priority | P0 |
-| Initial status | BACKLOG |
+| Initial status | READY FOR REVIEW |
 | Blocked by | none for the fields; saved note and document date depend on an ERP answer (Open question 11) |
 | Depends on | ADM-111, FND-013, FND-017, FND-016, ADM-125 |
 | FRD reference | FRD_Fixobese_Admin_Records_Food_docx.txt Part A 3, 6.2 |
@@ -68,3 +68,5 @@
 | TC-ADM-114-07 | Authz | P0 | User with only document.view | Open Records; call init_upload | No button; 403 | AC-7 |
 | TC-ADM-114-08 | Component | P2 | Dialog open | Press Cancel | Closed; zero requests | AC-8 |
 | TC-ADM-114-LBL | Component | P2 | Label catalogue | Every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; render the screen with each label replaced by its key | No hard-coded English text is shown; a missing key fails the label check | none (labels) |
+
+**Progress notes (2026-12-17)** — Built 2026-12-17: `+ Upload document` on the Records tab (shown with `document.upload`), dialog with category, type, file, name, note and date. Types, formats and size limit come from `portal.records.upload_options`. The v3 ERP now stores name, note and date (C29), so the fields are shown, not hidden. Tests TC-ADM-114-01 to 06 and 08 are in `upload-dialog.test.tsx`; the 403 case is covered in the route test.

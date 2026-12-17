@@ -6,7 +6,7 @@
 | Portal | Admin / Support (and Super-admin by capability) |
 | Type | Feature |
 | Priority | P0 |
-| Initial status | BACKLOG |
+| Initial status | READY FOR REVIEW |
 | Blocked by | none (`files.init_upload`, signed PUT, `files.complete` documented) |
 | Depends on | ADM-114, FND-016, FND-017, FND-001 |
 | FRD reference | FRD_Fixobese_Admin_Records_Food_docx.txt Part A 3 (Upload button, validations) |
@@ -50,3 +50,5 @@
 | TC-ADM-115-07 | Unit | P0 | Spy on console, storage, analytics | Run the flow | No URL/ticket recorded | AC-8 |
 | TC-ADM-115-08 | Authz | P0 | User without document.upload | Call init_upload | 403; UI shows no success | AC-1 |
 | TC-ADM-115-LBL | Component | P2 | Label catalogue | Every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; render the screen with each label replaced by its key | No hard-coded English text is shown; a missing key fails the label check | none (labels) |
+
+**Progress notes (2026-12-17)** — Built 2026-12-17: init, PUT with exactly the returned headers and no Authorization, then complete, with a progress bar and Cancel upload. A failed complete is repeated with the same ticket and no second PUT. The link and ticket live in memory only. Routes: `api/records/upload/init` and `complete`. Tests in `records-upload-routes.test.ts` and `upload-dialog.test.tsx`; the real PUT (XMLHttpRequest, S3 CORS) is not run in tests.

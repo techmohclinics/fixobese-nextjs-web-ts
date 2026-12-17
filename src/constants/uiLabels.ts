@@ -2250,6 +2250,39 @@ export const UI_LABEL = {
   ADMIN_OASIS_S5_TAB: "5 Daily life",
   ADMIN_OASIS_S6_TAB: "6 Body composition",
   ADMIN_OASIS_S7_TAB: "7 Lab results",
+  ADMIN_RECORDS_UPLOAD_BUTTON: "+ Upload document",
+  ADMIN_RECORDS_UPLOAD_TITLE: "Upload a document",
+  ADMIN_RECORDS_UPLOAD_CATEGORY_LABEL: "What are you uploading?",
+  ADMIN_RECORDS_CATEGORY_PRESCRIPTION_OPTION: "Prescription",
+  ADMIN_RECORDS_CATEGORY_REPORT_OPTION: "Report",
+  ADMIN_RECORDS_UPLOAD_TYPE_LABEL: "Document type",
+  ADMIN_RECORDS_UPLOAD_FILE_LABEL: "File",
+  ADMIN_RECORDS_UPLOAD_FILE_HELPER: "{formats}. Maximum {max} MB.",
+  ADMIN_RECORDS_UPLOAD_NAME_LABEL: "Document name",
+  ADMIN_RECORDS_UPLOAD_NAME_PLACEHOLDER: "e.g. blood report",
+  ADMIN_RECORDS_UPLOAD_NOTE_LABEL: "Note for the patient (optional)",
+  ADMIN_RECORDS_UPLOAD_NOTE_PLACEHOLDER: "Anything the patient should know",
+  ADMIN_RECORDS_UPLOAD_DATE_LABEL: "Document date",
+  ADMIN_RECORDS_UPLOAD_CATEGORY_ERROR: "Choose Prescription or Report.",
+  ADMIN_RECORDS_UPLOAD_TYPE_ERROR: "Choose a document type.",
+  ADMIN_RECORDS_UPLOAD_FILE_ERROR: "Choose a file.",
+  ADMIN_RECORDS_UPLOAD_NAME_ERROR: "Enter a document name.",
+  ADMIN_RECORDS_UPLOAD_NAME_MAX_ERROR:
+    "Document name can be at most 60 characters.",
+  ADMIN_RECORDS_UPLOAD_NOTE_MAX_ERROR: "Note can be at most 300 characters.",
+  ADMIN_RECORDS_UPLOAD_DATE_FUTURE_ERROR:
+    "The document date can't be in the future.",
+  ADMIN_RECORDS_UPLOAD_TOO_LARGE_ERROR:
+    "The file is too large. The limit is {max} MB.",
+  ADMIN_RECORDS_UPLOAD_FORMAT_ERROR:
+    "This file type isn't allowed. Use {formats}.",
+  ADMIN_RECORDS_UPLOAD_EMPTY_ERROR: "This file is empty.",
+  ADMIN_RECORDS_UPLOAD_SUBMIT_BUTTON: "Upload",
+  ADMIN_RECORDS_UPLOAD_PROGRESS_ARIA: "Upload progress",
+  ADMIN_RECORDS_UPLOAD_PROGRESS_LABEL: "Uploading {percent}%",
+  ADMIN_RECORDS_UPLOAD_FAILED_ERROR: "Upload failed. Please try again.",
+  ADMIN_RECORDS_UPLOAD_ADDED_TOAST: "Document added.",
+  ADMIN_RECORDS_UPLOAD_CANCEL_UPLOAD_BUTTON: "Cancel upload",
 } as const;
 
 export type UiLabelKey = keyof typeof UI_LABEL;
