@@ -2,12 +2,15 @@ import { z } from "zod";
 import { apiFailure, apiSuccess } from "@/lib/api/response";
 import { staffCall } from "@/lib/auth/staff-call";
 import { failScheduling } from "@/lib/scheduling-errors";
+import { FILE_NAME_MAX, UPLOAD_CATEGORIES } from "@/lib/records-upload-rules";
 
-export const UPLOAD_CATEGORIES = ["Prescriptions", "Reports"] as const;
-export type UploadCategory = (typeof UPLOAD_CATEGORIES)[number];
-export const NAME_MAX = 60;
-export const NOTE_MAX = 300;
-export const FILE_NAME_MAX = 140;
+export {
+  FILE_NAME_MAX,
+  NAME_MAX,
+  NOTE_MAX,
+  UPLOAD_CATEGORIES,
+  type UploadCategory,
+} from "@/lib/records-upload-rules";
 
 export const initInput = z.object({
   patient: z.string().min(1).max(140),

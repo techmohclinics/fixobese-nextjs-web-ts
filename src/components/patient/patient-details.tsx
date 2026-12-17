@@ -274,9 +274,9 @@ export default function PatientDetails({
   );
 
   return (
-    <div className="grid gap-4">
+    <div className="grid min-w-0 grid-cols-1 gap-4">
       {back}
-      <header className="flex flex-wrap items-center gap-4">
+      <header className="flex min-w-0 flex-wrap items-center gap-4">
         <Avatar className="size-14">
           <AvatarFallback
             aria-label={getUiLabel("PATIENT_DETAIL_AVATAR_ARIA", {

@@ -51,3 +51,16 @@
 | TC-HRD-003-LBL | Unit | P2 | Catalogue | Every aria-label added in this task exists in both label files | Pass | All |
 
 **Progress notes (2026-12-17)** — Automated part, first pass (jsdom axe, contrast and region rules off because jsdom cannot measure them): 0 violations on the screens built since the last pass: session requests (ADM-088), exercise masters (ADM-092), medicine slots (ADM-106), referrals (END-027), trainer plan and personal plan (ADM-084), notifications card (ADM-034), the upload dialog (ADM-114/115) and the record lab values dialog (ADM-123). Earlier screens already had axe checks (auth, shell, lists, dialogs, charts). No finding needed a fix, so the findings log is empty for this pass. NOT done, needs a real browser or device: contrast measurement (AC-5), keyboard walkthrough of the new dialogs (AC-2, AC-3 in a browser), reduced motion (AC-6), zoom and 360 px reflow (AC-7), screen-reader passes (TC-HRD-003-04, 08), and the Trainer marking checks (AC-8, the Trainer portal is not built). Left IN PROGRESS.
+
+**Findings log, browser pass (2026-12-17, Chromium against the dev server, admin test account, read only)**
+
+| # | Where | Criterion | Severity | Finding | Fix |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Patient details, Records tab (and the whole patient page) | build | Critical | `record-actions.tsx` imported constants from `records-manage.ts`, which reaches `server-only` code, so the patient page failed to build in the browser (500). Vitest mocks `server-only`, so no test saw it. The same slip was made again in the new upload dialog. | Constants moved to `records-manage-rules.ts` and `records-upload-rules.ts`. New check `npm run client:check` follows imports from every client component and fails on a server-only module. |
+| 2 | Shell, any list at 360 px | WCAG 1.4.10 reflow | Serious | The mobile shell grid had no column limit, so a wide table stretched the page and the top bar (scroll width 389 at 360 px). | Shell columns `minmax(0,1fr)`, smaller header padding on phones. |
+| 3 | Patient details at 360 px | 1.4.10 | Serious | The header row stretched the page to 562 px. | `min-w-0` on the page grid and header. |
+| 4 | "No access" and error panels | 1.3.1 / best practice | Moderate | No level-one heading on the page. | The message is now an `h1` (same look). |
+
+Passed in the browser (real contrast included): axe 0 violations on Today, Patients, Appointments, Session requests, Medicine slots, the patient overview, Records, Profile and Activity tabs and the open Upload dialog; reflow at 360 px and 320 px; reduced motion (no looping animations); visible focus on the first 12 tab stops of the patients list; Upload dialog: focus moves in, stays trapped over 25 Tabs, Escape closes and focus returns to the button.
+
+Not checked in the browser: the account has no access to Exercise masters, Referrals (shows the no-access panel) and the Record lab values button, so those were covered by the jsdom axe tests only; NVDA/VoiceOver passes; the Trainer portal (not built).

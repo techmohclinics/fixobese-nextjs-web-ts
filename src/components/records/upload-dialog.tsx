@@ -11,7 +11,7 @@ import {
   NAME_MAX,
   NOTE_MAX,
   type UploadCategory,
-} from "@/lib/records-upload";
+} from "@/lib/records-upload-rules";
 import {
   uploadDocument,
   type UploadSession,

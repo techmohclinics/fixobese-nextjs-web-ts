@@ -3,16 +3,12 @@ import { apiFailure, apiSuccess } from "@/lib/api/response";
 import { staffCall } from "@/lib/auth/staff-call";
 import { failScheduling } from "@/lib/scheduling-errors";
 
-export const RENAME_MAX = 60;
-export const REMOVE_REASONS = [
-  "Duplicate",
-  "Wrong patient",
-  "Not readable",
-  "Other",
-] as const;
-export type RemoveReason = (typeof REMOVE_REASONS)[number];
-/** The ERP's limit on the free text of "Other" (the task proposed 140). */
-export const REASON_TEXT_MAX = 300;
+export {
+  REASON_TEXT_MAX,
+  REMOVE_REASONS,
+  RENAME_MAX,
+  type RemoveReason,
+} from "@/lib/records-manage-rules";
 
 /**
  * One `portal.records.*` write (`document.manage`). The ERP's own text is never passed on:

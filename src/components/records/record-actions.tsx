@@ -10,7 +10,7 @@ import {
   REMOVE_REASONS,
   RENAME_MAX,
   type RemoveReason,
-} from "@/lib/records-manage";
+} from "@/lib/records-manage-rules";
 import type { LabelTranslator, PlainUiLabelKey } from "@/types";
 import { useToast } from "@/providers/toast-provider";
 import Badge from "@/components/ui/badge";

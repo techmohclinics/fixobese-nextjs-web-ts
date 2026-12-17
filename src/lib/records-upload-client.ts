@@ -1,6 +1,6 @@
 import { apiRequest } from "@/lib/api/client";
 import { AppError } from "@/lib/errors/app-error";
-import type { UploadCategory } from "@/lib/records-upload";
+import type { UploadCategory } from "@/lib/records-upload-rules";
 
 export type UploadInit = {
   patient: string;

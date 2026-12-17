@@ -27,7 +27,9 @@ export function RouteError({ reset }: { reset: () => void }) {
       className="grid justify-items-center gap-3 rounded-xl border bg-card p-10 text-center"
       role="alert"
     >
-      <p className="text-sm text-destructive">{getUiLabel("ERR_SERVER")}</p>
+      <h1 className="text-sm font-normal text-destructive">
+        {getUiLabel("ERR_SERVER")}
+      </h1>
       <LabelButton
         labelKey="COMMON_BUTTON_TRY_AGAIN"
         onClick={reset}
@@ -45,7 +47,9 @@ export function RouteForbidden() {
       className="grid justify-items-center gap-3 rounded-xl border bg-card p-10 text-center"
       role="alert"
     >
-      <p className="text-sm text-destructive">{getUiLabel("ERR_FORBIDDEN")}</p>
+      <h1 className="text-sm font-normal text-destructive">
+        {getUiLabel("ERR_FORBIDDEN")}
+      </h1>
     </div>
   );
 }

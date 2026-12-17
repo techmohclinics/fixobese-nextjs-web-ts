@@ -253,7 +253,7 @@ export default function PortalShell({
 
   return (
     <div
-      className="grid min-h-screen grid-rows-[4rem_1fr] text-foreground lg:grid-cols-[17rem_1fr]"
+      className="grid min-h-screen grid-cols-[minmax(0,1fr)] grid-rows-[4rem_1fr] text-foreground lg:grid-cols-[17rem_minmax(0,1fr)]"
       data-portal-theme={user.role}
       style={{ background: "var(--shell-bg)" }}
     >
@@ -278,7 +278,7 @@ export default function PortalShell({
       >
         {sidebar(() => setMenuOpen(false))}
       </Drawer>
-      <header className="flex h-16 shrink-0 items-center gap-3 px-6 text-[var(--topbar-fg)] lg:col-span-2">
+      <header className="flex h-16 shrink-0 items-center gap-2 px-3 text-[var(--topbar-fg)] sm:gap-3 sm:px-6 lg:col-span-2">
         <button
           aria-label={getUiLabel("SHELL_MENU_OPEN_ARIA")}
           className="inline-flex size-11 items-center justify-center rounded-md hover:bg-black/10 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none lg:hidden"
@@ -298,7 +298,7 @@ export default function PortalShell({
         </span>
         <nav
           aria-label={getUiLabel("SHELL_BREADCRUMB_ARIA")}
-          className="min-w-0 flex-1 truncate pl-4 text-sm text-[var(--topbar-muted)]"
+          className="min-w-0 flex-1 truncate pl-2 text-sm text-[var(--topbar-muted)] sm:pl-4"
         >
           {crumb ? (
             <span

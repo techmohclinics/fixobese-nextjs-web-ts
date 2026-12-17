@@ -23,6 +23,7 @@
     "test:names": "node scripts/check-test-names.mjs",
     "labels:check": "node scripts/check-ui-labels.mjs",
     "labels:audit": "node scripts/audit-ui-labels.mjs",
+    "client:check": "node scripts/check-client-imports.mjs",
     "scan:bundle": "node scripts/scan-bundle.mjs"
   },
   "dependencies": {
