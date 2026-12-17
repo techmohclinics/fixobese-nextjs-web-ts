@@ -1897,7 +1897,7 @@ export const UI_LABEL = {
   ADMIN_APPT_DETAILS_USES_LABEL: "Package use",
   ADMIN_SCHED_ERROR_NO_VISITS_LEFT: "No visits left. Update the package first.",
   ADMIN_SCHED_ERROR_PAIR_REQUIRED:
-    "The doctor chose a nutritionist trial for this patient. Book the nutritionist right after the doctor.",
+    "The doctor chose a dietitian trial for this patient. Book the dietitian right after the doctor.",
   ADMIN_RECORDS_DELETED_BY_PATIENT_BADGE: "Deleted by patient",
   ADMIN_PROFILE_PACKAGE_TITLE: "Package",
   ADMIN_PROFILE_PACKAGE_NAME_LABEL: "{name} \u00b7 {months} months",

@@ -6,7 +6,7 @@
 | Portal | All |
 | Type | Task |
 | Priority | P1 |
-| Initial status | BACKLOG |
+| Initial status | IN PROGRESS |
 | Blocked by | none (can run continuously; final run before release) |
 | Depends on | FND-003, FND-019, feature tasks' label tables |
 | FRD reference | DEVELOPMENT_PLAN.md section 3.5 ("add checks and tests for missing label keys"); README "UI labels rule" |
@@ -45,3 +45,5 @@
 | TC-HRD-011-07 | E2E | P1 | Pseudo-localisation mode | Crawl main routes of all roles | Only `[[KEY]]` text apart from data; no English literal | AC-7 |
 | TC-HRD-011-08 | Manual | P1 | Report | Attach to G11 | Counts and exceptions documented | AC-8 |
 | TC-HRD-011-LBL | Unit | P1 | n/a | Meta-test: scan fails when a literal "Save" is introduced in a sample file | Fails with file/line | All |
+
+**Progress notes (2026-12-17)** — Script `scripts/audit-ui-labels.mjs` (`npm run labels:audit`) and the first report in [LABEL-AUDIT.md](../../LABEL-AUDIT.md): AC-1, AC-2 (code side), AC-3 (list), AC-5 and AC-6 hold. Open: the 460 task-table names for built tasks (decision), the FRD exact-message diff (AC-4) and the Playwright pseudo-localisation sweep (AC-7). Left IN PROGRESS for those.

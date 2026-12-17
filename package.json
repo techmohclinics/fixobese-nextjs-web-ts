@@ -22,6 +22,7 @@
     "test:e2e": "playwright test",
     "test:names": "node scripts/check-test-names.mjs",
     "labels:check": "node scripts/check-ui-labels.mjs",
+    "labels:audit": "node scripts/audit-ui-labels.mjs",
     "scan:bundle": "node scripts/scan-bundle.mjs"
   },
   "dependencies": {

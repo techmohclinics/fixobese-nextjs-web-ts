@@ -79,5 +79,5 @@ Requirements not turned into tasks or flagged:
 | [H1 — Security and correctness proofs](h1-security-and-correctness-proofs/README.md) | 2 | 31 | 2 BACKLOG |
 | [H2 — Quality attributes](h2-quality-attributes/README.md) | 4 | 37 | 4 BACKLOG |
 | [H3 — End-to-end, contracts, acceptance](h3-end-to-end-contracts-acceptance/README.md) | 3 | 65 | 2 BACKLOG · 1 WAITING EXTERNAL |
-| [H4 — Release](h4-release/README.md) | 2 | 16 | 2 BACKLOG |
+| [H4 — Release](h4-release/README.md) | 2 | 16 | 1 BACKLOG · 1 IN PROGRESS |
 <!-- EPIC_TABLE:END -->

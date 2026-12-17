@@ -6917,7 +6917,7 @@
   },
   "ADMIN_SCHED_ERROR_PAIR_REQUIRED": {
     "type": "STRING",
-    "value": "The doctor chose a nutritionist trial for this patient. Book the nutritionist right after the doctor."
+    "value": "The doctor chose a dietitian trial for this patient. Book the dietitian right after the doctor."
   },
   "ADMIN_RECORDS_DELETED_BY_PATIENT_BADGE": {
     "type": "STRING",
