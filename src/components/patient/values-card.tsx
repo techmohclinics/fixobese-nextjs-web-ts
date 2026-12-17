@@ -38,9 +38,12 @@ const SOURCE_KEY = {
  */
 export default function ValuesCard({
   data,
+  labActions,
   readingActions,
 }: {
   data: ValuesData;
+  /** The Record lab values button (ADM-123), shown beside the labs title. */
+  labActions?: ReactNode;
   readingActions?: ReactNode;
 }) {
   const { getUiLabel } = useUiLabels();
@@ -63,6 +66,7 @@ export default function ValuesCard({
           {getUiLabel("PATIENT_LABS_TITLE")}
         </h2>
         <Chip variant="outline">{getUiLabel("PATIENT_LABS_TAG")}</Chip>
+        {labActions ? <span className="ml-auto">{labActions}</span> : null}
       </div>
       <p className="text-sm text-muted-foreground">
         {getUiLabel("PATIENT_LABS_HELPER")}

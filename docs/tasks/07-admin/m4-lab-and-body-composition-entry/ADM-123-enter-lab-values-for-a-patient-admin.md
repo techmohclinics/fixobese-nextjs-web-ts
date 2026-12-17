@@ -6,7 +6,7 @@
 | Portal | Admin / Support (and Super-admin by capability) |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | BACKLOG |
+| Initial status | READY FOR REVIEW |
 | Blocked by | none (assessment.get / assessment.save documented; no dedicated lab endpoint) |
 | Depends on | SHR-005, SHR-004, SHR-011, FND-013, FND-017, END-007 |
 | FRD reference | FRD_Fixobese_Admin_Records_Food_docx.txt Part A 3 (last paragraph: 'staff type them in Records entry / the onboarding assessment as already agreed') |
@@ -58,3 +58,5 @@
 | TC-ADM-123-08 | Authz | P0 | Dietitian and CA without lab_value.record | Open patient; call save with labs | No button / read-only; 403 FORBIDDEN | AC-8 |
 | TC-ADM-123-09 | Component | P2 | No active labs | Open dialog | Empty state | AC-1 |
 | TC-ADM-123-LBL | Component | P2 | Label catalogue | Every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; render the screen with each label replaced by its key | No hard-coded English text is shown; a missing key fails the label check | none (labels) |
+
+**Progress notes (2026-12-17)** — Built: `Record lab values` on the Lab values card (shown with `assessment.edit` and `lab_value.record`). The dialog reuses the section 7 lab boxes of the assessment screen, so wording and ERP error codes match it; it saves only changed labs through `portal.assessment.save` with the token of the last read. The date box is empty by default, which the ERP reads as today (helper text says so). The Records tab entry point is not added; the card is the one entry. Tests TC-ADM-123-01, 03 to 07 and 09 are in `record-labs.test.tsx`; the 403 case (08) relies on the ERP refusing and the form's own message. Dedicated 'Records entry' screen stays Open question 17.

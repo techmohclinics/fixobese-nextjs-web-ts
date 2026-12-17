@@ -37,6 +37,9 @@ export default async function Page({
             canRecordMeasurement={can(me, "measurement.record")}
             canEditAssessment={can(me, "assessment.edit")}
             canManageApp={can(me, "app_account.manage")}
+            canRecordLabs={
+              can(me, "assessment.edit") && can(me, "lab_value.record")
+            }
             canRecordReading={can(me, "measurement.record_body_comp")}
             listHref="/patients"
             patientId={id}

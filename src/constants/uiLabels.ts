@@ -2283,6 +2283,14 @@ export const UI_LABEL = {
   ADMIN_RECORDS_UPLOAD_FAILED_ERROR: "Upload failed. Please try again.",
   ADMIN_RECORDS_UPLOAD_ADDED_TOAST: "Document added.",
   ADMIN_RECORDS_UPLOAD_CANCEL_UPLOAD_BUTTON: "Cancel upload",
+  ADMIN_LABS_RECORD_BUTTON: "Record lab values",
+  ADMIN_LABS_RECORD_TITLE: "Record lab values",
+  ADMIN_LABS_SAVE_BUTTON: "Save values",
+  ADMIN_LABS_SAVED_TOAST: "Lab values saved.",
+  ADMIN_LABS_NO_CHANGES: "No changes to save.",
+  ADMIN_LABS_CONFLICT_ERROR:
+    "This record was changed by someone else. Reload and enter the values again.",
+  ADMIN_LABS_EMPTY: "No lab tests are set up yet.",
 } as const;
 
 export type UiLabelKey = keyof typeof UI_LABEL;

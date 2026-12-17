@@ -9,6 +9,7 @@ import { errorToLabelKey } from "@/lib/errors/app-error";
 import { formatIdentityLine, type PatientOverview } from "@/lib/patient";
 import CareTeamCard from "@/components/patient/care-team-card";
 import AssessmentCard from "@/components/patient/assessment-card";
+import RecordLabs from "@/components/patient/record-labs";
 import RecordReading from "@/components/patient/record-reading";
 import AppAccountCard from "@/components/patient/app-account-card";
 import AdherenceCard from "@/components/patient/adherence-card";
@@ -54,6 +55,8 @@ type Props = {
   viewOnly?: boolean;
   /** Shows "+ Record reading" in the labs card (`measurement.record_body_comp`). */
   canRecordReading?: boolean;
+  /** `assessment.edit` and `lab_value.record`: the Record lab values button. */
+  canRecordLabs?: boolean;
   /** Shows the App account & consent card (`app_account.manage`). */
   canManageApp?: boolean;
   /** Shows the admin card title and "Open & edit all 7 steps" (`assessment.edit`). */
@@ -94,6 +97,7 @@ const initialsOf = (name: string) =>
 export default function PatientDetails({
   canComment = true,
   canRecordReading = false,
+  canRecordLabs = false,
   canManageApp = false,
   canEditAssessment = false,
   canEditDemographics = false,
@@ -228,6 +232,11 @@ export default function PatientDetails({
       {overview.values ? (
         <ValuesCard
           data={overview.values}
+          labActions={
+            canRecordLabs ? (
+              <RecordLabs onSaved={() => void load()} patientId={patientId} />
+            ) : undefined
+          }
           readingActions={
             canRecordReading ? (
               <RecordReading

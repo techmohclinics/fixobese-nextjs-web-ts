@@ -8330,5 +8330,33 @@
   "ADMIN_RECORDS_UPLOAD_CANCEL_UPLOAD_BUTTON": {
     "type": "STRING",
     "value": "Cancel upload"
+  },
+  "ADMIN_LABS_RECORD_BUTTON": {
+    "type": "STRING",
+    "value": "Record lab values"
+  },
+  "ADMIN_LABS_RECORD_TITLE": {
+    "type": "STRING",
+    "value": "Record lab values"
+  },
+  "ADMIN_LABS_SAVE_BUTTON": {
+    "type": "STRING",
+    "value": "Save values"
+  },
+  "ADMIN_LABS_SAVED_TOAST": {
+    "type": "STRING",
+    "value": "Lab values saved."
+  },
+  "ADMIN_LABS_NO_CHANGES": {
+    "type": "STRING",
+    "value": "No changes to save."
+  },
+  "ADMIN_LABS_CONFLICT_ERROR": {
+    "type": "STRING",
+    "value": "This record was changed by someone else. Reload and enter the values again."
+  },
+  "ADMIN_LABS_EMPTY": {
+    "type": "STRING",
+    "value": "No lab tests are set up yet."
   }
 }
