@@ -1,15 +1,18 @@
 "use client";
 
+import { useEffect } from "react";
+import { sendClientReport } from "@/lib/logging/client-report";
 import { getStaticUiLabel } from "@/lib/ui-label-static";
 import "./globals.css";
 
 export default function GlobalError({
-  error: _error,
+  error,
   reset,
 }: {
   error: Error & { digest?: string };
   reset: () => void;
 }) {
+  useEffect(() => sendClientReport(error), [error]);
   return (
     <html lang="en">
       <body>

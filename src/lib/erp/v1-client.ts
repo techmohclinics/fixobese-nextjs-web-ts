@@ -7,6 +7,7 @@ import {
   type AppErrorKind,
 } from "@/lib/errors/app-error";
 import { safeLog } from "@/lib/security/redact";
+import { logEvent } from "@/lib/logging/log";
 
 /**
  * Client for the ERP team's portal API (`fixobese.api.v1.*`, see ERP API Docs
@@ -142,6 +143,7 @@ export function createV1Client(baseUrl: string | undefined) {
     if (!baseUrl)
       throw new AppError({ kind: "server", code: "not_configured" });
     const requestId = randomUUID();
+    const started = Date.now();
     const url = new URL(`/api/method/${PREFIX}${req.method}`, baseUrl);
     for (const [key, value] of Object.entries(req.query ?? {})) {
       if (value !== undefined) url.searchParams.set(key, String(value));
@@ -179,6 +181,7 @@ export function createV1Client(baseUrl: string | undefined) {
         requestId,
         method: req.method,
         kind,
+        durationMs: Date.now() - started,
       });
       throw new AppError({ kind, requestId });
     } finally {
@@ -204,6 +207,7 @@ export function createV1Client(baseUrl: string | undefined) {
         method: req.method,
         status: response.status,
         code: failure?.code,
+        durationMs: Date.now() - started,
       });
       if (failure?.code) {
         throw new V1Error({
@@ -229,6 +233,12 @@ export function createV1Client(baseUrl: string | undefined) {
         requestId,
       });
     }
+    logEvent("info", "erp_call", {
+      requestId,
+      method: req.method,
+      status: response.status,
+      durationMs: Date.now() - started,
+    });
     return {
       data: json.data,
       ...(json.message ? { message: json.message } : {}),

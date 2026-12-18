@@ -1,9 +1,18 @@
 "use client";
 
+import { useEffect } from "react";
+import { sendClientReport } from "@/lib/logging/client-report";
 import useUiLabels from "@/hooks/use-ui-label";
 
-export default function RouteError({ reset }: { reset: () => void }) {
+export default function RouteError({
+  error,
+  reset,
+}: {
+  error: Error & { digest?: string };
+  reset: () => void;
+}) {
   const { getUiLabel } = useUiLabels();
+  useEffect(() => sendClientReport(error), [error]);
 
   return (
     <main className="flex min-h-screen flex-col items-center justify-center px-6 text-center">
