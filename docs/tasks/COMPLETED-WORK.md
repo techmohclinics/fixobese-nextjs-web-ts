@@ -9,11 +9,11 @@ Generated 2026-12-18 from the task files (`python docs/tasks/build-completed.py`
 | Foundation and sign-in (all portals) | 19 | 18 | 1 | 0 | 0 | 0 | 225 |
 | Shared patient screens (used by all portals) | 15 | 13 | 1 | 0 | 1 | 0 | 195 |
 | Endocrinologist portal | 31 | 24 | 3 | 2 | 2 | 0 | 291 |
-| Admin / Support portal | 141 | 94 | 2 | 22 | 7 | 16 | 754 |
+| Admin / Support portal | 141 | 94 | 4 | 22 | 5 | 16 | 754 |
 | Hardening and release (all portals) | 11 | 0 | 2 | 1 | 8 | 0 | 0 |
 | Dietitian portal | 30 | 0 | 0 | 17 | 13 | 0 | 0 |
 | Personal Trainer portal | 32 | 0 | 0 | 9 | 23 | 0 | 0 |
-| **Total** | **279** | **149** | **9** | **51** | **54** | **16** | **1465** |
+| **Total** | **279** | **149** | **11** | **51** | **52** | **16** | **1465** |
 
 The Dietitian and Personal Trainer portals have not been started (by decision). Their screens are listed in the task files but nothing is built yet.
 
@@ -369,6 +369,8 @@ The Dietitian and Personal Trainer portals have not been started (by decision). 
 | Hardening and release (all portals) | HRD-011 | UI-label audit (full-codebase scan) | Script scripts/audit-ui-labels.mjs (npm run labels:audit) and the first report in LABEL-AUDIT.md: AC-1, AC-2 (code side), AC-3 (list), AC-5 and AC-6 hold. |
 | Admin / Support portal | ADM-049 | Admin audit events and activity-log entries | Built the portal side. |
 | Admin / Support portal | ADM-097 | Scheduling and activity authorization matrix suite | The screen half is built in src/components/ui-authz-matrix.test.tsx (TC-ADM-097-07 to 12): for 8 scheduling and activity screens, the route opens and the menu draws the item only with the screen's… |
+| Admin / Support portal | ADM-098 | End-to-end journey suite: call-back to counselling, booking, change and outcome | Built as src/lib/scheduling-journey.test.ts (TC-ADM-098-01 to 07): the real portal routes walked in order against a small stateful stand-in for the ERP (call-backs and visits are kept between steps;… |
+| Admin / Support portal | ADM-099 | End-to-end journey suite: trainer assignment, plan follow-up and activity masters | Built as src/lib/activity-journey.test.ts (TC-ADM-099-01 to 06) the same way: real portal routes against a stateful stand-in for the ERP. |
 
 ## 4. Waiting on the ERP team or a decision
 

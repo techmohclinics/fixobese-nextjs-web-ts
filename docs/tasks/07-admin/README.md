@@ -51,5 +51,5 @@ Source of truth: the six Admin FRDs in `D:\fixobese\BA Docs` (Admin & Super-admi
 | [S5 Packages and visits left](s5-packages-and-visits-left/README.md) | 4 | 32 | 4 READY FOR REVIEW |
 | [S6 Patient activity, trainer and plan on behalf](s6-activity-patient-and-trainer-plan/README.md) | 12 | 97 | 3 WAITING EXTERNAL · 9 READY FOR REVIEW |
 | [S7 Activity masters and settings](s7-activity-masters-and-settings/README.md) | 5 | 43 | 5 READY FOR REVIEW |
-| [S8 Scheduling and activity quality suites](s8-scheduling-activity-quality/README.md) | 3 | 24 | 2 BACKLOG · 1 IN PROGRESS |
+| [S8 Scheduling and activity quality suites](s8-scheduling-activity-quality/README.md) | 3 | 24 | 3 IN PROGRESS |
 <!-- EPIC_TABLE:END -->

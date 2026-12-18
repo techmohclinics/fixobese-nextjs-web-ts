@@ -6,7 +6,7 @@
 | Portal | Admin / Support |
 | Type | Task |
 | Priority | P2 |
-| Initial status | BACKLOG |
+| Initial status | IN PROGRESS |
 | Blocked by | none; plan steps run when ERP B19 to B28 / B29 exist |
 | Depends on | ADM-080, ADM-082, ADM-083, ADM-085, ADM-086, ADM-088, ADM-092, ADM-096 |
 | FRD reference | FRD_Fixobese_Admin_Activity_Exercise_docx.txt 1 to 7 |
@@ -42,3 +42,5 @@ None introduced.
 | TC-ADM-099-06 | E2E | P2 | Active plan | End plan; request; close | Finished; request Closed with note | AC-6 |
 | TC-ADM-099-07 | Manual/UAT | P3 | Journey | Check audit | Entries present | AC-7 |
 | TC-ADM-099-LBL | Unit | P2 | Task introduces no labels | Check that no user-visible string literal is added | Label check passes trivially (no labels introduced) | none (N/A, no labels) |
+
+**Progress notes (2026-12-18)** — Built as `src/lib/activity-journey.test.ts` (TC-ADM-099-01 to 06) the same way: real portal routes against a stateful stand-in for the ERP. Proved: saved Activity settings are sent as entered and read back; an exercise with an inactive body part is refused on the body part field and one with an active part is saved and listed; assigning a trainer from today makes them the current trainer; the summary and the day view give the same percentage for the same markings; ending a plan with a reason shows it as ended in the plan list and Finished in the Activity header; the patient's session request goes New, Contacted, Closed with a note and shows the plan as Finished. Skipped, with the reason: Admin edits the plan on the trainer's behalf (AC-5, ADM-085 waits for the Personal Trainer portal's plan builder); the trainer sees the patient in My patients (Trainer portal not built); the audit entry per write (AC-7, written by the ERP, UAT). The thresholds the settings drive (Ending soon, back-dated window) are applied by the ERP, so only the saved values are checked here. Status stays IN PROGRESS until the seeded-ERP run and UAT.

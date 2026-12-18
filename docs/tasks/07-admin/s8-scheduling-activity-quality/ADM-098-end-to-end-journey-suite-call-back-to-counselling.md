@@ -6,7 +6,7 @@
 | Portal | Admin / Support |
 | Type | Task |
 | Priority | P1 |
-| Initial status | BACKLOG |
+| Initial status | IN PROGRESS |
 | Blocked by | none; steps involving packages or free slots run when B15-B18 / B36 exist |
 | Depends on | ADM-066, ADM-068, ADM-069, ADM-070, ADM-063, ADM-064, ADM-065, ADM-056, ADM-072 |
 | FRD reference | FRD_Fixobese_Admin_Appointment_Booking_docx.txt 1, 2, 3, 4, 5, 6, 7, 8 |
@@ -42,3 +42,5 @@ None introduced.
 | TC-ADM-098-06 | E2E | P1 | Past visits | Record outcomes | Banner count drops | AC-6 |
 | TC-ADM-098-07 | Manual/UAT | P2 | Whole journey | Review histories and messages | Complete; no raw ERP text | AC-7 |
 | TC-ADM-098-LBL | Unit | P2 | Task introduces no labels | Check that no user-visible string literal is added | Label check passes trivially (no labels introduced) | none (N/A, no labels) |
+
+**Progress notes (2026-12-18)** — Built as `src/lib/scheduling-journey.test.ts` (TC-ADM-098-01 to 07): the real portal routes walked in order against a small stateful stand-in for the ERP (call-backs and visits are kept between steps; nothing reaches the real ERP; a browser run needs a second server and a seeded ERP site, as the onboarding journey ADM-017 also notes). Proved: a new call-back is New and the counter goes up; Reached — booking the session makes it Called with the call on its history; after the counselling session the patient is in 'After the counselling session' with nothing booked; the online doctor-and-dietitian booking makes two linked visits, the link shows null (pending) until one is saved, then Google Meet, and the card shows booked; changing the time moves the dietitian too (Moved) and cancelling one cancels both; the Past banner count drops with Completed and Didn't Attend; each visit's history lists booking, move, cancel or outcome with who and when; and no message carries the ERP's text. Skipped, with the reason: booking the counselling session itself (ADM-069 waits for the ERP's counsellor list; the session is seeded as completed). Still open: the same journey against a seeded ERP test site and the manual UAT checklist (TC-ADM-098-07 manual part). Status stays IN PROGRESS until then.
