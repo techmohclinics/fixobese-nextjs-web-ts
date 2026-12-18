@@ -367,7 +367,7 @@ The Dietitian and Personal Trainer portals have not been started (by decision). 
 | Hardening and release (all portals) | HRD-003 | Accessibility audit and fixes | Automated part, first pass (jsdom axe, contrast and region rules off because jsdom cannot measure them): 0 violations on the screens built since the last pass: session requests (ADM-088), exercise… |
 | Hardening and release (all portals) | HRD-011 | UI-label audit (full-codebase scan) | Script scripts/audit-ui-labels.mjs (npm run labels:audit) and the first report in LABEL-AUDIT.md: AC-1, AC-2 (code side), AC-3 (list), AC-5 and AC-6 hold. |
 | Admin / Support portal | ADM-049 | Admin audit events and activity-log entries | Built the portal side. |
-| Admin / Support portal | ADM-097 | Scheduling and activity authorization matrix suite | The API half is built: src/lib/scheduling-activity-authz.test.ts is one table of the 40 routes of ADM-050 to ADM-096 (GET and POST each own a row). |
+| Admin / Support portal | ADM-097 | Scheduling and activity authorization matrix suite | The screen half is built in src/components/ui-authz-matrix.test.tsx (TC-ADM-097-07 to 12): for 8 scheduling and activity screens, the route opens and the menu draws the item only with the screen's… |
 
 ## 4. Waiting on the ERP team or a decision
 
