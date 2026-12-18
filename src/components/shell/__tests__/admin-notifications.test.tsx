@@ -113,6 +113,12 @@ describe("ADM-048 Admin notification mapping", () => {
       }),
     );
     expect(onNavigate).toHaveBeenLastCalledWith("/appointments/APT-7");
+    await user.click(
+      screen.getByRole("button", {
+        name: new RegExp(UI_LABEL.ADMIN_NOTIF_TITLE_CALLBACK),
+      }),
+    );
+    expect(onNavigate).toHaveBeenLastCalledWith("/counselling-sessions");
   });
 
   it("TC-ADM-048-03 a link that is not one of the two known shapes opens nothing", () => {
