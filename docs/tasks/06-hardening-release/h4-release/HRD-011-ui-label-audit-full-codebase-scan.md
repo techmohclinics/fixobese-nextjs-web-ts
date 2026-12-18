@@ -47,3 +47,5 @@
 | TC-HRD-011-LBL | Unit | P1 | n/a | Meta-test: scan fails when a literal "Save" is introduced in a sample file | Fails with file/line | All |
 
 **Progress notes (2026-12-17)** — Script `scripts/audit-ui-labels.mjs` (`npm run labels:audit`) and the first report in [LABEL-AUDIT.md](../../LABEL-AUDIT.md): AC-1, AC-2 (code side), AC-3 (list), AC-5 and AC-6 hold. Open: the 460 task-table names for built tasks (decision), the FRD exact-message diff (AC-4) and the Playwright pseudo-localisation sweep (AC-7). Left IN PROGRESS for those.
+
+**Progress notes (2026-12-18)** — AC-4 (the messages the task names), AC-5, AC-6 and the scan meta-test are now unit tests in `scripts/__tests__/label-audit.test.ts` (TC-HRD-011-04, 05, 06, LBL), so they run with the normal suite. Three unused booking keys removed (2,237 keys, 31 unused, all listed and justified or proposed for removal in [LABEL-AUDIT.md](../../LABEL-AUDIT.md)). Open: the rest of the FRD exact-message list (not in the repo), the pseudo-localisation sweep (AC-7, TC-HRD-011-07, needs a browser run), the 460 built-task names decision and the gate G11 attachment. Left IN PROGRESS.

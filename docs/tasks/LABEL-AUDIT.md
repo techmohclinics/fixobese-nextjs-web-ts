@@ -69,3 +69,18 @@ Proposed: remove the page-template keys (`META_*`, `COMMON_HOME_*`, `COMMON_FIEL
 
 - AC-4 (FRD exact-message diff) and AC-7 (pseudo-localisation sweep in Playwright): need the FRD text list and a browser run. Not started.
 - The report is for gate G11 of HRD-010.
+
+## Update 2026-12-18
+
+| Check | Result |
+| --- | --- |
+| Keys in `uiLabels.ts` and `ui-labels-en.json` | 2,237, identical in both files |
+| Keys used in code / not used | 2,206 / 31 (the same 31 as above) |
+| Hard-coded user-visible strings, banned words, raw `.message` | 0, 0, 0 |
+| Task-table keys not in the catalogue | 1,771 of 3,207 (unbuilt and cancelled tasks make up most; the built-task names are the 460 above, decision still open) |
+
+- Removed three keys the booking wizard no longer used (`ADMIN_BOOK_STEP4_HEADER`, `ADMIN_BOOK_TYPE_PLACEHOLDER`, `ADMIN_BOOK_TIME_LABEL`).
+- New automated checks in `scripts/__tests__/label-audit.test.ts`: the FRD exact messages (account locked with the em dash, one-time code note with the middle dot, empty notifications, list footer, reset success) are character-exact (TC-HRD-011-04); no banned role name or SMS in any value (05); no component prints an error's own message (06); the scan reports file line and text for a literal "Save" (LBL).
+- The Admin notification titles (ADM-048) are in the catalogue with the ERP's English text.
+- Still open: the full FRD exact-message list (only the messages named in the task are pinned; the rest of the FRD text is not in the repo), AC-7 (pseudo-localisation sweep in a browser), and the decision on the 460 task-table names.
+
