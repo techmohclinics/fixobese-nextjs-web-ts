@@ -20,6 +20,7 @@
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "test:e2e": "playwright test",
+    "test:visual": "playwright test -c playwright.visual.config.ts",
     "test:names": "node scripts/check-test-names.mjs",
     "labels:check": "node scripts/check-ui-labels.mjs",
     "labels:audit": "node scripts/audit-ui-labels.mjs",
