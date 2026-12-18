@@ -8827,10 +8827,6 @@
     "type": "STRING",
     "value": "Pick a date and time"
   },
-  "ADMIN_BOOK_STEP4_HEADER": {
-    "type": "STRING",
-    "value": "{practitioner} · {clinic}"
-  },
   "ADMIN_BOOK_MODE_LABEL": {
     "type": "STRING",
     "value": "How will they attend?"
@@ -8847,10 +8843,6 @@
     "type": "STRING",
     "value": "Visit type"
   },
-  "ADMIN_BOOK_TYPE_PLACEHOLDER": {
-    "type": "STRING",
-    "value": "Choose a visit type"
-  },
   "ADMIN_BOOK_DIETITIAN_TYPE_LABEL": {
     "type": "STRING",
     "value": "Dietitian visit type"
@@ -8858,10 +8850,6 @@
   "ADMIN_BOOK_TYPES_MISSING": {
     "type": "STRING",
     "value": "The visit types can't be loaded right now."
-  },
-  "ADMIN_BOOK_TIME_LABEL": {
-    "type": "STRING",
-    "value": "Time"
   },
   "ADMIN_BOOK_PAIRED_TITLE": {
     "type": "STRING",
