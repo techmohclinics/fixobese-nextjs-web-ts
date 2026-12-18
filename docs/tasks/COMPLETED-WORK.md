@@ -9,11 +9,11 @@ Generated 2026-12-18 from the task files (`python docs/tasks/build-completed.py`
 | Foundation and sign-in (all portals) | 19 | 18 | 1 | 0 | 0 | 0 | 225 |
 | Shared patient screens (used by all portals) | 15 | 13 | 1 | 0 | 1 | 0 | 195 |
 | Endocrinologist portal | 31 | 24 | 3 | 2 | 2 | 0 | 291 |
-| Admin / Support portal | 141 | 89 | 1 | 22 | 13 | 16 | 712 |
+| Admin / Support portal | 141 | 93 | 1 | 22 | 9 | 16 | 748 |
 | Hardening and release (all portals) | 11 | 0 | 2 | 1 | 8 | 0 | 0 |
 | Dietitian portal | 30 | 0 | 0 | 17 | 13 | 0 | 0 |
 | Personal Trainer portal | 32 | 0 | 0 | 9 | 23 | 0 | 0 |
-| **Total** | **279** | **144** | **8** | **51** | **60** | **16** | **1423** |
+| **Total** | **279** | **148** | **8** | **51** | **56** | **16** | **1459** |
 
 The Dietitian and Personal Trainer portals have not been started (by decision). Their screens are listed in the task files but nothing is built yet.
 
@@ -165,7 +165,7 @@ The Dietitian and Personal Trainer portals have not been started (by decision). 
 | Patient records and documents (Admin) | 10 | 12 | 80 |
 | Prescription masters and medication settings | 2 | 6 | 13 |
 | S1 Appointments list and details | 7 | 7 | 56 |
-| S2 Book, change and cancel | 4 | 9 | 37 |
+| S2 Book, change and cancel | 8 | 9 | 73 |
 | S3 Counselling sessions and call-backs | 4 | 6 | 36 |
 | S4 Online visit links, practitioner schedules and booking rules | 1 | 4 | 9 |
 | S5 Packages and visits left | 4 | 4 | 32 |
@@ -300,6 +300,10 @@ The Dietitian and Personal Trainer portals have not been started (by decision). 
 | --- | --- | --- | --: | --- |
 | ADM-057 | Book appointment dialog: shell and Step 1 patient and clinic | P0 | 9 | BookAppointmentDialog (src/components/appointments): the shell with the step state, the step header ('Step n of 4 · For <patient>', no package part until B15-B18), Back and Continue, and Step 1. |
 | ADM-058 | Book appointment Step 2: what would you like to book | P1 | 9 | Step 2 (BookStepService) on portal.scheduling.package_tiles (route /api/appointments/package-tiles): four tiles with the server's counts, our own wording (visits / sessions / 1 trial session / N of M… |
+| ADM-060 | Book appointment Step 4: mode, date and time (typed time) | P0 | 9 | Step 4 built on book-step-time.tsx. |
+| ADM-061 | Book appointment Step 4: date strip and free slots | P2 | 8 | Built together with ADM-060 on the existing free-days and free-slots routes (they are in guide v2, so B36 is no longer a blocker for the date strip). |
+| ADM-062 | Dietitian right after the doctor (paired booking) | P1 | 9 | Paired preview built in Step 4: GET /api/scheduling/nutritionist-after, asked again whenever the time or a type changes and stale answers are dropped. |
+| ADM-063 | Booking summary, confirm booking and booked screen | P0 | 10 | Summary, Confirm booking and the booked screen built in book-summary.tsx and POST /api/scheduling/book. |
 | ADM-064 | Change date or time of an appointment | P0 | 10 | 'Change date or time' in the details dialog for a Booked or Moved visit that has not started (with appointment.book), with the subtext 'The patient can also do this until …' or 'Only the clinic can… |
 | ADM-065 | Cancel appointment and Book another time | P0 | 9 | 'Cancel appointment' in the details dialog for a Booked or Moved visit that has not started: the optional reason (the four app reasons and Doctor unavailable, Clinic closed that day), 'The visit goes… |
 

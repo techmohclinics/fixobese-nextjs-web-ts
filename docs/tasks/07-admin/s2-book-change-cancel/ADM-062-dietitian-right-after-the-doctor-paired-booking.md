@@ -6,7 +6,7 @@
 | Portal | Admin / Support |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | TO DO |
+| Initial status | READY FOR REVIEW |
 | Blocked by | none (trial selection by the doctor needs B15-B18, see Open question 17) |
 | Depends on | ADM-060, ADM-050 |
 | FRD reference | FRD_Fixobese_Admin_Appointment_Booking_docx.txt 4.4, 4.5, 6, 7 |
@@ -54,3 +54,5 @@ UI wording: the FRD (copied from the app) says Nutritionist and Gym trainer; the
 | TC-ADM-062-07 | API | P1 | Practitioner dietitian | Call preview | 422 fields.nutritionist_type; option hidden in UI | AC-7 |
 | TC-ADM-062-08 | Authz | P0 | Other clinic | Call preview | 403 | AC-8 |
 | TC-ADM-062-LBL | Component | P1 | Task finished | Check every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; render the screen with each label replaced by its key | No hard-coded English text is shown; a missing key fails the label check | all label keys |
+
+**Progress notes (2026-12-18)** — Paired preview built in Step 4: `GET /api/scheduling/nutritionist-after`, asked again whenever the time or a type changes and stale answers are dropped. A null dietitian shows 'No dietitian free right after' and Continue stays disabled. A doctor-only booking never asks. NO_NUTRITIONIST at confirm returns to Step 4 with the message. Open point: the ERP has no link between a visit type and a service (open question 15), so the dietitian's visit type uses a second select when there are several types. Tests: TC-ADM-062-01 to 04.

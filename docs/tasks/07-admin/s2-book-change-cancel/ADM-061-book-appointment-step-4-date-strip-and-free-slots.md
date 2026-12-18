@@ -6,7 +6,7 @@
 | Portal | Admin / Support |
 | Type | Feature |
 | Priority | P2 |
-| Initial status | TO DO |
+| Initial status | READY FOR REVIEW |
 | Blocked by | ERP B36 (free slots per practitioner and day) |
 | Depends on | ADM-060, ADM-073 |
 | FRD reference | FRD_Fixobese_Admin_Appointment_Booking_docx.txt 4.4 |
@@ -57,3 +57,5 @@ Blocked until the ERP builds a free-slot endpoint (B36). The task defines the ad
 | TC-ADM-061-LBL | Component | P1 | Task finished | Check every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; render the screen with each label replaced by its key | No hard-coded English text is shown; a missing key fails the label check | all label keys |
 
 **Progress notes (2026-12-16)** — Not started. It replaces Step 4 of the booking wizard (ADM-057 to ADM-060), and none of the wizard exists in the portal yet (no booking screens, no `scheduling.book` call). The ERP endpoints (`free_days`, `free_slots`) are ready; build it with the wizard.
+
+**Progress notes (2026-12-18)** — Built together with ADM-060 on the existing `free-days` and `free-slots` routes (they are in guide v2, so B36 is no longer a blocker for the date strip). Days with no free time are disabled; times that are taken or blocked are disabled; the first free day is chosen first. The `startsAt` string goes to `book` exactly as the ERP gave it. Tests: TC-ADM-060-01 and 03.

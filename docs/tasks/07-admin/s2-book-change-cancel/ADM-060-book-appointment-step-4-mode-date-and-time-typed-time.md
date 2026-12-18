@@ -6,7 +6,7 @@
 | Portal | Admin / Support |
 | Type | Feature |
 | Priority | P0 |
-| Initial status | TO DO |
+| Initial status | READY FOR REVIEW |
 | Blocked by | none (free-slot strip is ADM-061, WAITING EXTERNAL B36) |
 | Depends on | ADM-057, ADM-050 |
 | FRD reference | FRD_Fixobese_Admin_Appointment_Booking_docx.txt 4.4, 1.2 |
@@ -59,3 +59,5 @@ ERP guide wins over the FRD: there is no free-slot endpoint (B36), so the user t
 | TC-ADM-060-LBL | Component | P1 | Task finished | Check every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; render the screen with each label replaced by its key | No hard-coded English text is shown; a missing key fails the label check | all label keys |
 
 **ERP questions (2026-12-16)** — Checked the v2 guide: no endpoint lists the appointment types, and `free_days`, `free_slots` and `book` all require `appointment_type` (open question 15). Needed from the ERP team: a list of appointment types per service with default minutes and whether online is allowed, or confirmation that one default type per service is the rule and its ids.
+
+**Progress notes (2026-12-18)** — Step 4 built on `book-step-time.tsx`. The ERP guide wins over the task text: `free_days` and `free_slots` exist since v2, so the user picks a day and a time from the ERP's lists instead of typing them (this also covers ADM-061). That makes the Sunday and past-date errors unnecessary: closed days and past times come back as not free. In person is preselected when offered; Online is disabled when the practitioner or the visit type does not allow it. A visit type select shows only when the ERP gives several types. Tests: TC-ADM-060-01 to 04 in `book-flow.test.tsx`. The ERP has not yet added appointment types to `package_tiles` (promised 2026-12-17); with none, the step says so and stays on Continue disabled.

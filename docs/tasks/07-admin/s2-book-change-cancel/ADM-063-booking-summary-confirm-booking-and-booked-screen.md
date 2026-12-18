@@ -6,7 +6,7 @@
 | Portal | Admin / Support |
 | Type | Feature |
 | Priority | P0 |
-| Initial status | TO DO |
+| Initial status | READY FOR REVIEW |
 | Blocked by | none |
 | Depends on | ADM-060, ADM-062, ADM-050 |
 | FRD reference | FRD_Fixobese_Admin_Appointment_Booking_docx.txt 4.6, 4.7, 8 |
@@ -69,3 +69,5 @@ UI wording: the FRD (copied from the app) says Nutritionist and Gym trainer; the
 | TC-ADM-063-08 | API | P0 | Timeout then retry | Retry | Same key; one appointment | AC-8 |
 | TC-ADM-063-09 | Authz | P0 | Clinic not in scope | Call book | 403, no booking | AC-9 |
 | TC-ADM-063-LBL | Component | P1 | Task finished | Check every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; render the screen with each label replaced by its key | No hard-coded English text is shown; a missing key fails the label check | all label keys |
+
+**Progress notes (2026-12-18)** — Summary, Confirm booking and the booked screen built in `book-summary.tsx` and `POST /api/scheduling/book`. One Idempotency-Key per attempt; it is kept after a lost answer (network, timeout, server) and dropped after a definite refusal. SLOT_TAKEN and NO_NUTRITIONIST go back to Step 4 with the choices kept. The booked screen shows the paired row, the online note and Add meeting link, View details and Done; the Appointments list reloads and opens the details dialog. The after-counselling card, Today and patient page use the dialog without the two extra buttons for now. Tests: TC-ADM-063-01 to 11.

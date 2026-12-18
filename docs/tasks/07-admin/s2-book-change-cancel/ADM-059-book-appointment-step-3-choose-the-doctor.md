@@ -62,3 +62,5 @@ UI wording: the FRD (copied from the app) says Nutritionist and Gym trainer; the
 **ERP questions (2026-12-16)** — Checked the v2 guide: there is no endpoint that lists the practitioners of a clinic for a service (with the modes they offer), so Step 3 cannot be built on the real ERP. Needed from the ERP team: a practitioner list per clinic and service, with id, name, role, service and modes.
 
 **Update 2026-12-16 (ERP guide v3)** — Still waiting: no practitioner list for a clinic and service.
+
+**Progress notes (2026-12-18)** — Step 3 built on the contract the ERP promised on 2026-12-17 (`portal.scheduling.practitioners`: id, name, years, sees, bookable_in_app, next_free). It is not in guide v4, so the route answers an error today and the step shows 'The doctors can't be loaded right now.' with Try again. As the ERP asked, practitioners are not guessed from `day_view`. Status stays WAITING EXTERNAL until the endpoint ships; then only the route's mapping may need a touch. Tests: TC-ADM-059-01 to 07.
