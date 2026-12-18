@@ -6,7 +6,7 @@
 | Portal | All |
 | Type | Task |
 | Priority | P1 |
-| Initial status | BACKLOG |
+| Initial status | IN PROGRESS |
 | Blocked by | OD-1 (who owns audit/ops logs: ERPNext vs portal), OD-2 (WhatsApp provider status signals) |
 | Depends on | FND-001, FND-002, FND-015 |
 | FRD reference | DEVELOPMENT_PLAN.md section 6 and 7 ("Never log sensitive payloads"), section 11 (done: "operational failure behavior documented"), section 2 (never log passwords, OTPs, tokens, attachment contents) |
@@ -45,3 +45,5 @@
 | TC-HRD-006-07 | Manual | P2 | Staging | Drill OTP outage and ERPNext outage | Executed; runbook updated | AC-7 |
 | TC-HRD-006-08 | Manual | P2 | Policy doc | Verify retention/access approvals recorded | Approved | AC-8 |
 | TC-HRD-006-LBL | Unit | P3 | n/a | No new UI strings | Pass | All |
+
+**Progress notes (2026-12-18)** — Built the part that needs no vendor or decision: `src/lib/logging/log.ts` (JSON lines with UTC time, level, event; values redacted, only short scalars kept; `opaqueId`; `routePattern`), one `erp_call` line per ERP call with request id, method, status and duration (`v1-client.ts`), `src/instrumentation.ts` (`onRequestError`: error type, route pattern, digest, no message), `GET /api/health` (200 or 503, component statuses only, ERP check times out at 2 s), browser error reports (`client-report.ts`, `POST /api/client-errors`, sent from `error.tsx` and `global-error.tsx`; route pattern, file-name-only stack, no message, query, value or ID), tests `src/lib/logging/logging.test.ts` (TC-HRD-006-01 sentinel scan, 02, 03, 05) and the first runbook [RUNBOOK.md](../../RUNBOOK.md) with the eight scenarios. Not done: a request line for every portal route (today the per-call line is the ERP call, plus server errors; a route wrapper is a follow-up if the vendor needs it), metrics, alerts and dashboards (vendor not chosen), the staging drills (AC-7), log retention and access (OD-1), and OD-2 provider signals. The sentinel scan runs against the logger and the ERP client, not yet through a full browser run (TC-HRD-006-01 E2E). Left IN PROGRESS.
