@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { axe } from "vitest-axe";
 import { renderWithProviders } from "@/test/render";
 import { navigation } from "@/test/mock-navigation";
 import { AppError } from "@/lib/errors/app-error";
@@ -261,5 +262,39 @@ describe("ADM-003 today's schedule", () => {
       await screen.findByRole("button", { name: /Patient HLC-APP-9/ }),
     );
     expect(navigation.url).toBe("/appointments?appointment=HLC-APP-9");
+  });
+});
+
+describe("HRD-003 Today accessibility", () => {
+  const rules = {
+    rules: {
+      region: { enabled: false },
+      "color-contrast": { enabled: false },
+    },
+  };
+  it("TC-HRD-003-01 Today with visits, with none, with search results and failed has no axe violations", async () => {
+    serve(
+      [
+        visit("A", "2099-12-15T05:30:00.000Z"),
+        visit("B", "2099-12-15T06:30:00.000Z"),
+      ],
+      [{ id: "FXO-1", name: "Asha Rao" }],
+    );
+    const a = show();
+    await screen.findByText("Patient A");
+    expect(await axe(a.container, rules)).toHaveNoViolations();
+    await userEvent.type(screen.getByRole("searchbox"), "Asha");
+    await screen.findByText(/Asha Rao/);
+    expect(await axe(a.container, rules)).toHaveNoViolations();
+    cleanup();
+    serve([]);
+    const b = show();
+    await screen.findByText("No appointments today.");
+    expect(await axe(b.container, rules)).toHaveNoViolations();
+    cleanup();
+    request.mockRejectedValue(new AppError({ kind: "server", status: 500 }));
+    const c = show();
+    await screen.findAllByRole("button", { name: /Try again/ });
+    expect(await axe(c.container, rules)).toHaveNoViolations();
   });
 });

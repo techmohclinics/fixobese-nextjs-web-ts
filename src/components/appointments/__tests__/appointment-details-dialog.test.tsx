@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { axe } from "vitest-axe";
 import { renderWithProviders } from "@/test/render";
 import { AppError } from "@/lib/errors/app-error";
 import AppointmentDetailsDialog from "@/components/appointments/appointment-details-dialog";
@@ -665,5 +666,60 @@ describe("ADM-065 cancel appointment", () => {
       await screen.findByText("This appointment can no longer be changed."),
     ).toBeVisible();
     expect(await screen.findByText(/Cancelled by Clinic/)).toBeVisible();
+  });
+});
+
+describe("HRD-003 appointment dialog accessibility", () => {
+  const rules = {
+    rules: {
+      region: { enabled: false },
+      "color-contrast": { enabled: false },
+    },
+  };
+  it("TC-HRD-003-01 the details, the change panel, the cancel panel, the outcome choice and the not-found state have no axe violations", async () => {
+    const u = userEvent.setup();
+    serveMove({
+      starts_at: PAST,
+      same_visit: {
+        practitioner: { id: "P2", name: "Hetal", service: "nutritionist" },
+        starts_at: "2020-01-10T06:00:00.000Z",
+      },
+    });
+    show();
+    const dialog = await screen.findByRole("dialog");
+    await within(dialog).findByText("Rohan Desai");
+    expect(await axe(dialog, rules)).toHaveNoViolations();
+    cleanup();
+    serveMove({
+      patient_can_change: {
+        state: "until",
+        until: "2099-12-14T05:30:00.000Z",
+        can_change: true,
+        can_cancel: true,
+      },
+    });
+    show();
+    await u.click(
+      await screen.findByRole("button", { name: "Change date or time" }),
+    );
+    await screen.findByText("Available on Wed 16");
+    expect(
+      await axe(await screen.findByRole("dialog"), rules),
+    ).toHaveNoViolations();
+    await u.click(screen.getByRole("button", { name: /Back/ }));
+    await u.click(
+      await screen.findByRole("button", { name: "Cancel appointment" }),
+    );
+    await screen.findByRole("combobox", { name: /Why is it being cancelled/ });
+    expect(
+      await axe(await screen.findByRole("dialog"), rules),
+    ).toHaveNoViolations();
+    cleanup();
+    request.mockRejectedValue(new AppError({ kind: "not_found", status: 404 }));
+    show();
+    await screen.findByText("We couldn't find what you were looking for.");
+    expect(
+      await axe(await screen.findByRole("dialog"), rules),
+    ).toHaveNoViolations();
   });
 });

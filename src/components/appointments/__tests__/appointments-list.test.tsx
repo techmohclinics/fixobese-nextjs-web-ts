@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { axe } from "vitest-axe";
 import { renderWithProviders } from "@/test/render";
 import { navigation } from "@/test/mock-navigation";
 import { AppError } from "@/lib/errors/app-error";
@@ -526,5 +527,67 @@ describe("ADM-054 day view", () => {
     expect(
       request.mock.calls.some((c) => c[0] === "/api/appointments/day-view"),
     ).toBe(false);
+  });
+});
+
+describe("HRD-003 appointments accessibility", () => {
+  const rules = {
+    rules: {
+      region: { enabled: false },
+      "color-contrast": { enabled: false },
+    },
+  };
+  it("TC-HRD-003-01 the list (rows, empty, failed) and the day view have no axe violations", async () => {
+    serveList(
+      answer(
+        [erpRow(), erpRow({ appointment: "HLC-APP-2", status: "Cancelled" })],
+        {
+          needing_outcome: 2,
+        },
+      ),
+    );
+    const first = show();
+    await screen.findAllByText("Rohan Desai");
+    expect(await axe(first.container, rules)).toHaveNoViolations();
+    cleanup();
+    serveList(answer([]));
+    const empty = show();
+    await screen.findByText("No appointments in this tab");
+    expect(await axe(empty.container, rules)).toHaveNoViolations();
+    cleanup();
+    request.mockRejectedValue(new AppError({ kind: "server", status: 500 }));
+    const failed = show();
+    await screen.findByRole("button", { name: /Try again/ });
+    expect(await axe(failed.container, rules)).toHaveNoViolations();
+    cleanup();
+    dayView = dayViewAnswer({
+      days: [clinicTodayText(), "2099-12-16"],
+      day: clinicTodayText(),
+      columns: [
+        {
+          practitioner: {
+            id: "P-1",
+            name: "Dr Rao",
+            role: "x",
+            service: "endocrinologist",
+          },
+          visits: [
+            {
+              appointment: "HLC-APP-7",
+              starts_at: "2099-12-15T05:30:00.000Z",
+              minutes: 30,
+              patient: { id: "FXO-1", name: "Asha Rao" },
+              mode: "online",
+              status: "Booked",
+              link_pending: true,
+            },
+          ],
+        },
+      ],
+    });
+    serveList(answer([erpRow()]));
+    const day = show();
+    await screen.findByRole("heading", { name: "Endocrinologist · Dr Rao" });
+    expect(await axe(day.container, rules)).toHaveNoViolations();
   });
 });
