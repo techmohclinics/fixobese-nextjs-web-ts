@@ -6,7 +6,7 @@
 | Portal | Admin / Support |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | WAITING EXTERNAL |
+| Initial status | READY FOR REVIEW |
 | Blocked by | ERP B19 to B28 (workout plans and exercise logs not built); settings values from ADM-096 (OD-8) |
 | Depends on | ADM-080, TRN-009, TRN-030 |
 | FRD reference | FRD_Fixobese_Admin_Activity_Exercise_docx.txt 2.1, 4.1, 5.4, 6 |
@@ -55,3 +55,5 @@ Open question 40: the FRD says Ending soon at '7 days or fewer' in 2.1 but the s
 | TC-ADM-081-LBL | Component | P1 | Task finished | Check every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; render the screen with each label replaced by its key | No hard-coded English text is shown; a missing key fails the label check | all label keys |
 
 **Update 2026-12-16 (ERP guide v3)** — Partly unblocked: plan name, dates and status can come from `workout_plans`; 'Last 7 days' and 'Last activity' still need B25 and B23.
+
+**Progress notes (2026-12-18)** — Unblocked by ERP guide v4 (`portal.activity.patient_summary`). Built `activity-summary.tsx` at the top of the Activity tab: plan line ('Name · start – end · Week n of m'), badge (Active green, Ending soon amber, Finished grey, No plan red; the ERP works the status out, including the Ending soon setting), days left, Last 7 days percent, Last activity in clinic time ('DD MMM YYYY, HH:MM'), and View plan (scrolls to the plan below). Own loading and error state with Try again. Tests TC-ADM-081-01 to 03 and the route tests pass. Open: a finished plan shows the line without a week; open questions 40 and 41 are answered by the ERP's status.

@@ -6,7 +6,7 @@
 | Portal | Admin / Support |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | WAITING EXTERNAL |
+| Initial status | READY FOR REVIEW |
 | Blocked by | ERP B19 to B28 (workout plans, exercises, exercise logs); OD-8 (settings) |
 | Depends on | ADM-080, END-011, TRN-008, TRN-011, TRN-027, TRN-030 |
 | FRD reference | FRD_Fixobese_Admin_Activity_Exercise_docx.txt 2.2, 2.3, 2.6, 6 |
@@ -79,3 +79,5 @@ Note FRD 8: partial sets count as done and staff see '2 of 3 sets' (default pend
 | TC-ADM-083-LBL | Component | P1 | Task finished | Check every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; render the screen with each label replaced by its key | No hard-coded English text is shown; a missing key fails the label check | all label keys |
 
 **Update 2026-12-16 (ERP guide v3)** — Still waiting: the day view needs the exercise logs (B23) and the summary (B25, B27).
+
+**Progress notes (2026-12-18)** — Unblocked by ERP guide v4. Built `activity-day.tsx` under the header: date picker with previous and next arrows, Day and Week toggle. Day view from `activity_day` (focus and 'done / total (percent)', or Rest day, or Nothing planned; Trainer exercises table; Personal workout plan 'Set by patient'; future dates show no status). A marked row opens a read-only side panel from `exercise_log` (target, sets with Extra set, marked by and when, Ticked at the gym, notes, history incl. undo). Week view from `week_grid` (ticks, dashes, Rest, blanks, completion per day and for the week). Everything is GET only; there is no marking, undo or edit. Tests TC-ADM-083-01 to 09 pass. Open: the ERP's `activity_day` already scopes to the user's clinics (404 when out of reach); the 'Marked by' value 'You' for the user's own marking does not apply to admins.

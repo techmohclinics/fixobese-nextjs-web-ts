@@ -1,12 +1,14 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import useUiLabels from "@/hooks/use-ui-label";
 import { apiRequest } from "@/lib/api/client";
 import { errorToLabelKey } from "@/lib/errors/app-error";
 import type { PatientTrainer } from "@/lib/patient/trainer";
 import { formatFullDay } from "@/lib/appointments";
 import AssignTrainerDialog from "@/components/patient/assign-trainer-dialog";
+import ActivityDay from "@/components/patient/activity-day";
+import ActivitySummary from "@/components/patient/activity-summary";
 import PlanPanel from "@/components/patient/plan-panel";
 import { Card } from "@/components/ui/card";
 import LabelButton from "@/components/ui/label-button";
@@ -36,6 +38,8 @@ export default function ActivityTab({
   const [error, setError] = useState<unknown>(null);
   const [loading, setLoading] = useState(true);
   const [assigning, setAssigning] = useState(false);
+  const [today, setToday] = useState<string | null>(null);
+  const planRef = useRef<HTMLDivElement>(null);
   const onAssign = canAssign ? () => setAssigning(true) : undefined;
 
   const load = useCallback(async () => {
@@ -125,11 +129,24 @@ export default function ActivityTab({
           />
         ) : null}
       </Card>
-      <PlanPanel
-        canEnd={canEndPlan}
-        canExtend={canExtendPlan}
+      <ActivitySummary
+        onLoaded={setToday}
+        onViewPlan={() =>
+          planRef.current?.scrollIntoView({
+            behavior: "smooth",
+            block: "start",
+          })
+        }
         patientId={patientId}
       />
+      {today ? <ActivityDay patientId={patientId} today={today} /> : null}
+      <div ref={planRef}>
+        <PlanPanel
+          canEnd={canEndPlan}
+          canExtend={canExtendPlan}
+          patientId={patientId}
+        />
+      </div>
     </div>
   );
 }
