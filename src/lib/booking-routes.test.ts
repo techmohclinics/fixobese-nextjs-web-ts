@@ -1,0 +1,198 @@
+// @vitest-environment node
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { http, HttpResponse } from "msw";
+import { setupServer } from "msw/node";
+
+const BASE = "https://erp.fixobese.test";
+const V1 = `${BASE}/api/method/fixobese.api.v1.portal.`;
+const jar = new Map<string, string>();
+vi.mock("next/headers", () => ({
+  cookies: async () => ({
+    get: (n: string) => (jar.has(n) ? { value: jar.get(n) } : undefined),
+  }),
+}));
+vi.mock("server-only", () => ({}));
+const server = setupServer();
+beforeEach(() => {
+  server.listen();
+  vi.resetModules();
+  vi.stubEnv("ERPNEXT_BASE_URL", BASE);
+  jar.set("fixobese_access", "fxa_1");
+  jar.set("fixobese_refresh", "fxr_1");
+});
+afterEach(() => {
+  server.resetHandlers();
+  server.close();
+  vi.unstubAllEnvs();
+});
+const refuse = (code: string, status = 409) =>
+  HttpResponse.json({ error: { code, message: "ERP text" } }, { status });
+const post = (body: object, key?: string) =>
+  new Request("http://x/api/scheduling/book", {
+    method: "POST",
+    headers: {
+      "content-type": "application/json",
+      ...(key ? { "Idempotency-Key": key } : {}),
+    },
+    body: JSON.stringify(body),
+  });
+const BOOK = {
+  patient: "FXO-1",
+  clinic: "T1",
+  practitioner: "DR-1",
+  appointmentType: "FIRST",
+  mode: "in_person",
+  startsAt: "2026-12-21T04:30:00.000Z",
+};
+
+describe("ADM-059 to ADM-063 booking routes", () => {
+  it("TC-ADM-063-09 book sends the fields and the browser's Idempotency-Key, and maps the answer including the paired visit", async () => {
+    let sent: Record<string, unknown> = {};
+    let key: string | null = null;
+    server.use(
+      http.post(`${V1}scheduling.book`, async ({ request }) => {
+        sent = (await request.json()) as Record<string, unknown>;
+        key = request.headers.get("Idempotency-Key");
+        return HttpResponse.json({
+          data: {
+            appointment: "APT-1",
+            practitioner: { id: "DR-1", name: "Dr Meera Shah" },
+            clinic: { id: "T1", name: "Fixobese Surat" },
+            starts_at: BOOK.startsAt,
+            mode: "online",
+            paired: {
+              appointment: "APT-2",
+              practitioner: { id: "N-1", name: "Riya" },
+              starts_at: "2026-12-21T05:00:00.000Z",
+              mode: "online",
+            },
+          },
+        });
+      }),
+    );
+    const { POST } = await import("@/app/api/scheduling/book/route");
+    const res = await POST(post({ ...BOOK, nutritionistType: "DIET" }, "k-1"));
+    expect(res.status).toBe(200);
+    expect(key).toBe("k-1");
+    expect(sent).toMatchObject({
+      patient: "FXO-1",
+      clinic: "T1",
+      practitioner: "DR-1",
+      appointment_type: "FIRST",
+      mode: "in_person",
+      starts_at: BOOK.startsAt,
+      nutritionist_type: "DIET",
+    });
+    const { data } = await res.json();
+    expect(data).toMatchObject({
+      id: "APT-1",
+      practitioner: "Dr Meera Shah",
+      clinic: "Fixobese Surat",
+      online: true,
+      paired: { id: "APT-2", practitioner: "Riya" },
+    });
+  });
+
+  it("TC-ADM-063-10 book rejects a time that is not the ERP's UTC string and a missing field", async () => {
+    const { POST } = await import("@/app/api/scheduling/book/route");
+    expect(
+      (await POST(post({ ...BOOK, startsAt: "2026-12-21 10:00" }))).status,
+    ).toBe(400);
+    expect((await POST(post({ ...BOOK, patient: "" }))).status).toBe(400);
+  });
+
+  it("TC-ADM-063-11 slot taken is a 409 code, a clinic out of scope is the same 404 as unknown", async () => {
+    server.use(
+      http.post(`${V1}scheduling.book`, async ({ request }) => {
+        const b = (await request.json()) as { clinic: string };
+        return b.clinic === "T9"
+          ? refuse("OUT_OF_SCOPE", 403)
+          : refuse("SLOT_TAKEN");
+      }),
+    );
+    const { POST } = await import("@/app/api/scheduling/book/route");
+    const taken = await POST(post(BOOK, "k"));
+    expect(taken.status).toBe(409);
+    expect((await taken.json()).error.code).toBe("slot_taken");
+    expect((await POST(post({ ...BOOK, clinic: "T9" }, "k"))).status).toBe(404);
+  });
+
+  it("TC-ADM-059-07 practitioners are asked for the clinic and service and mapped; a missing endpoint is an error, never a guess", async () => {
+    let asked = "";
+    server.use(
+      http.get(`${V1}scheduling.practitioners`, ({ request }) => {
+        asked = new URL(request.url).search;
+        return HttpResponse.json({
+          data: [
+            {
+              id: "DR-1",
+              name: "Dr Meera Shah",
+              years: 12,
+              sees: ["in_person", "online"],
+              bookable_in_app: false,
+              next_free: { in_person: "2026-12-21", online: null },
+            },
+          ],
+        });
+      }),
+    );
+    const { GET } = await import("@/app/api/scheduling/practitioners/route");
+    expect((await GET(new Request("http://x/a?clinic=T1"))).status).toBe(422);
+    expect(
+      (await GET(new Request("http://x/a?clinic=T1&service=gym_trainer")))
+        .status,
+    ).toBe(422);
+    const ok = await GET(
+      new Request("http://x/a?clinic=T1&service=endocrinologist"),
+    );
+    expect(ok.status).toBe(200);
+    expect(asked).toContain("clinic=T1");
+    expect(asked).toContain("service=endocrinologist");
+    expect((await ok.json()).data.practitioners[0]).toMatchObject({
+      id: "DR-1",
+      years: 12,
+      inPerson: true,
+      online: true,
+      bookableInApp: false,
+      nextFree: { inPerson: "2026-12-21", online: null },
+    });
+
+    server.use(
+      http.get(`${V1}scheduling.practitioners`, () =>
+        HttpResponse.json({ error: { code: "NOT_FOUND" } }, { status: 404 }),
+      ),
+    );
+    expect(
+      (await GET(new Request("http://x/a?clinic=T1&service=nutritionist")))
+        .status,
+    ).toBeGreaterThanOrEqual(400);
+  });
+
+  it("TC-ADM-062-04 the dietitian preview passes the types and time and maps a null dietitian", async () => {
+    let asked = "";
+    server.use(
+      http.get(`${V1}scheduling.nutritionist_after`, ({ request }) => {
+        asked = new URL(request.url).search;
+        return HttpResponse.json({
+          data: { nutritionist: null, starts_at: null },
+        });
+      }),
+    );
+    const { GET } =
+      await import("@/app/api/scheduling/nutritionist-after/route");
+    const q = new URLSearchParams({
+      clinic: "T1",
+      practitioner: "DR-1",
+      type: "FIRST",
+      nutritionistType: "DIET",
+      mode: "online",
+      startsAt: BOOK.startsAt,
+    });
+    const res = await GET(new Request(`http://x/a?${q}`));
+    expect(res.status).toBe(200);
+    expect(asked).toContain("nutritionist_type=DIET");
+    expect(asked).toContain("appointment_type=FIRST");
+    expect((await res.json()).data).toEqual({ name: null, startsAt: null });
+    expect((await GET(new Request("http://x/a?clinic=T1"))).status).toBe(422);
+  });
+});

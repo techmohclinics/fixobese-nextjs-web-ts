@@ -43,7 +43,7 @@ const dayName = (date: string) =>
   }).format(new Date(`${date}T00:00:00Z`));
 
 /** One Idempotency-Key per attempt: kept on a network failure, dropped after a refusal. */
-const useAttemptKey = () => {
+export const useAttemptKey = () => {
   const key = useRef<string | null>(null);
   return {
     get: () => (key.current ??= crypto.randomUUID()),

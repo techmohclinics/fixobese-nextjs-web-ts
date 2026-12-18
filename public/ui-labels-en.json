@@ -6929,7 +6929,7 @@
   },
   "ADMIN_PROFILE_PACKAGE_NAME_LABEL": {
     "type": "STRING",
-    "value": "{name} \u00b7 {months} months"
+    "value": "{name} · {months} months"
   },
   "ADMIN_PROFILE_PACKAGE_USAGE_ENDO": {
     "type": "STRING",
@@ -7137,7 +7137,7 @@
   },
   "ADMIN_BOOK_TILE_NO_VISITS": {
     "type": "STRING",
-    "value": "No visits left \u2014 update the package first"
+    "value": "No visits left — update the package first"
   },
   "ADMIN_BOOK_TILE_NOT_INCLUDED": {
     "type": "STRING",
@@ -7157,7 +7157,7 @@
   },
   "ADMIN_BOOK_PACKAGE_ENDED_HELPER": {
     "type": "STRING",
-    "value": "The package has ended \u2014 update the package first"
+    "value": "The package has ended — update the package first"
   },
   "ADMIN_RECORDS_MENU_BUTTON": {
     "type": "STRING",
@@ -7209,7 +7209,7 @@
   },
   "ADMIN_RECORDS_MOVE_NOW_IN_LABEL": {
     "type": "STRING",
-    "value": "{name} \u00b7 now in {category}"
+    "value": "{name} · now in {category}"
   },
   "ADMIN_RECORDS_MOVE_WHERE_NOW_BADGE": {
     "type": "STRING",
@@ -8734,5 +8734,193 @@
   "ADMIN_ACTIVITY_SETS_OF": {
     "type": "STRING",
     "value": "{done} of {total} sets"
+  },
+  "ADMIN_BOOK_STEP3_TITLE": {
+    "type": "STRING",
+    "value": "Choose the doctor"
+  },
+  "ADMIN_BOOK_STEP3_HEADER": {
+    "type": "STRING",
+    "value": "{service} · {left} of {total} visits left"
+  },
+  "ADMIN_BOOK_STEP3_HEADER_PLAIN": {
+    "type": "STRING",
+    "value": "{service}"
+  },
+  "ADMIN_BOOK_DOCTORS_ARIA": {
+    "type": "STRING",
+    "value": "Doctors"
+  },
+  "ADMIN_BOOK_DOCTOR_EXPERIENCE": {
+    "type": "STRING",
+    "value": "{service} · {years} yrs"
+  },
+  "ADMIN_BOOK_DOCTOR_NEXT_FREE_BOTH": {
+    "type": "STRING",
+    "value": "Next free {date} · in person & online"
+  },
+  "ADMIN_BOOK_DOCTOR_NEXT_FREE_ONLINE": {
+    "type": "STRING",
+    "value": "Next free {date} · online only"
+  },
+  "ADMIN_BOOK_DOCTOR_NEXT_FREE_IN_PERSON": {
+    "type": "STRING",
+    "value": "Next free {date} · in person only"
+  },
+  "ADMIN_BOOK_DOCTOR_NO_FREE_TIME": {
+    "type": "STRING",
+    "value": "No free time in the next 90 days"
+  },
+  "ADMIN_BOOK_DOCTOR_FRONT_DESK_BADGE": {
+    "type": "STRING",
+    "value": "front desk only"
+  },
+  "ADMIN_BOOK_DOCTOR_AUTO_NUTRITIONIST_NOTE": {
+    "type": "STRING",
+    "value": "The dietitian is assigned automatically — whoever is free right after the doctor."
+  },
+  "ADMIN_BOOK_DOCTOR_EMPTY": {
+    "type": "STRING",
+    "value": "No practitioners available for this service at this clinic"
+  },
+  "ADMIN_BOOK_DOCTOR_LOAD_ERROR": {
+    "type": "STRING",
+    "value": "The doctors can't be loaded right now."
+  },
+  "ADMIN_BOOK_STEP4_TITLE": {
+    "type": "STRING",
+    "value": "Pick a date and time"
+  },
+  "ADMIN_BOOK_STEP4_HEADER": {
+    "type": "STRING",
+    "value": "{practitioner} · {clinic}"
+  },
+  "ADMIN_BOOK_MODE_LABEL": {
+    "type": "STRING",
+    "value": "How will they attend?"
+  },
+  "ADMIN_BOOK_MODE_IN_PERSON": {
+    "type": "STRING",
+    "value": "In person"
+  },
+  "ADMIN_BOOK_MODE_ONLINE": {
+    "type": "STRING",
+    "value": "Online"
+  },
+  "ADMIN_BOOK_TYPE_LABEL": {
+    "type": "STRING",
+    "value": "Visit type"
+  },
+  "ADMIN_BOOK_TYPE_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "Choose a visit type"
+  },
+  "ADMIN_BOOK_DIETITIAN_TYPE_LABEL": {
+    "type": "STRING",
+    "value": "Dietitian visit type"
+  },
+  "ADMIN_BOOK_TYPES_MISSING": {
+    "type": "STRING",
+    "value": "The visit types can't be loaded right now."
+  },
+  "ADMIN_BOOK_TIME_LABEL": {
+    "type": "STRING",
+    "value": "Time"
+  },
+  "ADMIN_BOOK_PAIRED_TITLE": {
+    "type": "STRING",
+    "value": "Dietitian right after"
+  },
+  "ADMIN_BOOK_PAIRED_PREVIEW": {
+    "type": "STRING",
+    "value": "{time} with {dietitian} · assigned automatically"
+  },
+  "ADMIN_BOOK_PAIRED_NONE": {
+    "type": "STRING",
+    "value": "No dietitian free right after — pick another time"
+  },
+  "ADMIN_BOOK_PAIRED_LOADING_ARIA": {
+    "type": "STRING",
+    "value": "Checking the dietitian"
+  },
+  "ADMIN_BOOK_PAIRED_ERROR": {
+    "type": "STRING",
+    "value": "The dietitian can't be checked right now."
+  },
+  "ADMIN_BOOK_SUMMARY_TITLE": {
+    "type": "STRING",
+    "value": "Check your booking"
+  },
+  "ADMIN_BOOK_SUMMARY_APPOINTMENTS_LABEL": {
+    "type": "STRING",
+    "value": "Appointments"
+  },
+  "ADMIN_BOOK_SUMMARY_DATE_LABEL": {
+    "type": "STRING",
+    "value": "Date"
+  },
+  "ADMIN_BOOK_SUMMARY_CLINIC_LABEL": {
+    "type": "STRING",
+    "value": "Clinic"
+  },
+  "ADMIN_BOOK_SUMMARY_VIDEO_LABEL": {
+    "type": "STRING",
+    "value": "Video call"
+  },
+  "ADMIN_BOOK_SUMMARY_LINK_ADDED_BY_CLINIC": {
+    "type": "STRING",
+    "value": "Link added by the clinic"
+  },
+  "ADMIN_BOOK_SUMMARY_VISIT_ROW": {
+    "type": "STRING",
+    "value": "{time} · {practitioner}"
+  },
+  "ADMIN_BOOK_SUMMARY_USES_LABEL": {
+    "type": "STRING",
+    "value": "Uses"
+  },
+  "ADMIN_BOOK_SUMMARY_NOTE_NUTRITIONIST": {
+    "type": "STRING",
+    "value": "The dietitian time is the first free slot after the doctor. If it changes, the patient is told in the app."
+  },
+  "ADMIN_BOOK_SUMMARY_NOTE_WINDOW": {
+    "type": "STRING",
+    "value": "The patient can change or cancel up to {hours} hours before. Within {hours} hours, they call the clinic."
+  },
+  "ADMIN_BOOK_SUMMARY_NOTE_WINDOW_ONLINE": {
+    "type": "STRING",
+    "value": "The patient can change or cancel up to {hours} hour before. Within {hours} hour, they call the clinic."
+  },
+  "ADMIN_BOOK_CONFIRM_BUTTON": {
+    "type": "STRING",
+    "value": "Confirm booking"
+  },
+  "ADMIN_BOOK_BOOKED_TITLE": {
+    "type": "STRING",
+    "value": "Booked for {date}"
+  },
+  "ADMIN_BOOK_BOOKED_PAIRED": {
+    "type": "STRING",
+    "value": "Two appointments, back to back."
+  },
+  "ADMIN_BOOK_BOOKED_SINGLE": {
+    "type": "STRING",
+    "value": "The patient sees it in the app under Appointments."
+  },
+  "ADMIN_BOOK_BOOKED_ONLINE_NOTE": {
+    "type": "STRING",
+    "value": "Online — create the Google Meet / Zoom call outside FIXOBESE and add the link. The patient gets it by email."
+  },
+  "ADMIN_BOOK_ADD_LINK_BUTTON": {
+    "type": "STRING",
+    "value": "Add meeting link"
+  },
+  "ADMIN_BOOK_VIEW_DETAILS_BUTTON": {
+    "type": "STRING",
+    "value": "View details"
+  },
+  "ADMIN_BOOK_DONE_BUTTON": {
+    "type": "STRING",
+    "value": "Done"
   }
 }

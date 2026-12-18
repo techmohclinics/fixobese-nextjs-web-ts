@@ -28,6 +28,17 @@ const answer = z.object({
     })
     .nullable(),
   tiles: z.array(tile),
+  /** Promised by the ERP team (2026-12-17); absent until then. */
+  appointment_types: z
+    .array(
+      z.object({
+        id: z.string(),
+        name: z.string(),
+        minutes: z.number().nullish(),
+        online_allowed: z.boolean().default(true),
+      }),
+    )
+    .default([]),
 });
 
 export type TileReason = "ended" | "not_included" | "no_visits";
@@ -45,10 +56,17 @@ export type PackageTile = {
   /** The visit is booked together with the dietitian right after the doctor. */
   withDietitian: boolean;
 };
+export type AppointmentType = {
+  id: string;
+  name: string;
+  minutes: number | null;
+  onlineAllowed: boolean;
+};
 export type PackageTiles = {
   packageName: string | null;
   ended: boolean;
   tiles: PackageTile[];
+  appointmentTypes: AppointmentType[];
 };
 
 const reasonOf = (text: string | null): TileReason | null =>
@@ -75,6 +93,12 @@ export const mapPackageTiles = (data: unknown): PackageTiles => {
       reason: reasonOf(t.reason),
       opensTrainers: t.action === "open_gym_coaches",
       withDietitian: t.with_nutritionist,
+    })),
+    appointmentTypes: d.appointment_types.map((a) => ({
+      id: a.id,
+      name: a.name,
+      minutes: a.minutes ?? null,
+      onlineAllowed: a.online_allowed,
     })),
   };
 };

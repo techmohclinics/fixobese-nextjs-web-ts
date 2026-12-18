@@ -307,7 +307,15 @@ export default function AppointmentsList({ canBook }: { canBook: boolean }) {
               onClick={() => setBookOpen(true)}
               type="button"
             />
-            <BookAppointmentDialog onOpenChange={setBookOpen} open={bookOpen} />
+            <BookAppointmentDialog
+              onBooked={reload}
+              onOpenChange={setBookOpen}
+              onViewDetails={(id) => {
+                setBookOpen(false);
+                openDetails(id);
+              }}
+              open={bookOpen}
+            />
           </>
         ) : null}
       </header>

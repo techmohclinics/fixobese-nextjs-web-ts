@@ -9,6 +9,16 @@ import BookStepService, {
   type ServiceChoice,
 } from "@/components/appointments/book-step-service";
 import type { PackageTiles, TileService } from "@/lib/package-tiles";
+import type { Booked, BookService, Practitioner } from "@/lib/booking";
+import BookStepDoctor from "@/components/appointments/book-step-doctor";
+import BookStepTime, {
+  type TimeChoice,
+} from "@/components/appointments/book-step-time";
+import {
+  BookedScreen,
+  BookSummary,
+} from "@/components/appointments/book-summary";
+import type { PlainUiLabelKey } from "@/types";
 import Dialog from "@/components/ui/dialog";
 import Input from "@/components/ui/input";
 import LabelButton from "@/components/ui/label-button";
@@ -29,17 +39,34 @@ type Props = {
   clinicId?: string;
   /** Opened from the after-counselling card: this tile is chosen first in Step 2 (ADM-058 AC-6). */
   service?: TileService;
+  /** The booking was made: the lists behind the dialog reload. */
+  onBooked?: () => void;
+  /** Booked screen: open the details dialog of the new visit (ADM-055). */
+  onViewDetails?: (id: string) => void;
+  /** Booked screen: add the meeting link of the new online visit (ADM-072). */
+  onAddLink?: (id: string) => void;
+};
+
+const TILE_NAME: Record<TileService, PlainUiLabelKey> = {
+  endocrinologist: "ADMIN_BOOK_TILE_ENDOCRINOLOGIST",
+  nutritionist: "ADMIN_BOOK_TILE_NUTRITIONIST",
+  gym_trainer: "ADMIN_BOOK_TILE_TRAINER",
+  endocrinologist_nutritionist: "ADMIN_BOOK_TILE_COMBINED",
 };
 
 /**
  * Book appointment dialog (ADM-057): the shell with the step state and Step 1 'Which
  * clinic?'. The patient is searched on the server (nothing is filtered in the browser);
  * the clinics come from the server, which already limits them to the user's own.
- * Steps 2 to 4 and the summary arrive with ADM-058 to ADM-063.
+ * Step 2 (what to book), 3 (the doctor), 4 (date and time), the summary and the booked
+ * screen follow (ADM-058 to ADM-063).
  */
 export default function BookAppointmentDialog({
   clinicId: presetClinic,
+  onAddLink,
+  onBooked,
   onOpenChange,
+  onViewDetails,
   open,
   patient: presetPatient,
   service: presetService,
@@ -53,6 +80,12 @@ export default function BookAppointmentDialog({
   const [clinicId, setClinicId] = useState(presetClinic ?? "");
   const [touched, setTouched] = useState(false);
   const [choice, setChoice] = useState<ServiceChoice | null>(null);
+  const [doctor, setDoctor] = useState<Practitioner | null>(null);
+  const [time, setTime] = useState<TimeChoice | null>(null);
+  /** The choices kept when the ERP sent the user back to Step 4. */
+  const [draft, setDraft] = useState<TimeChoice | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
+  const [booked, setBooked] = useState<Booked | null>(null);
   const [tiles, setTiles] = useState<PackageTiles | null>(null);
   const [clinics, setClinics] = useState<Clinic[] | null>(null);
   const [clinicsFailed, setClinicsFailed] = useState(false);
@@ -112,6 +145,11 @@ export default function BookAppointmentDialog({
     if (!next) {
       setStep(1);
       setChoice(null);
+      setDoctor(null);
+      setTime(null);
+      setDraft(null);
+      setNotice(null);
+      setBooked(null);
       setTiles(null);
       setTouched(false);
       setQuery("");
@@ -121,40 +159,65 @@ export default function BookAppointmentDialog({
     }
   };
 
-  const ready = step === 1 ? Boolean(patient && clinicId) : choice !== null;
+  const ready =
+    step === 1
+      ? Boolean(patient && clinicId)
+      : step === 2
+        ? choice !== null
+        : step === 3
+          ? doctor !== null
+          : time !== null;
+  const doctorService: BookService =
+    choice?.service === "nutritionist" ? "nutritionist" : "endocrinologist";
+  const chosenTile =
+    tiles?.tiles.find((x) => x.service === choice?.service) ?? null;
+  const serviceName = choice ? t(TILE_NAME[choice.service]) : "";
+  const clinicName = clinics?.find((c) => c.id === clinicId)?.name ?? "";
+  const back = () => {
+    setNotice(null);
+    setStep(step - 1);
+  };
   const trainers =
     step === 2 &&
     tiles?.tiles.find((x) => x.service === choice?.service)?.opensTrainers;
   const required = t("ADMIN_BOOK_REQUIRED_ERROR");
-  const header = patient
-    ? tiles?.packageName
-      ? t("ADMIN_BOOK_STEP_HEADER", {
-          step,
-          patient: patient.name,
-          package: tiles.packageName,
-        })
-      : t("ADMIN_BOOK_STEP_HEADER_NO_PACKAGE", { step, patient: patient.name })
-    : null;
+  const header =
+    patient && step <= 4 && !booked
+      ? tiles?.packageName
+        ? t("ADMIN_BOOK_STEP_HEADER", {
+            step,
+            patient: patient.name,
+            package: tiles.packageName,
+          })
+        : t("ADMIN_BOOK_STEP_HEADER_NO_PACKAGE", {
+            step,
+            patient: patient.name,
+          })
+      : null;
 
   return (
     <Dialog
       footer={
         <div className="flex gap-2">
-          {step > 1 ? (
+          {step > 1 && !booked ? (
             <LabelButton
               labelKey="ADMIN_BOOK_BACK_BUTTON"
-              onClick={() => setStep(step - 1)}
+              onClick={back}
               type="button"
               variant="outline"
             />
           ) : null}
-          {trainers ? (
+          {booked || step === 5 ? null : trainers ? (
             <OpenTrainersLink />
           ) : (
             <LabelButton
               disabled={!ready}
               labelKey="COMMON_BUTTON_CONTINUE"
-              onClick={() => (ready ? setStep(step + 1) : setTouched(true))}
+              onClick={() => {
+                if (!ready) return setTouched(true);
+                setNotice(null);
+                setStep(step + 1);
+              }}
               type="button"
             />
           )}
@@ -282,6 +345,64 @@ export default function BookAppointmentDialog({
             patientId={patient.id}
             preselect={presetService}
             value={choice}
+          />
+        ) : null}
+        {step === 3 && choice && !booked ? (
+          <BookStepDoctor
+            clinicId={clinicId}
+            onChange={(p) => {
+              setDoctor(p);
+              setTime(null);
+              setDraft(null);
+            }}
+            service={doctorService}
+            serviceName={serviceName}
+            tile={chosenTile}
+            value={doctor}
+            withDietitian={choice.withDietitian}
+          />
+        ) : null}
+        {step === 4 && patient && doctor && choice && !booked ? (
+          <BookStepTime
+            clinicId={clinicId}
+            notice={notice}
+            onChange={setTime}
+            patientId={patient.id}
+            practitioner={doctor}
+            types={tiles?.appointmentTypes ?? []}
+            value={time ?? draft}
+            withDietitian={choice.withDietitian}
+          />
+        ) : null}
+        {step === 5 && patient && doctor && time && !booked ? (
+          <BookSummary
+            data={{
+              patientId: patient.id,
+              clinicId,
+              clinicName,
+              practitioner: doctor,
+              serviceName,
+              time,
+            }}
+            onBooked={(b) => {
+              setBooked(b);
+              onBooked?.();
+            }}
+            onRefused={(text) => {
+              // Back to the time step with the choices kept; the time itself is chosen again.
+              setNotice(text);
+              setDraft(time ? { ...time, startsAt: "", paired: null } : null);
+              setTime(null);
+              setStep(4);
+            }}
+          />
+        ) : null}
+        {booked ? (
+          <BookedScreen
+            booked={booked}
+            onAddLink={onAddLink}
+            onDone={() => close(false)}
+            onViewDetails={onViewDetails}
           />
         ) : null}
       </div>
