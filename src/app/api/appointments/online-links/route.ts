@@ -2,7 +2,7 @@ import type { NextResponse } from "next/server";
 import { z } from "zod";
 import { apiFailure, apiSuccess } from "@/lib/api/response";
 import { staffCall } from "@/lib/auth/staff-call";
-import { failFromError } from "@/lib/auth/route-helpers";
+import { failScheduling } from "@/lib/scheduling-errors";
 import { mapAppointments, type ApptRow } from "@/lib/appointments";
 
 const PAGE = 100;
@@ -117,6 +117,6 @@ export async function GET(request: Request) {
   } catch (error) {
     if (error instanceof Response) return error;
     if (error instanceof z.ZodError) return apiFailure("unavailable", 503);
-    return failFromError(error);
+    return failScheduling(error);
   }
 }
