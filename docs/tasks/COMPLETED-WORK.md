@@ -185,7 +185,7 @@ The Dietitian and Personal Trainer portals have not been started (by decision). 
 
 | ID | What was built | Priority | Test cases | Delivery note |
 | --- | --- | --- | --: | --- |
-| ADM-048 | Admin in-portal notifications: event mapping and links | P1 | 8 | Done: the Admin panel shows the eight known ERP titles through labels (ADMIN_NOTIF_TITLE_*) and a generic 'New notification' for any other title, with the ERP description always as plain text; the… |
+| ADM-048 | Admin in-portal notifications: event mapping and links | P1 | 8 | TC-ADM-048-02 now also clicks the call-back row and checks it opens /counselling-sessions. |
 
 #### A2 Roles, capabilities and portal access
 
@@ -311,9 +311,9 @@ The Dietitian and Personal Trainer portals have not been started (by decision). 
 | ADM-060 | Book appointment Step 4: mode, date and time (typed time) | P0 | 9 | Step 4 built on book-step-time.tsx. |
 | ADM-061 | Book appointment Step 4: date strip and free slots | P2 | 8 | Built together with ADM-060 on the existing free-days and free-slots routes (they are in guide v2, so B36 is no longer a blocker for the date strip). |
 | ADM-062 | Dietitian right after the doctor (paired booking) | P1 | 9 | Paired preview built in Step 4: GET /api/scheduling/nutritionist-after, asked again whenever the time or a type changes and stale answers are dropped. |
-| ADM-063 | Booking summary, confirm booking and booked screen | P0 | 10 | Summary, Confirm booking and the booked screen built in book-summary.tsx and POST /api/scheduling/book. |
-| ADM-064 | Change date or time of an appointment | P0 | 10 | 'Change date or time' in the details dialog for a Booked or Moved visit that has not started (with appointment.book), with the subtext 'The patient can also do this until …' or 'Only the clinic can… |
-| ADM-065 | Cancel appointment and Book another time | P0 | 9 | 'Cancel appointment' in the details dialog for a Booked or Moved visit that has not started: the optional reason (the four app reasons and Doctor unavailable, Clinic closed that day), 'The visit goes… |
+| ADM-063 | Booking summary, confirm booking and booked screen | P0 | 10 | The booked screen's View details and Add meeting link buttons now work from every place that books (Appointments list, Today, patient page, After the counselling session), through useBookingFollowUp… |
+| ADM-064 | Change date or time of an appointment | P0 | 10 | Change date or time kept the Idempotency-Key only when the error had no code, but a network failure carries a code (its kind), so a retry after a lost answer sent a new key. |
+| ADM-065 | Cancel appointment and Book another time | P0 | 9 | Cancel appointment had the same key rule and the same fix. |
 
 #### S3 Counselling sessions and call-backs
 
