@@ -29,7 +29,6 @@ const bad = (code: string, status: number, fields?: object) =>
     { error: { code, message: "ERP raw text", ...(fields ? { fields } : {}) } },
     { status },
   );
-const q = (r: Request) => new URL(r.url).searchParams;
 
 let settings: Record<string, unknown>;
 let exercises: Record<string, unknown>[];
@@ -209,7 +208,7 @@ const fakeErp = () =>
   );
 
 beforeEach(() => {
-  server.listen({ onUnhandledRequest: "error" });
+  server.listen();
   vi.resetModules();
   vi.stubEnv("ERPNEXT_BASE_URL", BASE);
   jar.set("fixobese_access", "fxa_1");

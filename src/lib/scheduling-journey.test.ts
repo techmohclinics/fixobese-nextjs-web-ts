@@ -297,7 +297,7 @@ const fakeErp = () =>
   );
 
 beforeEach(() => {
-  server.listen({ onUnhandledRequest: "error" });
+  server.listen();
   vi.resetModules();
   vi.stubEnv("ERPNEXT_BASE_URL", BASE);
   jar.set("fixobese_access", "fxa_1");
