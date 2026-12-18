@@ -37,6 +37,7 @@ const row = (
   patientId: `FXPAT-${id}`,
   patientName: `Patient ${id}`,
   clinic: "T1",
+  clinicName: null,
   trainer: "Rohan Desai",
   planStatus: "No plan",
   status: "New",
@@ -135,6 +136,16 @@ describe("ADM-088 personal trainer session requests", () => {
     expect(
       await screen.findByRole("link", { name: "Patient A" }),
     ).toHaveAttribute("href", "/patients/FXPAT-A?tab=activity");
+  });
+
+  it("TC-ADM-088-12 the Clinic column shows the clinic name when the ERP sends it, else the id", async () => {
+    serve([row("A", { clinicName: "Fixobese Surat" }), row("B")]);
+    renderWithProviders(<TrainerRequests />);
+    await screen.findByText("Patient A");
+    expect(screen.getByText("Patient A").closest("tr")).toHaveTextContent(
+      "Fixobese Surat",
+    );
+    expect(screen.getByText("Patient B").closest("tr")).toHaveTextContent("T1");
   });
 
   it("TC-ADM-088-07 a failed load shows the error with Try again", async () => {

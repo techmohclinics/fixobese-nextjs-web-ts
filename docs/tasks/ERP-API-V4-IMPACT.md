@@ -20,7 +20,7 @@ File: `D:\fixobese\ERP API Docs\web-portal-api-guide-v4.md`. Compared with v3 by
 - `portal.scheduling.practitioners`, `appointment_types` in `package_tiles` (booking wizard ADM-059 to 063, 069).
 - A `mode` filter on `appointments` (ADM-072 Added tab); `details.reason` on `SLOT_TAKEN`.
 
-## Follow-ups to build
+## Follow-ups (1 to 4 done 2026-12-18)
 1. ADM-088: show `clinic_name` instead of the id.
 2. ADM-094: use `used_by_active_count`.
 3. ADM-001 header: `city` for "Today at {city}" (the task title uses city).

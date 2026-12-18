@@ -4,7 +4,13 @@
  * argument where an endpoint takes one and never widens access; the server decides
  * scope on every call. (The Super-admin works in the ERP's own portal, not here.)
  */
-export type ContextClinic = { id: string; name: string; isLive: boolean };
+export type ContextClinic = {
+  id: string;
+  name: string;
+  isLive: boolean;
+  /** The clinic's city (guide v4), for "Today at Surat"; absent from an older server. */
+  city?: string;
+};
 
 /** The stored value that means "no clinic filter". */
 export const ALL_CLINICS = "*";

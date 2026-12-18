@@ -17,6 +17,7 @@ const row = z.object({
   patient: z.string(),
   patient_name: z.string(),
   clinic: z.string(),
+  clinic_name: z.string().nullable().optional(),
   trainer: z.string().nullable(),
   plan_status: z.string(),
   status: z.string(),
@@ -38,6 +39,8 @@ export type SessionRequest = {
   patientName: string;
   /** The patient's clinic today (an ID). */
   clinic: string;
+  /** The clinic's name (guide v4); null from an older server. */
+  clinicName: string | null;
   trainer: string | null;
   planStatus: PlanStatus;
   status: RequestStatus;
@@ -63,6 +66,7 @@ const toRow = (r: z.infer<typeof row>): SessionRequest => ({
   patientId: r.patient,
   patientName: r.patient_name,
   clinic: r.clinic,
+  clinicName: r.clinic_name ?? null,
   trainer: r.trainer,
   planStatus: PLAN.find((p) => p === r.plan_status) ?? "No plan",
   status: STATUS.find((s) => s === r.status) ?? "New",

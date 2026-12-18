@@ -8530,5 +8530,17 @@
   "ADMIN_PATIENTS_ACTIVITY_DAYS_LEFT_ONE": {
     "type": "STRING",
     "value": "1 day left"
+  },
+  "ADMIN_BODYPARTS_USED_COUNT": {
+    "type": "STRING",
+    "value": "Used by {count} active exercises"
+  },
+  "ADMIN_PLAN_PAST_COMPLETION": {
+    "type": "STRING",
+    "value": "{percent}% completed"
+  },
+  "ADMIN_BODYPARTS_USED_COUNT_ONE": {
+    "type": "STRING",
+    "value": "Used by 1 active exercise"
   }
 }

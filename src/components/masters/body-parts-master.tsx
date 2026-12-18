@@ -32,11 +32,19 @@ export default function BodyPartsMaster() {
           id: "used",
           header: "ADMIN_BODYPARTS_USED_COLUMN",
           cell: (r) =>
-            t(
-              r.usedByActive
-                ? "ADMIN_BODYPARTS_USED_YES"
-                : "ADMIN_BODYPARTS_USED_NO",
-            ),
+            r.usedByActiveCount !== undefined
+              ? r.usedByActiveCount === 0
+                ? t("ADMIN_BODYPARTS_USED_NO")
+                : r.usedByActiveCount === 1
+                  ? t("ADMIN_BODYPARTS_USED_COUNT_ONE")
+                  : t("ADMIN_BODYPARTS_USED_COUNT", {
+                      count: r.usedByActiveCount,
+                    })
+              : t(
+                  r.usedByActive
+                    ? "ADMIN_BODYPARTS_USED_YES"
+                    : "ADMIN_BODYPARTS_USED_NO",
+                ),
         },
         {
           id: "status",

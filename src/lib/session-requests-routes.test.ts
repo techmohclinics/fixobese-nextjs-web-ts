@@ -77,6 +77,7 @@ describe("session requests routes (B29)", () => {
           patientId: "FXPAT-12",
           patientName: "Asha Patel",
           clinic: "T1",
+          clinicName: null,
           trainer: "Rohan Desai",
           planStatus: "No plan",
           status: "New",

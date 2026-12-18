@@ -63,3 +63,5 @@ UI wording: the FRD (copied from the app) says Nutritionist and Gym trainer; the
 **Update 2026-12-16 (ERP guide v3)** — Unblocked: `session_requests` (B29). Details in [ERP-API-V3-IMPACT.md](../../ERP-API-V3-IMPACT.md).
 
 **Progress notes (2026-12-16)** — The queue is built on `portal.session_requests.session_requests` (B29): newest first, default filter Open (New and Contacted), status filter and paging sent to the ERP, the New count in the title, patient name links to the Activity tab, menu item under Patients drawn by `session_request.work`. Plan status shows what the ERP sends (always No plan until B25).
+
+**Update 2026-12-18 (ERP guide v4)** — The Clinic column shows `clinic_name` (falls back to the id with an older server). Test TC-ADM-088-12.

@@ -10,6 +10,7 @@ import {
   planPhase,
   weekRange,
   type PersonalItem,
+  type PastPlanCompletion,
   type PersonalPlan,
   type PlanDay,
   type PlanDetail,
@@ -290,6 +291,9 @@ function TrainerPlan({
   const [error, setError] = useState<unknown>(null);
   const [chosen, setChosen] = useState<string | null>(null);
   const [version, setVersion] = useState(0);
+  const [completion, setCompletion] = useState<Record<string, number | null>>(
+    {},
+  );
   const today = localToday();
   const load = useCallback(async () => {
     try {
@@ -300,6 +304,18 @@ function TrainerPlan({
       setError(null);
     } catch (failure) {
       setError(failure);
+      return;
+    }
+    // How much of each ended plan was done. Without it the list simply shows no percent.
+    try {
+      const { data } = await apiRequest<{ plans: PastPlanCompletion[] }>(
+        `/api/patients/${encodeURIComponent(patientId)}/past-plans`,
+      );
+      setCompletion(
+        Object.fromEntries(data.plans.map((p) => [p.id, p.percent])),
+      );
+    } catch {
+      setCompletion({});
     }
   }, [patientId]);
   useEffect(() => {
@@ -349,6 +365,9 @@ function TrainerPlan({
                   {p.status === "Draft"
                     ? t("ADMIN_PLAN_STATUS_DRAFT")
                     : t(PHASE[planPhase(p, today)])}
+                  {typeof completion[p.id] === "number"
+                    ? ` · ${t("ADMIN_PLAN_PAST_COMPLETION", { percent: completion[p.id] as number })}`
+                    : ""}
                 </span>
                 <LabelButton
                   aria-label={`${t("ADMIN_PLAN_OPEN_BUTTON")} ${p.name}`}

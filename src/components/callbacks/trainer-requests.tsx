@@ -125,7 +125,7 @@ export default function TrainerRequests() {
     {
       id: "clinic",
       header: "ADMIN_TRAINER_REQUESTS_COLUMN_CLINIC",
-      cell: (r) => r.clinic,
+      cell: (r) => r.clinicName ?? r.clinic,
     },
     {
       id: "trainer",

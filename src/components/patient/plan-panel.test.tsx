@@ -96,6 +96,15 @@ const serve = (plans: object[], personal?: object) =>
   request.mockImplementation(async (path: string) => {
     if (path.includes("/workout-plans/"))
       return { data: detail(decodeURIComponent(path.split("/").pop()!)) };
+    if (path.endsWith("/past-plans"))
+      return {
+        data: {
+          plans: [
+            { id: "P1", percent: 83 },
+            { id: "PX", percent: null },
+          ],
+        },
+      };
     if (path.endsWith("/workout-plans")) return { data: { plans } };
     return { data: personal };
   });
@@ -264,5 +273,34 @@ describe("ADM-084 personal plan view", () => {
     expect(screen.getByRole("status")).toHaveTextContent(
       "switched off in Activity settings",
     );
+  });
+});
+
+describe("ADM-084 past plans completion (guide v4)", () => {
+  it("TC-ADM-084-10 an ended plan in the list shows its completion percent; a failed past-plans read changes nothing else", async () => {
+    serve([
+      summary("P2"),
+      summary("P1", { startDate: "2019-01-01", endDate: "2019-01-28" }),
+    ]);
+    renderWithProviders(<PlanPanel patientId="FXO-1" />);
+    expect(await screen.findByText(/83% completed/)).toBeVisible();
+    cleanup();
+    request.mockImplementation(async (path: string) => {
+      if (path.endsWith("/past-plans"))
+        throw new AppError({ kind: "server", status: 500 });
+      if (path.includes("/workout-plans/"))
+        return { data: detail(decodeURIComponent(path.split("/").pop()!)) };
+      return {
+        data: {
+          plans: [
+            summary("P2"),
+            summary("P1", { startDate: "2019-01-01", endDate: "2019-01-28" }),
+          ],
+        },
+      };
+    });
+    renderWithProviders(<PlanPanel patientId="FXO-1" />);
+    expect(await screen.findByText("Plan P1")).toBeVisible();
+    expect(screen.queryByText(/% completed/)).toBeNull();
   });
 });

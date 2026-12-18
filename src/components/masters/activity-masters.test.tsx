@@ -520,3 +520,36 @@ describe("ADM-096 activity settings", () => {
     ).toBeVisible();
   });
 });
+
+describe("ADM-094 body parts: count of active exercises (guide v4)", () => {
+  it("TC-ADM-094-08 shows how many active exercises use a body part, and falls back to Yes or No without a count", async () => {
+    const part = (id: string, over: object) => ({
+      id,
+      modified: "m",
+      updated: "2026-12-10T10:00:00Z",
+      name: id,
+      active: true,
+      inUse: true,
+      usedByActive: false,
+      ...over,
+    });
+    serve(
+      [
+        part("Legs", { usedByActive: true, usedByActiveCount: 4 }),
+        part("Back", { usedByActive: true, usedByActiveCount: 1 }),
+        part("Arms", { usedByActiveCount: 0 }),
+        part("Core", { usedByActive: true }),
+      ],
+      {},
+    );
+    renderWithProviders(<BodyPartsMaster />);
+    expect((await screen.findByText("Legs")).closest("tr")).toHaveTextContent(
+      "Used by 4 active exercises",
+    );
+    expect(screen.getByText("Back").closest("tr")).toHaveTextContent(
+      "Used by 1 active exercise",
+    );
+    expect(screen.getByText("Arms").closest("tr")).toHaveTextContent("No");
+    expect(screen.getByText("Core").closest("tr")).toHaveTextContent("Yes");
+  });
+});

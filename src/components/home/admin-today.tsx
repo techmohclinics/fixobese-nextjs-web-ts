@@ -136,7 +136,7 @@ export default function AdminToday({
         <div>
           <h1 className="text-2xl font-semibold">
             {clinic
-              ? t("ADMIN_TODAY_TITLE", { city: clinic.name })
+              ? t("ADMIN_TODAY_TITLE", { city: clinic.city || clinic.name })
               : t("ADMIN_TODAY_TITLE_ALL")}
           </h1>
           <p className="text-muted-foreground">{date}</p>

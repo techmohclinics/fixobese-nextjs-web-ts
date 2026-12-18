@@ -56,3 +56,5 @@
 **Update 2026-12-16 (ERP guide v3)** — Unblocked: `activity_masters.body_parts` (B19). Details in [ERP-API-V3-IMPACT.md](../../ERP-API-V3-IMPACT.md).
 
 **Progress notes (2026-12-16)** — Body parts on `body_parts` / `save_body_part`. The ERP gives a yes/no (`used_by_active`), not a count, so the column says Yes/No and the Status is disabled while an active exercise uses it; the ERP's own refusal still shows on Status.
+
+**Update 2026-12-18 (ERP guide v4)** — 'Used by active exercises' shows 'Used by N active exercises' from `used_by_active_count` (Yes or No with an older server). Test TC-ADM-094-08.

@@ -108,6 +108,25 @@ const toExercise = (e: z.infer<typeof exercise>): PlanExercise => ({
   note: e.note,
 });
 
+/** `portal.activity.past_plans`: how much of each ended plan was done, by plan id. */
+export type PastPlanCompletion = {
+  id: string;
+  /** Percent of the planned exercises done up to the end; null when nothing was planned. */
+  percent: number | null;
+};
+export const mapPastPlans = (data: unknown): PastPlanCompletion[] =>
+  z
+    .object({
+      plans: z.array(
+        z.object({
+          id: z.string(),
+          completion: z.object({ percent: z.number().nullable() }),
+        }),
+      ),
+    })
+    .parse(data)
+    .plans.map((p) => ({ id: p.id, percent: p.completion.percent }));
+
 export const mapPlans = (data: unknown): PlanSummary[] =>
   z
     .object({ plans: z.array(z.object(summary)) })

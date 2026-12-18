@@ -42,6 +42,7 @@ const bodyPart = z.object({
   active: z.boolean().optional(),
   in_use: z.boolean(),
   used_by_active: z.boolean(),
+  used_by_active_count: z.number().int().nonnegative().optional(),
 });
 const focus = z.object({
   ...base,
@@ -79,6 +80,8 @@ export type BodyPartRow = {
   active: boolean;
   inUse: boolean;
   usedByActive: boolean;
+  /** How many active exercises use it (guide v4); undefined from an older server. */
+  usedByActiveCount?: number;
 };
 export type FocusRow = {
   id: string;
@@ -117,6 +120,7 @@ const mapPart = (b: z.infer<typeof bodyPart>): BodyPartRow => ({
   active: b.active ?? true,
   inUse: b.in_use,
   usedByActive: b.used_by_active,
+  usedByActiveCount: b.used_by_active_count,
 });
 const mapFocus = (f: z.infer<typeof focus>): FocusRow => ({
   id: f.id,

@@ -2336,6 +2336,9 @@ export const UI_LABEL = {
   ADMIN_PATIENTS_ACTIVITY_FILTER_NO_TRAINER: "No trainer assigned",
   ADMIN_PATIENTS_ACTIVITY_DAYS_LEFT: "{days} days left",
   ADMIN_PATIENTS_ACTIVITY_DAYS_LEFT_ONE: "1 day left",
+  ADMIN_BODYPARTS_USED_COUNT: "Used by {count} active exercises",
+  ADMIN_PLAN_PAST_COMPLETION: "{percent}% completed",
+  ADMIN_BODYPARTS_USED_COUNT_ONE: "Used by 1 active exercise",
 } as const;
 
 export type UiLabelKey = keyof typeof UI_LABEL;

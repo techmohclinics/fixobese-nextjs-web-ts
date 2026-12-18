@@ -85,6 +85,22 @@ describe("ADM-001 today header, search and quick actions", () => {
     expect(await screen.findByRole("heading", { name: "Today" })).toBeVisible();
   });
 
+  it("TC-ADM-001-12 the header names the clinic's city when the ERP sends one", async () => {
+    serve([]);
+    renderWithProviders(
+      <ClinicContext.Provider
+        value={makeClinicValue("T1", [
+          { id: "T1", name: "Fixobese Surat", isLive: true, city: "Surat" },
+        ])}
+      >
+        <AdminToday canBook canCreate canView />
+      </ClinicContext.Provider>,
+    );
+    expect(
+      await screen.findByRole("heading", { name: "Today at Surat" }),
+    ).toBeVisible();
+  });
+
   it("TC-ADM-001-02 search waits for 2 characters, is debounced, lists matches and links to the patient", async () => {
     serve([], [{ id: "FXO-0012", name: "Sharma Rao" }]);
     show();

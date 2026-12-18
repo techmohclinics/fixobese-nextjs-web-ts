@@ -30,6 +30,7 @@ export const meSchema = z.object({
       id: z.string(),
       name: z.string(),
       code: z.string().nullish(),
+      city: z.string().nullish(),
       is_live: z.boolean().nullish(),
     }),
   ),

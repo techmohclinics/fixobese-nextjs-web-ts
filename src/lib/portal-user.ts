@@ -17,6 +17,7 @@ export function portalShellUser(me: Me, portals: PortalRole[]): ShellUser {
             id: c.id,
             name: c.name,
             isLive: c.is_live !== false,
+            ...(c.city ? { city: c.city } : {}),
           })),
         }
       : undefined,
