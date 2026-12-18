@@ -9,11 +9,11 @@ Generated 2026-12-18 from the task files (`python docs/tasks/build-completed.py`
 | Foundation and sign-in (all portals) | 19 | 18 | 1 | 0 | 0 | 0 | 225 |
 | Shared patient screens (used by all portals) | 15 | 13 | 1 | 0 | 1 | 0 | 195 |
 | Endocrinologist portal | 31 | 24 | 3 | 2 | 2 | 0 | 291 |
-| Admin / Support portal | 141 | 93 | 2 | 22 | 8 | 16 | 748 |
+| Admin / Support portal | 141 | 94 | 2 | 22 | 7 | 16 | 754 |
 | Hardening and release (all portals) | 11 | 0 | 2 | 1 | 8 | 0 | 0 |
 | Dietitian portal | 30 | 0 | 0 | 17 | 13 | 0 | 0 |
 | Personal Trainer portal | 32 | 0 | 0 | 9 | 23 | 0 | 0 |
-| **Total** | **279** | **148** | **9** | **51** | **55** | **16** | **1459** |
+| **Total** | **279** | **149** | **9** | **51** | **54** | **16** | **1465** |
 
 The Dietitian and Personal Trainer portals have not been started (by decision). Their screens are listed in the task files but nothing is built yet.
 
@@ -159,7 +159,7 @@ The Dietitian and Personal Trainer portals have not been started (by decision). 
 | A4 Patient details: admin cards and actions | 5 | 5 | 35 |
 | A5 Onboarding assessment record (OASIS, 7 steps) | 9 | 9 | 64 |
 | A7 Patient details: Profile & settings tab | 6 | 6 | 46 |
-| Food log and nutrition (Admin) | 7 | 9 | 54 |
+| Food log and nutrition (Admin) | 8 | 9 | 60 |
 | Lab values and body composition entry (Admin) | 2 | 2 | 16 |
 | Patient medicines (Admin view) | 3 | 5 | 22 |
 | Patient records and documents (Admin) | 10 | 12 | 80 |
@@ -243,6 +243,7 @@ The Dietitian and Personal Trainer portals have not been started (by decision). 
 | ADM-131 | Food log tab: diet plan and targets panel (read-only) | P1 | 8 | Diet plan block on the Food log tab, from diet_plans.plan through GET /api/patients/<id>/diet-plan (read only: the route has no write handler; out of scope = 404). |
 | ADM-132 | Patient custom foods list and unrealistic-value flag | P2 | 7 | 'Custom foods' card at the bottom of the Food log tab, from foods.custom_foods through GET /api/patients/<id>/custom-foods (out of scope = 404). |
 | ADM-133 | Food log calculation rules library (admin view) | P0 | 7 | Built src/lib/food-log-rules.ts (pure, no clock or time zone, returns numbers and codes only): kcalLeft, percent, statusChip (Met 90 to 110 inclusive, Under below, Over above, today In progress, no… |
+| ADM-134 | Food log tab authorization and read-only test suite | P0 | 6 | Built as src/lib/patient/food-log-authz.test.ts (TC-ADM-134-01 to 05) plus two component tests in food-log-tab.test.tsx (TC-ADM-134-06, 07). |
 | ADM-135 | Diet templates master for Admin and Super-admin | P2 | 6 | DIE-026 and DIE-027 (the Dietitian's list and dialog) are not built yet, so the master itself is built here as the shared screen: /diet-templates (menu item 'Diet templates' under Clinic, capability… |
 
 #### Lab values and body composition entry (Admin)
