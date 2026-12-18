@@ -67,11 +67,40 @@ export function resolveNotificationTarget(
 export function targetFromErpLink(link: string | null | undefined) {
   if (!link) return { type: "none" } as const;
   const visit = /^\/appointments\/([^/?#]+)$/.exec(link);
-  if (visit) return { type: "appointment", target: { id: visit[1] } } as const;
+  if (visit && visit[1] !== "." && visit[1] !== "..")
+    return { type: "appointment", target: { id: visit[1] } } as const;
   if (link === "/counselling-sessions")
     return { type: "counselling_sessions", target: { id: "list" } } as const;
   return { type: "unknown" } as const;
 }
+
+/**
+ * Admin wording for the ERP's feed titles (ADM-048). A title outside this list gets the
+ * generic label; the ERP's description is always shown as plain text. Nothing is invented
+ * for FRD events the ERP has no title for (Invited patient signed in, Onboarding stalled,
+ * First appointment requested).
+ */
+export const ADMIN_NOTIFICATION_TITLE_KEYS = {
+  "New patient signed up": "ADMIN_NOTIF_TITLE_NEW_PATIENT",
+  "Assessment submitted": "ADMIN_NOTIF_TITLE_ASSESSMENT_SUBMITTED",
+  "Lab values entered": "ADMIN_NOTIF_TITLE_LAB_VALUES",
+  "New visit": "ADMIN_NOTIF_TITLE_NEW_VISIT",
+  "Visit moved": "ADMIN_NOTIF_TITLE_VISIT_MOVED",
+  "Visit cancelled": "ADMIN_NOTIF_TITLE_VISIT_CANCELLED",
+  "Online link added or changed": "ADMIN_NOTIF_TITLE_ONLINE_LINK",
+  "New call-back request": "ADMIN_NOTIF_TITLE_CALLBACK",
+} as const;
+export type AdminNotificationTitleKey =
+  | (typeof ADMIN_NOTIFICATION_TITLE_KEYS)[keyof typeof ADMIN_NOTIFICATION_TITLE_KEYS]
+  | "ADMIN_NOTIF_TITLE_UNKNOWN";
+export const adminNotificationTitleKey = (
+  title: string,
+): AdminNotificationTitleKey =>
+  Object.hasOwn(ADMIN_NOTIFICATION_TITLE_KEYS, title)
+    ? ADMIN_NOTIFICATION_TITLE_KEYS[
+        title as keyof typeof ADMIN_NOTIFICATION_TITLE_KEYS
+      ]
+    : "ADMIN_NOTIF_TITLE_UNKNOWN";
 
 /**
  * Merge a poll/page into the list: one row per id, newest first by `createdAt`

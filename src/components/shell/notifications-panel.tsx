@@ -5,6 +5,7 @@ import useUiLabels from "@/hooks/use-ui-label";
 import type { NotificationsState } from "@/hooks/use-notifications";
 import { errorToLabelKey } from "@/lib/errors/app-error";
 import {
+  adminNotificationTitleKey,
   formatNotificationTime,
   resolveNotificationTarget,
   type AppNotification,
@@ -112,7 +113,9 @@ export default function NotificationsPanel({
                         </span>
                       </>
                     ) : null}
-                    {item.title}
+                    {role === "admin"
+                      ? getUiLabel(adminNotificationTitleKey(item.title))
+                      : item.title}
                   </span>
                   <time
                     className="shrink-0 text-xs text-muted-foreground"

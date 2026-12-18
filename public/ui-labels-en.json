@@ -1275,6 +1275,42 @@
     "type": "STRING",
     "value": "Close notifications"
   },
+  "ADMIN_NOTIF_TITLE_NEW_PATIENT": {
+    "type": "STRING",
+    "value": "New patient signed up"
+  },
+  "ADMIN_NOTIF_TITLE_ASSESSMENT_SUBMITTED": {
+    "type": "STRING",
+    "value": "Assessment submitted"
+  },
+  "ADMIN_NOTIF_TITLE_LAB_VALUES": {
+    "type": "STRING",
+    "value": "Lab values entered"
+  },
+  "ADMIN_NOTIF_TITLE_NEW_VISIT": {
+    "type": "STRING",
+    "value": "New visit"
+  },
+  "ADMIN_NOTIF_TITLE_VISIT_MOVED": {
+    "type": "STRING",
+    "value": "Visit moved"
+  },
+  "ADMIN_NOTIF_TITLE_VISIT_CANCELLED": {
+    "type": "STRING",
+    "value": "Visit cancelled"
+  },
+  "ADMIN_NOTIF_TITLE_ONLINE_LINK": {
+    "type": "STRING",
+    "value": "Online link added or changed"
+  },
+  "ADMIN_NOTIF_TITLE_CALLBACK": {
+    "type": "STRING",
+    "value": "New call-back request"
+  },
+  "ADMIN_NOTIF_TITLE_UNKNOWN": {
+    "type": "STRING",
+    "value": "New notification"
+  },
   "NOTIF_PANEL_EMPTY": {
     "type": "STRING",
     "value": "No notifications yet."
