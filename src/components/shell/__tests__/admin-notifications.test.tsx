@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { axe } from "vitest-axe";
 import { renderWithProviders } from "@/test/render";
 import { UI_LABEL } from "@/constants/uiLabels";
 import {
@@ -158,5 +159,26 @@ describe("ADM-048 Admin notification mapping", () => {
     for (const [erp, key] of Object.entries(ADMIN_NOTIFICATION_TITLE_KEYS))
       expect(UI_LABEL[key]).toBe(erp);
     expect(UI_LABEL.ADMIN_NOTIF_TITLE_UNKNOWN).toBe("New notification");
+  });
+
+  it("TC-HRD-003-01 the Admin panel with mapped, unknown, read and unread rows has no axe violations", async () => {
+    renderWithProviders(
+      <Panel
+        items={[
+          row("a", "Visit cancelled", targetFromErpLink("/appointments/A1")),
+          row("b", "Something else", { read: true }),
+        ]}
+      />,
+    );
+    const dialog = await screen.findByRole("dialog");
+    await screen.findByText(UI_LABEL.ADMIN_NOTIF_TITLE_VISIT_CANCELLED);
+    expect(
+      await axe(dialog, {
+        rules: {
+          region: { enabled: false },
+          "color-contrast": { enabled: false },
+        },
+      }),
+    ).toHaveNoViolations();
   });
 });
