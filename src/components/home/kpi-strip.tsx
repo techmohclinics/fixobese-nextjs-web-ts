@@ -55,12 +55,12 @@ function useCount(enabled: boolean, load: () => Promise<number>) {
 
 function KpiTile({
   href,
-  label,
+  labelKey,
   tile,
   onRetry,
   plain,
 }: {
-  label: PlainUiLabelKey;
+  labelKey: PlainUiLabelKey;
   tile: Tile;
   href?: string;
   onRetry?: () => void;
@@ -68,7 +68,7 @@ function KpiTile({
   plain?: boolean;
 }) {
   const { getUiLabel: t } = useUiLabels();
-  const caption = t(label);
+  const caption = t(labelKey);
   const value = plain ? "—" : tile.value === null ? null : String(tile.value);
   const body = (
     <>
@@ -179,7 +179,7 @@ export default function KpiStrip({
       {canAppointments ? (
         <KpiTile
           href="/appointments"
-          label="ADMIN_KPI_APPOINTMENTS_TODAY_LABEL"
+          labelKey="ADMIN_KPI_APPOINTMENTS_TODAY_LABEL"
           onRetry={today.retry}
           tile={today.tile}
         />
@@ -187,18 +187,22 @@ export default function KpiStrip({
       {canCallbacks ? (
         <KpiTile
           href="/counselling-sessions"
-          label="ADMIN_KPI_FIRST_CONSULT_REQUESTS_LABEL"
+          labelKey="ADMIN_KPI_FIRST_CONSULT_REQUESTS_LABEL"
           onRetry={requests.retry}
           tile={requests.tile}
         />
       ) : null}
       {canFlags ? (
-        <KpiTile label="ADMIN_KPI_RED_FLAGS_OPEN_LABEL" plain tile={loading} />
+        <KpiTile
+          labelKey="ADMIN_KPI_RED_FLAGS_OPEN_LABEL"
+          plain
+          tile={loading}
+        />
       ) : null}
       {canAppointments ? (
         <KpiTile
           href="/appointments"
-          label="ADMIN_KPI_COUNSELLOR_CONSULTS_OPEN_LABEL"
+          labelKey="ADMIN_KPI_COUNSELLOR_CONSULTS_OPEN_LABEL"
           onRetry={consults.retry}
           tile={consults.tile}
         />
