@@ -459,3 +459,28 @@ describe("ADM-128/129 food log tab", () => {
     ).toBeNull();
   });
 });
+
+describe("ADM-134 food log is read only and shows nothing outside the user's clinics", () => {
+  it("TC-ADM-134-06 the tab offers only day navigation and Try again: no add, edit, delete, target or plan control", async () => {
+    serve(erpDay());
+    open();
+    await screen.findByText("1,240 / 1,800 kcal");
+    const names = screen
+      .getAllByRole("button")
+      .map((b) => b.getAttribute("aria-label") ?? b.textContent ?? "");
+    expect(names.join("|")).not.toMatch(
+      /add|edit|delete|remove|save|log (a )?meal|set target|publish/i,
+    );
+    expect(screen.queryByRole("textbox")).toBeNull();
+  });
+
+  it("TC-ADM-134-07 a patient outside the user's clinics shows no meals, totals or patient id", async () => {
+    request.mockImplementation(async () => {
+      throw new AppError({ kind: "not_found", status: 404 });
+    });
+    open();
+    await screen.findAllByRole("alert");
+    expect(screen.queryByText(/kcal/)).toBeNull();
+    expect(document.body.textContent).not.toContain("FXO-1");
+  });
+});
