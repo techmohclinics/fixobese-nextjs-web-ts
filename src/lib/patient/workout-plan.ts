@@ -25,6 +25,8 @@ const exercise = z.object({
 const planFull = z.object({
   ...summary,
   modified: z.string(),
+  can_end: z.boolean().optional(),
+  can_extend: z.boolean().optional(),
   created_by: z.string().nullable(),
   edited_by: z.string().nullable(),
   plan_weeks: z.array(
@@ -79,6 +81,9 @@ export type PlanDetail = PlanSummary & {
   createdBy: string | null;
   /** The version to send back when ending or extending. */
   modified: string;
+  /** The ERP's answer (guide v4); undefined from an older server. */
+  canEnd?: boolean;
+  canExtend?: boolean;
   weekList: { week: number; start: string; end: string; days: PlanDay[] }[];
 };
 
@@ -114,6 +119,8 @@ export const mapPlan = (data: unknown): PlanDetail => {
     ...toSummary(p),
     createdBy: p.created_by,
     modified: p.modified,
+    canEnd: p.can_end,
+    canExtend: p.can_extend,
     weekList: p.plan_weeks.map((w) => ({
       week: w.week,
       start: w.start,

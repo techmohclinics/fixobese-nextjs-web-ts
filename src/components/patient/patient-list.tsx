@@ -6,11 +6,13 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import useUiLabels from "@/hooks/use-ui-label";
 import { apiRequest } from "@/lib/api/client";
 import {
+  ACTIVITY_PLAN_FILTERS,
   BAND_TONE,
   PATIENT_CHIPS,
   formatNextVisit,
   formatScore,
   onboardingBadgeText,
+  type ActivityPlanFilter,
   type PatientChip,
   type PatientList as PatientListData,
   type PatientRow,
@@ -19,6 +21,7 @@ import type { ListParams } from "@/lib/list-state";
 import { cn } from "@/lib/utils";
 import Badge from "@/components/ui/badge";
 import LabelButton from "@/components/ui/label-button";
+import Select from "@/components/ui/select";
 import ListScreen, { type ListColumn } from "@/components/ui/list-screen";
 
 const CHIP_LABEL = {
@@ -28,6 +31,21 @@ const CHIP_LABEL = {
   active: "PATIENT_LIST_FILTER_ACTIVE_CHIP",
   inactive: "PATIENT_LIST_FILTER_INACTIVE_CHIP",
   flagged: "PATIENT_LIST_FILTER_FLAGGED_CHIP",
+} as const;
+
+const PLAN_FILTER_LABEL = {
+  all: "ADMIN_PATIENTS_ACTIVITY_FILTER_ALL",
+  active: "ADMIN_PATIENTS_ACTIVITY_FILTER_ACTIVE",
+  ending_soon: "ADMIN_PATIENTS_ACTIVITY_FILTER_ENDING",
+  finished: "ADMIN_PATIENTS_ACTIVITY_FILTER_FINISHED",
+  no_plan: "ADMIN_PATIENTS_ACTIVITY_FILTER_NONE",
+  no_trainer: "ADMIN_PATIENTS_ACTIVITY_FILTER_NO_TRAINER",
+} as const;
+const PLAN_BADGE = {
+  active: "success",
+  ending_soon: "warning",
+  finished: "neutral",
+  no_plan: "neutral",
 } as const;
 
 const BAND_VARIANT = {
@@ -55,6 +73,8 @@ type PatientListProps = {
    * clinic); without it every row opens Patient details (ADM-009 AC-2, AC-3).
    */
   pendingBase?: string;
+  /** `workout_plan.view`: the Activity plan column and filter (ADM-087). */
+  showActivityPlan?: boolean;
 };
 
 /** A tab hidden at least this long refetches when it is shown again (ADM-009 AC-5). */
@@ -69,6 +89,7 @@ export default function PatientList({
   clinicLabel,
   detailsBase,
   pendingBase,
+  showActivityPlan = false,
 }: PatientListProps) {
   const { getUiLabel } = useUiLabels();
   const router = useRouter();
@@ -78,6 +99,13 @@ export default function PatientList({
   const chip: PatientChip = PATIENT_CHIPS.includes(chipParam as PatientChip)
     ? (chipParam as PatientChip)
     : "all";
+
+  const planParam = search.get("activity");
+  const activityPlan: ActivityPlanFilter =
+    showActivityPlan &&
+    ACTIVITY_PLAN_FILTERS.includes(planParam as ActivityPlanFilter)
+      ? (planParam as ActivityPlanFilter)
+      : "all";
 
   const [data, setData] = useState<PatientListData | null>(null);
   const [loading, setLoading] = useState(true);
@@ -97,6 +125,7 @@ export default function PatientList({
           {
             params: {
               chip,
+              ...(activityPlan === "all" ? {} : { activityPlan }),
               search: params.q || undefined,
               page: params.page,
               pageSize: params.size,
@@ -116,7 +145,7 @@ export default function PatientList({
         if (ticket === latest.current) setLoading(false);
       }
     },
-    [chip],
+    [chip, activityPlan],
   );
 
   // Patients who sign up in the app show up without a manual refresh.
@@ -149,6 +178,43 @@ export default function PatientList({
     const qs = query.toString();
     router.push(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
   };
+
+  const selectPlan = (next: ActivityPlanFilter) => {
+    const query = new URLSearchParams(search.toString());
+    if (next === "all") query.delete("activity");
+    else query.set("activity", next);
+    query.delete("page");
+    const qs = query.toString();
+    router.push(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
+  };
+
+  const planColumn: ListColumn<PatientRow>[] = showActivityPlan
+    ? [
+        {
+          id: "activity",
+          header: "ADMIN_PATIENTS_ACTIVITY_COLUMN",
+          cell: (row) =>
+            row.activityPlan ? (
+              <span className="grid justify-items-start gap-0.5">
+                <Badge variant={PLAN_BADGE[row.activityPlan.status]}>
+                  {getUiLabel(PLAN_FILTER_LABEL[row.activityPlan.status])}
+                </Badge>
+                {row.activityPlan.daysLeft !== null ? (
+                  <span className="text-xs text-muted-foreground">
+                    {row.activityPlan.daysLeft === 1
+                      ? getUiLabel("ADMIN_PATIENTS_ACTIVITY_DAYS_LEFT_ONE")
+                      : getUiLabel("ADMIN_PATIENTS_ACTIVITY_DAYS_LEFT", {
+                          days: row.activityPlan.daysLeft,
+                        })}
+                  </span>
+                ) : null}
+              </span>
+            ) : (
+              getUiLabel("PATIENT_VALUE_NONE_LABEL")
+            ),
+        },
+      ]
+    : [];
 
   const columns: ListColumn<PatientRow>[] = [
     {
@@ -249,6 +315,7 @@ export default function PatientList({
           getUiLabel("PATIENT_VALUE_NONE_LABEL")
         ),
     },
+    ...planColumn,
   ];
 
   const pendingText =
@@ -292,28 +359,48 @@ export default function PatientList({
         onRetry={() => last.current && void load(last.current)}
         rows={data?.rows ?? []}
         toolbar={
-          <div
-            aria-label={getUiLabel("PATIENT_LIST_FILTERS_ARIA")}
-            className="flex flex-wrap gap-2"
-            role="radiogroup"
-          >
-            {PATIENT_CHIPS.map((id) => (
-              <button
-                aria-checked={chip === id}
-                className={cn(
-                  "min-h-8 rounded-full border px-3 text-sm focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
-                  chip === id
-                    ? "border-transparent bg-primary text-primary-foreground"
-                    : "bg-card hover:bg-muted",
-                )}
-                key={id}
-                onClick={() => selectChip(id)}
-                role="radio"
-                type="button"
-              >
-                {getUiLabel(CHIP_LABEL[id])}
-              </button>
-            ))}
+          <div className="flex flex-wrap items-center gap-3">
+            <div
+              aria-label={getUiLabel("PATIENT_LIST_FILTERS_ARIA")}
+              className="flex flex-wrap gap-2"
+              role="radiogroup"
+            >
+              {PATIENT_CHIPS.map((id) => (
+                <button
+                  aria-checked={chip === id}
+                  className={cn(
+                    "min-h-8 rounded-full border px-3 text-sm focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
+                    chip === id
+                      ? "border-transparent bg-primary text-primary-foreground"
+                      : "bg-card hover:bg-muted",
+                  )}
+                  key={id}
+                  onClick={() => selectChip(id)}
+                  role="radio"
+                  type="button"
+                >
+                  {getUiLabel(CHIP_LABEL[id])}
+                </button>
+              ))}
+            </div>
+            {showActivityPlan ? (
+              <label className="flex items-center gap-2 text-sm">
+                {getUiLabel("ADMIN_PATIENTS_ACTIVITY_FILTER_LABEL")}
+                <Select
+                  className="h-8 w-auto py-0"
+                  onChange={(e) =>
+                    selectPlan(e.target.value as ActivityPlanFilter)
+                  }
+                  value={activityPlan}
+                >
+                  {ACTIVITY_PLAN_FILTERS.map((id) => (
+                    <option key={id} value={id}>
+                      {getUiLabel(PLAN_FILTER_LABEL[id])}
+                    </option>
+                  ))}
+                </Select>
+              </label>
+            ) : null}
           </div>
         }
         total={data?.total ?? 0}

@@ -15,13 +15,14 @@ import {
 } from "@/lib/patient/erp-patients";
 
 /**
- * GET /api/patients?chip&search&page&pageSize (portal.patient.patients).
+ * GET /api/patients?chip&activityPlan&search&page&pageSize (portal.patient.patients).
  * Any other parameter (clinic, role, userId...) is dropped: scope is the server's call.
  */
 export async function GET(request: Request) {
   const params = new URL(request.url).searchParams;
   const parsed = patientListQuerySchema.safeParse({
     chip: params.get("chip") ?? undefined,
+    activityPlan: params.get("activityPlan") ?? undefined,
     search: params.get("search") ?? undefined,
     page: params.get("page") ?? undefined,
     pageSize: params.get("pageSize") ?? undefined,
@@ -36,6 +37,7 @@ export async function GET(request: Request) {
         http: "GET",
         query: {
           chip: q.chip,
+          activity_plan: q.activityPlan === "all" ? undefined : q.activityPlan,
           search: q.search || undefined,
           page: q.page,
           page_size: q.pageSize,

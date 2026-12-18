@@ -59,6 +59,7 @@ describe("TC-SHR-011-02 list mapping", () => {
       active: true,
       nextVisit: { startsAt: "2026-12-15T05:30:00Z", mode: "Online" },
       flag: null,
+      activityPlan: null,
     });
     expect(JSON.stringify(out)).not.toContain("x_secret");
   });
@@ -215,5 +216,37 @@ describe("TC-SHR-011-06 patient overview route", () => {
     expect(a).toEqual(b);
     expect(a[0]).toBe(404);
     expect(a[1]).not.toContain("FXO-0999");
+  });
+});
+
+describe("ADM-087 activity plan in the list", () => {
+  it("TC-ADM-087-04 maps the plan status and days left; a missing plan is null; the filter query accepts only the ERP's words", async () => {
+    const { mapPatientList, patientListQuerySchema } =
+      await import("./erp-patients");
+    const base = { chip: "all", page: 1, page_size: 20, total: 2, pending: 0 };
+    const row = (id: string, plan?: object | null) => ({
+      id,
+      full_name: id,
+      onboarding: { status: "Onboarding complete", sections_done: 5 },
+      score: null,
+      is_active: true,
+      next_visit: null,
+      ...(plan === undefined ? {} : { activity_plan: plan }),
+    });
+    const out = mapPatientList({
+      ...base,
+      rows: [row("A", { status: "Ending soon", days_left: 5 }), row("B")],
+    });
+    expect(out.rows[0].activityPlan).toEqual({
+      status: "ending_soon",
+      daysLeft: 5,
+    });
+    expect(out.rows[1].activityPlan).toBeNull();
+    expect(
+      patientListQuerySchema.safeParse({ activityPlan: "no_trainer" }).success,
+    ).toBe(true);
+    expect(
+      patientListQuerySchema.safeParse({ activityPlan: "bogus" }).success,
+    ).toBe(false);
   });
 });

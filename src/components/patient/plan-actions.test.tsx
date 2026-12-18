@@ -146,6 +146,20 @@ describe("ADM-086 end and extend a plan", () => {
     expect(screen.queryByText("Plan ended")).toBeNull();
   });
 
+  it("TC-ADM-086-09 the server's can_end and can_extend decide when it sends them", async () => {
+    plan = summary();
+    request.mockImplementation(async (path: string) =>
+      path.includes("/workout-plans/")
+        ? { data: { ...detail(plan), canEnd: false, canExtend: true } }
+        : { data: { plans: [plan] } },
+    );
+    show();
+    expect(
+      await screen.findByRole("button", { name: "Extend plan" }),
+    ).toBeVisible();
+    expect(screen.queryByRole("button", { name: "End plan" })).toBeNull();
+  });
+
   it("TC-ADM-086-06 without workout_plan.end or workout_plan.edit the buttons are absent", async () => {
     plan = summary();
     serve();

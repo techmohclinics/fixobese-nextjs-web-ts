@@ -12,6 +12,22 @@ export const PATIENT_CHIPS = [
   "flagged",
 ] as const;
 export type PatientChip = (typeof PATIENT_CHIPS)[number];
+/** The Activity plan filter (ADM-087), spelt as the ERP takes it. */
+export const ACTIVITY_PLAN_FILTERS = [
+  "all",
+  "active",
+  "ending_soon",
+  "finished",
+  "no_plan",
+  "no_trainer",
+] as const;
+export type ActivityPlanFilter = (typeof ACTIVITY_PLAN_FILTERS)[number];
+const PLAN_STATUS = {
+  Active: "active",
+  "Ending soon": "ending_soon",
+  Finished: "finished",
+  "No plan": "no_plan",
+} as const;
 export const PATIENT_PAGE_SIZES = [20, 100, 500, 2500] as const;
 
 const ONBOARDING: Record<string, OnboardingStatus> = {
@@ -56,6 +72,13 @@ export const erpPatientListSchema = z.object({
       next_visit: z
         .object({ starts_at: z.string(), mode: z.string().nullable() })
         .nullable(),
+      activity_plan: z
+        .object({
+          status: z.string(),
+          days_left: z.number().int().nullable().optional(),
+        })
+        .nullable()
+        .optional(),
     }),
   ),
 });
@@ -69,6 +92,11 @@ export type PatientRow = {
   nextVisit: { startsAt: string; mode: string | null } | null;
   /** The open wellbeing flag (reasons, and the clinic day it covers from), or null. */
   flag: { reasons: string[]; since: string } | null;
+  /** The Activity plan column; null when the user has no `workout_plan.view`. */
+  activityPlan: {
+    status: Exclude<ActivityPlanFilter, "all" | "no_trainer">;
+    daysLeft: number | null;
+  } | null;
 };
 export type PatientList = {
   chip: PatientChip;
@@ -107,6 +135,15 @@ export function mapPatientList(input: unknown): PatientList {
         score,
         active: row.is_active,
         flag: row.flag ?? null,
+        activityPlan: row.activity_plan
+          ? {
+              status:
+                PLAN_STATUS[
+                  row.activity_plan.status as keyof typeof PLAN_STATUS
+                ] ?? "no_plan",
+              daysLeft: row.activity_plan.days_left ?? null,
+            }
+          : null,
         nextVisit: row.next_visit
           ? { startsAt: row.next_visit.starts_at, mode: row.next_visit.mode }
           : null,
@@ -118,6 +155,7 @@ export function mapPatientList(input: unknown): PatientList {
 /** Query accepted from the browser. Scope (clinic, role, user) is never read from it. */
 export const patientListQuerySchema = z.object({
   chip: z.enum(PATIENT_CHIPS).default("all"),
+  activityPlan: z.enum(ACTIVITY_PLAN_FILTERS).default("all"),
   search: z.string().trim().max(140).default(""),
   page: z.coerce.number().int().min(1).max(100000).default(1),
   pageSize: z.coerce

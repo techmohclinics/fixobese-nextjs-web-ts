@@ -8490,5 +8490,45 @@
   "ADMIN_PLAN_EXTEND_ERROR": {
     "type": "STRING",
     "value": "We could not extend the plan. Try again."
+  },
+  "ADMIN_PATIENTS_ACTIVITY_COLUMN": {
+    "type": "STRING",
+    "value": "Activity plan"
+  },
+  "ADMIN_PATIENTS_ACTIVITY_FILTER_LABEL": {
+    "type": "STRING",
+    "value": "Activity plan"
+  },
+  "ADMIN_PATIENTS_ACTIVITY_FILTER_ALL": {
+    "type": "STRING",
+    "value": "All"
+  },
+  "ADMIN_PATIENTS_ACTIVITY_FILTER_ACTIVE": {
+    "type": "STRING",
+    "value": "Active"
+  },
+  "ADMIN_PATIENTS_ACTIVITY_FILTER_ENDING": {
+    "type": "STRING",
+    "value": "Ending soon"
+  },
+  "ADMIN_PATIENTS_ACTIVITY_FILTER_FINISHED": {
+    "type": "STRING",
+    "value": "Finished"
+  },
+  "ADMIN_PATIENTS_ACTIVITY_FILTER_NONE": {
+    "type": "STRING",
+    "value": "No plan"
+  },
+  "ADMIN_PATIENTS_ACTIVITY_FILTER_NO_TRAINER": {
+    "type": "STRING",
+    "value": "No trainer assigned"
+  },
+  "ADMIN_PATIENTS_ACTIVITY_DAYS_LEFT": {
+    "type": "STRING",
+    "value": "{days} days left"
+  },
+  "ADMIN_PATIENTS_ACTIVITY_DAYS_LEFT_ONE": {
+    "type": "STRING",
+    "value": "1 day left"
   }
 }

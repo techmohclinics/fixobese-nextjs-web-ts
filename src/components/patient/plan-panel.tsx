@@ -140,6 +140,8 @@ function PlanView({
   // Only a plan in force (Active or Ending soon) can be ended or extended.
   const inForce =
     plan.status === "Published" && planPhase(plan, localToday()) === "running";
+  const mayEnd = canEnd && (plan.canEnd ?? inForce);
+  const mayExtend = canExtend && (plan.canExtend ?? inForce);
   const done = () => {
     setDialog(null);
     onChanged();
@@ -155,9 +157,9 @@ function PlanView({
               : "ADMIN_PLAN_STATUS_PUBLISHED",
           )}
         </Badge>
-        {inForce && (canEnd || canExtend) ? (
+        {mayEnd || mayExtend ? (
           <span className="ml-auto flex flex-wrap gap-2">
-            {canExtend ? (
+            {mayExtend ? (
               <LabelButton
                 labelKey="ADMIN_PLAN_EXTEND_BUTTON"
                 onClick={() => setDialog("extend")}
@@ -166,7 +168,7 @@ function PlanView({
                 variant="outline"
               />
             ) : null}
-            {canEnd ? (
+            {mayEnd ? (
               <LabelButton
                 labelKey="ADMIN_PLAN_END_BUTTON"
                 onClick={() => setDialog("end")}

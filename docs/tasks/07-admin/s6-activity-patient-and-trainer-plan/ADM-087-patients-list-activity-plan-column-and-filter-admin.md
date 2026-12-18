@@ -6,7 +6,7 @@
 | Portal | Admin / Support |
 | Type | Feature |
 | Priority | P2 |
-| Initial status | WAITING EXTERNAL |
+| Initial status | READY FOR REVIEW |
 | Blocked by | ERP B19 to B28; `patient.patients` has no activity-plan data or filter (chips are all, pending, complete, active, inactive, flagged only) |
 | Depends on | SHR-001, ADM-081 |
 | FRD reference | FRD_Fixobese_Admin_Activity_Exercise_docx.txt 4, 4.1 |
@@ -56,3 +56,5 @@ Open question 46: the list endpoint needs a plan status per row and an activity 
 | TC-ADM-087-LBL | Component | P1 | Task finished | Check every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; render the screen with each label replaced by its key | No hard-coded English text is shown; a missing key fails the label check | all label keys |
 
 **Update 2026-12-16 (ERP guide v3)** — Still waiting for B25 (activity column).
+
+**Progress notes (2026-12-18)** — Unblocked by ERP guide v4: `portal.patient.patients` takes `activity_plan` (all, active, ending_soon, finished, no_plan, no_trainer) and each row carries `activity_plan {status, days_left}`. Built: the Activity plan column (badge and 'N days left') and the filter on the Patients list. The filter is sent to the server, kept in the address as `?activity=`, resets to page 1, and the total follows it. Both are shown only with `workout_plan.view` (`showActivityPlan`); without it the ERP sends null and the address filter is ignored. Tests TC-ADM-087-01 to 06 pass. Open: the plan status can lag until the nightly job (guide note), so a plan that ended yesterday shows Finished in the column but may still match the Active filter.
