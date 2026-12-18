@@ -22,6 +22,7 @@ import CommentsActivity from "@/components/patient/comments-activity";
 import PrescriptionsCard from "@/components/patient/prescriptions-card";
 import PackageCard from "@/components/patient/package-card";
 import ProfileTab from "@/components/patient/profile-tab";
+import { useBookingFollowUp } from "@/components/appointments/booking-follow-up";
 import BookAppointmentDialog from "@/components/appointments/book-appointment-dialog";
 import FoodLogTab from "@/components/patient/food-log-tab";
 import MedicinesTab from "@/components/patient/medicines-tab";
@@ -126,6 +127,7 @@ export default function PatientDetails({
   const [error, setError] = useState<unknown>(null);
   const [loading, setLoading] = useState(true);
   const [bookOpen, setBookOpen] = useState(false);
+  const follow = useBookingFollowUp({ canBook });
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -332,10 +334,19 @@ export default function PatientDetails({
               type="button"
             />
             <BookAppointmentDialog
+              onAddLink={(id) => {
+                setBookOpen(false);
+                follow.addLink(id);
+              }}
               onOpenChange={setBookOpen}
+              onViewDetails={(id) => {
+                setBookOpen(false);
+                follow.viewDetails(id);
+              }}
               open={bookOpen}
               patient={{ id: header.id, name: header.name }}
             />
+            {follow.node}
           </div>
         ) : null}
       </header>

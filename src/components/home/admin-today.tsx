@@ -8,6 +8,7 @@ import { apiRequest } from "@/lib/api/client";
 import { clockTime, type ApptList, type ApptRow } from "@/lib/appointments";
 import type { PlainUiLabelKey } from "@/types";
 import KpiStrip from "@/components/home/kpi-strip";
+import { useBookingFollowUp } from "@/components/appointments/booking-follow-up";
 import BookAppointmentDialog from "@/components/appointments/book-appointment-dialog";
 import { useClinicContext } from "@/components/shell/clinic-context";
 import Badge from "@/components/ui/badge";
@@ -62,6 +63,7 @@ export default function AdminToday({
   const [searchFailed, setSearchFailed] = useState(false);
   const [retry, setRetry] = useState(0);
   const [bookOpen, setBookOpen] = useState(false);
+  const follow = useBookingFollowUp({ canBook });
   const [rows, setRows] = useState<ApptRow[] | null>(null);
   const [scheduleFailed, setScheduleFailed] = useState(false);
 
@@ -164,10 +166,19 @@ export default function AdminToday({
       {canBook ? (
         <BookAppointmentDialog
           clinicId={clinicId ?? undefined}
+          onAddLink={(id) => {
+            setBookOpen(false);
+            follow.addLink(id);
+          }}
           onOpenChange={setBookOpen}
+          onViewDetails={(id) => {
+            setBookOpen(false);
+            follow.viewDetails(id);
+          }}
           open={bookOpen}
         />
       ) : null}
+      {follow.node}
 
       <KpiStrip
         canAppointments={canView}

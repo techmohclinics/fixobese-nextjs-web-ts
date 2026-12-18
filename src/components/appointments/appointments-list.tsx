@@ -18,6 +18,7 @@ import {
 import type { ListParams } from "@/lib/list-state";
 import type { PlainUiLabelKey } from "@/types";
 import { cn } from "@/lib/utils";
+import { useBookingFollowUp } from "@/components/appointments/booking-follow-up";
 import AppointmentDetailsDialog from "@/components/appointments/appointment-details-dialog";
 import DayView from "@/components/appointments/day-view";
 import BookAppointmentDialog from "@/components/appointments/book-appointment-dialog";
@@ -141,6 +142,10 @@ export default function AppointmentsList({ canBook }: { canBook: boolean }) {
     router.push(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
   };
 
+  const follow = useBookingFollowUp({
+    canBook,
+    onChanged: () => void reload(),
+  });
   const openDetails = (id: string | null) => {
     const query = new URLSearchParams(search.toString());
     if (id) query.set("appointment", id);
@@ -308,6 +313,10 @@ export default function AppointmentsList({ canBook }: { canBook: boolean }) {
               type="button"
             />
             <BookAppointmentDialog
+              onAddLink={(id) => {
+                setBookOpen(false);
+                follow.addLink(id);
+              }}
               onBooked={reload}
               onOpenChange={setBookOpen}
               onViewDetails={(id) => {
@@ -363,6 +372,7 @@ export default function AppointmentsList({ canBook }: { canBook: boolean }) {
           </button>
         ))}
       </div>
+      {follow.node}
       <AppointmentDetailsDialog
         appointmentId={openId}
         canBook={canBook}

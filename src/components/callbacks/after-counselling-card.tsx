@@ -10,6 +10,7 @@ import {
   type AfterCounsellingRow,
 } from "@/lib/after-counselling";
 import { errorToLabelKey } from "@/lib/errors/app-error";
+import { useBookingFollowUp } from "@/components/appointments/booking-follow-up";
 import BookAppointmentDialog from "@/components/appointments/book-appointment-dialog";
 import { useClinicContext } from "@/components/shell/clinic-context";
 import Badge from "@/components/ui/badge";
@@ -30,6 +31,10 @@ export default function AfterCounsellingCard() {
   const [error, setError] = useState<unknown>(null);
   const [hidden, setHidden] = useState(false);
   const [booking, setBooking] = useState<AfterCounsellingRow | null>(null);
+  const follow = useBookingFollowUp({
+    canBook: true,
+    onChanged: () => void load(),
+  });
   const latest = useRef(0);
 
   const load = useCallback(async () => {
@@ -177,6 +182,16 @@ export default function AfterCounsellingCard() {
       {booking ? (
         <BookAppointmentDialog
           clinicId={booking.clinic}
+          onAddLink={(id) => {
+            setBooking(null);
+            void load();
+            follow.addLink(id);
+          }}
+          onViewDetails={(id) => {
+            setBooking(null);
+            void load();
+            follow.viewDetails(id);
+          }}
           onOpenChange={(open) => {
             if (open) return;
             setBooking(null);
@@ -190,6 +205,7 @@ export default function AfterCounsellingCard() {
           }}
         />
       ) : null}
+      {follow.node}
     </Card>
   );
 }

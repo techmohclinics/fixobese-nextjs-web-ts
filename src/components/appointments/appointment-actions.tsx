@@ -54,6 +54,15 @@ export const useAttemptKey = () => {
 };
 
 /**
+ * After a failed save: the outcome is unknown for a network failure, a timeout or a server error,
+ * so the same Idempotency-Key must be sent again (the visit may already be changed). A definite
+ * refusal ends the attempt and the next one gets a new key.
+ */
+const UNKNOWN_OUTCOME = ["network", "timeout", "server", "unknown"];
+export const outcomeUnknown = (failure: unknown) =>
+  UNKNOWN_OUTCOME.includes((failure as { kind?: string }).kind ?? "");
+
+/**
  * Change date or time (ADM-064): the practitioner's next open days and the free times of
  * the chosen day, from the ERP. The visit keeps its doctor, mode and type; staff may
  * change it at any time, also inside the patient's window.
@@ -142,7 +151,7 @@ export function MovePanel({ onBack, onDone, onRefused, visit }: PanelProps) {
       );
     } catch (failure) {
       const text = refusalText(failure, t);
-      if ((failure as { code?: string }).code) attempt.reset();
+      if (!outcomeUnknown(failure)) attempt.reset();
       if (text) onRefused(text);
       else setError(t(errorToLabelKey(failure)));
     } finally {
@@ -310,7 +319,7 @@ export function CancelPanel({ onBack, onDone, onRefused, visit }: PanelProps) {
       onDone(null);
     } catch (failure) {
       const text = refusalText(failure, t);
-      if ((failure as { code?: string }).code) attempt.reset();
+      if (!outcomeUnknown(failure)) attempt.reset();
       if (text) onRefused(text);
       else setError(t(errorToLabelKey(failure)));
     } finally {

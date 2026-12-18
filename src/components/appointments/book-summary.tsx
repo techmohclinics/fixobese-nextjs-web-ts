@@ -7,11 +7,12 @@ import { errorToLabelKey } from "@/lib/errors/app-error";
 import { clockTime, formatFullDay } from "@/lib/appointments";
 import type { Booked, Practitioner } from "@/lib/booking";
 import { refusalText } from "@/components/appointments/refusal";
-import { useAttemptKey } from "@/components/appointments/appointment-actions";
+import {
+  outcomeUnknown,
+  useAttemptKey,
+} from "@/components/appointments/appointment-actions";
 import type { TimeChoice } from "@/components/appointments/book-step-time";
 import LabelButton from "@/components/ui/label-button";
-
-const UNKNOWN_OUTCOME = ["network", "timeout", "server", "unknown"];
 
 export type BookingSummaryData = {
   patientId: string;
@@ -75,8 +76,7 @@ export function BookSummary({
       const code = (failure as { code?: string }).code;
       const text = refusalText(failure, t);
       // A definite refusal ends the attempt; a lost answer (network, timeout, server) keeps the key.
-      if (!UNKNOWN_OUTCOME.includes((failure as { kind?: string }).kind ?? ""))
-        attempt.reset();
+      if (!outcomeUnknown(failure)) attempt.reset();
       if (text && (code === "slot_taken" || code === "no_nutritionist"))
         onRefused(text);
       else setError(text ?? t(errorToLabelKey(failure)));

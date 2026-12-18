@@ -723,3 +723,73 @@ describe("HRD-003 appointment dialog accessibility", () => {
     ).toHaveNoViolations();
   });
 });
+
+describe("ADM-064 and ADM-065 key kept after a lost answer", () => {
+  const key = (i: number) => posts()[i][1].headers["Idempotency-Key"];
+
+  it("TC-ADM-064-10 a network failure on Change keeps the same key for the retry", async () => {
+    let n = 0;
+    serveMove({}, () => {
+      n += 1;
+      if (n === 1) throw new AppError({ kind: "network" });
+      return { data: { pairedCancelled: false, rebooked: false } };
+    });
+    show();
+    const u = userEvent.setup();
+    await u.click(
+      await screen.findByRole("button", { name: "Change date or time" }),
+    );
+    await u.click(await screen.findByRole("button", { name: "10:00 AM" }));
+    await u.click(screen.getByRole("button", { name: "Confirm new time" }));
+    await waitFor(() => expect(posts()).toHaveLength(1));
+    await waitFor(() =>
+      expect(
+        screen.getByRole("button", { name: "Confirm new time" }),
+      ).toBeEnabled(),
+    );
+    await u.click(screen.getByRole("button", { name: "Confirm new time" }));
+    await waitFor(() => expect(posts()).toHaveLength(2));
+    expect(key(1)).toBe(key(0));
+  });
+
+  it("TC-ADM-065-07 a network failure on Cancel keeps the same key; after a refusal the next try has a new one", async () => {
+    let n = 0;
+    serveMove({}, () => {
+      n += 1;
+      if (n === 1) throw new AppError({ kind: "timeout" });
+      if (n === 2)
+        throw new AppError({
+          kind: "conflict",
+          status: 409,
+          code: "visit_not_open",
+        });
+      return { data: { pairedCancelled: false, rebooked: false } };
+    });
+    show();
+    const u = userEvent.setup();
+    const go = async () => {
+      await u.click(
+        await screen.findByRole("button", { name: "Cancel appointment" }),
+      );
+      await u.click(
+        screen.getAllByRole("button", { name: "Cancel appointment" }).at(-1)!,
+      );
+    };
+    await go();
+    await waitFor(() => expect(posts()).toHaveLength(1));
+    await waitFor(() =>
+      expect(
+        screen.getAllByRole("button", { name: "Cancel appointment" }).at(-1),
+      ).toBeEnabled(),
+    );
+    await u.click(
+      screen.getAllByRole("button", { name: "Cancel appointment" }).at(-1)!,
+    );
+    await waitFor(() => expect(posts()).toHaveLength(2));
+    expect(key(1)).toBe(key(0));
+    // The refusal closes the panel; the next attempt starts from the details again.
+    await go();
+    await waitFor(() => expect(posts()).toHaveLength(3));
+    expect(key(2)).not.toBe(key(1));
+  });
+});
