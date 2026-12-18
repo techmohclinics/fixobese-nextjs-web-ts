@@ -372,7 +372,7 @@ The Dietitian and Personal Trainer portals have not been started (by decision). 
 | Endocrinologist portal | END-013 | Prescribe screen shell and patient selection |  |
 | Endocrinologist portal | END-017 | Prescription validations and exact error messages |  |
 | Endocrinologist portal | END-029 | Endocrinologist ERPNext adapters |  |
-| Hardening and release (all portals) | HRD-003 | Accessibility audit and fixes | Automated part, first pass (jsdom axe, contrast and region rules off because jsdom cannot measure them): 0 violations on the screens built since the last pass: session requests (ADM-088), exercise… |
+| Hardening and release (all portals) | HRD-003 | Accessibility audit and fixes | Automated axe pass on what was built since 2026-12-17 (jsdom, contrast and region rules off): appointment details dialog (read view with a paired visit and a past visit, Change date or time panel,… |
 | Hardening and release (all portals) | HRD-011 | UI-label audit (full-codebase scan) | Script scripts/audit-ui-labels.mjs (npm run labels:audit) and the first report in LABEL-AUDIT.md: AC-1, AC-2 (code side), AC-3 (list), AC-5 and AC-6 hold. |
 | Admin / Support portal | ADM-049 | Admin audit events and activity-log entries | Built the portal side. |
 | Admin / Support portal | ADM-097 | Scheduling and activity authorization matrix suite | The screen half is built in src/components/ui-authz-matrix.test.tsx (TC-ADM-097-07 to 12): for 8 scheduling and activity screens, the route opens and the menu draws the item only with the screen's… |
