@@ -61,12 +61,15 @@ describe("END-004 prescription duration master", () => {
   it("TC-END-004-01 subtitle, columns and the Add button", async () => {
     serve();
     show();
-    expect(await screen.findByText("How long — number + period")).toBeVisible();
+    // Wait for the rows first: the subtitle shows before the table, and a slow machine saw the headers too early.
+    expect(
+      await screen.findByText("3 Day", undefined, { timeout: 5000 }),
+    ).toBeVisible();
+    expect(screen.getByText("How long — number + period")).toBeVisible();
     for (const name of ["ID", "Number", "Period"])
       expect(
         screen.getByRole("columnheader", { name: new RegExp(name) }),
       ).toBeVisible();
-    expect(screen.getByText("3 Day")).toBeVisible();
   });
 
   it("TC-END-004-02 the number rule: whole, 1 to 10000", () => {
