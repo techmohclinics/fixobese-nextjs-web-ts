@@ -9,11 +9,11 @@ Generated 2026-12-18 from the task files (`python docs/tasks/build-completed.py`
 | Foundation and sign-in (all portals) | 19 | 18 | 1 | 0 | 0 | 0 | 225 |
 | Shared patient screens (used by all portals) | 15 | 13 | 1 | 0 | 1 | 0 | 195 |
 | Endocrinologist portal | 31 | 24 | 3 | 2 | 2 | 0 | 291 |
-| Admin / Support portal | 141 | 94 | 4 | 22 | 5 | 16 | 754 |
+| Admin / Support portal | 141 | 95 | 4 | 22 | 4 | 16 | 762 |
 | Hardening and release (all portals) | 11 | 0 | 2 | 1 | 8 | 0 | 0 |
 | Dietitian portal | 30 | 0 | 0 | 17 | 13 | 0 | 0 |
 | Personal Trainer portal | 32 | 0 | 0 | 9 | 23 | 0 | 0 |
-| **Total** | **279** | **149** | **11** | **51** | **52** | **16** | **1465** |
+| **Total** | **279** | **150** | **11** | **51** | **51** | **16** | **1473** |
 
 The Dietitian and Personal Trainer portals have not been started (by decision). Their screens are listed in the task files but nothing is built yet.
 
@@ -154,6 +154,7 @@ The Dietitian and Personal Trainer portals have not been started (by decision). 
 | Module | Built | Of | Test cases |
 | --- | --: | --: | --: |
 | A1 Today and home | 3 | 4 | 25 |
+| A11 Admin notifications and audit | 1 | 2 | 8 |
 | A2 Roles, capabilities and portal access | 3 | 4 | 24 |
 | A3 Patients list extras and Add patient | 5 | 6 | 45 |
 | A4 Patient details: admin cards and actions | 5 | 5 | 35 |
@@ -179,6 +180,12 @@ The Dietitian and Personal Trainer portals have not been started (by decision). 
 | ADM-001 | Today header, patient search and quick actions | P1 | 9 | The header reads 'Today at {city}' from the clinic's city in portal.me.get (the clinic name when there is none). |
 | ADM-002 | Today KPI strip | P1 | 8 | Built kpi-strip.tsx on the Today home. |
 | ADM-003 | Today's schedule timeline | P1 | 8 | The 'Today's schedule' panel under the search, drawn only with appointment.view. |
+
+#### A11 Admin notifications and audit
+
+| ID | What was built | Priority | Test cases | Delivery note |
+| --- | --- | --- | --: | --- |
+| ADM-048 | Admin in-portal notifications: event mapping and links | P1 | 8 | Done: the Admin panel shows the eight known ERP titles through labels (ADMIN_NOTIF_TITLE_*) and a generic 'New notification' for any other title, with the ERP description always as plain text; the… |
 
 #### A2 Roles, capabilities and portal access
 
