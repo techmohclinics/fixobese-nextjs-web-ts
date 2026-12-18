@@ -9,11 +9,11 @@ Generated 2026-12-18 from the task files (`python docs/tasks/build-completed.py`
 | Foundation and sign-in (all portals) | 19 | 18 | 1 | 0 | 0 | 0 | 225 |
 | Shared patient screens (used by all portals) | 15 | 13 | 1 | 0 | 1 | 0 | 195 |
 | Endocrinologist portal | 31 | 24 | 3 | 2 | 2 | 0 | 291 |
-| Admin / Support portal | 141 | 93 | 1 | 22 | 9 | 16 | 748 |
+| Admin / Support portal | 141 | 93 | 2 | 22 | 8 | 16 | 748 |
 | Hardening and release (all portals) | 11 | 0 | 2 | 1 | 8 | 0 | 0 |
 | Dietitian portal | 30 | 0 | 0 | 17 | 13 | 0 | 0 |
 | Personal Trainer portal | 32 | 0 | 0 | 9 | 23 | 0 | 0 |
-| **Total** | **279** | **148** | **8** | **51** | **56** | **16** | **1459** |
+| **Total** | **279** | **148** | **9** | **51** | **55** | **16** | **1459** |
 
 The Dietitian and Personal Trainer portals have not been started (by decision). Their screens are listed in the task files but nothing is built yet.
 
@@ -367,6 +367,7 @@ The Dietitian and Personal Trainer portals have not been started (by decision). 
 | Hardening and release (all portals) | HRD-003 | Accessibility audit and fixes | Automated part, first pass (jsdom axe, contrast and region rules off because jsdom cannot measure them): 0 violations on the screens built since the last pass: session requests (ADM-088), exercise… |
 | Hardening and release (all portals) | HRD-011 | UI-label audit (full-codebase scan) | Script scripts/audit-ui-labels.mjs (npm run labels:audit) and the first report in LABEL-AUDIT.md: AC-1, AC-2 (code side), AC-3 (list), AC-5 and AC-6 hold. |
 | Admin / Support portal | ADM-049 | Admin audit events and activity-log entries | Built the portal side. |
+| Admin / Support portal | ADM-097 | Scheduling and activity authorization matrix suite | The API half is built: src/lib/scheduling-activity-authz.test.ts is one table of the 40 routes of ADM-050 to ADM-096 (GET and POST each own a row). |
 
 ## 4. Waiting on the ERP team or a decision
 

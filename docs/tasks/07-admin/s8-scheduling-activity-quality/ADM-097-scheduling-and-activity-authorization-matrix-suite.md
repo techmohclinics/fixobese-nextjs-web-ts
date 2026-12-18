@@ -6,7 +6,7 @@
 | Portal | Admin / Support |
 | Type | Task |
 | Priority | P0 |
-| Initial status | BACKLOG |
+| Initial status | IN PROGRESS |
 | Blocked by | none (runs per feature as each ADM task lands) |
 | Depends on | ADM-051, ADM-055, ADM-057, ADM-064, ADM-065, ADM-066, ADM-082, ADM-092, ADM-096, SHR-012 |
 | FRD reference | FRD_Fixobese_Admin_Appointment_Booking_docx.txt 1.4, 3, 12; FRD_Fixobese_Admin_Activity_Exercise_docx.txt 1.3 |
@@ -44,3 +44,5 @@ None introduced.
 | TC-ADM-097-06 | E2E | P0 | Stub returns 500/timeouts | Run write flows | No success state | AC-6 |
 | TC-ADM-097-07 | Manual/UAT | P2 | Known differences | Review report | Open questions linked | AC-7 |
 | TC-ADM-097-LBL | Unit | P2 | Task introduces no labels | Check that no user-visible string literal is added | Label check passes trivially (no labels introduced) | none (N/A, no labels) |
+
+**Progress notes (2026-12-18)** — The API half is built: `src/lib/scheduling-activity-authz.test.ts` is one table of the 40 routes of ADM-050 to ADM-096 (GET and POST each own a row). It proves, for every row, FORBIDDEN is 403, OUT_OF_SCOPE is the same 404 `not_found` as an unknown id with no data and no ERP text, no session means 401 and the ERP is never asked, and an ERP error or a lost connection is never a 2xx (TC-ADM-097-01 to 06; the file also guards AC-1: a new route in these areas without a row fails the first test). The matrix found two real gaps, now fixed: the Appointments list and the Online links list answered a foreign clinic with 403 `out_of_scope` instead of the 404 every other route gives. The ERP decides capability per role, so rows for the 7 roles cannot be run against the real ERP from here; that part (AC-1 role columns, AC-5, AC-7) needs the ERP sandbox and stays open. Not covered yet: UI hiding by capability across the screens (AC-3 UI half, AC-4), the Endocrinologist-with-admin-capabilities menu (AC-5), and the FRD-versus-ERP differences list (AC-7).
