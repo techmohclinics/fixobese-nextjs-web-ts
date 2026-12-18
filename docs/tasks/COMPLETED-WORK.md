@@ -10,10 +10,10 @@ Generated 2026-12-18 from the task files (`python docs/tasks/build-completed.py`
 | Shared patient screens (used by all portals) | 15 | 13 | 1 | 0 | 1 | 0 | 195 |
 | Endocrinologist portal | 31 | 24 | 3 | 2 | 2 | 0 | 291 |
 | Admin / Support portal | 141 | 95 | 4 | 22 | 4 | 16 | 762 |
-| Hardening and release (all portals) | 11 | 0 | 3 | 1 | 7 | 0 | 0 |
+| Hardening and release (all portals) | 11 | 0 | 4 | 1 | 6 | 0 | 0 |
 | Dietitian portal | 30 | 0 | 0 | 17 | 13 | 0 | 0 |
 | Personal Trainer portal | 32 | 0 | 0 | 9 | 23 | 0 | 0 |
-| **Total** | **279** | **150** | **12** | **51** | **50** | **16** | **1473** |
+| **Total** | **279** | **150** | **13** | **51** | **49** | **16** | **1473** |
 
 The Dietitian and Personal Trainer portals have not been started (by decision). Their screens are listed in the task files but nothing is built yet.
 
@@ -373,6 +373,7 @@ The Dietitian and Personal Trainer portals have not been started (by decision). 
 | Endocrinologist portal | END-017 | Prescription validations and exact error messages |  |
 | Endocrinologist portal | END-029 | Endocrinologist ERPNext adapters |  |
 | Hardening and release (all portals) | HRD-003 | Accessibility audit and fixes | Automated axe pass on what was built since 2026-12-17 (jsdom, contrast and region rules off): appointment details dialog (read view with a paired visit and a past visit, Change date or time panel,… |
+| Hardening and release (all portals) | HRD-005 | Visual regression snapshots (shell and component showcase) | Built the showcase half: playwright.visual.config.ts and npm run test:visual (1440x900 and 390x844, light only, animations off, locale en-IN, Asia/Kolkata, clock frozen at 2026-12-08T09:15Z,… |
 | Hardening and release (all portals) | HRD-006 | Monitoring, logging hygiene and operational runbook | Built the part that needs no vendor or decision: src/lib/logging/log.ts (JSON lines with UTC time, level, event; values redacted, only short scalars kept; opaqueId; routePattern), one erp_call line… |
 | Hardening and release (all portals) | HRD-011 | UI-label audit (full-codebase scan) | AC-4 (the messages the task names), AC-5, AC-6 and the scan meta-test are now unit tests in scripts/__tests__/label-audit.test.ts (TC-HRD-011-04, 05, 06, LBL), so they run with the normal suite. |
 | Admin / Support portal | ADM-049 | Admin audit events and activity-log entries | Built the portal side. |

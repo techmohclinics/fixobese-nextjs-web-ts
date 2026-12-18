@@ -6,7 +6,7 @@
 | Portal | All |
 | Type | Task |
 | Priority | P2 |
-| Initial status | BACKLOG |
+| Initial status | IN PROGRESS |
 | Blocked by | none |
 | Depends on | FND-004, FND-005, FND-006, FND-019 |
 | FRD reference | DEVELOPMENT_PLAN.md section 8 ("visual snapshots of shell and component showcase") |
@@ -43,3 +43,5 @@
 | TC-HRD-005-06 | E2E | P2 | Emulate dark scheme | Snapshot shell | Identical to light baseline | AC-6 |
 | TC-HRD-005-07 | Manual | P3 | CI timing | Measure | < 8 minutes | AC-7 |
 | TC-HRD-005-LBL | Unit | P3 | n/a | No new strings | Pass | All |
+
+**Progress notes (2026-12-18)** — Built the showcase half: `playwright.visual.config.ts` and `npm run test:visual` (1440x900 and 390x844, light only, animations off, locale en-IN, Asia/Kolkata, clock frozen at 2026-12-08T09:15Z, `maxDiffPixelRatio` 0.001, no masks, one worker, uses the dev server on port 3111), `e2e/visual/showcase.spec.ts` (every `/components` section, 18 of them, at both widths = 36 baselines in `e2e/visual/__screenshots__/win32/`, TC-HRD-005-02) and the dark-scheme run that must match the same baselines (TC-HRD-005-06), plus `src/lib/visual-config.test.ts` (TC-HRD-005-05, 02 settings). Run twice in a row on unchanged code: 0 diffs. Needed `npx playwright install chromium-headless-shell` once (the installed build was older than Playwright 1.65). NOT done: the shell snapshots per role (AC-3, TC-HRD-005-03): the shell needs a signed-in session, which the server checks against the ERP, so they need a fake ERP behind a second server and a way to run two Next servers; the 10-run flake check (AC-1 shows 2 runs), the CI job, the diff-image artifact and the 8-minute check (AC-7), and the intentional-change PR check (AC-4). The baselines are Windows ones (Playwright keeps one set per operating system): CI must create its own on Linux before it can compare. Left IN PROGRESS.
