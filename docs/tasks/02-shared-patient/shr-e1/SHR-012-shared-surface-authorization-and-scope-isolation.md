@@ -71,3 +71,14 @@ Clinics: A 'Clinic A · Surat', B 'Clinic B · Ahmedabad', C 'Clinic C · Rajkot
 | TC-SHR-012-18 | Unit | P1 | Suite finished | Scan console/server/error logs | No names, out-of-scope IDs, tokens or comment text | AC-17 |
 | TC-SHR-012-19 | Manual/UAT | P1 | CI configured | Open a PR changing a shared adapter | Job runs, fails on injected leak, publishes matrix report | AC-18 |
 | TC-SHR-012-LBL | Unit | P2 | none | Label check | Not-found assertions use label keys, not hard-coded English | all |
+
+## Progress notes (2026-12-21)
+
+Added to `src/lib/shared-scope.test.ts` (now 22 tests), all fixture-based:
+- TC-SHR-012-06: p95 of the out-of-scope answer within 25 ms of the missing-patient answer over 200 interleaved samples (indicative: it measures the portal's own code, not the ERP).
+- TC-SHR-012-14: page size 2500 returns only the user's own patients; page sizes outside 20/100/500/2500, page 0, a non-number and page 1e9 are refused with 422 before the ERP is asked; a page far past the end, and a `clinic` or `cursor` in the query, never bring another scope's rows and are not forwarded.
+- TC-SHR-012-07 and 08 (API level): a dietitian removed from the care team gets not-found on every read route on the very next call; a patient moved from Clinic A to C is lost to E1 and gained by E2 at once.
+
+Finding (not fixed): AC-6 asks the open page to flip to not-found when a section refetch is refused. `PatientDetails` does this only for its own overview load; the tabs (Records, Medicines, Activity, Food log) show their own per-section error with Try again instead. Nothing leaks, because the ERP answers 404, but the page does not flip and caches are not purged. Fixing it means a shared "scope lost" signal from every tab; say if you want it.
+
+Still open: the browser tests for direct URLs and for scope change on an open page (AC-4, AC-6, AC-7; no browser harness with a fake ERP yet), denied-write audit entries (AC-16, ERP side), the run against the real sandbox, and the matrix report (AC-18, CI is DevOps work).
