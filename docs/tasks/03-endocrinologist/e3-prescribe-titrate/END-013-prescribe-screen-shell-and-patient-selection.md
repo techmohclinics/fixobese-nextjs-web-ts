@@ -60,3 +60,10 @@
 | TC-END-013-09 | Component | P2 | Issue pending | Inspect selector/back | Disabled | AC-9 |
 | TC-END-013-10 | A11y | P2 | Page | Keyboard | Combobox operable; label association; focus order | AC-2 |
 | TC-END-013-LBL | Component | P1 | Labels | Label check | Pass | all |
+
+## Progress notes (2026-12-21)
+- AC-4: "← Patient Details" and every other in-app link now ask before leaving when rows, a note or an attachment were entered (the shared unsaved-changes dialog; Stay keeps the form, Discard leaves). Nothing is asked when the form is empty.
+- AC-9: the back link is disabled (aria-disabled, no pointer events, out of the tab order) while the prescription is being issued.
+- AC-8: a test proves nothing typed is kept in localStorage or sessionStorage. The 30-minute session end itself belongs to FND-011 (OD-7) and is not built here.
+- Still different from the task: the picker is a search box with a result list, not a full combobox (TC-END-013-10 keyboard check not done); no breadcrumb (AC-1); the form is hidden, not disabled, until a patient is chosen.
+- Tests: TC-END-013-04, 08, 09 in `src/components/prescribe/__tests__/prescribe-screen.test.tsx`.

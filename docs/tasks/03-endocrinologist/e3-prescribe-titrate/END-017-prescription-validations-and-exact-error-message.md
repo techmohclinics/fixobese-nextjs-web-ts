@@ -67,3 +67,10 @@
 | TC-END-017-12 | API | P0 | 2 valid + 1 invalid row via replay | Issue | Whole request rejected; no RX number consumed, no steps | AC-12 |
 | TC-END-017-13 | Unit | P1 | Medicine with Finished history | Row Start | Allowed (not ongoing) | AC-4 |
 | TC-END-017-LBL | Component | P1 | Labels | Label check | Pass | all |
+
+## Progress notes (2026-12-21)
+- Built `src/lib/prescribing/validate.ts` (one validator, used before sending; the ERP still checks again): row incomplete (FRD text, on the first empty cell), same medicine twice (both rows), Start for an ongoing medicine, Step-up/Maintain/Step-down without an ongoing course, Stop without an ongoing course, Stop without a reason (or without the words for Other), a medicine no longer on the active list, a weekly dosage without a weekly day, no When to take, no Change. A finished course is not ongoing, so Start is allowed.
+- On Issue: every error is shown at once on its row, the first invalid field takes focus (also after the ERP's own field errors), and the "{count} problems to fix" line is an alert. Nothing is sent while a local error stands.
+- Eight new labels use the proposed wording from this task (FRD wording where the FRD gives it). Clinical sign-off on the proposed wording is still needed; changing it is a catalogue edit only. One extra label, `ENDO_PRESCRIBE_FIELD_REQUIRED` ("Choose a value."), covers the weekly day and When to take, which the task does not word.
+- Not built: AC-10 (stale-course refresh). The ERP guide has no stale-course code, so there is nothing to react to; the form shows whatever the ERP answers. AC-11 works through the shared error mapping (raw ERP text is never shown).
+- Tests: `src/lib/prescribing/validate.test.ts` (TC-END-017-01, 03 to 08, 13, LBL) and TC-END-017-01, 04, 09 in the screen test.
