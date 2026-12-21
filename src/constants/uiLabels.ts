@@ -2440,6 +2440,15 @@ export const UI_LABEL = {
   ADMIN_BOOK_ADD_LINK_BUTTON: "Add meeting link",
   ADMIN_BOOK_VIEW_DETAILS_BUTTON: "View details",
   ADMIN_BOOK_DONE_BUTTON: "Done",
+  ENDO_PRESCRIBE_ROW_INCOMPLETE_ERROR: "Each row needs a medication, dosage and duration",
+  ENDO_PRESCRIBE_DUPLICATE_MEDICINE_ERROR: "{medicine} appears on more than one row.",
+  ENDO_PRESCRIBE_START_ON_ONGOING_ERROR: "{medicine} is already ongoing — use Maintain, Step-up or Step-down",
+  ENDO_PRESCRIBE_NO_ONGOING_ERROR: "{medicine} has no ongoing course — use Start",
+  ENDO_PRESCRIBE_STOP_NO_ONGOING_ERROR: "Stop needs an ongoing course of {medicine}.",
+  ENDO_PRESCRIBE_STOP_REASON_REQUIRED_ERROR: "Choose a reason for stopping {medicine}.",
+  ENDO_PRESCRIBE_INACTIVE_MEDICINE_ERROR: "Medication {medicine} is inactive and can't be prescribed.",
+  ENDO_PRESCRIBE_CHANGE_REQUIRED_ERROR: "Choose a change type for {medicine}.",
+  ENDO_PRESCRIBE_FIELD_REQUIRED: "Choose a value.",
 } as const;
 
 export type UiLabelKey = keyof typeof UI_LABEL;

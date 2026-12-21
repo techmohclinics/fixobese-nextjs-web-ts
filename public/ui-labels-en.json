@@ -8946,5 +8946,41 @@
   "ADMIN_BOOK_DONE_BUTTON": {
     "type": "STRING",
     "value": "Done"
+  },
+  "ENDO_PRESCRIBE_ROW_INCOMPLETE_ERROR": {
+    "type": "STRING",
+    "value": "Each row needs a medication, dosage and duration"
+  },
+  "ENDO_PRESCRIBE_DUPLICATE_MEDICINE_ERROR": {
+    "type": "STRING",
+    "value": "{medicine} appears on more than one row."
+  },
+  "ENDO_PRESCRIBE_START_ON_ONGOING_ERROR": {
+    "type": "STRING",
+    "value": "{medicine} is already ongoing — use Maintain, Step-up or Step-down"
+  },
+  "ENDO_PRESCRIBE_NO_ONGOING_ERROR": {
+    "type": "STRING",
+    "value": "{medicine} has no ongoing course — use Start"
+  },
+  "ENDO_PRESCRIBE_STOP_NO_ONGOING_ERROR": {
+    "type": "STRING",
+    "value": "Stop needs an ongoing course of {medicine}."
+  },
+  "ENDO_PRESCRIBE_STOP_REASON_REQUIRED_ERROR": {
+    "type": "STRING",
+    "value": "Choose a reason for stopping {medicine}."
+  },
+  "ENDO_PRESCRIBE_INACTIVE_MEDICINE_ERROR": {
+    "type": "STRING",
+    "value": "Medication {medicine} is inactive and can't be prescribed."
+  },
+  "ENDO_PRESCRIBE_CHANGE_REQUIRED_ERROR": {
+    "type": "STRING",
+    "value": "Choose a change type for {medicine}."
+  },
+  "ENDO_PRESCRIBE_FIELD_REQUIRED": {
+    "type": "STRING",
+    "value": "Choose a value."
   }
 }

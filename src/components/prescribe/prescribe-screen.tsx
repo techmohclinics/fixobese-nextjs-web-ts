@@ -2,6 +2,10 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
+import useUnsavedGuard from "@/hooks/use-unsaved-guard";
+import UnsavedChangesDialog from "@/components/ui/unsaved-changes-dialog";
+import { focusFirstInvalid } from "@/lib/focus-invalid";
+import { validateRows } from "@/lib/prescribing/validate";
 import useUiLabels from "@/hooks/use-ui-label";
 import { apiRequest } from "@/lib/api/client";
 import { errorToLabelKey } from "@/lib/errors/app-error";
@@ -264,6 +268,16 @@ export default function PrescribeScreen({
     });
     if (note.length > 1000)
       found.note = getUiLabel("ENDO_PRESCRIBE_NOTE_TOO_LONG");
+    // The ERP checks the same rules again; this saves the round trip and marks the row.
+    if (masters)
+      for (const issue of validateRows(rows, {
+        ongoing: new Set(ongoingOf.keys()),
+        activeMedicines: new Set(masters.medications.map((m) => m.name)),
+        weeklyDosages: new Set(
+          masters.dosages.filter((d) => d.weekly).map((d) => d.name),
+        ),
+      }))
+        found[issue.key] ??= issue.text(getUiLabel);
     return found;
   };
 
@@ -277,7 +291,10 @@ export default function PrescribeScreen({
     const found = localErrors();
     setErrors(found);
     setFormError(null);
-    if (Object.keys(found).length) return;
+    if (Object.keys(found).length) {
+      focusAfterIssue.current = true;
+      return;
+    }
     setBusy(true);
     // One key per form session: a retry after a timeout returns the same prescription.
     idempotencyKey.current ??= crypto.randomUUID();
@@ -318,6 +335,7 @@ export default function PrescribeScreen({
       ).details?.fields;
       if (fields) {
         setErrors(fields);
+        focusAfterIssue.current = true;
         // The ERP refused it, so nothing was created: a fresh key is safe.
         idempotencyKey.current = null;
       } else if (code === "not_a_doctor")
@@ -339,8 +357,17 @@ export default function PrescribeScreen({
         .filter((r, i) => i !== index && r.medication)
         .map((r) => r.medication),
     );
+  // "← Patient Details" and every other in-app link ask before throwing away typed rows (AC-4).
+  const guard = useUnsavedGuard(dirty);
   const ready = patient && masters && card;
   const problems = Object.keys(errors).length;
+  const formRef = useRef<HTMLDivElement>(null);
+  const focusAfterIssue = useRef(false);
+  useEffect(() => {
+    if (!focusAfterIssue.current) return;
+    focusAfterIssue.current = false;
+    focusFirstInvalid(formRef.current);
+  }, [errors]);
 
   return (
     <div className="grid gap-4">
@@ -355,9 +382,17 @@ export default function PrescribeScreen({
         </p>
         {patient ? (
           <Link
-            aria-disabled={busy}
-            className="text-sm underline"
+            aria-disabled={busy || undefined}
+            className={
+              busy
+                ? "pointer-events-none text-sm text-muted-foreground underline"
+                : "text-sm underline"
+            }
             href={`${detailsBase}/${encodeURIComponent(patient.id)}`}
+            onClick={(event) => {
+              if (busy) event.preventDefault();
+            }}
+            tabIndex={busy ? -1 : undefined}
           >
             {getUiLabel("ENDO_PRESCRIBE_BACK_LINK")}
           </Link>
@@ -495,163 +530,173 @@ export default function PrescribeScreen({
           ) : null}
 
           {ready && card.canPrescribe ? (
-            <Card className="grid gap-4 p-4">
-              <div>
-                <h2 className="text-base font-semibold">
-                  {getUiLabel("ENDO_PRESCRIBE_TABLE_TITLE")}
-                </h2>
-                <p className="text-xs text-muted-foreground">
-                  {getUiLabel("ENDO_PRESCRIBE_TABLE_HELPER")}
-                </p>
-              </div>
-              {rows.map((row, i) => (
-                <PrescribeRow
-                  canRemove={rows.length > 1}
-                  disabled={busy}
-                  errors={errors}
-                  index={i}
-                  key={row.key}
-                  masters={masters}
-                  row={row}
-                  onChange={(patch) => patchRow(i, patch)}
-                  onRemove={() => setRows((c) => c.filter((_, j) => j !== i))}
-                  ongoing={ongoingOf.get(row.medication)}
-                  startDate={startDate}
-                  today={today}
-                  usedElsewhere={used(i)}
-                />
-              ))}
-              {errors.rows ? (
-                <p className="text-sm text-destructive">{errors.rows}</p>
-              ) : null}
-              <div>
-                <LabelButton
-                  disabled={busy || rows.length >= 30}
-                  labelKey="ENDO_PRESCRIBE_ADD_ROW"
-                  onClick={() => setRows((c) => [...c, newRow()])}
-                  variant="outline"
-                />
-              </div>
-
-              <div className="grid gap-1">
-                <label
-                  className="text-sm font-medium"
-                  htmlFor="prescribe-start"
-                >
-                  {getUiLabel("ENDO_PRESCRIBE_START_DATE_LABEL")}
-                </label>
-                <Input
-                  aria-invalid={errors.startDate ? true : undefined}
-                  disabled={busy}
-                  id="prescribe-start"
-                  max={bounds.max}
-                  min={bounds.min}
-                  onChange={(e) => changeStartDate(e.target.value)}
-                  type="date"
-                  value={startDate}
-                />
-                <p className="text-xs text-muted-foreground">
-                  {getUiLabel("ENDO_PRESCRIBE_START_DATE_HELPER")}
-                </p>
-                {errors.startDate ? (
-                  <p className="text-xs text-destructive">{errors.startDate}</p>
+            <div ref={formRef}>
+              <Card className="grid gap-4 p-4">
+                <div>
+                  <h2 className="text-base font-semibold">
+                    {getUiLabel("ENDO_PRESCRIBE_TABLE_TITLE")}
+                  </h2>
+                  <p className="text-xs text-muted-foreground">
+                    {getUiLabel("ENDO_PRESCRIBE_TABLE_HELPER")}
+                  </p>
+                </div>
+                {rows.map((row, i) => (
+                  <PrescribeRow
+                    canRemove={rows.length > 1}
+                    disabled={busy}
+                    errors={errors}
+                    index={i}
+                    key={row.key}
+                    masters={masters}
+                    row={row}
+                    onChange={(patch) => patchRow(i, patch)}
+                    onRemove={() => setRows((c) => c.filter((_, j) => j !== i))}
+                    ongoing={ongoingOf.get(row.medication)}
+                    startDate={startDate}
+                    today={today}
+                    usedElsewhere={used(i)}
+                  />
+                ))}
+                {errors.rows ? (
+                  <p className="text-sm text-destructive">{errors.rows}</p>
                 ) : null}
-              </div>
+                <div>
+                  <LabelButton
+                    disabled={busy || rows.length >= 30}
+                    labelKey="ENDO_PRESCRIBE_ADD_ROW"
+                    onClick={() => setRows((c) => [...c, newRow()])}
+                    variant="outline"
+                  />
+                </div>
 
-              <div className="grid gap-1">
-                <label className="text-sm font-medium" htmlFor="prescribe-note">
-                  {getUiLabel("ENDO_PRESCRIBE_NOTE_LABEL")}
-                </label>
-                <Textarea
-                  aria-invalid={errors.note ? true : undefined}
-                  disabled={busy}
-                  id="prescribe-note"
-                  placeholder={getUiLabel("ENDO_PRESCRIBE_NOTE_PLACEHOLDER")}
-                  onChange={(e) => setNote(e.target.value)}
-                  value={note}
-                />
-                <span className="text-xs text-muted-foreground">
-                  {getUiLabel("ENDO_PRESCRIBE_NOTE_COUNTER", {
-                    n: note.length,
-                  })}
-                </span>
-                {errors.note ? (
-                  <p className="text-xs text-destructive">{errors.note}</p>
-                ) : null}
-              </div>
+                <div className="grid gap-1">
+                  <label
+                    className="text-sm font-medium"
+                    htmlFor="prescribe-start"
+                  >
+                    {getUiLabel("ENDO_PRESCRIBE_START_DATE_LABEL")}
+                  </label>
+                  <Input
+                    aria-invalid={errors.startDate ? true : undefined}
+                    disabled={busy}
+                    id="prescribe-start"
+                    max={bounds.max}
+                    min={bounds.min}
+                    onChange={(e) => changeStartDate(e.target.value)}
+                    type="date"
+                    value={startDate}
+                  />
+                  <p className="text-xs text-muted-foreground">
+                    {getUiLabel("ENDO_PRESCRIBE_START_DATE_HELPER")}
+                  </p>
+                  {errors.startDate ? (
+                    <p className="text-xs text-destructive">
+                      {errors.startDate}
+                    </p>
+                  ) : null}
+                </div>
 
-              <div className="grid gap-1">
-                <label className="text-sm font-medium" htmlFor="prescribe-file">
-                  {getUiLabel("ENDO_PRESCRIBE_ATTACH_CHOOSE")}
-                </label>
-                <input
-                  accept=".pdf,.jpg,.jpeg,.png"
-                  disabled={busy || attachment?.state === "uploading"}
-                  id="prescribe-file"
-                  onChange={(e) => {
-                    void attach(e.target.files?.[0]);
-                    e.target.value = "";
-                  }}
-                  type="file"
-                />
-                <p className="text-xs text-muted-foreground">
-                  {getUiLabel("ENDO_PRESCRIBE_ATTACH_HELPER")}
-                </p>
-                {attachment ? (
-                  <p className="flex items-center gap-2 text-sm">
-                    <span>
-                      {attachment.state === "uploading"
-                        ? getUiLabel("ENDO_PRESCRIBE_ATTACH_UPLOADING")
-                        : attachment.name}
-                    </span>
-                    {attachment.state === "ready" ? (
-                      <LabelButton
-                        aria-label={getUiLabel(
-                          "ENDO_PRESCRIBE_ATTACH_REMOVE_ARIA",
-                          {
-                            name: attachment.name,
-                          },
-                        )}
-                        disabled={busy}
-                        labelKey="ENDO_PRESCRIBE_REMOVE_ROW_LABEL"
-                        onClick={() => setAttachment(null)}
-                        size="sm"
-                        variant="outline"
-                      />
-                    ) : null}
+                <div className="grid gap-1">
+                  <label
+                    className="text-sm font-medium"
+                    htmlFor="prescribe-note"
+                  >
+                    {getUiLabel("ENDO_PRESCRIBE_NOTE_LABEL")}
+                  </label>
+                  <Textarea
+                    aria-invalid={errors.note ? true : undefined}
+                    disabled={busy}
+                    id="prescribe-note"
+                    placeholder={getUiLabel("ENDO_PRESCRIBE_NOTE_PLACEHOLDER")}
+                    onChange={(e) => setNote(e.target.value)}
+                    value={note}
+                  />
+                  <span className="text-xs text-muted-foreground">
+                    {getUiLabel("ENDO_PRESCRIBE_NOTE_COUNTER", {
+                      n: note.length,
+                    })}
+                  </span>
+                  {errors.note ? (
+                    <p className="text-xs text-destructive">{errors.note}</p>
+                  ) : null}
+                </div>
+
+                <div className="grid gap-1">
+                  <label
+                    className="text-sm font-medium"
+                    htmlFor="prescribe-file"
+                  >
+                    {getUiLabel("ENDO_PRESCRIBE_ATTACH_CHOOSE")}
+                  </label>
+                  <input
+                    accept=".pdf,.jpg,.jpeg,.png"
+                    disabled={busy || attachment?.state === "uploading"}
+                    id="prescribe-file"
+                    onChange={(e) => {
+                      void attach(e.target.files?.[0]);
+                      e.target.value = "";
+                    }}
+                    type="file"
+                  />
+                  <p className="text-xs text-muted-foreground">
+                    {getUiLabel("ENDO_PRESCRIBE_ATTACH_HELPER")}
+                  </p>
+                  {attachment ? (
+                    <p className="flex items-center gap-2 text-sm">
+                      <span>
+                        {attachment.state === "uploading"
+                          ? getUiLabel("ENDO_PRESCRIBE_ATTACH_UPLOADING")
+                          : attachment.name}
+                      </span>
+                      {attachment.state === "ready" ? (
+                        <LabelButton
+                          aria-label={getUiLabel(
+                            "ENDO_PRESCRIBE_ATTACH_REMOVE_ARIA",
+                            {
+                              name: attachment.name,
+                            },
+                          )}
+                          disabled={busy}
+                          labelKey="ENDO_PRESCRIBE_REMOVE_ROW_LABEL"
+                          onClick={() => setAttachment(null)}
+                          size="sm"
+                          variant="outline"
+                        />
+                      ) : null}
+                    </p>
+                  ) : null}
+                  {attachError ? (
+                    <p className="text-xs text-destructive" role="alert">
+                      {attachError}
+                    </p>
+                  ) : null}
+                </div>
+
+                {problems > 0 ? (
+                  <p className="text-sm text-destructive" role="alert">
+                    {getUiLabel("ENDO_PRESCRIBE_ERROR_SUMMARY", {
+                      count: problems,
+                    })}
                   </p>
                 ) : null}
-                {attachError ? (
-                  <p className="text-xs text-destructive" role="alert">
-                    {attachError}
+                {formError ? (
+                  <p className="text-sm text-destructive" role="alert">
+                    {formError}
                   </p>
                 ) : null}
-              </div>
-
-              {problems > 0 ? (
-                <p className="text-sm text-destructive" role="alert">
-                  {getUiLabel("ENDO_PRESCRIBE_ERROR_SUMMARY", {
-                    count: problems,
-                  })}
-                </p>
-              ) : null}
-              {formError ? (
-                <p className="text-sm text-destructive" role="alert">
-                  {formError}
-                </p>
-              ) : null}
-              <div className="grid justify-items-start gap-1">
-                <LabelButton
-                  disabled={busy || attachment?.state === "uploading"}
-                  isLoading={busy}
-                  labelKey="ENDO_PRESCRIBE_ISSUE_BUTTON"
-                  onClick={() => void issue()}
-                />
-                <p className="text-xs text-muted-foreground">
-                  {getUiLabel("ENDO_PRESCRIBE_ISSUE_HELPER")}
-                </p>
-              </div>
-            </Card>
+                <div className="grid justify-items-start gap-1">
+                  <LabelButton
+                    disabled={busy || attachment?.state === "uploading"}
+                    isLoading={busy}
+                    labelKey="ENDO_PRESCRIBE_ISSUE_BUTTON"
+                    onClick={() => void issue()}
+                  />
+                  <p className="text-xs text-muted-foreground">
+                    {getUiLabel("ENDO_PRESCRIBE_ISSUE_HELPER")}
+                  </p>
+                </div>
+              </Card>
+            </div>
           ) : null}
           <section className="grid gap-4">
             {patient ? (
@@ -676,6 +721,11 @@ export default function PrescribeScreen({
           </section>
         </>
       )}
+      <UnsavedChangesDialog
+        onDiscard={guard.discard}
+        onKeepEditing={guard.keepEditing}
+        open={guard.dialogOpen}
+      />
       {viewing && issued ? (
         <PdfViewer
           fileName={issued.fileName}

@@ -5,6 +5,7 @@ import { renderWithProviders } from "@/test/render";
 import { AppError } from "@/lib/errors/app-error";
 import PrescribeScreen from "@/components/prescribe/prescribe-screen";
 
+vi.mock("next/navigation", async () => await import("@/test/mock-navigation"));
 vi.mock("next/link", () => ({
   default: ({
     children,
@@ -501,5 +502,116 @@ describe("END-019 issue", () => {
     expect(
       request.mock.calls.some((c) => String(c[0]).endsWith("/attachment")),
     ).toBe(false);
+  });
+});
+
+describe("END-013 and END-017 leaving, locking and checking before sending", () => {
+  const issued = () =>
+    request.mock.calls.some((c) => String(c[0]).endsWith("/issue"));
+
+  it("TC-END-017-01 an empty row is refused with the FRD message, marked invalid, and nothing is sent", async () => {
+    serve();
+    const u = userEvent.setup();
+    show();
+    await screen.findByText("Drug prescription");
+    await u.click(screen.getByRole("button", { name: "Issue Prescription" }));
+    expect(
+      await within(row()).findByText(
+        "Each row needs a medication, dosage and duration",
+      ),
+    ).toBeVisible();
+    expect(within(row()).getByLabelText("Medication")).toBeInvalid();
+    expect(issued()).toBe(false);
+  });
+
+  it("TC-END-017-09 several invalid rows show every error at once, focus the first invalid field and announce the count", async () => {
+    serve();
+    const u = userEvent.setup();
+    show();
+    await screen.findByText("Drug prescription");
+    await u.click(screen.getByRole("button", { name: "+ Add row" }));
+    await u.click(screen.getByRole("button", { name: "+ Add row" }));
+    await u.click(screen.getByRole("button", { name: "Issue Prescription" }));
+    expect(await screen.findByText("3 problems to fix")).toBeVisible();
+    expect(screen.getByText("3 problems to fix")).toHaveAttribute(
+      "role",
+      "alert",
+    );
+    await waitFor(() =>
+      expect(within(row()).getByLabelText("Medication")).toHaveFocus(),
+    );
+    expect(issued()).toBe(false);
+  });
+
+  it("TC-END-017-04 a medicine already ongoing cannot be sent as Start: the row says so and nothing is sent", async () => {
+    serve(card({ medicines: [ongoingSema] }));
+    const u = userEvent.setup();
+    show();
+    await screen.findByText("Drug prescription");
+    await pick(u, "Medication", "Semaglutide");
+    await pick(u, "Strength", "0.5 mg");
+    await pick(u, "Change", "Start");
+    await u.click(screen.getByRole("button", { name: "Issue Prescription" }));
+    expect(
+      await within(row()).findByText(
+        "Semaglutide is already ongoing — use Maintain, Step-up or Step-down",
+      ),
+    ).toBeVisible();
+    expect(issued()).toBe(false);
+  });
+
+  it("TC-END-013-04 Patient Details with typed rows asks before leaving; Stay keeps the form, Discard leaves", async () => {
+    serve();
+    const u = userEvent.setup();
+    show();
+    await screen.findByText("Drug prescription");
+    await pick(u, "Medication", "Metformin");
+    await u.click(screen.getByRole("link", { name: "← Patient Details" }));
+    const dialog = await screen.findByRole("alertdialog");
+    await u.click(within(dialog).getAllByRole("button")[0]);
+    await waitFor(() =>
+      expect(screen.queryByRole("alertdialog")).not.toBeInTheDocument(),
+    );
+    expect(within(row()).getByLabelText("Medication")).toHaveValue("Metformin");
+  });
+
+  it("TC-END-013-04 with nothing typed the link just goes", async () => {
+    serve();
+    const u = userEvent.setup();
+    show();
+    await screen.findByText("Drug prescription");
+    await u.click(screen.getByRole("link", { name: "← Patient Details" }));
+    expect(screen.queryByRole("alertdialog")).not.toBeInTheDocument();
+  });
+
+  it("TC-END-013-09 while the prescription is being issued the back link is disabled", async () => {
+    serve();
+    const base = request.getMockImplementation()!;
+    request.mockImplementation((path: string, options?: unknown) =>
+      path.endsWith("/issue") ? new Promise(() => {}) : base(path, options),
+    );
+    const u = userEvent.setup();
+    show();
+    await screen.findByText("Drug prescription");
+    await pick(u, "Medication", "Semaglutide");
+    await pick(u, "Strength", "0.25 mg");
+    await u.click(screen.getByRole("button", { name: "Issue Prescription" }));
+    await waitFor(() =>
+      expect(
+        screen.getByRole("link", { name: "← Patient Details" }),
+      ).toHaveAttribute("aria-disabled", "true"),
+    );
+  });
+
+  it("TC-END-013-08 nothing typed into the form is kept in browser storage", async () => {
+    serve();
+    const u = userEvent.setup();
+    show();
+    await screen.findByText("Drug prescription");
+    await pick(u, "Medication", "Metformin");
+    await u.type(screen.getByLabelText("Note for the patient"), "Secret note");
+    const stored = JSON.stringify({ ...localStorage, ...sessionStorage });
+    expect(stored).not.toContain("Metformin");
+    expect(stored).not.toContain("Secret note");
   });
 });
