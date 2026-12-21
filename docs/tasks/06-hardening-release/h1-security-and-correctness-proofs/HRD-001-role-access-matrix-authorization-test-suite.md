@@ -88,5 +88,5 @@ Built the portal-side part, which needs no ERP sandbox:
 
 Still open:
 - The ERP's own decisions (care team, clinic, trainer assignment, the real matrix of D cells) and AC-3 timing, AC-7 denied-write audit entries, AC-10, AC-11 on real data. They need the sandbox (OD-1).
-- AC-9: `.gitlab-ci.yml` has no test job at all, so there is nothing to attach the "run on PRs touching the API" rule to. Needs a decision.
+- AC-9 (run in CI on PRs): CI/CD is done by DevOps, not in this codebase. The suite is plain `npm test` (`src/lib/authz`, about 4 s), ready for them to run. No pipeline files are added here.
 - TC-HRD-001-15: product owner review of the matrix table (including the Trainer comment cell).

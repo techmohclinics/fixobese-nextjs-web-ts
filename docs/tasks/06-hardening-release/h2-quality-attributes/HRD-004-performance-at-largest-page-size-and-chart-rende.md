@@ -73,4 +73,4 @@ Asserted exactly (no browser needed):
 Still open:
 - Browser measurements (TC-HRD-004-01, 03, 05, 06): first render at 2,500 rows, 4x CPU and Fast 3G runs, the 50-cycle memory check, bundle size per list page, frames per second while scrolling. The list draws all 2,500 rows in the DOM with no windowing, so the browser run decides whether windowing is needed (AC-1, AC-3).
 - Whether the ERP can serve page size 2,500 and filter and sort on the server (OD-1), and its payload size.
-- The CI performance job (AC-6): `.gitlab-ci.yml` has no test job yet.
+- The CI performance job (AC-6): CI/CD is done by DevOps, not in this codebase. The smoke test is plain `npm test` (`src/lib/performance-smoke.test.tsx`). No pipeline files are added here.
