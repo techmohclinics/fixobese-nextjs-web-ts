@@ -519,3 +519,102 @@ describe("TC-SHR-012-18 logs and caching", () => {
     expect(everything).not.toMatch(/fxa_|fxr_/);
   });
 });
+
+describe("TC-SHR-012-06 timing", () => {
+  it("TC-SHR-012-06 the answer for an out-of-scope patient takes no longer than for a missing one (95th percentile within 25 ms over 200 samples)", async () => {
+    as("E1");
+    const time = async (id: string) => {
+      const t = performance.now();
+      await READS.overview(id);
+      return performance.now() - t;
+    };
+    await time("FXO-0999"); // warm-up: module load and first request
+    const foreign: number[] = [];
+    const missing: number[] = [];
+    // Interleaved so drift in the machine affects both the same way.
+    for (let i = 0; i < 200; i++) {
+      foreign.push(await time("FXO-0999"));
+      missing.push(await time("FXO-7777"));
+    }
+    const p95 = (xs: number[]) =>
+      [...xs].sort((a, b) => a - b)[Math.ceil(xs.length * 0.95) - 1];
+    expect(Math.abs(p95(foreign) - p95(missing))).toBeLessThanOrEqual(25);
+  });
+});
+
+describe("TC-SHR-012-14 tampered paging", () => {
+  const list = async (query: string) => {
+    const { GET } = await import("@/app/api/patients/route");
+    return GET(get(`https://p.test/api/patients?${query}`));
+  };
+
+  it("TC-SHR-012-14 page size 2500 returns only the user's own patients", async () => {
+    as("D1");
+    const body = (await (await list("pageSize=2500")).json()).data;
+    expect(body.rows.map((r: { id: string }) => r.id).sort()).toEqual([
+      "FXO-0001",
+      "FXO-0003",
+    ]);
+  });
+
+  it("TC-SHR-012-14 page sizes outside 20, 100, 500 and 2500, and page 0 or a non-number, are refused before the ERP is asked", async () => {
+    as("E1");
+    for (const q of [
+      "pageSize=50",
+      "pageSize=2501",
+      "pageSize=-1",
+      "page=0",
+      "page=abc",
+      "page=1e9",
+      "cursor=%7B%22clinic%22%3A%22C%22%7D&pageSize=abc",
+    ]) {
+      requests.length = 0;
+      const res = await list(q);
+      expect(res.status, q).toBe(422);
+      expect(requests, q).toHaveLength(0);
+    }
+  });
+
+  it("TC-SHR-012-14 a page far past the end, and a cursor or clinic in the query, never bring another scope's rows", async () => {
+    as("E1");
+    const far = (await (await list("page=9999")).json()).data;
+    expect(far.rows.every((r: { id: string }) => r.id !== "FXO-0004")).toBe(
+      true,
+    );
+    requests.length = 0;
+    const res = await list("clinic=C&cursor=abc&pageSize=100");
+    const ids = (await res.json()).data.rows.map((r: { id: string }) => r.id);
+    expect(ids).not.toContain("FXO-0004");
+    expect(ids).not.toContain("FXO-0999");
+    expect([...requests[0].url.searchParams.keys()]).not.toContain("clinic");
+    expect([...requests[0].url.searchParams.keys()]).not.toContain("cursor");
+  });
+});
+
+describe("TC-SHR-012-07 scope changes while a page is open", () => {
+  const original = PATIENTS.map((p) => ({ ...p, team: [...p.team] }));
+  afterEach(() => {
+    PATIENTS.forEach((p, i) => Object.assign(p, original[i]));
+  });
+
+  it("TC-SHR-012-07 a dietitian removed from the care team gets not-found on the very next read, on every read route, with no data", async () => {
+    as("D1");
+    for (const [name, call] of Object.entries(READS))
+      expect((await call("FXO-0001")).status, name).toBe(200);
+    PATIENTS[0].team = ["E1", "T1"]; // D1 removed while the page is open
+    for (const [name, call] of Object.entries(READS)) {
+      const res = await call("FXO-0001");
+      expect(res.status, name).toBe(404);
+      expect(await res.text(), name).not.toContain("Pia One");
+    }
+  });
+
+  it("TC-SHR-012-08 when a patient moves from Clinic A to Clinic C, E1 loses access and E2 gains it at once", async () => {
+    as("E1");
+    expect((await READS.overview("FXO-0005")).status).toBe(200);
+    PATIENTS[4].clinic = "C";
+    expect((await READS.overview("FXO-0005")).status).toBe(404);
+    as("E2");
+    expect((await READS.overview("FXO-0005")).status).toBe(200);
+  });
+});
