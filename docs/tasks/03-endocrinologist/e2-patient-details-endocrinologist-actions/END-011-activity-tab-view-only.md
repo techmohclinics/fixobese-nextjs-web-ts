@@ -108,3 +108,18 @@
 | TC-END-011-14 | Unit | P1 | Timezone Asia/Kolkata 23:30 Saturday | Resolve today / week start | Date by clinic TZ; Monday start | AC-12 |
 | TC-END-011-15 | A11y | P2 | Week grid | Screen reader | Table headers; ✓/– have text names | AC-4 |
 | TC-END-011-LBL | Component | P1 | Labels | Label check | Pass | all |
+
+## Progress notes (2026-12-21)
+
+Checked against what the Admin tasks already built. The Activity tab is mounted for every role with `workout_plan.view` (the Endocrinologist has it) and, because the edit flags are off for this role, it is already view-only: no Mark, Edit plan, Copy or Add control exists.
+
+Covered by existing, tested components (ADM-080 to ADM-084):
+- AC-2, AC-3, AC-9, AC-11 (Today): date picker, trainer table with Done / Not done / Pending, personal exercises under "Set by patient", future dates as planned, read-only set-by-set panel with who and when, per-block error with Try again.
+- AC-4 (Week toggle): tick, dash, Rest, completion per day and week.
+- AC-5 and AC-6 (Plan and Personal): weeks W1..Wn with days and focus, Past plans with dates, trainer and completion, personal exercises with removed ones and dates.
+- AC-8 (empty states) and AC-10 (writes refused: the route matrix in HRD-001 and ADM-097).
+
+Not built, and not buildable from the current data:
+- AC-7 Progress (completion per plan week, and the highest weight per session chart). The ERP's plan read has no completion per plan week and there is no exercise-log history endpoint to chart from. It needs the ERP to add one (same data TRN-011 and TRN-027 want).
+- The layout is Admin's (Today / Week toggle, Plan and Personal tabs), not five separate sub-tabs. Whether the Endocrinologist wants the five-tab layout is a product question; the content is the same.
+- AC-12: the Admin views use clinic time (Asia/Kolkata); OD-6 is still open.
