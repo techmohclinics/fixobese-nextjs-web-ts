@@ -6,7 +6,7 @@
 | Portal | All three |
 | Type | Task (test suite) |
 | Priority | P0 |
-| Initial status | BACKLOG |
+| Initial status | BACKLOG (now IN PROGRESS) |
 | Blocked by | FND-012 and the endpoints of feature epics; OD-1 for scope source of truth |
 | Depends on | FND-012, FND-019, FND-011 |
 | FRD reference | DEVELOPMENT_PLAN.md section 2 (authorization rules), section 8 (Authorization bullet), Endocrinologist FRD 11 |
@@ -78,3 +78,15 @@
 | TC-HRD-001-14 | Authz | P1 | Trainer marking page open | Remove trainer assignment; save mark | Rejected; no mark stored | AC-11 |
 | TC-HRD-001-15 | Manual | P2 | Matrix doc | Product owner reviews the matrix table above | Approved or comments logged; unknown Trainer-comment cell resolved | AC-1 |
 | TC-HRD-001-LBL | Unit | P3 | n/a | Suite adds no UI strings; forbidden/not-found pages use catalogue keys | No new keys; pages render catalogue text | All |
+
+## Progress notes (2026-12-21)
+
+Built the portal-side part, which needs no ERP sandbox:
+- `src/lib/authz/route-matrix.ts`: one row for each of the 133 API handlers (public or session). `route-matrix.test.ts` fails if a handler has no row or a row has no handler (TC-HRD-001-01, including a dummy-route proof).
+- `route-matrix.test.ts`, for every session route: no sign-in gives 401 and the ERP is never asked; FORBIDDEN gives 403 with none of the ERP's text or ids; OUT_OF_SCOPE answers exactly like an unknown id (status, body, header names); an expired or tampered session gives no data; `x-role`, `role`, `clinicId` and similar from the browser are never passed on; a scope change between two calls is honoured; ERP errors and lost connections are never a 2xx (TC-HRD-001-02, 05, 06, 07, 08, 13).
+- `page-matrix.test.ts`: every page under `(portal)` uses the route gate; each portal opens only the URLs its menu owns; cross-portal pages are forbidden, not hidden; no portal means no page; a capability-gated page is closed without it (TC-HRD-001-06, 07, 08).
+
+Still open:
+- The ERP's own decisions (care team, clinic, trainer assignment, the real matrix of D cells) and AC-3 timing, AC-7 denied-write audit entries, AC-10, AC-11 on real data. They need the sandbox (OD-1).
+- AC-9: `.gitlab-ci.yml` has no test job at all, so there is nothing to attach the "run on PRs touching the API" rule to. Needs a decision.
+- TC-HRD-001-15: product owner review of the matrix table (including the Trainer comment cell).
