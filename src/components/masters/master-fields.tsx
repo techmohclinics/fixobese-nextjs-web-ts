@@ -14,6 +14,7 @@ export function SelectRow({
   onChange,
   options,
   required,
+  noneLabelKey,
   value,
 }: {
   id: string;
@@ -25,6 +26,8 @@ export function SelectRow({
   helper?: string;
   disabled?: boolean;
   required?: boolean;
+  /** Text of the empty choice; "Select" unless the field is optional and shows a dash. */
+  noneLabelKey?: "ENDO_MASTER_NONE_OPTION";
 }) {
   const { getUiLabel } = useUiLabels();
   return (
@@ -43,7 +46,9 @@ export function SelectRow({
         onChange={(event) => onChange(event.target.value)}
         value={value}
       >
-        <option value="">{getUiLabel("ENDO_MASTER_SELECT_PLACEHOLDER")}</option>
+        <option value="">
+          {getUiLabel(noneLabelKey ?? "ENDO_MASTER_SELECT_PLACEHOLDER")}
+        </option>
         {options.map((o) => (
           <option disabled={o.disabled} key={o.value} value={o.value}>
             {o.text}

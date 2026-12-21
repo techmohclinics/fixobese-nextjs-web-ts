@@ -817,7 +817,7 @@ export const UI_LABEL = {
   ENDO_MASTER_COLUMN_UPDATED: "Last updated",
   ENDO_DOSAGE_FORMS_TITLE: "Dosage forms",
   ENDO_DOSAGE_FORMS_SUBTITLE:
-    "The forms a medication comes in, such as tablet or injection.",
+    "Tablet, capsule, injection…",
   ENDO_DOSAGE_FORMS_USED_IN: "Used in: Medications.",
   ENDO_DOSAGE_FORMS_ADD_BUTTON: "+ Add Dosage form",
   ENDO_DOSAGE_FORMS_ADD_TITLE: "Add Dosage form",
@@ -2449,6 +2449,13 @@ export const UI_LABEL = {
   ENDO_PRESCRIBE_INACTIVE_MEDICINE_ERROR: "Medication {medicine} is inactive and can't be prescribed.",
   ENDO_PRESCRIBE_CHANGE_REQUIRED_ERROR: "Choose a change type for {medicine}.",
   ENDO_PRESCRIBE_FIELD_REQUIRED: "Choose a value.",
+  PATIENT_IDENTITY_LINE_NO_AGE_LABEL: "{id} · {sex} · {clinic}",
+  PATIENT_IDENTITY_LINE_NO_SEX_NO_AGE_LABEL: "{id} · {clinic}",
+  PATIENT_VISITS_ROW_NO_ROLE_LABEL: "{when} · {mode}",
+  PATIENT_OASIS_CHANGE_DOWN_ONE_LABEL: "↓ 1 point",
+  PATIENT_OASIS_CHANGE_UP_ONE_LABEL: "↑ 1 point",
+  ADMIN_PROFILE_PACKAGE_ENDS_IN_ONE_LABEL: "Ends in 1 day",
+  ENDO_PRESCRIBE_CURRENT_UNTIL: " · until {date}",
 } as const;
 
 export type UiLabelKey = keyof typeof UI_LABEL;

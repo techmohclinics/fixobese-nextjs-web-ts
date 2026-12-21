@@ -216,6 +216,13 @@ export default function PatientList({
       ]
     : [];
 
+  const rowHref = (row: PatientRow) =>
+    `${
+      pendingBase && row.onboarding.status !== "COMPLETE"
+        ? pendingBase
+        : detailsBase
+    }/${encodeURIComponent(row.id)}`;
+
   const columns: ListColumn<PatientRow>[] = [
     {
       id: "name",
@@ -226,11 +233,7 @@ export default function PatientList({
             name: row.name,
           })}
           className="grid font-medium hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
-          href={`${
-            pendingBase && row.onboarding.status !== "COMPLETE"
-              ? pendingBase
-              : detailsBase
-          }/${encodeURIComponent(row.id)}`}
+          href={rowHref(row)}
         >
           {row.name}
           <span className="text-xs font-normal text-muted-foreground">
@@ -356,6 +359,7 @@ export default function PatientList({
         getRowId={(row) => row.id}
         loading={loading}
         onParamsChange={onParamsChange}
+        onRowClick={(row) => router.push(rowHref(row))}
         onRetry={() => last.current && void load(last.current)}
         rows={data?.rows ?? []}
         toolbar={

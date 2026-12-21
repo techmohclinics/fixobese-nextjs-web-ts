@@ -7,9 +7,15 @@ import Progress from "@/components/ui/progress";
 
 /**
  * Adherence (30 days) (SHR-006): Diet and Activity bars, read only. There is deliberately no
- * Medication bar (OD-5). The ERP sends Diet only; Activity has no source yet, so it shows a dash.
+ * Medication bar (OD-5). Activity comes from `activity_adherence` on the overview; a dash shows until the ERP sends it.
  */
-export default function AdherenceCard({ diet }: { diet: DietAdherence }) {
+export default function AdherenceCard({
+  diet,
+  activity = null,
+}: {
+  diet: DietAdherence;
+  activity?: DietAdherence | null;
+}) {
   const { getUiLabel } = useUiLabels();
   const bar = (
     metric: "PATIENT_ADHERENCE_DIET_LABEL" | "PATIENT_ADHERENCE_ACTIVITY_LABEL",
@@ -56,7 +62,7 @@ export default function AdherenceCard({ diet }: { diet: DietAdherence }) {
       )}
       {bar(
         "PATIENT_ADHERENCE_ACTIVITY_LABEL",
-        null,
+        activity?.percent ?? null,
         "PATIENT_ADHERENCE_UNAVAILABLE_LABEL",
       )}
     </Card>

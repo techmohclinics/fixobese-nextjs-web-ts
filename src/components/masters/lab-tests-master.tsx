@@ -128,6 +128,7 @@ export default function LabTestsMaster() {
               error={errors.oasisField}
               id="lab-oasis"
               labelKey="ENDO_LABTESTS_OASIS_LABEL"
+              noneLabelKey="ENDO_MASTER_NONE_OPTION"
               onChange={(value) => setDraft({ oasisField: value })}
               options={options.oasisFields.map((field) => ({
                 value: field,

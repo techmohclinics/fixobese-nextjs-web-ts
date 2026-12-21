@@ -109,7 +109,9 @@ export default function PackageCard({ patientId }: { patientId: string }) {
       <Badge variant="warning">{t("ADMIN_PROFILE_PACKAGE_ENDS_TODAY")}</Badge>
     ) : c.endsInDays !== null ? (
       <Badge variant="info">
-        {t("ADMIN_PROFILE_PACKAGE_ENDS_IN_LABEL", { days: c.endsInDays })}
+        {c.endsInDays === 1
+          ? t("ADMIN_PROFILE_PACKAGE_ENDS_IN_ONE_LABEL")
+          : t("ADMIN_PROFILE_PACKAGE_ENDS_IN_LABEL", { days: c.endsInDays })}
       </Badge>
     ) : null;
 

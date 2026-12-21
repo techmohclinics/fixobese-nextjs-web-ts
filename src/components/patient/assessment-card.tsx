@@ -263,12 +263,18 @@ export default function AssessmentCard({
                             ? getUiLabel("PATIENT_VALUE_NONE_LABEL")
                             : r.delta === 0
                               ? getUiLabel("PATIENT_OASIS_CHANGE_SAME_LABEL")
-                              : getUiLabel(
-                                  r.delta < 0
-                                    ? "PATIENT_OASIS_CHANGE_DOWN_LABEL"
-                                    : "PATIENT_OASIS_CHANGE_UP_LABEL",
-                                  { n: Math.abs(r.delta) },
-                                )}
+                              : Math.abs(r.delta) === 1
+                                ? getUiLabel(
+                                    r.delta < 0
+                                      ? "PATIENT_OASIS_CHANGE_DOWN_ONE_LABEL"
+                                      : "PATIENT_OASIS_CHANGE_UP_ONE_LABEL",
+                                  )
+                                : getUiLabel(
+                                    r.delta < 0
+                                      ? "PATIENT_OASIS_CHANGE_DOWN_LABEL"
+                                      : "PATIENT_OASIS_CHANGE_UP_LABEL",
+                                    { n: Math.abs(r.delta) },
+                                  )}
                         </td>
                       </tr>
                     ))}

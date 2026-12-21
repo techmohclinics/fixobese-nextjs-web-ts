@@ -3045,7 +3045,7 @@
   },
   "ENDO_DOSAGE_FORMS_SUBTITLE": {
     "type": "STRING",
-    "value": "The forms a medication comes in, such as tablet or injection."
+    "value": "Tablet, capsule, injection…"
   },
   "ENDO_DOSAGE_FORMS_USED_IN": {
     "type": "STRING",
@@ -8982,5 +8982,33 @@
   "ENDO_PRESCRIBE_FIELD_REQUIRED": {
     "type": "STRING",
     "value": "Choose a value."
+  },
+  "PATIENT_IDENTITY_LINE_NO_AGE_LABEL": {
+    "type": "STRING",
+    "value": "{id} · {sex} · {clinic}"
+  },
+  "PATIENT_IDENTITY_LINE_NO_SEX_NO_AGE_LABEL": {
+    "type": "STRING",
+    "value": "{id} · {clinic}"
+  },
+  "PATIENT_VISITS_ROW_NO_ROLE_LABEL": {
+    "type": "STRING",
+    "value": "{when} · {mode}"
+  },
+  "PATIENT_OASIS_CHANGE_DOWN_ONE_LABEL": {
+    "type": "STRING",
+    "value": "↓ 1 point"
+  },
+  "PATIENT_OASIS_CHANGE_UP_ONE_LABEL": {
+    "type": "STRING",
+    "value": "↑ 1 point"
+  },
+  "ADMIN_PROFILE_PACKAGE_ENDS_IN_ONE_LABEL": {
+    "type": "STRING",
+    "value": "Ends in 1 day"
+  },
+  "ENDO_PRESCRIBE_CURRENT_UNTIL": {
+    "type": "STRING",
+    "value": " · until {date}"
   }
 }

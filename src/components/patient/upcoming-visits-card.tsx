@@ -31,15 +31,20 @@ export default function UpcomingVisitsCard({
       ) : (
         <ul className="grid gap-2 text-sm" role="list">
           {rows.map((visit) => {
-            const text = getUiLabel("PATIENT_VISITS_ROW_LABEL", {
+            const parts = {
               when: formatVisitWhen(visit.startsAt, current, getUiLabel),
-              role: visit.role ? getUiLabel(roleLabelKey(visit.role)) : "",
               mode: getUiLabel(
                 visit.mode === "online"
                   ? "PATIENT_VISIT_MODE_ONLINE_LABEL"
                   : "PATIENT_VISIT_MODE_IN_PERSON_LABEL",
               ),
-            });
+            };
+            const text = visit.role
+              ? getUiLabel("PATIENT_VISITS_ROW_LABEL", {
+                  ...parts,
+                  role: getUiLabel(roleLabelKey(visit.role)),
+                })
+              : getUiLabel("PATIENT_VISITS_ROW_NO_ROLE_LABEL", parts);
             return (
               <li className="truncate" key={visit.id} title={text}>
                 {text}

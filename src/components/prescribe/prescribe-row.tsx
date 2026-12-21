@@ -36,6 +36,8 @@ export type Ongoing = {
   medication: string;
   dose: string;
   strength: string | null;
+  /** End date of the current step ("20 Nov 2026"), from the ERP's step text; null when it can't be read. */
+  until?: string | null;
 };
 
 export const emptyRow = (key: string): RowState => ({
@@ -390,6 +392,11 @@ export default function PrescribeRow({
             ? getUiLabel("ENDO_PRESCRIBE_CURRENT_LINE", {
                 dose: ongoing.dose,
               }) +
+              (ongoing.until
+                ? getUiLabel("ENDO_PRESCRIBE_CURRENT_UNTIL", {
+                    date: ongoing.until,
+                  })
+                : "") +
               (row.strength &&
               suggestChange(true, ongoing.strength, row.strength)
                 ? getUiLabel("ENDO_PRESCRIBE_CURRENT_SUGGESTED", {

@@ -29,6 +29,13 @@ import PrescribeRow, {
   type RowState,
 } from "@/components/prescribe/prescribe-row";
 
+/** "22 Sep – 19 Oct 2026" -> "19 Oct 2026": the end of the last step the ERP lists. */
+function untilOf(steps: string[]): string | null {
+  const last = steps[steps.length - 1];
+  const match = last ? /[–-]\s*(\d{1,2} \w{3} \d{4})\s*$/.exec(last) : null;
+  return match ? match[1] : null;
+}
+
 type Patient = { id: string; name: string };
 type Attachment = {
   name: string;
@@ -158,6 +165,7 @@ export default function PrescribeScreen({
           medication: m.medication,
           dose: m.dose,
           strength: parseStrength(m.dose) ? m.dose : null,
+          until: untilOf(m.steps),
         });
     return map;
   }, [card]);

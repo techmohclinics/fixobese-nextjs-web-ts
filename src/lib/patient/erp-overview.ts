@@ -82,6 +82,11 @@ const overviewSchema = z.object({
       days: z.number(),
     })
     .nullish(),
+  /** Same shape as diet_adherence (ERP-ANSWERS 2026-12-17 A.3); tolerated when absent or shaped differently. */
+  activity_adherence: z
+    .object({ percent: z.number().nullable(), days: z.number().nullish() })
+    .nullish()
+    .catch(null),
   values: z
     .object({
       months: z.array(z.string()),
@@ -211,6 +216,8 @@ export type DietAdherence = { percent: number | null; days: number };
 export type PatientOverview = {
   wellbeing: WellbeingEntry[] | null;
   diet: DietAdherence | null;
+  /** Trainer exercises done ÷ planned over 30 days; null when the ERP sent none. */
+  activity: DietAdherence | null;
   records: RecordRow[] | null;
   values: ValuesCard | null;
   assessment: AssessmentCard | null;
@@ -314,6 +321,12 @@ export function mapPatientOverview(input: unknown): PatientOverview {
       ? {
           percent: parsed.diet_adherence.percent,
           days: parsed.diet_adherence.days,
+        }
+      : null,
+    activity: parsed.activity_adherence
+      ? {
+          percent: parsed.activity_adherence.percent,
+          days: parsed.activity_adherence.days ?? 30,
         }
       : null,
     header: mapPatientHeader(parsed),

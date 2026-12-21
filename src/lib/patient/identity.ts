@@ -2,21 +2,33 @@ import type { LabelTranslator, UiLabelKey } from "@/types";
 
 export type Sex = "F" | "M";
 
-/** 'FXO-0042 · F · 34 yrs · Clinic A · Surat'. An unknown sex is left out, never 'undefined'. */
+/** 'FXO-0042 · F · 34 yrs · Clinic A · Surat'. An unknown sex or age is left out, never 'undefined' or '0 yrs'. */
 export function formatIdentityLine(
-  patient: { id: string; sex?: Sex | null; age: number; clinic: string },
+  patient: {
+    id: string;
+    sex?: Sex | null;
+    age?: number | null;
+    clinic: string;
+  },
   t: LabelTranslator,
 ) {
-  const base = { id: patient.id, age: patient.age, clinic: patient.clinic };
-  if (!patient.sex) return t("PATIENT_IDENTITY_LINE_NO_SEX_LABEL", base);
-  return t("PATIENT_IDENTITY_LINE_LABEL", {
-    ...base,
-    sex: t(
-      patient.sex === "F"
-        ? "PATIENT_SEX_FEMALE_LABEL"
-        : "PATIENT_SEX_MALE_LABEL",
-    ),
-  });
+  const base = { id: patient.id, clinic: patient.clinic };
+  const sex = patient.sex
+    ? t(
+        patient.sex === "F"
+          ? "PATIENT_SEX_FEMALE_LABEL"
+          : "PATIENT_SEX_MALE_LABEL",
+      )
+    : null;
+  if (patient.age === null || patient.age === undefined) {
+    return sex
+      ? t("PATIENT_IDENTITY_LINE_NO_AGE_LABEL", { ...base, sex })
+      : t("PATIENT_IDENTITY_LINE_NO_SEX_NO_AGE_LABEL", base);
+  }
+  const withAge = { ...base, age: patient.age };
+  return sex
+    ? t("PATIENT_IDENTITY_LINE_LABEL", { ...withAge, sex })
+    : t("PATIENT_IDENTITY_LINE_NO_SEX_LABEL", withAge);
 }
 
 export const CONSULTANT_ROLES = [

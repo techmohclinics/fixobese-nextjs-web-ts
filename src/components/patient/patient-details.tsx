@@ -224,6 +224,21 @@ export default function PatientDetails({
         />
       ) : null}
       {canManageApp ? <AppAccountCard patientId={patientId} /> : null}
+      {overview.visits ? <UpcomingVisitsCard visits={overview.visits} /> : null}
+      <PrescriptionsCard
+        onSeeDoseHistory={
+          canPrescribe && tabs.includes("medicines")
+            ? () => selectTab("medicines")
+            : undefined
+        }
+        patientId={patientId}
+        prescribe={
+          canPrescribe
+            ? { href: prescribeHref, patientName: header.name }
+            : undefined
+        }
+        viewOnly={viewOnly}
+      />
       {overview.assessment ? (
         <AssessmentCard
           data={overview.assessment}
@@ -253,29 +268,16 @@ export default function PatientDetails({
           }
         />
       ) : null}
-      {/* Roles without the Profile & settings tab read and use the package here (END-012). */}
-      {tabs.includes("profile") ? null : <PackageCard patientId={patientId} />}
-      {overview.diet ? <AdherenceCard diet={overview.diet} /> : null}
+      {overview.diet ? (
+        <AdherenceCard activity={overview.activity} diet={overview.diet} />
+      ) : null}
       {overview.wellbeing ? (
         <WellbeingCard entries={overview.wellbeing} />
       ) : null}
       {overview.records ? <RecordsCard records={overview.records} /> : null}
+      {/* Roles without the Profile & settings tab read and use the package here (END-012). */}
+      {tabs.includes("profile") ? null : <PackageCard patientId={patientId} />}
       <CommentsActivity canComment={canComment} patientId={patientId} />
-      <PrescriptionsCard
-        onSeeDoseHistory={
-          canPrescribe && tabs.includes("medicines")
-            ? () => selectTab("medicines")
-            : undefined
-        }
-        patientId={patientId}
-        prescribe={
-          canPrescribe
-            ? { href: prescribeHref, patientName: header.name }
-            : undefined
-        }
-        viewOnly={viewOnly}
-      />
-      {overview.visits ? <UpcomingVisitsCard visits={overview.visits} /> : null}
     </div>
   );
 
@@ -308,7 +310,7 @@ export default function PatientDetails({
               {
                 id: header.id,
                 sex: header.sex,
-                age: header.age ?? 0,
+                age: header.age,
                 clinic: header.clinic ?? "",
               },
               getUiLabel,
