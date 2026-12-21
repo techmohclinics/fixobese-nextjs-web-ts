@@ -160,7 +160,7 @@ export default function TwoStepSettings({ initialOn }: { initialOn: boolean }) {
   return (
     <section
       aria-labelledby="two-step-title"
-      className="grid max-w-xl gap-5 rounded-2xl border border-border bg-card p-6"
+      className="grid max-w-xl grid-cols-[minmax(0,1fr)] gap-5 rounded-2xl border border-border bg-card p-6"
     >
       <div className="grid gap-1">
         <h1 className="text-xl font-semibold" id="two-step-title">
@@ -193,7 +193,11 @@ export default function TwoStepSettings({ initialOn }: { initialOn: boolean }) {
       ) : null}
 
       {step === "code" ? (
-        <form className="grid gap-4" noValidate onSubmit={enable}>
+        <form
+          className="grid grid-cols-[minmax(0,1fr)] gap-4"
+          noValidate
+          onSubmit={enable}
+        >
           <p className="text-sm text-muted-foreground">
             {getUiLabel("AUTH_TWO_STEP_CODE_SENT", { maskedNumber: mask })}
           </p>
