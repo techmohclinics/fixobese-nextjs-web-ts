@@ -57,3 +57,20 @@
 | TC-HRD-004-07 | Manual | P1 | CI perf smoke | Run on PR | Passes at 2x budget; report attached | AC-6 |
 | TC-HRD-004-08 | API | P1 | Mock timeout for size 2500 | Select 2500 | Timeout error panel with Try again; can pick 100 | AC-7 |
 | TC-HRD-004-LBL | Unit | P3 | n/a | No new strings | Pass | All |
+
+## Progress notes (2026-12-21)
+
+Portal half built as a performance smoke test, `src/lib/performance-smoke.test.tsx`, at twice the proposed budgets (AC-6). It runs in jsdom, so it guards against regressions and is not the browser measurement for the report.
+
+Measured on the dev machine (jsdom): search over 2,500 rows p95 0.5 ms; sort 2,500 rows 74 ms and 10,000 rows 297 ms; a 2,500-row page draws in 291 ms; calorie chart (30 points) 15 ms and a macro chart 5 to 12 ms; ten sparklines 1.2 ms.
+
+Asserted exactly (no browser needed):
+- A page of 2,500 rows draws exactly 2,500 rows; sizes 20, 100, 500 and 2,500 each draw no more than their size, and the URL `size` follows (TC-HRD-004-03).
+- The portal refuses a page size above 2,500 (2501, 5000, 0, -1 all rejected), so the 2501st row is never requested (AC-2).
+- A timeout at size 2,500 shows the error with Try again, and the 100 page-size button still works (TC-HRD-004-08, AC-7).
+- A loading list shows a skeleton (TC-HRD-004-05, partial).
+
+Still open:
+- Browser measurements (TC-HRD-004-01, 03, 05, 06): first render at 2,500 rows, 4x CPU and Fast 3G runs, the 50-cycle memory check, bundle size per list page, frames per second while scrolling. The list draws all 2,500 rows in the DOM with no windowing, so the browser run decides whether windowing is needed (AC-1, AC-3).
+- Whether the ERP can serve page size 2,500 and filter and sort on the server (OD-1), and its payload size.
+- The CI performance job (AC-6): `.gitlab-ci.yml` has no test job yet.
