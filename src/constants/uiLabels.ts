@@ -393,7 +393,7 @@ export const UI_LABEL = {
   AUTH_ALREADY_ACTIVATED: "Already activated? Sign in",
   AUTH_CHECKING_LINK: "Checking your link…",
   AUTH_IDLE_TIMEOUT:
-    "For security, you were signed out after 30 minutes of inactivity. Nothing was saved.",
+    "For security, you were signed out after 30 minutes of inactivity.",
   SHOWCASE_BUTTON_XL: "Extra large action",
   SHOWCASE_BUTTON_LOADING: "Saving",
   SHOWCASE_STATUS_INFO: "Info",

@@ -1485,7 +1485,7 @@
   },
   "AUTH_IDLE_TIMEOUT": {
     "type": "STRING",
-    "value": "For security, you were signed out after 30 minutes of inactivity. Nothing was saved."
+    "value": "For security, you were signed out after 30 minutes of inactivity."
   },
   "SHOWCASE_BUTTON_XL": {
     "type": "STRING",
