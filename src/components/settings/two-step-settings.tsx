@@ -50,7 +50,13 @@ export default function TwoStepSettings({ initialOn }: { initialOn: boolean }) {
         setError(
           getUiLabel("AUTH_OTP_INVALID_ERROR") +
             (details?.attemptsLeft !== undefined
-              ? ` ${getUiLabel("AUTH_OTP_ATTEMPTS_LEFT", { count: details.attemptsLeft })}`
+              ? ` ${
+                  details.attemptsLeft === 1
+                    ? getUiLabel("AUTH_OTP_ATTEMPT_LEFT_ONE")
+                    : getUiLabel("AUTH_OTP_ATTEMPTS_LEFT", {
+                        count: details.attemptsLeft,
+                      })
+                }`
               : ""),
         );
         break;
@@ -64,9 +70,11 @@ export default function TwoStepSettings({ initialOn }: { initialOn: boolean }) {
         break;
       case "invalid_credentials":
         setError(
-          getUiLabel("AUTH_INVALID_CREDENTIALS", {
-            count: details?.attemptsLeft ?? 0,
-          }),
+          details?.attemptsLeft === 1
+            ? getUiLabel("AUTH_INVALID_CREDENTIALS_ONE")
+            : getUiLabel("AUTH_INVALID_CREDENTIALS", {
+                count: details?.attemptsLeft ?? 0,
+              }),
         );
         break;
       case "rate_limited":

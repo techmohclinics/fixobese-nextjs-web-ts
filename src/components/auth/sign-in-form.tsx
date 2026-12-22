@@ -83,9 +83,11 @@ export default function SignInForm({ portal }: { portal?: PortalRole }) {
           const details = requestError.details as
             { attemptsLeft?: number } | undefined;
           setError(
-            getUiLabel("AUTH_INVALID_CREDENTIALS", {
-              count: details?.attemptsLeft ?? 0,
-            }),
+            details?.attemptsLeft === 1
+              ? getUiLabel("AUTH_INVALID_CREDENTIALS_ONE")
+              : getUiLabel("AUTH_INVALID_CREDENTIALS", {
+                  count: details?.attemptsLeft ?? 0,
+                }),
           );
           break;
         }

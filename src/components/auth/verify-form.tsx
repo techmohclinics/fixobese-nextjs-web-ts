@@ -34,7 +34,13 @@ export default function VerifyForm({ resendIn }: { resendIn: number }) {
         setError(
           getUiLabel("AUTH_OTP_INVALID_ERROR") +
             (details?.attemptsLeft !== undefined
-              ? ` ${getUiLabel("AUTH_OTP_ATTEMPTS_LEFT", { count: details.attemptsLeft })}`
+              ? ` ${
+                  details.attemptsLeft === 1
+                    ? getUiLabel("AUTH_OTP_ATTEMPT_LEFT_ONE")
+                    : getUiLabel("AUTH_OTP_ATTEMPTS_LEFT", {
+                        count: details.attemptsLeft,
+                      })
+                }`
               : ""),
         );
         break;

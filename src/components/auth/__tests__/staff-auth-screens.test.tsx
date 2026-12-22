@@ -13,6 +13,7 @@ import { renderWithProviders } from "@/test/render";
 import { navigation } from "@/test/mock-navigation";
 import { server } from "@/test/msw/server";
 import VerifyForm from "@/components/auth/verify-form";
+import SignInForm from "@/components/auth/sign-in-form";
 import ForgotPasswordForm from "@/components/auth/forgot-password-form";
 import ResetPasswordScreen from "@/components/auth/reset-password-screen";
 import ActivateScreen from "@/components/auth/activate-screen";
@@ -134,6 +135,34 @@ describe("TC-FND-008 verify screen", () => {
     );
     await waitFor(() => expect(digit(1)).toHaveFocus());
     expect(digit(1)).toHaveValue("");
+  });
+
+  it("TC-FND-008-12 one attempt left reads '1 attempt left.' for the code and for the password", async () => {
+    const user = userEvent.setup();
+    server.use(
+      http.post(`${ORIGIN}/api/auth/verify`, () =>
+        apiError("otp_invalid", 400, { attemptsLeft: 1 }),
+      ),
+      http.post(`${ORIGIN}/api/auth/sign-in`, () =>
+        apiError("invalid_credentials", 401, { attemptsLeft: 1 }),
+      ),
+    );
+    const verify = renderWithProviders(<VerifyForm resendIn={30} />);
+    await user.click(digit(1));
+    await user.keyboard("000000");
+    await user.click(screen.getByRole("button", { name: "Verify" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "That code is incorrect or has expired. 1 attempt left.",
+    );
+    verify.unmount();
+
+    renderWithProviders(<SignInForm />);
+    await user.type(screen.getByLabelText(/Work Email/), "a@b.co");
+    await user.type(screen.getByLabelText(/^Password/), "Passw0rd1");
+    await user.click(screen.getByRole("button", { name: "Sign In" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "Email or password is incorrect. 1 attempt left.",
+    );
   });
 
   it("TC-FND-008-07 success goes to the role home", async () => {

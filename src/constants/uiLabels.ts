@@ -39,7 +39,7 @@ export const UI_LABEL = {
   AUTH_SIGN_IN_TITLE: "Login to MOH Clinics",
   AUTH_SIGN_IN_SUBTITLE: "Sign in to the MOH Clinics staff portal",
   AUTH_WORK_EMAIL_LABEL: "Work Email",
-  AUTH_WORK_EMAIL_PLACEHOLDER: "name@fixobese.in",
+  AUTH_WORK_EMAIL_PLACEHOLDER: "name@example.com",
   AUTH_PASSWORD_LABEL: "Password",
   AUTH_PASSWORD_PLACEHOLDER: "Enter your password",
   AUTH_PASSWORD_LETTER_REQUIRED: "Password must include at least one letter.",
@@ -2468,6 +2468,8 @@ export const UI_LABEL = {
   ADMIN_EXERCISE_BODY_PART_REQUIRED: "Please select Body part",
   ADMIN_EXERCISE_TYPE_REQUIRED: "Please select Type",
   ADMIN_EXERCISE_TRACKING_REQUIRED: "Please select Tracking",
+  AUTH_INVALID_CREDENTIALS_ONE: "Email or password is incorrect. 1 attempt left.",
+  AUTH_OTP_ATTEMPT_LEFT_ONE: "1 attempt left.",
 } as const;
 
 export type UiLabelKey = keyof typeof UI_LABEL;

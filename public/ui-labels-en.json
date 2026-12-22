@@ -145,7 +145,7 @@
   },
   "AUTH_WORK_EMAIL_PLACEHOLDER": {
     "type": "STRING",
-    "value": "name@fixobese.in"
+    "value": "name@example.com"
   },
   "AUTH_PASSWORD_LABEL": {
     "type": "STRING",
@@ -9058,5 +9058,13 @@
   "ADMIN_EXERCISE_TRACKING_REQUIRED": {
     "type": "STRING",
     "value": "Please select Tracking"
+  },
+  "AUTH_INVALID_CREDENTIALS_ONE": {
+    "type": "STRING",
+    "value": "Email or password is incorrect. 1 attempt left."
+  },
+  "AUTH_OTP_ATTEMPT_LEFT_ONE": {
+    "type": "STRING",
+    "value": "1 attempt left."
   }
 }
