@@ -1,14 +1,20 @@
-export default function BrandMark() {
+import Image from "next/image";
+
+/** MOH Clinics logo (public/brand/moh-clinics-logo.png, 600 x 317). */
+export default function BrandMark({
+  className = "h-14 w-auto",
+}: {
+  className?: string;
+}) {
   return (
-    <svg
+    <Image
+      alt=""
       aria-hidden="true"
-      className="h-12 w-12"
-      fill="none"
-      viewBox="0 0 48 48"
-    >
-      <rect width="48" height="48" rx="14" fill="var(--primary)" />
-      <path d="M14 12h8v24h-8V12Zm12 0h8v24h-8V12Z" fill="#fff" />
-      <circle cx="24" cy="24" r="4" fill="#5EEAD4" />
-    </svg>
+      className={className}
+      height={317}
+      priority
+      src="/brand/moh-clinics-logo.png"
+      width={600}
+    />
   );
 }

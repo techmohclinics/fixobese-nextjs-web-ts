@@ -9,6 +9,7 @@ import {
 } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import BrandMark from "@/components/brand/brand-mark";
 import { Bell, LogOut, Menu, ShieldCheck, User } from "lucide-react";
 import useUiLabels from "@/hooks/use-ui-label";
 import { getNavigation } from "@/nav";
@@ -299,14 +300,9 @@ export default function PortalShell({
         >
           <Menu aria-hidden="true" className="size-5" />
         </button>
-        <span
-          aria-hidden="true"
-          className="inline-flex size-8 items-center justify-center rounded-lg bg-[var(--topbar-mark-bg)] text-xs font-semibold text-[var(--topbar-mark-fg)]"
-        >
-          {getUiLabel("SHELL_BRAND_MARK")}
-        </span>
-        <span className="hidden text-sm font-semibold sm:inline">
-          {getUiLabel("SHELL_BRAND_NAME")}
+        <span className="inline-flex h-10 shrink-0 items-center rounded-lg bg-white px-2">
+          <BrandMark className="h-7 w-auto" />
+          <span className="sr-only">{getUiLabel("SHELL_BRAND_NAME")}</span>
         </span>
         <nav
           aria-label={getUiLabel("SHELL_BREADCRUMB_ARIA")}

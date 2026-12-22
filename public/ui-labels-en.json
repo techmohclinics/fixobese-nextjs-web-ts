@@ -1,11 +1,11 @@
 {
   "COMMON_APP_NAME": {
     "type": "STRING",
-    "value": "Fixobese"
+    "value": "MOH Clinics"
   },
   "COMMON_APP_DESCRIPTION": {
     "type": "STRING",
-    "value": "Fixobese web application"
+    "value": "MOH Clinics web application"
   },
   "META_DEFAULT_TITLE": {
     "type": "STRING",
@@ -133,11 +133,11 @@
   },
   "AUTH_SIGN_IN_TITLE": {
     "type": "STRING",
-    "value": "Login to FIXOBESE"
+    "value": "Login to MOH Clinics"
   },
   "AUTH_SIGN_IN_SUBTITLE": {
     "type": "STRING",
-    "value": "Sign in to the FIXOBESE staff portal"
+    "value": "Sign in to the MOH Clinics staff portal"
   },
   "AUTH_WORK_EMAIL_LABEL": {
     "type": "STRING",
@@ -217,11 +217,11 @@
   },
   "META_LOGIN_TITLE": {
     "type": "STRING",
-    "value": "Login to FIXOBESE"
+    "value": "Login to MOH Clinics"
   },
   "META_LOGIN_DESCRIPTION": {
     "type": "STRING",
-    "value": "Sign in to the FIXOBESE staff portal."
+    "value": "Sign in to the MOH Clinics staff portal."
   },
   "META_COMPONENTS_TITLE": {
     "type": "STRING",
@@ -229,11 +229,11 @@
   },
   "META_COMPONENTS_DESCRIPTION": {
     "type": "STRING",
-    "value": "Preview the FIXOBESE clinic portal design system."
+    "value": "Preview the MOH Clinics portal design system."
   },
   "SHOWCASE_TITLE": {
     "type": "STRING",
-    "value": "FIXOBESE design system"
+    "value": "MOH Clinics design system"
   },
   "SHOWCASE_DESCRIPTION": {
     "type": "STRING",
@@ -241,7 +241,7 @@
   },
   "SHOWCASE_EYEBROW": {
     "type": "STRING",
-    "value": "FIXOBESE · UI"
+    "value": "MOH Clinics · UI"
   },
   "SHOWCASE_SECTION_TYPOGRAPHY": {
     "type": "STRING",
@@ -1951,13 +1951,9 @@
     "type": "STRING",
     "value": "Saturday"
   },
-  "SHELL_BRAND_MARK": {
-    "type": "STRING",
-    "value": "FX"
-  },
   "SHELL_BRAND_NAME": {
     "type": "STRING",
-    "value": "FIXOBESE"
+    "value": "MOH Clinics"
   },
   "SHELL_CLINIC_SELECT_ARIA": {
     "type": "STRING",
@@ -6133,7 +6129,7 @@
   },
   "ADMIN_VISITLINKS_LINK_HELPER": {
     "type": "STRING",
-    "value": "Create the call in Google Meet or Zoom outside FIXOBESE. The patient gets the link by email."
+    "value": "Create the call in Google Meet or Zoom outside MOH Clinics. The patient gets the link by email."
   },
   "ADMIN_VISITLINKS_LINK_ERROR": {
     "type": "STRING",
@@ -8933,7 +8929,7 @@
   },
   "ADMIN_BOOK_BOOKED_ONLINE_NOTE": {
     "type": "STRING",
-    "value": "Online — create the Google Meet / Zoom call outside FIXOBESE and add the link. The patient gets it by email."
+    "value": "Online — create the Google Meet / Zoom call outside MOH Clinics and add the link. The patient gets it by email."
   },
   "ADMIN_BOOK_ADD_LINK_BUTTON": {
     "type": "STRING",
