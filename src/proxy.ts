@@ -18,6 +18,6 @@ export function proxy(request: NextRequest) {
 // prefix in the URLs, so the list is "everything but these".
 export const config = {
   matcher: [
-    "/((?!api/|_next/|verify|forgot-password|reset-password|activate|components|favicon|icon|manifest|robots|sitemap).+)",
+    "/((?!api/|_next/|verify|forgot-password|reset-password|activate|brand|components|favicon|icon|manifest|robots|sitemap).+)",
   ],
 };
