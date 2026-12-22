@@ -99,7 +99,7 @@ describe("END-004 prescription duration master", () => {
     expect(
       await within(dialog).findByText("Enter a whole number, 1 or more."),
     ).toBeVisible();
-    expect(within(dialog).getByText("Choose a period.")).toBeVisible();
+    expect(within(dialog).getByText("Please select Period")).toBeVisible();
     expect(request.mock.calls.some((c) => c[1]?.method === "POST")).toBe(false);
   });
 

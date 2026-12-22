@@ -12,7 +12,7 @@ import {
 
 describe("ADM-011 new patient validation", () => {
   it("TC-ADM-011-02 names: letters, spaces, hyphen and apostrophe, 1 to 50; middle name optional", () => {
-    expect(nameError("", true)).toBe("ADMIN_NEW_PATIENT_REQUIRED_ERROR");
+    expect(nameError("", true)).toBe("ADMIN_NEW_PATIENT_FIRST_NAME_REQUIRED");
     expect(nameError("a".repeat(51), true)).toBe(
       "ADMIN_NEW_PATIENT_NAME_ERROR",
     );
@@ -25,7 +25,7 @@ describe("ADM-011 new patient validation", () => {
 
   it("TC-ADM-011-03 date of birth: required, not future, 18 or older (on the birthday itself)", () => {
     const today = "2026-12-14";
-    expect(dobError("", today)).toBe("ADMIN_NEW_PATIENT_REQUIRED_ERROR");
+    expect(dobError("", today)).toBe("ADMIN_NEW_PATIENT_DOB_REQUIRED");
     expect(dobError("2026-12-15", today)).toBe(
       "ADMIN_NEW_PATIENT_DOB_FUTURE_ERROR",
     );

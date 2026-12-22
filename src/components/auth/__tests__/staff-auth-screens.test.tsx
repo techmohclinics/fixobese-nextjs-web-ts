@@ -213,7 +213,7 @@ describe("TC-FND-009 forgot and reset password", () => {
     renderWithProviders(<ForgotPasswordForm />);
     await user.click(screen.getByRole("button", { name: "Send Reset Link" }));
     expect(
-      await screen.findByText("This field is required."),
+      await screen.findByText("Please enter Work Email"),
     ).toBeInTheDocument();
     await user.type(screen.getByLabelText(/Work Email/), "nope");
     await user.click(screen.getByRole("button", { name: "Send Reset Link" }));
@@ -254,9 +254,10 @@ describe("TC-FND-009 forgot and reset password", () => {
     await user.click(
       await screen.findByRole("button", { name: "Update Password" }),
     );
-    expect(await screen.findAllByText("This field is required.")).toHaveLength(
-      2,
-    );
+    expect(await screen.findByText("Please enter New Password")).toBeVisible();
+    expect(
+      await screen.findByText("Please enter Confirm Password"),
+    ).toBeVisible();
     await user.type(screen.getByLabelText(/^New Password/), "Passw0rd1");
     await user.type(screen.getByLabelText(/^Confirm Password/), "Passw0rd2");
     await user.click(screen.getByRole("button", { name: "Update Password" }));

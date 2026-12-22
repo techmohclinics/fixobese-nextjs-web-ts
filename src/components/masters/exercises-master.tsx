@@ -501,11 +501,11 @@ export default function ExercisesMaster() {
       validate={(d) => {
         const e: Record<string, string> = {};
         const name = d.name.trim();
-        if (!name) e.name = t("ADMIN_EXERCISE_REQUIRED_ERROR");
+        if (!name) e.name = t("ADMIN_EXERCISE_NAME_REQUIRED");
         else if (name.length > 60) e.name = t("ADMIN_EXERCISE_NAME_ERROR");
-        if (!d.bodyPart) e.bodyPart = t("ADMIN_EXERCISE_REQUIRED_ERROR");
-        if (!d.type) e.type = t("ADMIN_EXERCISE_REQUIRED_ERROR");
-        if (!d.tracking) e.tracking = t("ADMIN_EXERCISE_REQUIRED_ERROR");
+        if (!d.bodyPart) e.bodyPart = t("ADMIN_EXERCISE_BODY_PART_REQUIRED");
+        if (!d.type) e.type = t("ADMIN_EXERCISE_TYPE_REQUIRED");
+        if (!d.tracking) e.tracking = t("ADMIN_EXERCISE_TRACKING_REQUIRED");
         const uses = USES[d.tracking as ExerciseTracking] ?? [];
         if (uses.includes("sets") && d.sets.trim() && !whole(d.sets, 1, 10))
           e.sets = t("ADMIN_EXERCISE_SETS_ERROR");

@@ -659,10 +659,6 @@
     "type": "STRING",
     "value": "DR"
   },
-  "COMMON_VALIDATION_REQUIRED": {
-    "type": "STRING",
-    "value": "This field is required."
-  },
   "COMMON_VALIDATION_EMAIL_ERROR": {
     "type": "STRING",
     "value": "Enter a valid email address."
@@ -813,7 +809,7 @@
   },
   "SHOWCASE_DS_NAME_ERROR": {
     "type": "STRING",
-    "value": "This field is required."
+    "value": "Please enter Name"
   },
   "SHOWCASE_DS_PLAN_LABEL": {
     "type": "STRING",
@@ -2745,7 +2741,7 @@
   },
   "ENDO_PRESCRIBE_PATIENT_REQUIRED_ERROR": {
     "type": "STRING",
-    "value": "A patient must be selected."
+    "value": "Please select Patient"
   },
   "ENDO_PRESCRIBE_CHANGE_PATIENT_BUTTON": {
     "type": "STRING",
@@ -2941,7 +2937,7 @@
   },
   "ENDO_PRESCRIBE_START_DATE_REQUIRED": {
     "type": "STRING",
-    "value": "Choose a start date."
+    "value": "Please select Start date"
   },
   "ENDO_PRESCRIBE_START_DATE_RANGE": {
     "type": "STRING",
@@ -3069,7 +3065,7 @@
   },
   "ENDO_DOSAGE_FORMS_NAME_REQUIRED": {
     "type": "STRING",
-    "value": "Enter a dosage form."
+    "value": "Please enter Dosage form"
   },
   "ENDO_DOSAGE_FORMS_EMPTY": {
     "type": "STRING",
@@ -3153,7 +3149,7 @@
   },
   "ENDO_DURATION_PERIOD_REQUIRED_ERROR": {
     "type": "STRING",
-    "value": "Choose a period."
+    "value": "Please select Period"
   },
   "ENDO_DURATION_FIXED_NOTE": {
     "type": "STRING",
@@ -3265,7 +3261,7 @@
   },
   "ENDO_MEDICATIONS_NAME_REQUIRED": {
     "type": "STRING",
-    "value": "Enter a medication name."
+    "value": "Please enter Medication"
   },
   "ENDO_MEDICATIONS_NAME_TOO_LONG": {
     "type": "STRING",
@@ -3285,7 +3281,7 @@
   },
   "ENDO_MEDICATIONS_FORM_REQUIRED": {
     "type": "STRING",
-    "value": "Choose a dosage form."
+    "value": "Please select Dosage form"
   },
   "ENDO_MEDICATIONS_STRENGTHS_LABEL": {
     "type": "STRING",
@@ -3325,7 +3321,7 @@
   },
   "ENDO_MEDICATIONS_WHEN_REQUIRED": {
     "type": "STRING",
-    "value": "Choose when to take it."
+    "value": "Please select Default When to take"
   },
   "ENDO_WHEN_AFTER_FOOD": {
     "type": "STRING",
@@ -3405,7 +3401,7 @@
   },
   "ENDO_DOSAGE_NAME_REQUIRED": {
     "type": "STRING",
-    "value": "Enter a dosage name."
+    "value": "Please enter Dosage"
   },
   "ENDO_DOSAGE_APP_LABEL_LABEL": {
     "type": "STRING",
@@ -3413,7 +3409,7 @@
   },
   "ENDO_DOSAGE_APP_LABEL_REQUIRED": {
     "type": "STRING",
-    "value": "Enter an app label (up to 30 characters)."
+    "value": "Please enter App label"
   },
   "ENDO_DOSAGE_WEEKLY_LABEL": {
     "type": "STRING",
@@ -3513,7 +3509,7 @@
   },
   "ENDO_LABTESTS_NAME_REQUIRED": {
     "type": "STRING",
-    "value": "Enter a lab test name."
+    "value": "Please enter Lab Test"
   },
   "ENDO_LABTESTS_UNIT_LABEL": {
     "type": "STRING",
@@ -3521,7 +3517,7 @@
   },
   "ENDO_LABTESTS_UNIT_REQUIRED": {
     "type": "STRING",
-    "value": "Enter a unit."
+    "value": "Please enter Unit"
   },
   "ENDO_LABTESTS_RANGE_LABEL": {
     "type": "STRING",
@@ -3782,10 +3778,6 @@
   "ADMIN_NEW_PATIENT_CLINIC_LOAD_ERROR": {
     "type": "STRING",
     "value": "We could not load the clinics. Reload the page to try again."
-  },
-  "ADMIN_NEW_PATIENT_REQUIRED_ERROR": {
-    "type": "STRING",
-    "value": "This field is required."
   },
   "ADMIN_NEW_PATIENT_CLINIC_ONLY_SECTION_TITLE": {
     "type": "STRING",
@@ -4125,7 +4117,7 @@
   },
   "ENDO_READING_VALUE_REQUIRED_ERROR": {
     "type": "STRING",
-    "value": "Enter a value."
+    "value": "Please enter Value"
   },
   "ENDO_READING_BODY_FAT_RANGE_ERROR": {
     "type": "STRING",
@@ -5567,10 +5559,6 @@
     "type": "STRING",
     "value": "The clinics can't be loaded right now."
   },
-  "ADMIN_BOOK_REQUIRED_ERROR": {
-    "type": "STRING",
-    "value": "This field is mandatory."
-  },
   "ADMIN_BOOK_BACK_BUTTON": {
     "type": "STRING",
     "value": "Back"
@@ -6753,7 +6741,7 @@
   },
   "ADMIN_DIETTEMPLATES_NAME_REQUIRED": {
     "type": "STRING",
-    "value": "Template is mandatory."
+    "value": "Please enter Template name"
   },
   "ADMIN_DIETTEMPLATES_NAME_TOO_LONG": {
     "type": "STRING",
@@ -7225,7 +7213,7 @@
   },
   "ADMIN_RECORDS_RENAME_REQUIRED_ERROR": {
     "type": "STRING",
-    "value": "Enter a document name."
+    "value": "Please enter Document name"
   },
   "ADMIN_RECORDS_RENAME_MAX_ERROR": {
     "type": "STRING",
@@ -7734,10 +7722,6 @@
   "ADMIN_EXERCISE_SHOWN_HELPER": {
     "type": "STRING",
     "value": "When off, only trainers can use it."
-  },
-  "ADMIN_EXERCISE_REQUIRED_ERROR": {
-    "type": "STRING",
-    "value": "This field is mandatory."
   },
   "ADMIN_BODYPARTS_TITLE": {
     "type": "STRING",
@@ -8313,7 +8297,7 @@
   },
   "ADMIN_RECORDS_UPLOAD_NAME_ERROR": {
     "type": "STRING",
-    "value": "Enter a document name."
+    "value": "Please enter Document name"
   },
   "ADMIN_RECORDS_UPLOAD_NAME_MAX_ERROR": {
     "type": "STRING",
@@ -9018,5 +9002,61 @@
   "ENDO_DOSAGE_REMOVE_ROW_LABEL": {
     "type": "STRING",
     "value": "✕"
+  },
+  "COMMON_VALIDATION_ENTER": {
+    "type": "STRING",
+    "value": "Please enter {field}"
+  },
+  "COMMON_VALIDATION_SELECT": {
+    "type": "STRING",
+    "value": "Please select {field}"
+  },
+  "ADMIN_NEW_PATIENT_FIRST_NAME_REQUIRED": {
+    "type": "STRING",
+    "value": "Please enter First Name"
+  },
+  "ADMIN_NEW_PATIENT_LAST_NAME_REQUIRED": {
+    "type": "STRING",
+    "value": "Please enter Last Name"
+  },
+  "ADMIN_NEW_PATIENT_DOB_REQUIRED": {
+    "type": "STRING",
+    "value": "Please select Date of Birth"
+  },
+  "ADMIN_NEW_PATIENT_GENDER_REQUIRED": {
+    "type": "STRING",
+    "value": "Please select Gender"
+  },
+  "ADMIN_NEW_PATIENT_MOBILE_REQUIRED": {
+    "type": "STRING",
+    "value": "Please enter Mobile Number"
+  },
+  "ADMIN_NEW_PATIENT_CLINIC_REQUIRED": {
+    "type": "STRING",
+    "value": "Please select Clinic"
+  },
+  "ADMIN_BOOK_PATIENT_REQUIRED": {
+    "type": "STRING",
+    "value": "Please select Patient"
+  },
+  "ADMIN_BOOK_CLINIC_REQUIRED": {
+    "type": "STRING",
+    "value": "Please select Clinic"
+  },
+  "ADMIN_EXERCISE_NAME_REQUIRED": {
+    "type": "STRING",
+    "value": "Please enter Exercise"
+  },
+  "ADMIN_EXERCISE_BODY_PART_REQUIRED": {
+    "type": "STRING",
+    "value": "Please select Body part"
+  },
+  "ADMIN_EXERCISE_TYPE_REQUIRED": {
+    "type": "STRING",
+    "value": "Please select Type"
+  },
+  "ADMIN_EXERCISE_TRACKING_REQUIRED": {
+    "type": "STRING",
+    "value": "Please select Tracking"
   }
 }

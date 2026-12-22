@@ -91,10 +91,15 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const MINIMUM_AGE = 18;
 
 /** Letters, spaces, hyphen and apostrophe, 1 to 50 characters. */
-export function nameError(value: string, required: boolean) {
+export function nameError(
+  value: string,
+  required: boolean,
+  requiredKey:
+    | "ADMIN_NEW_PATIENT_FIRST_NAME_REQUIRED"
+    | "ADMIN_NEW_PATIENT_LAST_NAME_REQUIRED" = "ADMIN_NEW_PATIENT_FIRST_NAME_REQUIRED",
+) {
   const text = value.trim();
-  if (!text)
-    return required ? ("ADMIN_NEW_PATIENT_REQUIRED_ERROR" as const) : null;
+  if (!text) return required ? requiredKey : null;
   return text.length > NAME_MAX || !NAME.test(text)
     ? ("ADMIN_NEW_PATIENT_NAME_ERROR" as const)
     : null;
@@ -102,7 +107,7 @@ export function nameError(value: string, required: boolean) {
 
 /** Empty, in the future, or under 18 on `today` (both `YYYY-MM-DD`). */
 export function dobError(dob: string, today: string) {
-  if (!dob) return "ADMIN_NEW_PATIENT_REQUIRED_ERROR" as const;
+  if (!dob) return "ADMIN_NEW_PATIENT_DOB_REQUIRED" as const;
   if (dob > today) return "ADMIN_NEW_PATIENT_DOB_FUTURE_ERROR" as const;
   const [y, m, d] = today.split("-").map(Number);
   const latestAllowed = `${String(y - MINIMUM_AGE).padStart(4, "0")}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
@@ -112,7 +117,11 @@ export function dobError(dob: string, today: string) {
 }
 
 export const mobileError = (value: string) =>
-  MOBILE.test(value) ? null : ("ADMIN_NEW_PATIENT_MOBILE_ERROR" as const);
+  !value
+    ? ("ADMIN_NEW_PATIENT_MOBILE_REQUIRED" as const)
+    : MOBILE.test(value)
+      ? null
+      : ("ADMIN_NEW_PATIENT_MOBILE_ERROR" as const);
 
 /** Optional: empty is fine. */
 export const emailError = (value: string) =>
@@ -138,16 +147,21 @@ export function validateDetails(
   today: string,
 ): FieldErrors {
   const wrap = (key: UiLabelKey | null) => (key ? { key } : undefined);
-  const required = wrap("ADMIN_NEW_PATIENT_REQUIRED_ERROR");
   const found: FieldErrors = {
     firstName: wrap(nameError(draft.firstName, true)),
     middleName: wrap(nameError(draft.middleName, false)),
-    lastName: wrap(nameError(draft.lastName, true)),
+    lastName: wrap(
+      nameError(draft.lastName, true, "ADMIN_NEW_PATIENT_LAST_NAME_REQUIRED"),
+    ),
     dateOfBirth: wrap(dobError(draft.dateOfBirth, today)),
-    gender: draft.gender ? undefined : required,
+    gender: draft.gender
+      ? undefined
+      : wrap("ADMIN_NEW_PATIENT_GENDER_REQUIRED"),
     mobile: wrap(mobileError(draft.mobile)),
     email: wrap(emailError(draft.email)),
-    clinic: draft.clinic ? undefined : required,
+    clinic: draft.clinic
+      ? undefined
+      : wrap("ADMIN_NEW_PATIENT_CLINIC_REQUIRED"),
     alternatePhone:
       draft.alternatePhone.length > LIMITS.alternatePhone
         ? {

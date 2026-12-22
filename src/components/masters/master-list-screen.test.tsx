@@ -82,7 +82,7 @@ describe("END-002 master list framework", () => {
     expect(within(dialog).queryByRole("button", { name: "Delete" })).toBeNull();
     await u.click(within(dialog).getByRole("button", { name: "Save" }));
     expect(
-      await within(dialog).findByText("Enter a dosage form."),
+      await within(dialog).findByText("Please enter Dosage form"),
     ).toBeVisible();
     expect(request.mock.calls.some((c) => c[1]?.method === "POST")).toBe(false);
   });

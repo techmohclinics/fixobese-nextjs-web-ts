@@ -180,7 +180,6 @@ export default function BookAppointmentDialog({
   const trainers =
     step === 2 &&
     tiles?.tiles.find((x) => x.service === choice?.service)?.opensTrainers;
-  const required = t("ADMIN_BOOK_REQUIRED_ERROR");
   const header =
     patient && step <= 4 && !booked
       ? tiles?.packageName
@@ -286,7 +285,7 @@ export default function BookAppointmentDialog({
                   ) : null}
                   {touched && !patient ? (
                     <p className="text-sm text-destructive" role="alert">
-                      {required}
+                      {t("ADMIN_BOOK_PATIENT_REQUIRED")}
                     </p>
                   ) : null}
                 </>
@@ -332,7 +331,7 @@ export default function BookAppointmentDialog({
               )}
               {touched && !clinicId && clinics ? (
                 <p className="text-sm text-destructive" role="alert">
-                  {required}
+                  {t("ADMIN_BOOK_CLINIC_REQUIRED")}
                 </p>
               ) : null}
             </fieldset>

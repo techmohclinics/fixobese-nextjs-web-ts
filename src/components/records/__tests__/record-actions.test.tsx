@@ -147,7 +147,7 @@ describe("ADM-116 to ADM-119 row actions", () => {
     expect(field).toHaveValue("Doc A");
     await u.clear(field);
     await u.click(within(dialog).getByRole("button", { name: "Save name" }));
-    expect(within(dialog).getByText("Enter a document name.")).toBeVisible();
+    expect(within(dialog).getByText("Please enter Document name")).toBeVisible();
     await u.type(field, "x".repeat(61));
     await u.click(within(dialog).getByRole("button", { name: "Save name" }));
     expect(

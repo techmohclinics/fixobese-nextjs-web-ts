@@ -101,10 +101,10 @@ describe("END-006 medications master", () => {
     const d = await screen.findByRole("dialog");
     await u.click(within(d).getByRole("button", { name: "Save" }));
     for (const text of [
-      "Enter a medication name.",
-      "Choose a dosage form.",
+      "Please enter Medication",
+      "Please select Dosage form",
       "Add at least one strength.",
-      "Choose when to take it.",
+      "Please select Default When to take",
     ])
       expect(await within(d).findByText(text)).toBeVisible();
     expect(request.mock.calls.some((c) => c[1]?.method === "POST")).toBe(false);
@@ -214,9 +214,9 @@ describe("END-005 dosage master", () => {
     );
     const d = await screen.findByRole("dialog");
     await u.click(within(d).getByRole("button", { name: "Save" }));
-    expect(await within(d).findByText("Enter a dosage name.")).toBeVisible();
+    expect(await within(d).findByText("Please enter Dosage")).toBeVisible();
     expect(
-      within(d).getByText("Enter an app label (up to 30 characters)."),
+      within(d).getByText("Please enter App label"),
     ).toBeVisible();
     expect(
       within(d).getByText(
@@ -285,8 +285,8 @@ describe("END-007 lab tests master", () => {
     );
     const d = await screen.findByRole("dialog");
     await u.click(within(d).getByRole("button", { name: "Save" }));
-    expect(await within(d).findByText("Enter a lab test name.")).toBeVisible();
-    expect(within(d).getByText("Enter a unit.")).toBeVisible();
+    expect(await within(d).findByText("Please enter Lab Test")).toBeVisible();
+    expect(within(d).getByText("Please enter Unit")).toBeVisible();
     await u.type(within(d).getByLabelText(/Lab Test/), "TSH");
     await u.type(within(d).getByLabelText(/Unit/), "mIU/L");
     await u.click(within(d).getByRole("button", { name: "Save" }));

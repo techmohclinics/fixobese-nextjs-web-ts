@@ -151,7 +151,9 @@ function PersonalDetailsCard({
       if (e)
         errors[k] = getUiLabel(
           e === "required"
-            ? "ADMIN_NEW_PATIENT_REQUIRED_ERROR"
+            ? k === "lastName"
+              ? "ADMIN_NEW_PATIENT_LAST_NAME_REQUIRED"
+              : "ADMIN_NEW_PATIENT_FIRST_NAME_REQUIRED"
             : "ADMIN_PROFILE_EDIT_NAME_ERROR",
         );
     };

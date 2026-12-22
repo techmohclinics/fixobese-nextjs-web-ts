@@ -84,7 +84,7 @@ describe("upload dialog (ADM-114)", () => {
     ).toBeTruthy();
     expect(screen.getByText("Choose a document type.")).toBeTruthy();
     expect(screen.getByText("Choose a file.")).toBeTruthy();
-    expect(screen.getByText("Enter a document name.")).toBeTruthy();
+    expect(screen.getByText("Please enter Document name")).toBeTruthy();
     expect(request).not.toHaveBeenCalled();
   });
 

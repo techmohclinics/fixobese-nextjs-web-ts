@@ -123,9 +123,14 @@ describe("ADM-011 New Patient: Patient details", () => {
       screen.getAllByRole("radio").map((r) => r.getAttribute("value")),
     ).toEqual(["Male", "Female"]);
     fireEvent.submit(screen.getByLabelText(/First Name/).closest("form")!);
-    expect(
-      (await screen.findAllByText("This field is required.")).length,
-    ).toBeGreaterThanOrEqual(4);
+    for (const text of [
+      "Please enter First Name",
+      "Please enter Last Name",
+      "Please select Date of Birth",
+      "Please select Gender",
+      "Please enter Mobile Number",
+    ])
+      expect(await screen.findByText(text)).toBeVisible();
     expect(posts()).toHaveLength(0);
   });
 
@@ -188,9 +193,9 @@ describe("ADM-011 New Patient: Patient details", () => {
     await u.click(screen.getByRole("radio", { name: "Male" }));
     await u.type(screen.getByLabelText(/Mobile Number/), "9876543210");
     fireEvent.submit(screen.getByLabelText(/First Name/).closest("form")!);
-    expect(await screen.findAllByText("This field is required.")).toHaveLength(
-      1,
-    );
+    expect(
+      await screen.findByText("Please select Date of Birth"),
+    ).toBeVisible();
     expect(posts()).toHaveLength(0);
   });
 

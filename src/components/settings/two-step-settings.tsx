@@ -123,7 +123,12 @@ export default function TwoStepSettings({ initialOn }: { initialOn: boolean }) {
   async function disable(event: FormEvent) {
     event.preventDefault();
     setError("");
-    if (!password) return setError(getUiLabel("COMMON_VALIDATION_REQUIRED"));
+    if (!password)
+      return setError(
+        getUiLabel("COMMON_VALIDATION_ENTER", {
+          field: getUiLabel("COMMON_FIELD_PASSWORD_LABEL"),
+        }),
+      );
     try {
       await execute("/api/auth/two-step", {
         method: "POST",

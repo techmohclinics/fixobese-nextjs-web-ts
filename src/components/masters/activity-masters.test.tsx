@@ -171,10 +171,13 @@ describe("ADM-093 exercise form", () => {
   it("TC-ADM-093-01 name, body part, type and tracking are mandatory and nothing is sent", async () => {
     const { u, dialog } = await open();
     await u.click(within(dialog).getByRole("button", { name: "Save" }));
-    await within(dialog).findAllByText("This field is mandatory.");
-    expect(
-      within(dialog).getAllByText("This field is mandatory.").length,
-    ).toBeGreaterThanOrEqual(4);
+    await within(dialog).findByText("Please enter Exercise");
+    for (const text of [
+      "Please select Body part",
+      "Please select Type",
+      "Please select Tracking",
+    ])
+      expect(within(dialog).getByText(text)).toBeVisible();
     expect(posts()).toHaveLength(0);
   });
 
