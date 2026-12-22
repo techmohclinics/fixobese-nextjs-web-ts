@@ -55,7 +55,11 @@ export default async function Page({
               !view.tabs.includes("activity")
                 ? (["activity"] as const)
                 : []),
-              ...(can(me, "food_log.view") ? (["foodlog"] as const) : []),
+              // The Endocrinologist's Patient details has no Food log tab (FRD 4).
+              ...(can(me, "food_log.view") &&
+              !portals.includes("endocrinologist")
+                ? (["foodlog"] as const)
+                : []),
               ...(can(me, "document.view") && portals.includes("admin")
                 ? (["records"] as const)
                 : []),

@@ -142,6 +142,14 @@ describe("END-030 Endocrinologist permission matrix", () => {
     expect(page).toMatch(/portals\[0\] !== "endocrinologist"/);
   });
 
+  it("TC-END-030-09 Patient details gives the Endocrinologist no Food log tab", () => {
+    const page = readFileSync(
+      join(process.cwd(), "src/app/(portal)/(shared)/patients/[id]/page.tsx"),
+      "utf8",
+    );
+    expect(page).toMatch(/!portals\.includes\("endocrinologist"\)/);
+  });
+
   it("TC-END-030-03 every 'No' write is refused by the server as a generic 403, never as a success", async () => {
     const writes: [string, string, unknown][] = [
       [
