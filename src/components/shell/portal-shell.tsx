@@ -300,8 +300,11 @@ export default function PortalShell({
         >
           <Menu aria-hidden="true" className="size-5" />
         </button>
-        <span className="inline-flex h-10 shrink-0 items-center rounded-lg bg-white px-2">
-          <BrandMark className="h-7 w-auto" />
+        <span className="inline-flex h-10 shrink-0 items-center">
+          <BrandMark
+            className="h-9 w-auto"
+            light={NAVY_ROLES.includes(user.role)}
+          />
           <span className="sr-only">{getUiLabel("SHELL_BRAND_NAME")}</span>
         </span>
         <nav
