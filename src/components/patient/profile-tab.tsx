@@ -69,6 +69,8 @@ type Props = {
   canRecordBodyComp?: boolean;
   /** `wellbeing.view`: draws the Wellbeing history card (ADM-033). */
   canViewWellbeing?: boolean;
+  /** False when Overview carries the Package card (Endocrinologist, FRD 4.13). */
+  showPackage?: boolean;
 };
 
 /** Tab "Profile & settings": the Personal details card (ADM-029) and its edit dialog (ADM-030). */
@@ -427,6 +429,7 @@ export default function ProfileTab({
   canRecord = false,
   canRecordBodyComp = false,
   canViewWellbeing = false,
+  showPackage = true,
   ...rest
 }: Props) {
   return (
@@ -437,7 +440,7 @@ export default function ProfileTab({
         canRecordBodyComp={canRecordBodyComp}
         patientId={rest.patientId}
       />
-      <PackageCard patientId={rest.patientId} />
+      {showPackage ? <PackageCard patientId={rest.patientId} /> : null}
       {canViewWellbeing ? (
         <WellbeingHistoryCard patientId={rest.patientId} />
       ) : null}

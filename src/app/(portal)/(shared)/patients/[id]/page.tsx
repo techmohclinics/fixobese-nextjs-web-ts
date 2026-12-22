@@ -43,6 +43,7 @@ export default async function Page({
               can(me, "assessment.edit") && can(me, "lab_value.record")
             }
             canRecordReading={can(me, "measurement.record_body_comp")}
+            packageOnOverview={portals.includes("endocrinologist")}
             listHref="/patients"
             patientId={id}
             tabs={[

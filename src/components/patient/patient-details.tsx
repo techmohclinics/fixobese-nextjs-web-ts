@@ -80,6 +80,8 @@ type Props = {
   canUploadDocuments?: boolean;
   /** `prescription.issue` in the Endocrinologist portal: "Prescribe & Titrate" and "Prescribe" (END-009). */
   canPrescribe?: boolean;
+  /** The Package card sits on Overview instead of Profile & settings (Endocrinologist). */
+  packageOnOverview?: boolean;
   /** Admin: where staff are linked to clinics (`masters.staff_clinics`); none today. */
   staffClinicsHref?: string;
 };
@@ -113,6 +115,7 @@ export default function PatientDetails({
   canManageDocuments = false,
   canUploadDocuments = false,
   canPrescribe = false,
+  packageOnOverview = false,
   staffClinicsHref,
   viewOnly = false,
   listHref,
@@ -276,7 +279,9 @@ export default function PatientDetails({
       ) : null}
       {overview.records ? <RecordsCard records={overview.records} /> : null}
       {/* Roles without the Profile & settings tab read and use the package here (END-012). */}
-      {tabs.includes("profile") ? null : <PackageCard patientId={patientId} />}
+      {tabs.includes("profile") && !packageOnOverview ? null : (
+        <PackageCard patientId={patientId} />
+      )}
       <CommentsActivity canComment={canComment} patientId={patientId} />
     </div>
   );
@@ -370,7 +375,11 @@ export default function PatientDetails({
                 patientName={canPrescribe ? header.name : undefined}
               />
             ) : tab === "profile" ? (
-              <ProfileTab canEdit={canEditDemographics} patientId={patientId} />
+              <ProfileTab
+                canEdit={canEditDemographics}
+                patientId={patientId}
+                showPackage={!packageOnOverview}
+              />
             ) : tab === "activity" ? (
               <ActivityTab
                 canAssign={canAssignTrainer}
