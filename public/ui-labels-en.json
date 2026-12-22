@@ -3461,7 +3461,7 @@
   },
   "ENDO_DOSAGE_ADD_ROW": {
     "type": "STRING",
-    "value": "Add Row"
+    "value": "Add row"
   },
   "ENDO_DOSAGE_REMOVE_ROW_ARIA": {
     "type": "STRING",
@@ -9010,5 +9010,17 @@
   "ENDO_PRESCRIBE_CURRENT_UNTIL": {
     "type": "STRING",
     "value": " · until {date}"
+  },
+  "ENDO_PRESCRIBE_VIEWER_DETAILS": {
+    "type": "STRING",
+    "value": "{patient} · {date}"
+  },
+  "PATIENT_COMMENTS_LOAD_ERROR": {
+    "type": "STRING",
+    "value": "Comments and activity could not be loaded."
+  },
+  "ENDO_DOSAGE_REMOVE_ROW_LABEL": {
+    "type": "STRING",
+    "value": "✕"
   }
 }

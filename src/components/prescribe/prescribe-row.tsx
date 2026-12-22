@@ -375,6 +375,7 @@ export default function PrescribeRow({
         <>
           <Input
             {...invalid("instructions")}
+            maxLength={200}
             placeholder={getUiLabel("ENDO_PRESCRIBE_INSTRUCTIONS_PLACEHOLDER")}
             onChange={(e) => onChange({ instructions: e.target.value })}
             value={row.instructions}

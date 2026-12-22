@@ -21,6 +21,9 @@ export type ActivityEvent = {
 export type CommentsFeed = {
   comments: PatientComment[];
   activity: ActivityEvent[];
+  /** Opaque cursor for the next page of each list; null on the last page. */
+  commentsNext: string | null;
+  activityNext: string | null;
 };
 
 /** The ERP allows 2000 characters after trimming. */

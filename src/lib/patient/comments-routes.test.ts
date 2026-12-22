@@ -94,7 +94,50 @@ describe("SHR-007 comments and activity routes (guide v2)", () => {
           createdAt: "2026-12-10T09:00:00.000Z",
         },
       ],
+      commentsNext: null,
+      activityNext: null,
     });
+  });
+
+  it("TC-SHR-007-20 GET with section and before asks the ERP for that list's next page only", async () => {
+    const asked: string[] = [];
+    server.use(
+      http.get(`${V1}portal.patient.comments`, ({ request }) => {
+        const url = new URL(request.url);
+        asked.push(`comments:${url.searchParams.get("before")}`);
+        return HttpResponse.json({
+          data: { comments: [erpComment], next: "cursor-2" },
+        });
+      }),
+      http.get(`${V1}portal.patient.activity`, () => {
+        asked.push("activity");
+        return HttpResponse.json({ data: { entries: [], next: null } });
+      }),
+    );
+    const { GET } = await import("@/app/api/patients/[id]/comments/route");
+    const res = (await GET(
+      new Request("https://p.test/x?section=comments&before=cursor-1"),
+      ctx,
+    )) as Response;
+    expect(asked).toEqual(["comments:cursor-1"]);
+    const body = (await res.json()).data;
+    expect(body.comments).toHaveLength(1);
+    expect(body.commentsNext).toBe("cursor-2");
+    expect(body.activity).toEqual([]);
+  });
+
+  it("TC-SHR-007-21 GET refuses an unknown section or a section without a cursor", async () => {
+    const { GET } = await import("@/app/api/patients/[id]/comments/route");
+    const bad = (await GET(
+      new Request("https://p.test/x?section=other&before=c"),
+      ctx,
+    )) as Response;
+    const none = (await GET(
+      new Request("https://p.test/x?section=comments"),
+      ctx,
+    )) as Response;
+    expect(bad.status).toBe(422);
+    expect(none.status).toBe(422);
   });
 
   it("TC-SHR-007-14 a user without comment.view gets 'not_available' (the section is left out); out of scope is not_found", async () => {

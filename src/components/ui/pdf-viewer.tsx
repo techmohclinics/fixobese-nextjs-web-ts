@@ -15,6 +15,8 @@ type PdfViewerProps = {
   src: string;
   /** Must match `RX-YYYY-NNNN.pdf`; anything else disables Download. */
   fileName: string;
+  /** Shown above the document, e.g. "Rohan Desai · 22 Dec 2026" (FRD 6.6: file name, patient and date). */
+  details?: string;
 };
 
 type Loaded =
@@ -30,6 +32,7 @@ const PDF_MAGIC = [0x25, 0x50, 0x44, 0x46, 0x2d];
  * with Download and Close; on failure shows an error with Try again and no frame.
  */
 export default function PdfViewer({
+  details,
   fileName,
   onOpenChange,
   open,
@@ -102,6 +105,9 @@ export default function PdfViewer({
       open={open}
       title={getUiLabel("COMMON_PDF_VIEWER_ARIA", { fileName })}
     >
+      {details ? (
+        <p className="mb-2 text-sm text-muted-foreground">{details}</p>
+      ) : null}
       {current === null ? (
         <div className="flex h-40 items-center justify-center" role="status">
           <Loader2

@@ -5,6 +5,7 @@ import useUiLabels from "@/hooks/use-ui-label";
 import { apiRequest } from "@/lib/api/client";
 import { formatNotificationTime } from "@/lib/notifications";
 import {
+  COMMENT_MAX_LENGTH,
   formatAgo,
   type CommentsFeed,
   type PatientComment,
@@ -38,18 +39,65 @@ export default function CommentsActivity({
   const [saveError, setSaveError] = useState(false);
   const [pending, setPending] = useState(false);
   const [deleteError, setDeleteError] = useState(false);
+  const [loadError, setLoadError] = useState(false);
+  const [more, setMore] = useState<"comments" | "activity" | null>(null);
   const url = `/api/patients/${encodeURIComponent(patientId)}/comments`;
 
   const load = useCallback(async () => {
     try {
       const { data } = await apiRequest<CommentsFeed>(url);
       setFeed(data);
+      setLoadError(false);
     } catch (failure) {
       // Not built on the ERP yet: leave the section out instead of showing an error.
       if ((failure as { code?: string }).code === "not_available")
         setHidden(true);
+      else setLoadError(true);
     }
   }, [url]);
+
+  /** The following page of one list (ERP cursor); rows already shown are not repeated. */
+  async function loadMore(section: "comments" | "activity") {
+    const before =
+      section === "comments" ? feed?.commentsNext : feed?.activityNext;
+    if (!before || more) return;
+    setMore(section);
+    setLoadError(false);
+    try {
+      const { data } = await apiRequest<CommentsFeed>(url, {
+        params: { section, before },
+      });
+      setFeed((current) => {
+        if (!current) return current;
+        const ids = new Set(
+          (section === "comments" ? current.comments : current.activity).map(
+            (r) => r.id,
+          ),
+        );
+        return section === "comments"
+          ? {
+              ...current,
+              comments: [
+                ...current.comments,
+                ...data.comments.filter((c) => !ids.has(c.id)),
+              ],
+              commentsNext: data.commentsNext,
+            }
+          : {
+              ...current,
+              activity: [
+                ...current.activity,
+                ...data.activity.filter((e) => !ids.has(e.id)),
+              ],
+              activityNext: data.activityNext,
+            };
+      });
+    } catch {
+      setLoadError(true);
+    } finally {
+      setMore(null);
+    }
+  }
 
   useEffect(() => {
     const start = setTimeout(() => void load(), 0);
@@ -111,7 +159,22 @@ export default function CommentsActivity({
     }
   }
 
-  if (hidden || !feed) return null;
+  if (hidden) return null;
+  if (!feed) {
+    return loadError ? (
+      <Card className="grid gap-2 p-4 md:col-span-2">
+        <p className="text-sm text-destructive" role="alert">
+          {getUiLabel("PATIENT_COMMENTS_LOAD_ERROR")}
+        </p>
+        <LabelButton
+          className="w-fit"
+          labelKey="COMMON_BUTTON_TRY_AGAIN"
+          onClick={() => void load()}
+          variant="outline"
+        />
+      </Card>
+    ) : null;
+  }
   const today = now();
   return (
     <Card className="grid gap-4 p-4 md:col-span-2">
@@ -129,6 +192,7 @@ export default function CommentsActivity({
             }
             aria-invalid={emptyError || undefined}
             id="patient-comment"
+            maxLength={COMMENT_MAX_LENGTH}
             onChange={(event) => setText(event.target.value)}
             placeholder={getUiLabel("PATIENT_COMMENTS_INPUT_PLACEHOLDER")}
             value={text}
@@ -184,6 +248,15 @@ export default function CommentsActivity({
           ))}
         </ul>
       )}
+      {feed.commentsNext ? (
+        <LabelButton
+          className="w-fit"
+          disabled={more !== null}
+          labelKey="COMMON_ACTIVITY_LOAD_MORE"
+          onClick={() => void loadMore("comments")}
+          variant="outline"
+        />
+      ) : null}
       {deleteError ? (
         <p className="text-sm text-destructive" role="alert">
           {getUiLabel("PATIENT_COMMENTS_DELETE_ERROR")}
@@ -211,7 +284,21 @@ export default function CommentsActivity({
               ))}
           </ul>
         )}
+        {feed.activityNext ? (
+          <LabelButton
+            className="w-fit"
+            disabled={more !== null}
+            labelKey="COMMON_ACTIVITY_LOAD_MORE"
+            onClick={() => void loadMore("activity")}
+            variant="outline"
+          />
+        ) : null}
       </section>
+      {loadError ? (
+        <p className="text-sm text-destructive" role="alert">
+          {getUiLabel("PATIENT_COMMENTS_LOAD_ERROR")}
+        </p>
+      ) : null}
     </Card>
   );
 }

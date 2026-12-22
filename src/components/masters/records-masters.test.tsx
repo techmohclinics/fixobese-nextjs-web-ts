@@ -198,7 +198,7 @@ describe("END-005 dosage master", () => {
       within(d).getByRole("button", { name: "Remove time row 1" }),
     ).toBeDisabled();
     expect(within(d).getByText("Per day: 1")).toBeVisible();
-    await u.click(within(d).getByRole("button", { name: "Add Row" }));
+    await u.click(within(d).getByRole("button", { name: "Add row" }));
     expect(within(d).getByText("Per day: 2")).toBeVisible();
     expect(
       within(d).getByRole("button", { name: "Remove time row 2" }),

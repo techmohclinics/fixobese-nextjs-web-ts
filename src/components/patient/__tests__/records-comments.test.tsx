@@ -253,3 +253,67 @@ describe("SHR-007 comments and activity", () => {
     expect(screen.getByText("Fresh note")).toBeVisible();
   });
 });
+
+describe("FRD 4.10 comments paging and errors", () => {
+  const c = (id: string, text: string) => ({
+    id,
+    author: "Dr Rao",
+    text,
+    createdAt: "2026-12-10T09:30:00.000Z",
+    canDelete: false,
+    deletableUntil: null,
+  });
+  const page = (over: object) => ({
+    data: {
+      comments: [],
+      activity: [],
+      commentsNext: null,
+      activityNext: null,
+      ...over,
+    },
+  });
+
+  it("TC-SHR-007-30 Load more adds the next page of comments once, without repeats", async () => {
+    request
+      .mockResolvedValueOnce(
+        page({ comments: [c("1", "First")], commentsNext: "cur-2" }),
+      )
+      .mockResolvedValueOnce(
+        page({ comments: [c("1", "First"), c("2", "Second")] }),
+      );
+    renderWithProviders(<CommentsActivity patientId="FXO-1" />);
+    await userEvent.click(
+      await screen.findByRole("button", { name: "Load more" }),
+    );
+    expect(await screen.findByText("Second")).toBeVisible();
+    expect(screen.getAllByText("First")).toHaveLength(1);
+    expect(request).toHaveBeenLastCalledWith(
+      "/api/patients/FXO-1/comments",
+      expect.objectContaining({
+        params: { section: "comments", before: "cur-2" },
+      }),
+    );
+    expect(screen.queryByRole("button", { name: "Load more" })).toBeNull();
+  });
+
+  it("TC-SHR-007-31 a failed load shows an error with Try again, which loads the section", async () => {
+    request
+      .mockRejectedValueOnce(new AppError({ kind: "network" }))
+      .mockResolvedValueOnce(page({ comments: [c("1", "Back again")] }));
+    renderWithProviders(<CommentsActivity patientId="FXO-1" />);
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "Comments and activity could not be loaded.",
+    );
+    await userEvent.click(screen.getByRole("button", { name: "Try again" }));
+    expect(await screen.findByText("Back again")).toBeVisible();
+  });
+
+  it("TC-SHR-007-32 the comment box stops at the 2000-character limit", async () => {
+    request.mockResolvedValue(page({}));
+    renderWithProviders(<CommentsActivity patientId="FXO-1" />);
+    expect(await screen.findByLabelText("Comment")).toHaveAttribute(
+      "maxlength",
+      "2000",
+    );
+  });
+});

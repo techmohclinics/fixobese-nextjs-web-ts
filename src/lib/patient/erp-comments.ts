@@ -13,8 +13,12 @@ const erpComment = z.object({
   can_delete: z.boolean(),
   deletable_until: z.string().nullable(),
 });
-const erpComments = z.object({ comments: z.array(erpComment) });
+const erpComments = z.object({
+  comments: z.array(erpComment),
+  next: z.string().nullish(),
+});
 const erpActivity = z.object({
+  next: z.string().nullish(),
   entries: z.array(
     z.object({
       id: z.string(),
@@ -34,16 +38,20 @@ const toComment = (c: z.infer<typeof erpComment>): PatientComment => ({
   deletableUntil: c.deletable_until,
 });
 
-/** `portal.patient.comments` + `portal.patient.activity`: the first page of each, newest first. */
+/** `portal.patient.comments` + `portal.patient.activity`: one page of each, newest first, with the cursors for the next. */
 export function mapFeed(comments: unknown, activity: unknown): CommentsFeed {
+  const c = erpComments.parse(comments);
+  const a = erpActivity.parse(activity);
   return {
-    comments: erpComments.parse(comments).comments.map(toComment),
-    activity: erpActivity.parse(activity).entries.map((e): ActivityEvent => ({
+    comments: c.comments.map(toComment),
+    activity: a.entries.map((e): ActivityEvent => ({
       id: e.id,
       who: e.who,
       text: e.text,
       createdAt: e.at,
     })),
+    commentsNext: c.next ?? null,
+    activityNext: a.next ?? null,
   };
 }
 

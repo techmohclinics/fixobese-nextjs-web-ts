@@ -84,6 +84,10 @@ export default function PrescribeScreen({
   const [formError, setFormError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [issued, setIssued] = useState<IssueResult | null>(null);
+  const [issuedFor, setIssuedFor] = useState<{
+    patient: string;
+    date: Date;
+  } | null>(null);
   const [viewing, setViewing] = useState(false);
   // Bumped after an issue so the history sections reload from the server (not optimistic).
   const [historyVersion, setHistoryVersion] = useState(0);
@@ -333,6 +337,8 @@ export default function PrescribeScreen({
         },
       );
       setIssued(data);
+      setIssuedFor({ patient: patient.name, date: new Date() });
+      setViewing(true);
       reset();
       void loadData(patient.id);
       setHistoryVersion((v) => v + 1);
@@ -615,6 +621,7 @@ export default function PrescribeScreen({
                     aria-invalid={errors.note ? true : undefined}
                     disabled={busy}
                     id="prescribe-note"
+                    maxLength={1000}
                     placeholder={getUiLabel("ENDO_PRESCRIBE_NOTE_PLACEHOLDER")}
                     onChange={(e) => setNote(e.target.value)}
                     value={note}
@@ -736,6 +743,18 @@ export default function PrescribeScreen({
       />
       {viewing && issued ? (
         <PdfViewer
+          details={
+            issuedFor
+              ? getUiLabel("ENDO_PRESCRIBE_VIEWER_DETAILS", {
+                  patient: issuedFor.patient,
+                  date: issuedFor.date.toLocaleDateString("en-GB", {
+                    day: "2-digit",
+                    month: "short",
+                    year: "numeric",
+                  }),
+                })
+              : undefined
+          }
           fileName={issued.fileName}
           onOpenChange={(next) => {
             if (!next) setViewing(false);

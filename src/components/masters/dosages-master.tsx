@@ -219,7 +219,7 @@ export default function DosagesMaster() {
                         n: i + 1,
                       })}
                       disabled={busy || draft.times.length <= 1}
-                      labelKey="ENDO_PRESCRIBE_REMOVE_ROW_LABEL"
+                      labelKey="ENDO_DOSAGE_REMOVE_ROW_LABEL"
                       onClick={() =>
                         setDraft({
                           times: draft.times.filter((r) => r.key !== row.key),

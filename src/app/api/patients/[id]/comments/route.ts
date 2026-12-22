@@ -20,27 +20,48 @@ function refuse(error: unknown) {
   return failFromError(error);
 }
 
-/** GET: the first page of the comment thread and of the activity timeline. */
+/**
+ * GET: the first page of the comment thread and of the activity timeline. With `section`
+ * (`comments` or `activity`) and `before` (the cursor the last page gave) it returns the
+ * following page of that list only; the other list comes back empty.
+ */
 export async function GET(
-  _request: Request,
+  request: Request,
   { params }: { params: Promise<{ id: string }> },
 ) {
   const { id } = await params;
-  const query = { patient: id };
+  const search = new URL(request.url).searchParams;
+  const section = search.get("section");
+  const before = search.get("before");
+  if (section !== null && section !== "comments" && section !== "activity")
+    return apiFailure("validation_error", 422);
+  if (section !== null && !before) return apiFailure("validation_error", 422);
+  const query = (own: boolean) => ({
+    patient: id,
+    ...(own && before ? { before } : {}),
+  });
+  const empty = { comments: [], next: null };
+  const emptyActivity = { entries: [], next: null };
   try {
-    const comments = await staffCall<unknown>(
-      "portal.patient.comments",
-      undefined,
-      { http: "GET", query },
-    );
-    const activity = await staffCall<unknown>(
-      "portal.patient.activity",
-      undefined,
-      { http: "GET", query },
-    );
+    const comments =
+      section === "activity"
+        ? { data: empty, finish: undefined }
+        : await staffCall<unknown>("portal.patient.comments", undefined, {
+            http: "GET",
+            query: query(section === "comments"),
+          });
+    const activity =
+      section === "comments"
+        ? { data: emptyActivity, finish: undefined }
+        : await staffCall<unknown>("portal.patient.activity", undefined, {
+            http: "GET",
+            query: query(section === "activity"),
+          });
     const res = apiSuccess(mapFeed(comments.data, activity.data));
     res.headers.set("Cache-Control", "no-store");
-    return activity.finish(res);
+    const finish = (activity.finish ?? comments.finish) as
+      ((r: Response) => Response) | undefined;
+    return finish ? finish(res) : res;
   } catch (error) {
     return refuse(error);
   }

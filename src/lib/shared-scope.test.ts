@@ -521,7 +521,7 @@ describe("TC-SHR-012-18 logs and caching", () => {
 });
 
 describe("TC-SHR-012-06 timing", () => {
-  it("TC-SHR-012-06 the answer for an out-of-scope patient takes no longer than for a missing one (95th percentile within 25 ms over 200 samples)", async () => {
+  it("TC-SHR-012-06 the answer for an out-of-scope patient takes the same time as for a missing one (median within 10 ms over 200 samples)", async () => {
     as("E1");
     const time = async (id: string) => {
       const t = performance.now();
@@ -536,9 +536,11 @@ describe("TC-SHR-012-06 timing", () => {
       foreign.push(await time("FXO-0999"));
       missing.push(await time("FXO-7777"));
     }
-    const p95 = (xs: number[]) =>
-      [...xs].sort((a, b) => a - b)[Math.ceil(xs.length * 0.95) - 1];
-    expect(Math.abs(p95(foreign) - p95(missing))).toBeLessThanOrEqual(25);
+    // The median, not the tail: a busy machine adds spikes to either side, but a real
+    // difference between the two answers shows in every sample.
+    const median = (xs: number[]) =>
+      [...xs].sort((a, b) => a - b)[Math.floor(xs.length / 2)];
+    expect(Math.abs(median(foreign) - median(missing))).toBeLessThanOrEqual(10);
   });
 });
 

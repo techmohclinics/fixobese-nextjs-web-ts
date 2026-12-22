@@ -932,7 +932,7 @@ export const UI_LABEL = {
     "Strength is mandatory (a number above 0, up to 1000).",
   ENDO_DOSAGE_ROW_TIME_ERROR: "Enter a time as HH:MM, 00:00 to 23:59.",
   ENDO_DOSAGE_ROW_TIME_DUPLICATE: "{time} is listed twice.",
-  ENDO_DOSAGE_ADD_ROW: "Add Row",
+  ENDO_DOSAGE_ADD_ROW: "Add row",
   ENDO_DOSAGE_REMOVE_ROW_ARIA: "Remove time row {n}",
   ENDO_LABTESTS_TITLE: "Lab tests",
   ENDO_LABTESTS_SUBTITLE:
@@ -2456,6 +2456,9 @@ export const UI_LABEL = {
   PATIENT_OASIS_CHANGE_UP_ONE_LABEL: "↑ 1 point",
   ADMIN_PROFILE_PACKAGE_ENDS_IN_ONE_LABEL: "Ends in 1 day",
   ENDO_PRESCRIBE_CURRENT_UNTIL: " · until {date}",
+  ENDO_PRESCRIBE_VIEWER_DETAILS: "{patient} · {date}",
+  PATIENT_COMMENTS_LOAD_ERROR: "Comments and activity could not be loaded.",
+  ENDO_DOSAGE_REMOVE_ROW_LABEL: "✕",
 } as const;
 
 export type UiLabelKey = keyof typeof UI_LABEL;

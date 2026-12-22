@@ -409,6 +409,10 @@ describe("END-019 issue", () => {
       ],
     });
     expect(screen.getByRole("button", { name: "View PDF" })).toBeVisible();
+    // The viewer opens by itself and names the patient and the date (FRD 6.5, 6.6).
+    expect(
+      await screen.findByText(/Anita Shah · \d{2} \w{3} \d{4}/),
+    ).toBeVisible();
     expect(within(row()).getByLabelText("Medication")).toHaveValue("");
     expect(screen.getByLabelText("Note for the patient")).toHaveValue("");
   });
@@ -613,5 +617,21 @@ describe("END-013 and END-017 leaving, locking and checking before sending", () 
     const stored = JSON.stringify({ ...localStorage, ...sessionStorage });
     expect(stored).not.toContain("Metformin");
     expect(stored).not.toContain("Secret note");
+  });
+});
+
+describe("FRD 6.2 and 6.4 typing limits", () => {
+  it("TC-END-017-14 Instructions stop at 200 characters and the note at 1000", async () => {
+    serve();
+    show();
+    await screen.findByText("Drug prescription");
+    expect(within(row()).getByLabelText("Instructions")).toHaveAttribute(
+      "maxlength",
+      "200",
+    );
+    expect(screen.getByLabelText("Note for the patient")).toHaveAttribute(
+      "maxlength",
+      "1000",
+    );
   });
 });

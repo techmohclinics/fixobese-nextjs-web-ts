@@ -24,7 +24,7 @@ export const issueRowSchema = z.object({
   weeklyDay: text(20),
   whenToTake: text(40),
   changeType: z.enum(CHANGE_TYPES).nullish(),
-  instructions: text(500),
+  instructions: text(200),
   stopReason: text(60),
   stopReasonOther: text(140),
 });
@@ -34,7 +34,7 @@ export const issueInputSchema = z.object({
     .string()
     .regex(/^\d{4}-\d{2}-\d{2}$/)
     .nullish(),
-  note: text(5000),
+  note: text(1000),
   /** Ticket from the attachment upload step. */
   attachment: text(4000),
   rows: z.array(issueRowSchema).max(30),
