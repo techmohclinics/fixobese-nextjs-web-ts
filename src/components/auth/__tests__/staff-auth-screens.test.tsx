@@ -119,6 +119,34 @@ describe("TC-FND-008 verify screen", () => {
     expect(calls).not.toHaveBeenCalled();
   });
 
+  it("TC-FND-008-13 an empty code asks 'Please enter One-time code' and sends nothing", async () => {
+    const user = userEvent.setup();
+    const calls = vi.fn();
+    server.use(
+      http.post(
+        `${ORIGIN}/api/auth/verify`,
+        () => (calls(), ok({ role: "dietitian" })),
+      ),
+    );
+    renderWithProviders(<VerifyForm resendIn={30} />);
+    await user.click(screen.getByRole("button", { name: "Verify" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "Please enter One-time code",
+    );
+    expect(calls).not.toHaveBeenCalled();
+  });
+
+  it("TC-FND-008-14 a reload counts the resend wait from when the code was sent", () => {
+    const sent = 1_000_000;
+    expect(parseMask("+91 98••• ••657|30|" + sent, sent + 12_000)).toEqual({
+      mask: "+91 98••• ••657",
+      resendIn: 18,
+    });
+    expect(
+      parseMask("+91 98••• ••657|30|" + sent, sent + 45_000).resendIn,
+    ).toBe(0);
+  });
+
   it("TC-FND-008-05 a wrong code shows the message with attempts left, clears boxes and refocuses box 1", async () => {
     const user = userEvent.setup();
     server.use(

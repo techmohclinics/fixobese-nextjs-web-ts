@@ -40,7 +40,7 @@ export function setChallenge(
   res.cookies.set(COOKIE.challenge, challenge.challenge_id, opts);
   res.cookies.set(
     COOKIE.challengeMask,
-    `${challenge.masked_mobile}|${challenge.resend_in}`,
+    `${challenge.masked_mobile}|${challenge.resend_in}|${Date.now()}`,
     opts,
   );
   res.cookies.set(COOKIE.challengePortal, portal, opts);

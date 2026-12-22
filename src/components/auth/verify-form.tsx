@@ -78,6 +78,12 @@ export default function VerifyForm({ resendIn }: { resendIn: number }) {
     event.preventDefault();
     setError("");
     setNotice("");
+    if (boxes.every((b) => !b))
+      return setError(
+        getUiLabel("COMMON_VALIDATION_ENTER", {
+          field: getUiLabel("AUTH_OTP_GROUP_ARIA"),
+        }),
+      );
     if (boxes.some((b) => !b))
       return setError(getUiLabel("AUTH_OTP_INCOMPLETE_ERROR"));
     try {

@@ -16,7 +16,18 @@ export function fillBoxes(boxes: string[], start: number, pasted: string) {
 }
 
 /** "+91 98••• ••657" style mask comes from the server; never rebuild it from a number. */
-export const parseMask = (cookie: string | undefined) => {
-  const [mask = "", resend = "30"] = (cookie ?? "").split("|");
-  return { mask, resendIn: Number(resend) || 30 };
+export const parseMask = (
+  cookie: string | undefined,
+  now: number = Date.now(),
+) => {
+  const [mask = "", resend = "30", sentAt = ""] = (cookie ?? "").split("|");
+  const wait = Number(resend);
+  const total = Number.isFinite(wait) && wait > 0 ? wait : 30;
+  const sent = Number(sentAt);
+  // A page reload counts from when the code was sent, not from 30 again.
+  const resendIn =
+    sentAt && Number.isFinite(sent)
+      ? Math.max(0, Math.ceil(total - (now - sent) / 1000))
+      : total;
+  return { mask, resendIn };
 };

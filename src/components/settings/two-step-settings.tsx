@@ -111,6 +111,12 @@ export default function TwoStepSettings({ initialOn }: { initialOn: boolean }) {
   async function enable(event: FormEvent) {
     event.preventDefault();
     setError("");
+    if (boxes.every((b) => !b))
+      return setError(
+        getUiLabel("COMMON_VALIDATION_ENTER", {
+          field: getUiLabel("AUTH_OTP_GROUP_ARIA"),
+        }),
+      );
     if (boxes.some((b) => !b))
       return setError(getUiLabel("AUTH_OTP_INCOMPLETE_ERROR"));
     try {
