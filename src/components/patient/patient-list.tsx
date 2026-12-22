@@ -17,6 +17,7 @@ import {
   type PatientList as PatientListData,
   type PatientRow,
 } from "@/lib/patient";
+import { daysSince } from "@/lib/patient/datetime";
 import type { ListParams } from "@/lib/list-state";
 import { cn } from "@/lib/utils";
 import Badge from "@/components/ui/badge";
@@ -216,6 +217,20 @@ export default function PatientList({
       ]
     : [];
 
+  /** "Persistent nausea · 3 days": the days are counted from the day the flag opened. */
+  const flagText = (flag: NonNullable<PatientRow["flag"]>) => {
+    const reasons = flag.reasons.join(", ");
+    const days = daysSince(flag.since, new Date());
+    if (!days) return reasons;
+    return getUiLabel("ENDO_FLAGS_ENTRY_TEXT", {
+      effect: reasons,
+      duration:
+        days === 1
+          ? getUiLabel("ENDO_FLAGS_DURATION_ONE_DAY")
+          : getUiLabel("ENDO_FLAGS_DURATION_DAYS", { n: days }),
+    });
+  };
+
   const rowHref = (row: PatientRow) =>
     `${
       pendingBase && row.onboarding.status !== "COMPLETE"
@@ -312,7 +327,7 @@ export default function PatientList({
             })}
             variant="destructive"
           >
-            {row.flag.reasons.join(", ")}
+            {flagText(row.flag)}
           </Badge>
         ) : (
           getUiLabel("PATIENT_VALUE_NONE_LABEL")

@@ -134,6 +134,14 @@ describe("END-030 Endocrinologist permission matrix", () => {
     );
   });
 
+  it("TC-END-030-08 My Patients keeps the Activity plan column off the Endocrinologist's list", () => {
+    const page = readFileSync(
+      join(process.cwd(), "src/app/(portal)/(shared)/patients/page.tsx"),
+      "utf8",
+    );
+    expect(page).toMatch(/portals\[0\] !== "endocrinologist"/);
+  });
+
   it("TC-END-030-03 every 'No' write is refused by the server as a generic 403, never as a success", async () => {
     const writes: [string, string, unknown][] = [
       [

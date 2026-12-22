@@ -289,9 +289,40 @@ describe("guide v2 list changes", () => {
         }),
       ]),
     );
+    vi.useFakeTimers({
+      toFake: ["Date"],
+      now: new Date("2026-12-16T09:00:00Z"),
+    });
     show();
-    const flag = await screen.findByText("Persistent nausea, Very bad mood");
+    const flag = await screen.findByText(
+      "Persistent nausea, Very bad mood · 3 days",
+    );
+    vi.useRealTimers();
     expect(flag).toHaveAttribute("title", "Open since 2026-12-13");
     expect(screen.getByText("Skipped by patient")).toBeVisible();
+  });
+});
+
+describe("flag days", () => {
+  it("TC-SHR-001-31 counts the flag's days in clinic time: today shows none, yesterday '1 day'", async () => {
+    navigation.reset("/patients");
+    request.mockResolvedValue(
+      result([
+        row({ flag: { reasons: ["Low mood"], since: "2026-12-16" } }),
+        row({
+          id: "FXO-0014",
+          name: "Meera Iyer",
+          flag: { reasons: ["Nausea"], since: "2026-12-15" },
+        }),
+      ]),
+    );
+    vi.useFakeTimers({
+      toFake: ["Date"],
+      now: new Date("2026-12-16T09:00:00Z"),
+    });
+    show();
+    expect(await screen.findByText("Low mood")).toBeVisible();
+    expect(screen.getByText("Nausea · 1 day")).toBeVisible();
+    vi.useRealTimers();
   });
 });

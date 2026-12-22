@@ -144,3 +144,31 @@ export function formatClinicDateTime(
   const p = partsOf(instant, timeZone);
   return `${pad(p.day)} ${p.month} ${p.year}, ${time(p)}`;
 }
+
+/**
+ * Whole calendar days from a `YYYY-MM-DD` date (or an ISO time) to today in the clinic
+ * timezone; null when the value can't be read or lies in the future.
+ */
+export function daysSince(
+  since: string,
+  now: Date,
+  timeZone = CLINIC_TIMEZONE,
+): number | null {
+  const iso = /^\d{4}-\d{2}-\d{2}/.test(since) ? since.slice(0, 10) : null;
+  const then = iso
+    ? Date.UTC(+iso.slice(0, 4), +iso.slice(5, 7) - 1, +iso.slice(8, 10))
+    : null;
+  if (then === null || Number.isNaN(then)) return null;
+  const today = new Intl.DateTimeFormat("en-CA", {
+    timeZone,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(now);
+  const days = Math.round(
+    (Date.UTC(+today.slice(0, 4), +today.slice(5, 7) - 1, +today.slice(8, 10)) -
+      then) /
+      86_400_000,
+  );
+  return days < 0 ? null : days;
+}

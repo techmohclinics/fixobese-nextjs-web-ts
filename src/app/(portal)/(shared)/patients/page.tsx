@@ -12,7 +12,11 @@ export default function Page() {
           addHref={can(me, "patient.create") ? "/patients/new" : undefined}
           clinicLabel={me.clinics.map((c) => c.name).join(" / ")}
           detailsBase="/patients"
-          showActivityPlan={can(me, "workout_plan.view")}
+          // The Endocrinologist's list has the six FRD columns; the Activity plan column is for
+          // staff whose portal is not the Endocrinologist's.
+          showActivityPlan={
+            can(me, "workout_plan.view") && portals[0] !== "endocrinologist"
+          }
           // The clinic finishes onboarding steps 6-7 in the assessment record (ADM-020).
           pendingBase={portals.includes("admin") ? "/onboarding" : undefined}
         />
