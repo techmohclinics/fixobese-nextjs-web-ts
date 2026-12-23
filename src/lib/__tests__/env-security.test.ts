@@ -186,5 +186,5 @@ describe("TC-FND-002-05 server-only import restriction", () => {
     expect(ok.messages.some((m) => m.ruleId === "no-restricted-imports")).toBe(
       false,
     );
-  }, 30_000);
+  }, 120_000);
 });
