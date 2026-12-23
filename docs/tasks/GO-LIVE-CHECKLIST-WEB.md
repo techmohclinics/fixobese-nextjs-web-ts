@@ -23,7 +23,7 @@ Scope: the web portals only (mobile, ERP, DevOps are tracked elsewhere). Built f
 ## 2. Must finish before going live (ours)
 
 - [x] **FND-011** Session lifecycle (built 2026-12-23; do the browser-restart check on dev).
-- [x] **END-013** Prescribe screen shell and **END-017** validation messages (built 2026-12-23). Still needed: clinical sign-off on the proposed message wording.
+- [x] **END-013** Prescribe screen shell and **END-017** validation messages (built 2026-12-23). Still needed: clinical sign-off on the proposed message wording (review sheet ready: `docs/tasks/CLINICAL-SIGNOFF-PRESCRIBE-WORDING.md`, waiting on a clinician).
 - [x] **SHR-012** scope isolation tests (25 fixture tests, "scope lost" signal built 2026-12-23). Still needed: the run against the real dev ERP.
 - [x] **SHR-011 / END-029** data adapters: checked against the code and closed on 2026-12-23. The fixture adapter was dropped by decision; the real-ERP run is still to do.
 - [x] **ADM-010** Mark patient active/inactive (built 2026-12-23; the ERP guide says the flag only drives lists and filters).
