@@ -6,7 +6,7 @@
 | Portal | Shared (test suite) |
 | Type | Task |
 | Priority | P0 |
-| Initial status | IN PROGRESS (API-level suite done; browser, timing and CI parts open) |
+| Initial status | READY FOR REVIEW (browser, ERP-side audit, sandbox and CI parts open) |
 | Blocked by | OD-1 for the final sandbox run (fixture-based suite can start earlier) |
 | Depends on | SHR-001..SHR-011 |
 | FRD reference | Endo §3.2, §11; Dietitian §4.2, §12; Gym Trainer §1.2 ('assigned to them at the signed-in clinic'), §3; DEVELOPMENT_PLAN §2, §6, §8 |
@@ -82,3 +82,9 @@ Added to `src/lib/shared-scope.test.ts` (now 22 tests), all fixture-based:
 Finding (not fixed): AC-6 asks the open page to flip to not-found when a section refetch is refused. `PatientDetails` does this only for its own overview load; the tabs (Records, Medicines, Activity, Food log) show their own per-section error with Try again instead. Nothing leaks, because the ERP answers 404, but the page does not flip and caches are not purged. Fixing it means a shared "scope lost" signal from every tab; say if you want it.
 
 Still open: the browser tests for direct URLs and for scope change on an open page (AC-4, AC-6, AC-7; no browser harness with a fake ERP yet), denied-write audit entries (AC-16, ERP side), the run against the real sandbox, and the matrix report (AC-18, CI is DevOps work).
+
+## Completed (2026-12-23)
+- **AC-6 and AC-7 (scope lost while a page is open):** any section call under `/api/patients/<id>/...` that comes back 404 (Records, Medicines, Activity, Food log, a comment post) now tells the open Patient Details page (`src/lib/api/scope-lost.ts`). The page re-checks the patient; if that is also refused (not found or forbidden) it drops all patient data and shows the same not-found state as an unknown patient. A missing file or row for a patient still in scope does not flip the page, and a refusal for another patient is ignored. Tests TC-SHR-012-20 to 22.
+- **AC-4:** covered at component level (TC-SHR-002-07: not-found and forbidden look the same and show no patient data) and by the route tests; the browser HAR check is not done.
+- **Still open, not ours or needs tools:** Playwright direct-URL and two-session runs (no browser harness with a fake ERP), AC-16 audit entries of denied writes (ERP side), AC-18 CI job and matrix report (DevOps), and the run against the real ERP sandbox. The suite checks the portal's behaviour, not the ERP's scope rules.
+

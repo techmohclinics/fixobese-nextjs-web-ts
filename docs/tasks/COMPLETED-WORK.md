@@ -7,13 +7,13 @@ Generated 2026-12-23 from the task files (`python docs/tasks/build-completed.py`
 | Portal | Tasks | Built | In progress | Blocked or waiting | Not started | Cancelled | Test cases in built tasks |
 | --- | --: | --: | --: | --: | --: | --: | --: |
 | Foundation and sign-in (all portals) | 19 | 19 | 0 | 0 | 0 | 0 | 239 |
-| Shared patient screens (used by all portals) | 15 | 13 | 1 | 0 | 1 | 0 | 195 |
+| Shared patient screens (used by all portals) | 15 | 14 | 0 | 0 | 1 | 0 | 215 |
 | Endocrinologist portal | 31 | 26 | 1 | 2 | 2 | 0 | 316 |
 | Admin / Support portal | 141 | 96 | 4 | 21 | 4 | 16 | 767 |
 | Hardening and release (all portals) | 11 | 0 | 4 | 1 | 6 | 0 | 0 |
 | Dietitian portal | 30 | 0 | 0 | 17 | 13 | 0 | 0 |
 | Personal Trainer portal | 32 | 0 | 0 | 9 | 23 | 0 | 0 |
-| **Total** | **279** | **154** | **10** | **50** | **49** | **16** | **1517** |
+| **Total** | **279** | **155** | **9** | **50** | **49** | **16** | **1537** |
 
 The Dietitian and Personal Trainer portals have not been started (by decision). Their screens are listed in the task files but nothing is built yet.
 
@@ -77,7 +77,7 @@ The Dietitian and Personal Trainer portals have not been started (by decision). 
 
 | Module | Built | Of | Test cases |
 | --- | --: | --: | --: |
-| SHR-E1 | 13 | 15 | 195 |
+| SHR-E1 | 14 | 15 | 215 |
 
 #### SHR-E1
 
@@ -95,6 +95,7 @@ The Dietitian and Personal Trainer portals have not been started (by decision). 
 | SHR-009b | Medicines tab: Dose history | P0 | 16 |  |
 | SHR-009c | Medicine status, step and schedule calculation library (with unit tests) | P0 | 16 |  |
 | SHR-010 | Consultations list and actions (Endocrinologist and Dietitian) | P0 | 21 |  |
+| SHR-012 | Shared-surface authorization and scope isolation tests | P0 | 20 |  |
 | SHR-013 | Shared patient domain helpers and formatters | P0 | 11 |  |
 
 ### Endocrinologist portal
@@ -371,7 +372,6 @@ The Dietitian and Personal Trainer portals have not been started (by decision). 
 
 | Portal | ID | Task | Why it is not finished |
 | --- | --- | --- | --- |
-| Shared patient screens (used by all portals) | SHR-012 | Shared-surface authorization and scope isolation tests |  |
 | Endocrinologist portal | END-029 | Endocrinologist ERPNext adapters |  |
 | Hardening and release (all portals) | HRD-003 | Accessibility audit and fixes | Automated axe pass on what was built since 2026-12-17 (jsdom, contrast and region rules off): appointment details dialog (read view with a paired visit and a past visit, Change date or time panel,… |
 | Hardening and release (all portals) | HRD-005 | Visual regression snapshots (shell and component showcase) | Built the showcase half: playwright.visual.config.ts and npm run test:visual (1440x900 and 390x844, light only, animations off, locale en-IN, Asia/Kolkata, clock frozen at 2026-12-08T09:15Z,… |
