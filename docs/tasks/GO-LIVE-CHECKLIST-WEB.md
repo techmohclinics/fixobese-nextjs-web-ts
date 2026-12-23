@@ -26,7 +26,7 @@ Scope: the web portals only (mobile, ERP, DevOps are tracked elsewhere). Built f
 - [x] **END-013** Prescribe screen shell and **END-017** validation messages (built 2026-12-23). Still needed: clinical sign-off on the proposed message wording.
 - [x] **SHR-012** scope isolation tests (25 fixture tests, "scope lost" signal built 2026-12-23). Still needed: the run against the real dev ERP.
 - [x] **SHR-011 / END-029** data adapters: checked against the code and closed on 2026-12-23. The fixture adapter was dropped by decision; the real-ERP run is still to do.
-- [ ] **ADM-010** Mark patient active/inactive: needs the business rule (what deactivation changes).
+- [x] **ADM-010** Mark patient active/inactive (built 2026-12-23; the ERP guide says the flag only drives lists and filters).
 - [ ] **ADM-097 to 099** journey and authorization suites (in progress).
 - [ ] Run the **full test suite** once (last full run was before the booking, W3, W13, W6 and reset-link changes).
 - [ ] Run the **client/server import check** and a real **smoke test on dev** (sign-in, 2-step, My Patients, patient details, booking, prescribe, notifications).

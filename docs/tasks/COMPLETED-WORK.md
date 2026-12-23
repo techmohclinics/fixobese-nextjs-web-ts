@@ -9,11 +9,11 @@ Generated 2026-12-23 from the task files (`python docs/tasks/build-completed.py`
 | Foundation and sign-in (all portals) | 19 | 19 | 0 | 0 | 0 | 0 | 239 |
 | Shared patient screens (used by all portals) | 15 | 15 | 0 | 0 | 0 | 0 | 232 |
 | Endocrinologist portal | 31 | 27 | 0 | 2 | 2 | 0 | 327 |
-| Admin / Support portal | 141 | 96 | 4 | 21 | 4 | 16 | 767 |
+| Admin / Support portal | 141 | 97 | 4 | 21 | 3 | 16 | 774 |
 | Hardening and release (all portals) | 11 | 0 | 4 | 1 | 6 | 0 | 0 |
 | Dietitian portal | 30 | 0 | 0 | 17 | 13 | 0 | 0 |
 | Personal Trainer portal | 32 | 0 | 0 | 9 | 23 | 0 | 0 |
-| **Total** | **279** | **157** | **8** | **50** | **48** | **16** | **1565** |
+| **Total** | **279** | **158** | **8** | **50** | **47** | **16** | **1572** |
 
 The Dietitian and Personal Trainer portals have not been started (by decision). Their screens are listed in the task files but nothing is built yet.
 
@@ -162,7 +162,7 @@ The Dietitian and Personal Trainer portals have not been started (by decision). 
 | A1 Today and home | 3 | 4 | 25 |
 | A11 Admin notifications and audit | 1 | 2 | 8 |
 | A2 Roles, capabilities and portal access | 3 | 4 | 24 |
-| A3 Patients list extras and Add patient | 5 | 6 | 45 |
+| A3 Patients list extras and Add patient | 6 | 6 | 52 |
 | A4 Patient details: admin cards and actions | 5 | 5 | 35 |
 | A5 Onboarding assessment record (OASIS, 7 steps) | 9 | 9 | 64 |
 | A7 Patient details: Profile & settings tab | 6 | 6 | 46 |
@@ -206,6 +206,7 @@ The Dietitian and Personal Trainer portals have not been started (by decision). 
 | ID | What was built | Priority | Test cases | Delivery note |
 | --- | --- | --- | --: | --- |
 | ADM-009 | Admin Patients list: Add patient button and row routing | P1 | 8 |  |
+| ADM-010 | Mark a patient active or inactive | P2 | 7 |  |
 | ADM-011 | Add patient: patient details section | P0 | 10 |  |
 | ADM-012 | Add patient: clinic-only details and Medical History tab | P1 | 9 |  |
 | ADM-013 | Add patient: save, WhatsApp app link and next step | P0 | 10 |  |

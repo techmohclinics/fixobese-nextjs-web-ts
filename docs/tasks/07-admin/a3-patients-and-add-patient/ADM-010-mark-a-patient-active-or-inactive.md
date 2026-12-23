@@ -6,8 +6,8 @@
 | Portal | Admin / Support (Admin, Super-admin, Counsellor) |
 | Type | Feature |
 | Priority | P2 |
-| Initial status | TO DO |
-| Blocked by | Business rule for what deactivation changes (Open question 1) |
+| Initial status | READY FOR REVIEW |
+| Blocked by | none (the ERP guide answers open question 1) |
 | Depends on | SHR-002, SHR-011, ADM-005 |
 | FRD reference | FRD_Fixobese_Admin_Super_admin_Portal 3.2 (Status read-only 'Active' for a new patient), 2.1 (Status Active/Inactive); ERP guide portal.patient.set_active |
 
@@ -48,3 +48,12 @@
 | TC-ADM-010-05 | Authz | P0 | User without patient.set_active | Open header; call BFF route | Button absent; BFF 403 | AC-5 |
 | TC-ADM-010-06 | Component | P1 | Slow response | Double-click Confirm | One request | AC-6 |
 | TC-ADM-010-LBL | Unit | P2 | none | Label check | Every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; rendering the screen with each label replaced by its key shows no hard-coded English text; a missing key fails the label check | all |
+
+## Built (2026-12-23)
+
+- **Business rule (open question 1) answered by the ERP guide:** `portal.patient.set_active` marks a patient active or inactive "for lists and filters. Inactive patients keep the app." The flag changes nothing else: no appointment is cancelled, the app account stays. The same state sent twice is a no-op and writes no audit. **Open question 2:** the endpoint takes no reason, so none is asked.
+- Route `POST /api/patients/<id>/active` (`{active: boolean}`; patient only from the path; out of scope is the same 404 as unknown; capability refusal is 403). Button `set-active-button.tsx` in the Patient Details header, shown with `patient.set_active`, with a confirmation dialog that names the patient. The badge flips only after the ERP answers (the page reloads the patient), and a toast confirms. A refusal shows a plain error and changes nothing; Confirm is disabled while sending.
+- Labels differ from the card: the title, body and toast are split into active and inactive keys so the sentence never uses a placeholder for the word "active/inactive" (nine `ADMIN_PATIENT_*` keys). The inactive dialog says the patient keeps the app.
+- The Patients list loads its rows every time it opens, so it shows the new state when you go back; it is not kept in a cache.
+- Tests: TC-ADM-010-01 to 08 (`set-active-button.test.tsx`, `set-active-routes.test.ts`, `patient-details.test.tsx`); the route is in the authz matrix and the write-route scan.
+
