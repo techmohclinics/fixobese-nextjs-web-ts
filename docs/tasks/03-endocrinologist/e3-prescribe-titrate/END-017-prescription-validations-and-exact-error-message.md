@@ -7,7 +7,7 @@
 | Type | Feature |
 | Priority | P0 |
 | Initial status | READY FOR REVIEW |
-| Blocked by | Clinical sign-off on proposed wording for messages the FRD does not quote |
+| Blocked by | none (wording approved 2026-12-23) |
 | Depends on | END-014, END-015, END-016, END-023 |
 | FRD reference | Endocrinologist.txt 6.2, 6.3, 6.5 (Validations); DEVELOPMENT_PLAN 6 |
 
@@ -77,5 +77,5 @@
 
 ## Completed (2026-12-23)
 - AC-10 (stale course): the ERP has no separate stale code, but it checks the same rules again when issuing. If our form passed and the ERP then answers with a `change_type` error ("already ongoing" / "no ongoing course"), the medicines changed since the page loaded. The screen reloads the Current lines, keeps every entry, shows the ERP's row message and the banner "This patient's medicines changed while you were prescribing. Check the Current lines and issue again." (TC-END-017-10).
-- Still open (not code): clinical sign-off on the proposed wording (a catalogue edit if it changes). Not checked in a browser or against the real ERP.
+- Wording signed off 2026-12-23, no changes. Still open (not code): browser and real-ERP check. Not checked in a browser or against the real ERP.
 
