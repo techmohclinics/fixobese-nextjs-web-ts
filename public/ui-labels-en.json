@@ -9182,5 +9182,13 @@
   "ADMIN_MEDSET_LOAD_ERROR": {
     "type": "STRING",
     "value": "Medication settings can't be loaded. Try again."
+  },
+  "ADMIN_PLAN_NOT_RUNNING": {
+    "type": "STRING",
+    "value": "Only a plan that is running today can be ended or extended."
+  },
+  "ADMIN_PLAN_ALREADY_ENDED": {
+    "type": "STRING",
+    "value": "This plan has already ended."
   }
 }

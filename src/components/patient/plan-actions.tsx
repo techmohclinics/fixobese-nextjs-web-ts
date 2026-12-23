@@ -13,6 +13,7 @@ import {
 } from "@/lib/patient/plan-manage-rules";
 import type { PlainUiLabelKey } from "@/types";
 import { useToast } from "@/providers/toast-provider";
+import { refusalText } from "@/components/appointments/refusal";
 import { ActionDialog, failText } from "@/components/records/record-actions";
 import Input from "@/components/ui/input";
 import Radio from "@/components/ui/radio";
@@ -71,7 +72,9 @@ export function EndPlanDialog({
       toast({ message: t("ADMIN_PLAN_END_DONE_TOAST"), tone: "success" });
       onDone();
     } catch (failure) {
-      setError(failText(t, failure, "ADMIN_PLAN_END_ERROR"));
+      setError(
+        refusalText(failure, t) ?? failText(t, failure, "ADMIN_PLAN_END_ERROR"),
+      );
     } finally {
       setBusy(false);
     }
@@ -156,7 +159,10 @@ export function ExtendPlanDialog({
       toast({ message: t("ADMIN_PLAN_EXTEND_DONE_TOAST"), tone: "success" });
       onDone();
     } catch (failure) {
-      setError(failText(t, failure, "ADMIN_PLAN_EXTEND_ERROR"));
+      setError(
+        refusalText(failure, t) ??
+          failText(t, failure, "ADMIN_PLAN_EXTEND_ERROR"),
+      );
     } finally {
       setBusy(false);
     }

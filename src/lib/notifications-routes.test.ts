@@ -161,8 +161,39 @@ describe("TC-FND-014-13 link to target", () => {
     expect(targetFromErpLink("/counselling-sessions").type).toBe(
       "counselling_sessions",
     );
+    expect(targetFromErpLink("/patients/FXO-0012")).toEqual({
+      type: "patient",
+      target: { id: "FXO-0012" },
+    });
+    expect(targetFromErpLink("/patients/FXO-0012?tab=medicines")).toEqual({
+      type: "patient_medicines",
+      target: { id: "FXO-0012" },
+    });
+    expect(targetFromErpLink("/patients/FXO-0012?tab=x").type).toBe("unknown");
+    expect(targetFromErpLink("/patients/..").type).toBe("unknown");
     expect(targetFromErpLink(null).type).toBe("none");
     expect(targetFromErpLink("https://evil.test/x").type).toBe("unknown");
+  });
+
+  it("TC-FND-014-15 patient notices open the patient, and prescriptions the Medicines tab (guide v5 W6)", () => {
+    const n = (link: string) =>
+      ({
+        id: "N",
+        title: "",
+        description: "",
+        createdAt: "",
+        read: false,
+        ...targetFromErpLink(link),
+      }) as never;
+    expect(
+      resolveNotificationTarget(n("/patients/FXO-0012"), "endocrinologist"),
+    ).toBe("/patients/FXO-0012");
+    expect(
+      resolveNotificationTarget(
+        n("/patients/FXO-0012?tab=medicines"),
+        "endocrinologist",
+      ),
+    ).toBe("/patients/FXO-0012?tab=medicines");
   });
 
   it("TC-FND-014-14 opens the right screen for each portal, or nothing", () => {

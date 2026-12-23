@@ -22,3 +22,14 @@ describe("guide v5 W9 slot refusals", () => {
       expect(text(plain)).toBe("That slot was just taken — pick another time");
   });
 });
+
+describe("guide v5 workout plan refusals", () => {
+  it("TC-ADM-086-20 a plan that is not running or already ended says so", () => {
+    expect(refusalText({ code: "workout_plan_not_running" }, getUiLabel)).toBe(
+      "Only a plan that is running today can be ended or extended.",
+    );
+    expect(refusalText({ code: "workout_plan_ended" }, getUiLabel)).toBe(
+      "This plan has already ended.",
+    );
+  });
+});

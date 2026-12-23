@@ -2499,6 +2499,8 @@ export const UI_LABEL = {
   ADMIN_MEDSET_ON: "On",
   ADMIN_MEDSET_OFF: "Off",
   ADMIN_MEDSET_LOAD_ERROR: "Medication settings can't be loaded. Try again.",
+  ADMIN_PLAN_NOT_RUNNING: "Only a plan that is running today can be ended or extended.",
+  ADMIN_PLAN_ALREADY_ENDED: "This plan has already ended.",
 } as const;
 
 export type UiLabelKey = keyof typeof UI_LABEL;

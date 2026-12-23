@@ -34,6 +34,9 @@ type TargetBuilder = (id: string, role: PortalRole) => string | null;
  */
 export const NOTIFICATION_TARGETS: Record<string, TargetBuilder | undefined> = {
   patient: (id) => `/patients/${encodeURIComponent(id)}`,
+  // Prescriptions and stopped medicines open the patient's Medicines tab (guide v5, W6).
+  patient_medicines: (id) =>
+    `/patients/${encodeURIComponent(id)}?tab=medicines`,
   consultation: (id) => `/consultations/${encodeURIComponent(id)}`,
   diet_review: (id) => `/diet-reviews/${encodeURIComponent(id)}`,
   wellbeing_flag: (id) => `/wellbeing-flags/${encodeURIComponent(id)}`,
@@ -61,14 +64,21 @@ export function resolveNotificationTarget(
 }
 
 /**
- * The ERP gives a route path in `link` (guide 2026-12-14): `/appointments/<id>`
- * or `/counselling-sessions`, or nothing. Map it to a type and target.
+ * The ERP gives a route path in `link` (guide 2026-12-14, v5): `/appointments/<id>`,
+ * `/patients/<id>`, `/patients/<id>?tab=medicines` or `/counselling-sessions`, or nothing. Map it to a type and target.
  */
 export function targetFromErpLink(link: string | null | undefined) {
   if (!link) return { type: "none" } as const;
   const visit = /^\/appointments\/([^/?#]+)$/.exec(link);
   if (visit && visit[1] !== "." && visit[1] !== "..")
     return { type: "appointment", target: { id: visit[1] } } as const;
+  // Flags, lab values and referrals: `/patients/<patient>`; prescriptions: `...?tab=medicines`.
+  const patient = /^\/patients\/([^/?#]+)(\?tab=medicines)?$/.exec(link);
+  if (patient && patient[1] !== "." && patient[1] !== "..")
+    return {
+      type: patient[2] ? "patient_medicines" : "patient",
+      target: { id: decodeURIComponent(patient[1]) },
+    } as const;
   if (link === "/counselling-sessions")
     return { type: "counselling_sessions", target: { id: "list" } } as const;
   return { type: "unknown" } as const;

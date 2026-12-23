@@ -53,6 +53,10 @@ export function refusalText(
       return t("ADMIN_TRAINER_REQUESTS_NOT_OPEN", {
         status: details?.status ?? "",
       });
+    case "workout_plan_not_running":
+      return t("ADMIN_PLAN_NOT_RUNNING");
+    case "workout_plan_ended":
+      return t("ADMIN_PLAN_ALREADY_ENDED");
     case "conflict":
       return t("ERR_CONFLICT");
     default:
