@@ -1,6 +1,6 @@
 # Completed work: by portal and module
 
-Generated 2026-12-18 from the task files (`python docs/tasks/build-completed.py`). "Built" means the task status is READY FOR REVIEW: coded, tested and waiting for review. Nothing here is QA-signed or in production yet.
+Generated 2026-12-23 from the task files (`python docs/tasks/build-completed.py`). "Built" means the task status is READY FOR REVIEW: coded, tested and waiting for review. Nothing here is QA-signed or in production yet.
 
 ## 1. Summary by portal
 
@@ -9,11 +9,11 @@ Generated 2026-12-18 from the task files (`python docs/tasks/build-completed.py`
 | Foundation and sign-in (all portals) | 19 | 18 | 1 | 0 | 0 | 0 | 225 |
 | Shared patient screens (used by all portals) | 15 | 13 | 1 | 0 | 1 | 0 | 195 |
 | Endocrinologist portal | 31 | 24 | 3 | 2 | 2 | 0 | 291 |
-| Admin / Support portal | 141 | 95 | 4 | 22 | 4 | 16 | 762 |
+| Admin / Support portal | 141 | 96 | 4 | 21 | 4 | 16 | 767 |
 | Hardening and release (all portals) | 11 | 0 | 4 | 1 | 6 | 0 | 0 |
 | Dietitian portal | 30 | 0 | 0 | 17 | 13 | 0 | 0 |
 | Personal Trainer portal | 32 | 0 | 0 | 9 | 23 | 0 | 0 |
-| **Total** | **279** | **150** | **13** | **51** | **49** | **16** | **1473** |
+| **Total** | **279** | **151** | **13** | **50** | **49** | **16** | **1478** |
 
 The Dietitian and Personal Trainer portals have not been started (by decision). Their screens are listed in the task files but nothing is built yet.
 
@@ -164,7 +164,7 @@ The Dietitian and Personal Trainer portals have not been started (by decision). 
 | Lab values and body composition entry (Admin) | 2 | 2 | 16 |
 | Patient medicines (Admin view) | 3 | 5 | 22 |
 | Patient records and documents (Admin) | 10 | 12 | 80 |
-| Prescription masters and medication settings | 2 | 6 | 13 |
+| Prescription masters and medication settings | 3 | 6 | 18 |
 | S1 Appointments list and details | 7 | 7 | 56 |
 | S2 Book, change and cancel | 8 | 9 | 73 |
 | S3 Counselling sessions and call-backs | 4 | 6 | 36 |
@@ -289,6 +289,7 @@ The Dietitian and Personal Trainer portals have not been started (by decision). 
 | --- | --- | --- | --: | --- |
 | ADM-105 | Masters - Prescriptions page for Admin and Super-admin | P1 | 8 | The menu item 'Masters - Prescriptions' (masters.medications, Clinic group) already existed but its page did not, so it led to a 404. |
 | ADM-106 | Medicine slots master: list (Super-admin) | P1 | 5 | Reopened. |
+| ADM-109 | Medication settings: view page (Admin read-only) | P1 | 5 |  |
 
 #### S1 Appointments list and details
 
@@ -408,7 +409,6 @@ Details and the exact questions are in `ERP-QUESTIONS.md`.
 | Admin / Support portal | ADM-091 | Activity alerts for Admin: ending soon, finished, inactivity and audit view | OD-9 (owner of scheduled pushes and alerts); ERP B19 to B28; wellbeing/flag endpoints C23/C26/C27 not built |
 | Admin / Support portal | ADM-101 | Admin issuing prescriptions (decision and gating) | BA decision plus ERP: prescription.issue is held by the Endocrinologist only; prescriptions.issue refuses non-doctors (403 FORBIDDEN). No ERP task id yet. |
 | Admin / Support portal | ADM-104 | Medicines events: staff notifications and audit expectations | ERP: notification event types for 'Prescription issued' and 'Medicine stopped' (PENDING.md section 1, notification feed titles; no ERP task id yet) |
-| Admin / Support portal | ADM-109 | Medication settings: view page (Admin read-only) | ERP: no Medication settings endpoint documented (capability settings.medication; no ERP task id yet) |
 | Admin / Support portal | ADM-120 | Records notifications and audit expectations | ERP: notification event for 'patient uploaded a document' and confirmation of audit coverage (PENDING.md section 1; C29 for move/remove) |
 | Admin / Support portal | ADM-121 | Patient-deleted uploads: archived copy and history | ERP C29 (records lifecycle) and the patient app delete flow; no ERP task id for the archived copy |
 | Admin / Support portal | ADM-139 | Food notifications, no-log alert and audit expectations | ERP: notification event for 'patient has not logged food for 3 days' and nutrition audit events (C15 to C22; PENDING.md section 1; no task id yet) |

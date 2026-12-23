@@ -6,10 +6,12 @@
 | Portal | Admin / Support (and Super-admin by capability) |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | WAITING EXTERNAL |
-| Blocked by | ERP: no Medication settings endpoint documented (capability `settings.medication`; no ERP task id yet) |
+| Initial status | READY FOR REVIEW |
+| Blocked by | None. ERP guide v5 (W13, 2026-12-22) added `portal.medication_settings.medication_settings` under `medication_settings.view` (Business Admin, Clinic Admin). |
 | Depends on | FND-006, FND-012, SHR-009 |
 | FRD reference | FRD_Fixobese_Admin_Medicines_Dose_Titration_docx.txt 1.3, 5.4 |
+
+**Built (2026-12-23)** — `/medication-settings` reads `portal.medication_settings.medication_settings` through `GET /api/masters/medication-settings`; the menu item and page follow `medication_settings.view` (not `settings.medication`, which this card first assumed). Both Business Admin and Clinic Admin can read it. The page shows values as text, with no Save, since the ERP has no write.
 
 **Scope change (2026-12-15)** — Read-only view for Admin / Support only if the ERP adds a view capability (open question 2); the Super-admin edits in the ERP's portal.
 

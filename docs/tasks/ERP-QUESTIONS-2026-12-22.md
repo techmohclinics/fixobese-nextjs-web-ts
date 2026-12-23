@@ -1,26 +1,26 @@
 # Questions for the ERP team (2026-12-22)
 
-Open items from the web team. Answered questions from `ERP-ANSWERS-2026-12-17.md` are not repeated. Sections A to E come from the Endocrinologist FRD check and the earlier task notes; section F comes from the sign-in, 2-step verification, forgot-password and invite checks.
+Open items from the web team. Items marked "Answered in guide v5" were settled by the ERP guide of 2026-12-22 and are built or need nothing from the ERP team; do not send those. Answered questions from `ERP-ANSWERS-2026-12-17.md` are not repeated. Sections A to E come from the Endocrinologist FRD check and the earlier task notes; section F comes from the sign-in, 2-step verification, forgot-password and invite checks.
 
 ## A. Endocrinologist portal (from the FRD check)
 
-1. **Consultations, "Monthly visit 2 of 3" line.** You said `series_label` is null and we should show `uses`. The consultation rows don't document `uses`. Please confirm the field name, its shape and when it is sent.
+1. **Answered in guide v5 — `uses` and `trial` added (W2); built.** ~~**Consultations, "Monthly visit 2 of 3" line.** You said `series_label` is null and we should show `uses`. The consultation rows don't document `uses`. Please confirm the field name, its shape and when it is sent.~~
 2. **Menu and page gating by capability.** Please give the exact capability code for each Endocrinologist page: My Patients, Prescribe, Wellbeing flags, Referrals, Consultations, and the Medications, Dosage forms, Prescription dosage, Prescription duration and Lab tests masters. Our codes are guesses from the guide's defaults, and a wrong code would hide pages from real users.
-3. **Patient list, flag "· N days".** Each flag row sends only `reasons` and `since`. Can you add `days_open`, or should we work it out from `since` in clinic time?
-4. **Patient list, "Last updated" sort.** `patient.patients` has no sort parameter. Can you add `sort` (last updated, name, next visit)?
-5. **Prescribe, "Current:" line.** The card sends only dose text and steps as strings, so we can't pre-fill the weekly day or show the frequency. Can you send structured `frequency`, `weekly_day` and `until` on the ongoing course?
+3. **Answered in guide v5 — `flag.entries` (`{reason, days}`) added (W4); built.** ~~**Patient list, flag "· N days".** Each flag row sends only `reasons` and `since`. Can you add `days_open`, or should we work it out from `since` in clinic time?~~
+4. **Answered in guide v5 — `sort` added (W12); built.** ~~**Patient list, "Last updated" sort.** `patient.patients` has no sort parameter. Can you add `sort` (last updated, name, next visit)?~~
+5. **Answered in guide v5 — `current` and `next` added (W7); built.** ~~**Prescribe, "Current:" line.** The card sends only dose text and steps as strings, so we can't pre-fill the weekly day or show the frequency. Can you send structured `frequency`, `weekly_day` and `until` on the ongoing course?~~
 6. **Prescription PDF.** Who generates it (ERP print format or portal)? Please confirm the layout, the RX number reset rule (per year or per clinic) and the gap policy.
 7. **Push messages for prescription events (END-021) and the Endocrinologist notification feed (END-028).** Which events are emitted, with what titles and links? Can you write the audit entry for an issued prescription?
 
 ## B. Items already proposed by the ERP team (please give dates or status)
 
-8. `portal.scheduling.practitioners` and `appointment_types` in `package_tiles`. These block booking wizard steps 2 to 4 (ADM-059 to 063, 069).
+8. **Answered in guide v5 — both endpoints added (W1); built.** ~~`portal.scheduling.practitioners` and `appointment_types` in `package_tiles`. These block booking wizard steps 2 to 4 (ADM-059 to 063, 069).~~
 9. `clinic_name` on `session_requests`, and `city` on `portal.me.get` and `portal.patient.clinics`.
-10. A `mode` filter on `appointments` (online links, Added tab).
+10. **Answered in guide v5 — a `link` filter (added / needed) was added instead of `mode` (W3); built.** ~~A `mode` filter on `appointments` (online links, Added tab).~~
 11. `used_by_active_count` on body parts.
-12. `details.reason` on `SLOT_TAKEN` (booked, blocked, closed, past). Will you add it?
-13. Types for the 33 untyped endpoints, scheduling first.
-14. Audit rows for capability and clinic-scope refusals (the denied-write audit in SHR-012).
+12. **Answered in guide v5 — `details.reason` added (W9); built.** ~~`details.reason` on `SLOT_TAKEN` (booked, blocked, closed, past). Will you add it?~~
+13. **Answered in guide v5 — 33 endpoints typed in OpenAPI (W10); optional to tighten our parsers.** ~~Types for the 33 untyped endpoints, scheduling first.~~
+14. **Answered in guide v5 — refusals are audited (W11); nothing to build.** ~~Audit rows for capability and clinic-scope refusals (the denied-write audit in SHR-012).~~
 15. Bucket CORS for the portal's addresses on staging, plus a test patient. Tell us the dev and staging addresses and we will send them.
 16. Session dates and trainer availability (case E2/E3).
 
@@ -33,7 +33,7 @@ Open items from the web team. Answered questions from `ERP-ANSWERS-2026-12-17.md
 21. **Stop lines (OD-new-14).** May Dosage and Duration be left out when the change is Stop? Does "Other" need free text? Can a stop take effect on the same day the current step began (OD-new-19)?
 22. **Scheduled steps (OD-new-17).** What happens when a future step already exists and a new step overlaps it?
 23. **Flag mood values (OD-new-21).** Is it Good/Bad or Okay/Very bad?
-24. **Referral list (OD-new-25).** Which patients get a card? Do you want a name search and an active-only filter (you offered both)?
+24. **Answered in guide v5 — `search` and `active_only` added (W14); built.** ~~**Referral list (OD-new-25).** Which patients get a card? Do you want a name search and an active-only filter (you offered both)?~~
 25. **Clinic timezone (OD-6).** Please confirm the clinic timezone for "today" and relative times. We use Asia/Kolkata for now.
 26. **Records, "open the stored file" (OD-new-SHR-4).** May a patient-uploaded image or PDF be opened in the viewer, using `files.get_url`?
 27. **Free booking slots (B36).** When is the free-slots list planned? Until then, staff type the time.
@@ -42,8 +42,8 @@ Open items from the web team. Answered questions from `ERP-ANSWERS-2026-12-17.md
 
 28. Should the Gym Trainer get `comment.view` for their own patients?
 29. Should clinic admins also get the `session_request.new` alert when the patient already has a trainer?
-30. Research consent: is any recording planned? Until then the card says "Not recorded yet".
-31. Medication settings: will a read endpoint be added?
+30. **Answered in guide v5 — `research_consent` is filled in (W15); built.** ~~Research consent: is any recording planned? Until then the card says "Not recorded yet".~~
+31. **Answered in guide v5 — `portal.medication_settings.medication_settings` added (W13); built.** ~~Medication settings: will a read endpoint be added?~~
 32. Lab values: is the assessment form the final place to record them?
 33. Comments on a patient: may the author delete their own comment?
 34. Does the "Current" badge (Dietitian FRD) sit alongside the Ongoing/Finished/Stopped tags (Endocrinologist FRD) (OD-new-SHR-10)?
