@@ -102,7 +102,7 @@ export const adminNav: NavItem[] = [
   },
   {
     id: "medication-settings",
-    capability: ["settings.medication"],
+    capability: ["medication_settings.view"],
     labelKey: "SHELL_NAV_MEDICATION_SETTINGS",
     href: "/medication-settings",
     groupKey: "SHELL_NAV_GROUP_CLINIC",

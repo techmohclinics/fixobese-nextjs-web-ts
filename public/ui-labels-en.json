@@ -9110,5 +9110,77 @@
   "ADMIN_SCHED_ERROR_SLOT_MODE": {
     "type": "STRING",
     "value": "That doctor does not see patients that way at this time — pick another time or mode"
+  },
+  "ADMIN_MEDSET_TITLE": {
+    "type": "STRING",
+    "value": "Medication settings"
+  },
+  "ADMIN_MEDSET_ALL_CLINICS_NOTE": {
+    "type": "STRING",
+    "value": "These settings apply to all clinics."
+  },
+  "ADMIN_MEDSET_NEXT_DOSE_LABEL": {
+    "type": "STRING",
+    "value": "Next dose card"
+  },
+  "ADMIN_MEDSET_DOSE_NOTICE_LABEL": {
+    "type": "STRING",
+    "value": "Dose change notice"
+  },
+  "ADMIN_MEDSET_DOSE_NOTICE_HELPER": {
+    "type": "STRING",
+    "value": "When on, the patient is told when a step with a different dose starts."
+  },
+  "ADMIN_MEDSET_ENDING_SOON_LABEL": {
+    "type": "STRING",
+    "value": "Ending soon period"
+  },
+  "ADMIN_MEDSET_ENDING_SOON_HELPER": {
+    "type": "STRING",
+    "value": "Days before a course ends when staff see 'Ending soon'."
+  },
+  "ADMIN_MEDSET_ENDING_SOON_VALUE": {
+    "type": "STRING",
+    "value": "{n} days"
+  },
+  "ADMIN_MEDSET_ENDING_SOON_VALUE_ONE": {
+    "type": "STRING",
+    "value": "1 day"
+  },
+  "ADMIN_MEDSET_FINISHED_FOR_LABEL": {
+    "type": "STRING",
+    "value": "Show finished medicines for"
+  },
+  "ADMIN_MEDSET_FINISHED_OPTION_3M": {
+    "type": "STRING",
+    "value": "3 months"
+  },
+  "ADMIN_MEDSET_FINISHED_OPTION_6M": {
+    "type": "STRING",
+    "value": "6 months"
+  },
+  "ADMIN_MEDSET_FINISHED_OPTION_12M": {
+    "type": "STRING",
+    "value": "12 months"
+  },
+  "ADMIN_MEDSET_FINISHED_OPTION_ALL": {
+    "type": "STRING",
+    "value": "All"
+  },
+  "ADMIN_MEDSET_FINISHED_HELPER": {
+    "type": "STRING",
+    "value": "Staff always see every finished medicine."
+  },
+  "ADMIN_MEDSET_ON": {
+    "type": "STRING",
+    "value": "On"
+  },
+  "ADMIN_MEDSET_OFF": {
+    "type": "STRING",
+    "value": "Off"
+  },
+  "ADMIN_MEDSET_LOAD_ERROR": {
+    "type": "STRING",
+    "value": "Medication settings can't be loaded. Try again."
   }
 }

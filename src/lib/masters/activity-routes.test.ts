@@ -345,4 +345,42 @@ describe("medicine slots route (C32)", () => {
     server.use(http.get(url, () => failure(403, "FORBIDDEN")));
     expect((await GET()).status).toBe(403);
   });
+
+  it("TC-ADM-109-05 maps the four medication settings, rejects a value outside the contract, and passes a refusal on", async () => {
+    const url = `${BASE}/api/method/fixobese.api.v1.portal.medication_settings.medication_settings`;
+    server.use(
+      http.get(url, () =>
+        HttpResponse.json({
+          data: {
+            next_dose_card: true,
+            dose_change_notice: false,
+            ending_soon_days: 7,
+            show_finished_for: "All",
+          },
+        }),
+      ),
+    );
+    const { GET } = await import("@/app/api/masters/medication-settings/route");
+    expect((await (await GET()).json()).data).toEqual({
+      nextDoseCard: true,
+      doseChangeNotice: false,
+      endingSoonDays: 7,
+      showFinishedFor: "All",
+    });
+    server.use(
+      http.get(url, () =>
+        HttpResponse.json({
+          data: {
+            next_dose_card: true,
+            dose_change_notice: true,
+            ending_soon_days: 7,
+            show_finished_for: "2 years",
+          },
+        }),
+      ),
+    );
+    expect((await GET()).status).toBe(503);
+    server.use(http.get(url, () => failure(403, "FORBIDDEN")));
+    expect((await GET()).status).toBe(403);
+  });
 });
