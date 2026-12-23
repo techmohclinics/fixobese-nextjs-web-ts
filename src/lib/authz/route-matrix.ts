@@ -82,6 +82,7 @@ export const API_ROUTE_MATRIX: ReadonlyArray<readonly [string, RouteAccess]> = [
   ["GET /api/patients/[id]", "session"],
   ["GET /api/patients/[id]/activity-day", "session"],
   ["GET /api/patients/[id]/activity-summary", "session"],
+  ["POST /api/patients/[id]/active", "session"],
   ["GET /api/patients/[id]/app-account", "session"],
   ["POST /api/patients/[id]/app-link", "session"],
   ["GET /api/patients/[id]/assessment", "session"],

@@ -175,6 +175,31 @@ describe("SHR-002 patient details shell", () => {
     expect(seen).toEqual(["FXO-1", "FXO-4"]);
   });
 
+  it("TC-ADM-010-08 the Mark inactive button is drawn only with patient.set_active, and reloads the patient after a change", async () => {
+    navigation.reset("/patients/FXO-0012");
+    request.mockResolvedValue({ data: overview });
+    const { unmount } = show(["overview"]);
+    await screen.findByRole("heading", { name: "Rohan Desai" });
+    expect(screen.queryByRole("button", { name: "Mark inactive" })).toBeNull();
+    unmount();
+    renderWithProviders(
+      <PatientDetails
+        canSetActive
+        listHref="/list"
+        patientId="FXO-0012"
+        tabs={["overview"]}
+      />,
+    );
+    const u = userEvent.setup();
+    await u.click(await screen.findByRole("button", { name: "Mark inactive" }));
+    request.mockResolvedValue({
+      data: { ...overview, header: { ...header, active: false } },
+    });
+    request.mockResolvedValueOnce({ data: { id: "FXO-0012", active: false } });
+    await u.click(screen.getByRole("button", { name: "Confirm" }));
+    expect(await screen.findByText("Inactive")).toBeVisible();
+  });
+
   it("TC-SHR-002-09 a network failure shows an error with Try again, not not-found", async () => {
     navigation.reset("/patients/FXO-0012");
     request.mockRejectedValueOnce(new AppError({ kind: "network" }));

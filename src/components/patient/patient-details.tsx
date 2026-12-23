@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import useUiLabels from "@/hooks/use-ui-label";
 import { apiRequest } from "@/lib/api/client";
+import SetActiveButton from "@/components/patient/set-active-button";
 import { PATIENT_SECTION_REFUSED } from "@/lib/api/scope-lost";
 import { errorToLabelKey } from "@/lib/errors/app-error";
 import { formatIdentityLine, type PatientOverview } from "@/lib/patient";
@@ -69,6 +70,8 @@ type Props = {
   canRecordMeasurement?: boolean;
   /** `wellbeing.view`: shows the Wellbeing history card. */
   canViewWellbeing?: boolean;
+  /** `patient.set_active`: Mark inactive / Mark active in the header (ADM-010). */
+  canSetActive?: boolean;
   /** `appointment.book`: shows "+ Book appointment" for this patient. */
   canBook?: boolean;
   /** `trainer.assign`: Change / Assign trainer on the Activity tab. */
@@ -110,6 +113,7 @@ export default function PatientDetails({
   canRecordMeasurement = false,
   canViewWellbeing = false,
   canBook = false,
+  canSetActive = false,
   canAssignTrainer = false,
   canEndPlan = false,
   canExtendPlan = false,
@@ -354,6 +358,16 @@ export default function PatientDetails({
           >
             {getUiLabel("ENDO_PATIENT_PRESCRIBE_TITRATE_BUTTON")}
           </Link>
+        ) : null}
+        {canSetActive ? (
+          <div className={canBook ? "" : "ml-auto"}>
+            <SetActiveButton
+              active={header.active}
+              onChanged={() => void load()}
+              patientId={header.id}
+              patientName={header.name}
+            />
+          </div>
         ) : null}
         {canBook ? (
           <div className="ml-auto">

@@ -478,6 +478,8 @@ describe("TC-SHR-012-11 only the three allowed mutations exist", () => {
         "/consultations/[id]/attended/route.ts",
         "/consultations/[id]/join/route.ts",
         "/patients/[id]/comments/delete/route.ts",
+        // Admin marks a patient active or inactive (ADM-010).
+        "/patients/[id]/active/route.ts",
         "/patients/[id]/app-link/route.ts",
         "/patients/[id]/assessment/route.ts",
         "/patients/[id]/assessment/submit/route.ts",

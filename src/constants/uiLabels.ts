@@ -2502,6 +2502,15 @@ export const UI_LABEL = {
   ADMIN_PLAN_NOT_RUNNING: "Only a plan that is running today can be ended or extended.",
   ADMIN_PLAN_ALREADY_ENDED: "This plan has already ended.",
   ENDO_PRESCRIBE_STALE_ERROR: "This patient's medicines changed while you were prescribing. Check the Current lines and issue again.",
+  ADMIN_PATIENT_MARK_INACTIVE_BUTTON: "Mark inactive",
+  ADMIN_PATIENT_MARK_ACTIVE_BUTTON: "Mark active",
+  ADMIN_PATIENT_SET_ACTIVE_CONFIRM_TITLE_INACTIVE: "Mark {patient} inactive?",
+  ADMIN_PATIENT_SET_ACTIVE_CONFIRM_TITLE_ACTIVE: "Mark {patient} active?",
+  ADMIN_PATIENT_SET_ACTIVE_CONFIRM_BODY_INACTIVE: "The patient will show as inactive in lists and filters. The patient keeps the app.",
+  ADMIN_PATIENT_SET_ACTIVE_CONFIRM_BODY_ACTIVE: "The patient will show as active in lists and filters.",
+  ADMIN_PATIENT_SET_ACTIVE_TOAST_INACTIVE: "{patient} is now inactive.",
+  ADMIN_PATIENT_SET_ACTIVE_TOAST_ACTIVE: "{patient} is now active.",
+  ADMIN_PATIENT_SET_ACTIVE_ERROR: "We could not change the status. Try again.",
 } as const;
 
 export type UiLabelKey = keyof typeof UI_LABEL;
