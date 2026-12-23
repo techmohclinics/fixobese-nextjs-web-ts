@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import useUiLabels from "@/hooks/use-ui-label";
 import { apiRequest } from "@/lib/api/client";
+import { PATIENT_SECTION_REFUSED } from "@/lib/api/scope-lost";
 import { errorToLabelKey } from "@/lib/errors/app-error";
 import { formatIdentityLine, type PatientOverview } from "@/lib/patient";
 import CareTeamCard from "@/components/patient/care-team-card";
@@ -153,6 +154,27 @@ export default function PatientDetails({
     const start = setTimeout(() => void load(), 0);
     return () => clearTimeout(start);
   }, [load]);
+
+  // A section of this patient was refused (404): check the patient itself. Only a refusal of
+  // the patient flips the page; a missing file or row elsewhere does not (SHR-012 AC-6).
+  useEffect(() => {
+    const onRefused = (event: Event) => {
+      const id = (event as CustomEvent<{ patientId: string }>).detail
+        ?.patientId;
+      if (id !== patientId) return;
+      void apiRequest<PatientOverview>(
+        `/api/patients/${encodeURIComponent(patientId)}`,
+      ).catch((failure) => {
+        const kind = (failure as { kind?: string }).kind;
+        if (kind === "not_found" || kind === "forbidden") {
+          setHeader(null);
+          setError(failure);
+        }
+      });
+    };
+    window.addEventListener(PATIENT_SECTION_REFUSED, onRefused);
+    return () => window.removeEventListener(PATIENT_SECTION_REFUSED, onRefused);
+  }, [patientId]);
 
   const goBack = () => {
     if (window.history.length > 1) router.back();

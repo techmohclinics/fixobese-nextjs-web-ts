@@ -1,10 +1,14 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { cleanup, screen } from "@testing-library/react";
+import { act, cleanup, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { renderWithProviders } from "@/test/render";
 import { navigation } from "@/test/mock-navigation";
 import { AppError } from "@/lib/errors/app-error";
 import PatientDetails from "@/components/patient/patient-details";
+import {
+  PATIENT_SECTION_REFUSED,
+  reportSectionRefusal,
+} from "@/lib/api/scope-lost";
 
 vi.mock("next/navigation", async () => await import("@/test/mock-navigation"));
 vi.mock("next/link", () => ({
@@ -129,6 +133,46 @@ describe("SHR-002 patient details shell", () => {
     expect(texts[0]).toBe(texts[1]);
     expect(texts[0]).not.toContain("FXO-0999");
     expect(screen.queryByRole("heading")).toBeNull();
+  });
+
+  it("TC-SHR-012-20 when a section of the open patient is refused and the patient is gone from scope, the page flips to not-found and shows no patient data", async () => {
+    navigation.reset("/patients/FXO-0012");
+    request.mockResolvedValueOnce({ data: overview });
+    show(["overview", "medicines"]);
+    expect(
+      await screen.findByRole("heading", { name: "Rohan Desai" }),
+    ).toBeVisible();
+    request.mockRejectedValue(new AppError({ kind: "not_found", status: 404 }));
+    act(() => reportSectionRefusal("/api/patients/FXO-0012/records", 404));
+    expect(
+      await screen.findByText("We couldn't find what you were looking for."),
+    ).toBeVisible();
+    expect(screen.queryByText("Rohan Desai")).toBeNull();
+  });
+
+  it("TC-SHR-012-21 a missing file or row for a patient still in scope does not flip the page, and another patient's refusal is ignored", async () => {
+    navigation.reset("/patients/FXO-0012");
+    request.mockResolvedValue({ data: overview });
+    show(["overview", "medicines"]);
+    await screen.findByRole("heading", { name: "Rohan Desai" });
+    act(() => reportSectionRefusal("/api/patients/FXO-0012/records/x", 404));
+    act(() => reportSectionRefusal("/api/patients/FXO-0099/records", 404));
+    await waitFor(() => expect(request).toHaveBeenCalledTimes(2));
+    expect(screen.getByRole("heading", { name: "Rohan Desai" })).toBeVisible();
+  });
+
+  it("TC-SHR-012-22 only a 404 on a section path of a patient is reported", () => {
+    const seen: string[] = [];
+    const on = (e: Event) =>
+      seen.push((e as CustomEvent<{ patientId: string }>).detail.patientId);
+    window.addEventListener(PATIENT_SECTION_REFUSED, on);
+    reportSectionRefusal("/api/patients/FXO-1/records", 404);
+    reportSectionRefusal("/api/patients/FXO-1", 404);
+    reportSectionRefusal("/api/patients/FXO-2/records", 500);
+    reportSectionRefusal("/api/appointments/FXO-3/x", 404);
+    reportSectionRefusal("/api/patients/FXO%2D4/comments?x=1", 404);
+    window.removeEventListener(PATIENT_SECTION_REFUSED, on);
+    expect(seen).toEqual(["FXO-1", "FXO-4"]);
   });
 
   it("TC-SHR-002-09 a network failure shows an error with Try again, not not-found", async () => {

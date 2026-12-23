@@ -7,6 +7,7 @@ import type {
 import { countsAsActivity, markActivity } from "@/lib/idle";
 import { parseResponse } from "@/lib/api/parse";
 import { withRetry } from "@/lib/api/retry";
+import { reportSectionRefusal } from "@/lib/api/scope-lost";
 import { endSessionIfOver } from "@/lib/api/session-end";
 import {
   APP_ERROR_KINDS,
@@ -194,6 +195,7 @@ export async function apiRequest<T>(
             () => undefined,
           );
         }
+        reportSectionRefusal(path, failed.status ?? 0);
         endSessionIfOver(path, failed.status ?? 0, failed.code ?? "");
         throw failed;
       }
