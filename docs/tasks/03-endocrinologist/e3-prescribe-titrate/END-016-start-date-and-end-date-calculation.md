@@ -7,7 +7,7 @@
 | Type | Feature |
 | Priority | P0 |
 | Initial status | READY FOR REVIEW |
-| Blocked by | OD-6 (clinic timezone), OD-new-15 (end-date convention sign-off) |
+| Blocked by | OD-6 (clinic timezone); OD-new-15 confirmed 2026-12-23 |
 | Depends on | END-013, END-023 |
 | FRD reference | Endocrinologist.txt 6.3 |
 

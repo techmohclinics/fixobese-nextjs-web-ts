@@ -30,12 +30,12 @@ Where `{medicine}` appears, the portal inserts the medicine name from the master
 
 ## Result (2026-12-23)
 
-Parts A and B approved as written, no wording changes. Part C: the end date is worked out from the start date and the number of days (confirmed in principle); whether the last day counts inclusively is being confirmed (see below). The strength and unit comparison is not answered yet.
+Parts A and B approved as written, no wording changes. Part C: the end date is worked out from the start date and the number of days (confirmed in principle); the inclusive last day is confirmed too (see below). The strength and unit comparison is not answered yet.
 
 ## C. Two clinical rules to confirm at the same time
 
 Both come from the open decisions list; they change behaviour, not just words.
-- **End-date convention (OD-new-15):** how the end date is counted from the start date and the number of days. Answer: calculated from start date and number of days. Still to confirm: the portal counts the start day as day 1, so 1 Jul for 28 days ends 28 Jul (as in the FRD examples), not 29 Jul.
+- **End-date convention (OD-new-15):** how the end date is counted from the start date and the number of days. Answer: calculated from start date and number of days. Confirmed 2026-12-23: the start day counts as day 1, so 1 Jul for 28 days ends 28 Jul (as in the FRD examples), not 29 Jul. This is the current behaviour.
 - **Strength and unit comparison (END-015):** how Step-up and Step-down are decided when strengths or units differ. Not answered yet.
 
 Reviewer: ____________________  Role: ____________________  Date: ____________

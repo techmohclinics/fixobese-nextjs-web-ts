@@ -7,7 +7,7 @@
 | Type | Task (pure logic and unit tests) |
 | Priority | P0 |
 | Initial status | READY FOR REVIEW |
-| Blocked by | Clinical sign-off on the date convention (OD-new-15) and edge decisions OD-new-17/19 before UAT; coding can start |
+| Blocked by | Edge decisions OD-new-17/19 before UAT (date convention OD-new-15 confirmed 2026-12-23); coding can start |
 | Depends on | none |
 | FRD reference | Endocrinologist.txt 6.3, 6.5, 4.4, 4.11; m5.txt 5; DEVELOPMENT_PLAN 8, 13.3 |
 

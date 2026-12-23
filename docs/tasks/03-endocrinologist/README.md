@@ -72,7 +72,7 @@ Order: END-001 first; END-002 builds the shared list/dialog framework; END-003, 
 ## FRD requirements not converted to a build task, or needing a decision
 
 1. FRD 6.6 PDF is "generated automatically" but the generating system (portal BFF vs ERPNext print format) is undefined: OD-1; END-020 specifies content only.
-2. End-date convention: FRD 6.3 says "start date + Duration", while FRD/mobile examples ('01 – 28 Jul 2026 · 4 weeks') imply an inclusive last day: OD-new-15, needs clinical sign-off.
+2. End-date convention: FRD 6.3 says "start date + Duration", while FRD/mobile examples ('01 – 28 Jul 2026 · 4 weeks') imply an inclusive last day: OD-new-15, confirmed inclusive by clinical 2026-12-23.
 3. Strength: no default strength on the Medications master and no explicit mandatory flag on the table column: OD-new-13; strength comparison needs a numeric-plus-unit format on strengths: OD-new-5c.
 4. Stop lines: FRD requires Medication, Dosage and Duration on every row, which is awkward for Stop; 'Other' reason free text not specified: OD-new-14. Stop on the day the current step began: OD-new-19.
 5. Scheduled steps and overlap when a future step already exists: OD-new-17. RX number reset per year / per clinic and gap policy: OD-new-18.
