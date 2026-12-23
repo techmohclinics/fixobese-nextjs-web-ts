@@ -11,7 +11,11 @@ import { apiRequest } from "@/lib/api/client";
 import { errorToLabelKey } from "@/lib/errors/app-error";
 import { clinicDateIso, type PatientList } from "@/lib/patient";
 import type { PrescriptionsCardData } from "@/lib/patient/erp-prescriptions";
-import { parseStrength, startBounds } from "@/lib/prescribing/calc";
+import {
+  formatIsoDate,
+  parseStrength,
+  startBounds,
+} from "@/lib/prescribing/calc";
 import type { PrescribeMasters } from "@/lib/prescribing/erp-masters";
 import type { IssueResult } from "@/lib/prescribing/erp-issue";
 import Alert from "@/components/ui/alert";
@@ -169,7 +173,10 @@ export default function PrescribeScreen({
           medication: m.medication,
           dose: m.dose,
           strength: parseStrength(m.dose) ? m.dose : null,
-          until: untilOf(m.steps),
+          // Guide v5 (W7): the step in force, with its own end date and weekday.
+          until: m.current ? formatIsoDate(m.current.until) : untilOf(m.steps),
+          weeklyDay: m.current?.weeklyDay ?? null,
+          nextStart: m.next?.start ?? null,
         });
     return map;
   }, [card]);

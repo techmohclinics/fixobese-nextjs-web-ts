@@ -13,6 +13,12 @@ import {
 const query = z.object({
   page: z.coerce.number().int().min(1).max(10000).default(1),
   pageSize: z.coerce.number().int().min(1).max(50).default(20),
+  // W14 (guide v5): the patient's ID or name contains it; only active patients.
+  search: z.string().trim().max(140).default(""),
+  activeOnly: z
+    .enum(["true", "false"])
+    .default("false")
+    .transform((v) => v === "true"),
 });
 
 /** GET /api/referrals (`portal.referrals.cards`, `referral.create`): one card per patient the user reaches, by name. */
@@ -27,7 +33,12 @@ export async function GET(request: Request) {
       undefined,
       {
         http: "GET",
-        query: { page: parsed.data.page, page_size: parsed.data.pageSize },
+        query: {
+          page: parsed.data.page,
+          page_size: parsed.data.pageSize,
+          search: parsed.data.search || undefined,
+          active_only: parsed.data.activeOnly ? "true" : undefined,
+        },
       },
     );
     const res = apiSuccess(mapReferralCards(data));

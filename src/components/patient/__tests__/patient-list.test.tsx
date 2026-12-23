@@ -326,3 +326,38 @@ describe("flag days", () => {
     vi.useRealTimers();
   });
 });
+
+describe("guide v5 list changes", () => {
+  it("TC-SHR-001-33 the Flag column shows each reason with the days the ERP counts for it", async () => {
+    navigation.reset("/patients");
+    request.mockResolvedValue(
+      result([
+        row({
+          flag: {
+            reasons: ["Persistent nausea", "Very bad mood"],
+            since: "2026-12-13",
+            entries: [
+              { reason: "Persistent nausea", days: 3 },
+              { reason: "Very bad mood", days: 1 },
+            ],
+          },
+        }),
+      ]),
+    );
+    show();
+    expect(
+      await screen.findByText(
+        "Persistent nausea · 3 days, Very bad mood · 1 day",
+      ),
+    ).toBeVisible();
+  });
+
+  it("TC-SHR-001-34 choosing a sort sends it to the list and keeps it in the address", async () => {
+    navigation.reset("/patients");
+    request.mockResolvedValue(result([row()]));
+    show();
+    await screen.findByText("Rohan Desai");
+    await userEvent.selectOptions(screen.getByLabelText("Sort by"), "Name A–Z");
+    expect(navigation.url).toContain("order=name");
+  });
+});

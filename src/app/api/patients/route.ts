@@ -24,6 +24,7 @@ export async function GET(request: Request) {
     chip: params.get("chip") ?? undefined,
     activityPlan: params.get("activityPlan") ?? undefined,
     search: params.get("search") ?? undefined,
+    sort: params.get("sort") ?? undefined,
     page: params.get("page") ?? undefined,
     pageSize: params.get("pageSize") ?? undefined,
   });
@@ -39,6 +40,7 @@ export async function GET(request: Request) {
           chip: q.chip,
           activity_plan: q.activityPlan === "all" ? undefined : q.activityPlan,
           search: q.search || undefined,
+          sort: q.sort === "updated" ? undefined : q.sort,
           page: q.page,
           page_size: q.pageSize,
         },

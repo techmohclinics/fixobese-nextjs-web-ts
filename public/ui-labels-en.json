@@ -9066,5 +9066,29 @@
   "AUTH_OTP_ATTEMPT_LEFT_ONE": {
     "type": "STRING",
     "value": "1 attempt left."
+  },
+  "ENDO_REFERRALS_ACTIVE_ONLY_LABEL": {
+    "type": "STRING",
+    "value": "Active patients only"
+  },
+  "PATIENT_LIST_SORT_LABEL": {
+    "type": "STRING",
+    "value": "Sort by"
+  },
+  "PATIENT_LIST_SORT_UPDATED": {
+    "type": "STRING",
+    "value": "Last updated"
+  },
+  "PATIENT_LIST_SORT_NAME": {
+    "type": "STRING",
+    "value": "Name A–Z"
+  },
+  "PATIENT_LIST_SORT_NEXT_VISIT": {
+    "type": "STRING",
+    "value": "Next visit"
+  },
+  "ENDO_PRESCRIBE_CURRENT_NEXT": {
+    "type": "STRING",
+    "value": " · changes on {date}"
   }
 }

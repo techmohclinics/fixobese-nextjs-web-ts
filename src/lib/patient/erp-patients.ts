@@ -66,7 +66,14 @@ export const erpPatientListSchema = z.object({
         .nullable(),
       is_active: z.boolean(),
       flag: z
-        .object({ reasons: z.array(z.string()), since: z.string() })
+        .object({
+          reasons: z.array(z.string()),
+          since: z.string(),
+          // W4 (guide v5): the days each reason has been open.
+          entries: z
+            .array(z.object({ reason: z.string(), days: z.number().int() }))
+            .nullish(),
+        })
         .nullable()
         .optional(),
       next_visit: z
@@ -91,7 +98,11 @@ export type PatientRow = {
   active: boolean;
   nextVisit: { startsAt: string; mode: string | null } | null;
   /** The open wellbeing flag (reasons, and the clinic day it covers from), or null. */
-  flag: { reasons: string[]; since: string } | null;
+  flag: {
+    reasons: string[];
+    since: string;
+    entries: { reason: string; days: number }[] | null;
+  } | null;
   /** The Activity plan column; null when the user has no `workout_plan.view`. */
   activityPlan: {
     status: Exclude<ActivityPlanFilter, "all" | "no_trainer">;
@@ -134,7 +145,13 @@ export function mapPatientList(input: unknown): PatientList {
         onboarding: { status, done: row.onboarding.sections_done },
         score,
         active: row.is_active,
-        flag: row.flag ?? null,
+        flag: row.flag
+          ? {
+              reasons: row.flag.reasons,
+              since: row.flag.since,
+              entries: row.flag.entries ?? null,
+            }
+          : null,
         activityPlan: row.activity_plan
           ? {
               status:
@@ -157,6 +174,8 @@ export const patientListQuerySchema = z.object({
   chip: z.enum(PATIENT_CHIPS).default("all"),
   activityPlan: z.enum(ACTIVITY_PLAN_FILTERS).default("all"),
   search: z.string().trim().max(140).default(""),
+  // W12 (guide v5): last updated (default), name A to Z, soonest next visit first.
+  sort: z.enum(["updated", "name", "next_visit"]).default("updated"),
   page: z.coerce.number().int().min(1).max(100000).default(1),
   pageSize: z.coerce
     .number()

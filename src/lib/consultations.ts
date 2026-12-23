@@ -10,6 +10,9 @@ const rowSchema = z.object({
   link_pending: z.boolean(),
   status: z.string(),
   can_mark_attended: z.boolean(),
+  // W2 (guide v5): "2 of 3 endocrinologist visits", "The nutritionist trial", or null.
+  uses: z.string().nullish(),
+  trial: z.boolean().nullish(),
 });
 const listSchema = z.object({
   today: z.object({ count: z.number().int(), rows: z.array(rowSchema) }),
@@ -34,6 +37,8 @@ export type ConsultationRow = {
   linkPending: boolean;
   status: ConsultationStatus;
   canMarkAttended: boolean;
+  /** What the visit counts against ("2 of 3 endocrinologist visits"), or null. */
+  uses: string | null;
 };
 export type ConsultationList = {
   today: { count: number; rows: ConsultationRow[] };
@@ -67,6 +72,7 @@ const mapRow = (r: z.infer<typeof rowSchema>): ConsultationRow => ({
   linkPending: r.link_pending,
   status: STATUS[r.status] ?? "OPEN",
   canMarkAttended: r.can_mark_attended,
+  uses: r.uses ?? null,
 });
 
 /** `portal.scheduling.consultations`: the signed-in consultant's own visits. */

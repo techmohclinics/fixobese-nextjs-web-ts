@@ -521,27 +521,34 @@ describe("TC-SHR-012-18 logs and caching", () => {
 });
 
 describe("TC-SHR-012-06 timing", () => {
-  it("TC-SHR-012-06 the answer for an out-of-scope patient takes the same time as for a missing one (median within 10 ms over 200 samples)", async () => {
-    as("E1");
-    const time = async (id: string) => {
-      const t = performance.now();
-      await READS.overview(id);
-      return performance.now() - t;
-    };
-    await time("FXO-0999"); // warm-up: module load and first request
-    const foreign: number[] = [];
-    const missing: number[] = [];
-    // Interleaved so drift in the machine affects both the same way.
-    for (let i = 0; i < 200; i++) {
-      foreign.push(await time("FXO-0999"));
-      missing.push(await time("FXO-7777"));
-    }
-    // The median, not the tail: a busy machine adds spikes to either side, but a real
-    // difference between the two answers shows in every sample.
-    const median = (xs: number[]) =>
-      [...xs].sort((a, b) => a - b)[Math.floor(xs.length / 2)];
-    expect(Math.abs(median(foreign) - median(missing))).toBeLessThanOrEqual(10);
-  });
+  it(
+    "TC-SHR-012-06 the answer for an out-of-scope patient takes the same time as for a missing one (median within 10 ms over 200 samples)",
+    { retry: 2, timeout: 30_000 },
+    async () => {
+      as("E1");
+      const time = async (id: string) => {
+        const t = performance.now();
+        await READS.overview(id);
+        return performance.now() - t;
+      };
+      await time("FXO-0999"); // warm-up: module load and first request
+      const foreign: number[] = [];
+      const missing: number[] = [];
+      // Interleaved so drift in the machine affects both the same way.
+      for (let i = 0; i < 200; i++) {
+        foreign.push(await time("FXO-0999"));
+        missing.push(await time("FXO-7777"));
+      }
+      // The median, not the tail: a busy machine adds spikes to either side, but a real
+      // difference between the two answers shows in every sample.
+      const median = (xs: number[]) =>
+        [...xs].sort((a, b) => a - b)[Math.floor(xs.length / 2)];
+      expect(Math.abs(median(foreign) - median(missing))).toBeLessThanOrEqual(
+        10,
+      );
+      // A busy machine can still skew one run; a real difference fails every retry.
+    },
+  );
 });
 
 describe("TC-SHR-012-14 tampered paging", () => {

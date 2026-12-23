@@ -81,7 +81,7 @@ describe("TC-SHR-011-02 list mapping", () => {
       status: "SKIPPED_BY_PATIENT",
       done: 2,
     });
-    expect(out.rows[0].flag).toEqual(flag);
+    expect(out.rows[0].flag).toEqual({ ...flag, entries: null });
   });
 
   it("TC-SHR-011-02 a missing id or an unknown onboarding status is a contract error", () => {

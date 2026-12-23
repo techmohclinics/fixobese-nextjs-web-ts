@@ -34,6 +34,14 @@ const CHIP_LABEL = {
   flagged: "PATIENT_LIST_FILTER_FLAGGED_CHIP",
 } as const;
 
+const PATIENT_ORDERS = ["updated", "name", "next_visit"] as const;
+type PatientOrder = (typeof PATIENT_ORDERS)[number];
+const ORDER_LABEL = {
+  updated: "PATIENT_LIST_SORT_UPDATED",
+  name: "PATIENT_LIST_SORT_NAME",
+  next_visit: "PATIENT_LIST_SORT_NEXT_VISIT",
+} as const;
+
 const PLAN_FILTER_LABEL = {
   all: "ADMIN_PATIENTS_ACTIVITY_FILTER_ALL",
   active: "ADMIN_PATIENTS_ACTIVITY_FILTER_ACTIVE",
@@ -108,6 +116,13 @@ export default function PatientList({
       ? (planParam as ActivityPlanFilter)
       : "all";
 
+  const orderParam = search.get("order");
+  const order: PatientOrder = PATIENT_ORDERS.includes(
+    orderParam as PatientOrder,
+  )
+    ? (orderParam as PatientOrder)
+    : "updated";
+
   const [data, setData] = useState<PatientListData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<unknown>(null);
@@ -127,6 +142,7 @@ export default function PatientList({
             params: {
               chip,
               ...(activityPlan === "all" ? {} : { activityPlan }),
+              ...(order === "updated" ? {} : { sort: order }),
               search: params.q || undefined,
               page: params.page,
               pageSize: params.size,
@@ -146,7 +162,7 @@ export default function PatientList({
         if (ticket === latest.current) setLoading(false);
       }
     },
-    [chip, activityPlan],
+    [chip, activityPlan, order],
   );
 
   // Patients who sign up in the app show up without a manual refresh.
@@ -175,6 +191,15 @@ export default function PatientList({
     const query = new URLSearchParams(search.toString());
     if (next === "all") query.delete("chip");
     else query.set("chip", next);
+    query.delete("page");
+    const qs = query.toString();
+    router.push(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
+  };
+
+  const selectOrder = (next: PatientOrder) => {
+    const query = new URLSearchParams(search.toString());
+    if (next === "updated") query.delete("order");
+    else query.set("order", next);
     query.delete("page");
     const qs = query.toString();
     router.push(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
@@ -219,15 +244,28 @@ export default function PatientList({
 
   /** "Persistent nausea · 3 days": the days are counted from the day the flag opened. */
   const flagText = (flag: NonNullable<PatientRow["flag"]>) => {
+    const dayText = (days: number) =>
+      days === 1
+        ? getUiLabel("ENDO_FLAGS_DURATION_ONE_DAY")
+        : getUiLabel("ENDO_FLAGS_DURATION_DAYS", { n: days });
+    // The ERP counts the days of each reason (guide v5, W4).
+    if (flag.entries?.length)
+      return flag.entries
+        .map((entry) =>
+          entry.days > 0
+            ? getUiLabel("ENDO_FLAGS_ENTRY_TEXT", {
+                effect: entry.reason,
+                duration: dayText(entry.days),
+              })
+            : entry.reason,
+        )
+        .join(", ");
     const reasons = flag.reasons.join(", ");
     const days = daysSince(flag.since, new Date());
     if (!days) return reasons;
     return getUiLabel("ENDO_FLAGS_ENTRY_TEXT", {
       effect: reasons,
-      duration:
-        days === 1
-          ? getUiLabel("ENDO_FLAGS_DURATION_ONE_DAY")
-          : getUiLabel("ENDO_FLAGS_DURATION_DAYS", { n: days }),
+      duration: dayText(days),
     });
   };
 
@@ -402,6 +440,20 @@ export default function PatientList({
                 </button>
               ))}
             </div>
+            <label className="flex items-center gap-2 text-sm">
+              {getUiLabel("PATIENT_LIST_SORT_LABEL")}
+              <Select
+                className="h-8 w-auto py-0"
+                onChange={(e) => selectOrder(e.target.value as PatientOrder)}
+                value={order}
+              >
+                {PATIENT_ORDERS.map((id) => (
+                  <option key={id} value={id}>
+                    {getUiLabel(ORDER_LABEL[id])}
+                  </option>
+                ))}
+              </Select>
+            </label>
             {showActivityPlan ? (
               <label className="flex items-center gap-2 text-sm">
                 {getUiLabel("ADMIN_PATIENTS_ACTIVITY_FILTER_LABEL")}

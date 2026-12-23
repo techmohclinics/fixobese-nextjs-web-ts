@@ -1,5 +1,15 @@
 import { z } from "zod";
 
+/** W7 (guide v5): a dose step as prescribed; its labels are the ones copied at issue. */
+const stepDoseSchema = z.object({
+  start: z.string(),
+  until: z.string(),
+  dosage_label: z.string().nullish(),
+  strength_label: z.string().nullish(),
+  weekly: z.boolean().nullish(),
+  weekly_day: z.string().nullish(),
+});
+
 const cardSchema = z.object({
   can_prescribe: z.boolean(),
   medicines: z.array(
@@ -11,6 +21,8 @@ const cardSchema = z.object({
       prescriber: z.string().nullable(),
       status: z.string(),
       steps: z.array(z.string()),
+      current: stepDoseSchema.nullish(),
+      next: stepDoseSchema.nullish(),
     }),
   ),
   prescriptions: z.array(
@@ -31,6 +43,29 @@ const STATUS: Record<string, MedicineStatus> = {
   stopped: "STOPPED",
 };
 
+export type StepDose = {
+  /** `YYYY-MM-DD`. */
+  start: string;
+  /** `YYYY-MM-DD`: the step's last day. */
+  until: string;
+  dosageLabel: string | null;
+  strengthLabel: string | null;
+  weeklyDay: string | null;
+};
+
+const mapStep = (
+  s: z.infer<typeof stepDoseSchema> | null | undefined,
+): StepDose | null =>
+  s
+    ? {
+        start: s.start,
+        until: s.until,
+        dosageLabel: s.dosage_label ?? null,
+        strengthLabel: s.strength_label ?? null,
+        weeklyDay: s.weekly ? (s.weekly_day ?? null) : null,
+      }
+    : null;
+
 export type PrescriptionsCardData = {
   /** True only when the user may issue one; the card never calls a prescribe API. */
   canPrescribe: boolean;
@@ -50,6 +85,10 @@ export type PrescriptionsCardData = {
     /** `null` when the ERP sends a status we do not know: no tag is shown. */
     status: MedicineStatus | null;
     steps: string[];
+    /** The step in force today (null before it starts or once stopped or finished). */
+    current: StepDose | null;
+    /** The next step already prescribed, starting after today. */
+    next: StepDose | null;
   }[];
 };
 
@@ -75,6 +114,8 @@ export function mapPrescriptionsCard(input: unknown): PrescriptionsCardData {
       prescriber: m.prescriber,
       status: STATUS[m.status.toLowerCase()] ?? null,
       steps: m.steps,
+      current: mapStep(m.current),
+      next: mapStep(m.next),
     })),
   };
 }

@@ -2470,6 +2470,12 @@ export const UI_LABEL = {
   ADMIN_EXERCISE_TRACKING_REQUIRED: "Please select Tracking",
   AUTH_INVALID_CREDENTIALS_ONE: "Email or password is incorrect. 1 attempt left.",
   AUTH_OTP_ATTEMPT_LEFT_ONE: "1 attempt left.",
+  ENDO_REFERRALS_ACTIVE_ONLY_LABEL: "Active patients only",
+  PATIENT_LIST_SORT_LABEL: "Sort by",
+  PATIENT_LIST_SORT_UPDATED: "Last updated",
+  PATIENT_LIST_SORT_NAME: "Name A–Z",
+  PATIENT_LIST_SORT_NEXT_VISIT: "Next visit",
+  ENDO_PRESCRIBE_CURRENT_NEXT: " · changes on {date}",
 } as const;
 
 export type UiLabelKey = keyof typeof UI_LABEL;

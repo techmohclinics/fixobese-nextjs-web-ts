@@ -287,3 +287,14 @@ describe("SHR-010 consultations", () => {
     expect(await screen.findByText("Rohan Desai")).toBeVisible();
   });
 });
+
+describe("guide v5 consultations", () => {
+  it("TC-SHR-010-30 a visit shows what it counts against under the patient's name", async () => {
+    request.mockResolvedValue(
+      list([row({ uses: "2 of 3 endocrinologist visits", trial: false })]),
+    );
+    show();
+    expect(await screen.findByText("Rohan Desai")).toBeVisible();
+    expect(screen.getByText("2 of 3 endocrinologist visits")).toBeVisible();
+  });
+});

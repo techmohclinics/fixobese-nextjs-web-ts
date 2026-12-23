@@ -38,6 +38,10 @@ export type Ongoing = {
   strength: string | null;
   /** End date of the current step ("20 Nov 2026"), from the ERP's step text; null when it can't be read. */
   until?: string | null;
+  /** The weekday of a weekly course ("Monday"), to default a new weekly row to the same day. */
+  weeklyDay?: string | null;
+  /** `YYYY-MM-DD`: when the next prescribed step starts, if one is already prescribed. */
+  nextStart?: string | null;
 };
 
 export const emptyRow = (key: string): RowState => ({
@@ -108,7 +112,7 @@ export function applyRowChange(
     next.weeklyDay = "";
     next.weeklyDayChosen = false;
   } else if (!next.weeklyDayChosen) {
-    next.weeklyDay = weekdayDefault(startDate);
+    next.weeklyDay = ongoing?.weeklyDay || weekdayDefault(startDate);
   }
   if (!next.changeChosen && next.medication) {
     const suggestion = suggestChange(
@@ -396,6 +400,11 @@ export default function PrescribeRow({
               (ongoing.until
                 ? getUiLabel("ENDO_PRESCRIBE_CURRENT_UNTIL", {
                     date: ongoing.until,
+                  })
+                : "") +
+              (ongoing.nextStart
+                ? getUiLabel("ENDO_PRESCRIBE_CURRENT_NEXT", {
+                    date: formatIsoDate(ongoing.nextStart),
                   })
                 : "") +
               (row.strength &&

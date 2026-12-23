@@ -289,6 +289,37 @@ describe("END-014 and END-015 rows", () => {
     ).toBeVisible();
   });
 
+  it("TC-END-013-30 the Current line uses the step in force and says when the next step starts; a weekly row defaults to the course's weekday", async () => {
+    const step = (over: object = {}) => ({
+      start: "2026-12-01",
+      until: "2026-12-28",
+      dosageLabel: "once a week",
+      strengthLabel: "0.5 mg",
+      weeklyDay: "Thursday",
+      ...over,
+    });
+    serve(
+      card({
+        medicines: [
+          {
+            ...ongoingSema,
+            current: step(),
+            next: step({ start: "2026-12-29", until: "2027-01-25" }),
+          },
+        ],
+      }),
+    );
+    const u = userEvent.setup();
+    show();
+    await screen.findByText("Drug prescription");
+    await pick(u, "Medication", "Semaglutide");
+    expect(
+      within(row()).getByText(
+        /Current: 0\.5 mg · once a week · until 28 Dec 2026 · changes on 29 Dec 2026/,
+      ),
+    ).toBeVisible();
+  });
+
   it("TC-END-015-02 ongoing 0.5 mg: 1.0 mg is Step-up, 0.25 mg is Step-down; the doctor's own choice sticks", async () => {
     serve(card({ medicines: [ongoingSema] }));
     const u = userEvent.setup();

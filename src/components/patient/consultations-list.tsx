@@ -234,7 +234,14 @@ export default function ConsultationsList({
                       </span>
                     </span>
                   </td>
-                  <td className="py-2 pr-3">{row.patient.name}</td>
+                  <td className="py-2 pr-3">
+                    {row.patient.name}
+                    {row.uses ? (
+                      <span className="block text-xs text-muted-foreground">
+                        {row.uses}
+                      </span>
+                    ) : null}
+                  </td>
                   <td className="py-2 pr-3">{modeCell(row)}</td>
                   <td className="py-2 pr-3">{statusText(row)}</td>
                   <td className="py-2">

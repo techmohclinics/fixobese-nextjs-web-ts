@@ -19,6 +19,7 @@ import { Card } from "@/components/ui/card";
 import Checkbox from "@/components/ui/checkbox";
 import Dialog from "@/components/ui/dialog";
 import LabelButton from "@/components/ui/label-button";
+import Input from "@/components/ui/input";
 import Skeleton from "@/components/ui/skeleton";
 
 const PAGE_SIZE = 20;
@@ -206,23 +207,45 @@ export default function ReferralCardsScreen() {
   const [page, setPage] = useState(1);
   const [error, setError] = useState<unknown>(null);
   const [loading, setLoading] = useState(true);
+  const [typed, setTyped] = useState("");
+  const [search, setSearch] = useState("");
+  const [activeOnly, setActiveOnly] = useState(false);
 
-  const load = useCallback(async (p: number) => {
-    setLoading(true);
-    try {
-      const { data: result } = await apiRequest<ReferralCards>(
-        "/api/referrals",
-        { params: { page: p, pageSize: PAGE_SIZE } },
-      );
-      setData(result);
-      setError(null);
-    } catch (failure) {
-      setData(null);
-      setError(failure);
-    } finally {
-      setLoading(false);
-    }
-  }, []);
+  // Searching waits for a short pause in typing and starts again from page 1.
+  useEffect(() => {
+    const wait = setTimeout(() => {
+      setSearch(typed.trim());
+      setPage(1);
+    }, 300);
+    return () => clearTimeout(wait);
+  }, [typed]);
+
+  const load = useCallback(
+    async (p: number) => {
+      setLoading(true);
+      try {
+        const { data: result } = await apiRequest<ReferralCards>(
+          "/api/referrals",
+          {
+            params: {
+              page: p,
+              pageSize: PAGE_SIZE,
+              ...(search ? { search } : {}),
+              ...(activeOnly ? { activeOnly: "true" } : {}),
+            },
+          },
+        );
+        setData(result);
+        setError(null);
+      } catch (failure) {
+        setData(null);
+        setError(failure);
+      } finally {
+        setLoading(false);
+      }
+    },
+    [search, activeOnly],
+  );
   useEffect(() => {
     const go = setTimeout(() => void load(page), 0);
     return () => clearTimeout(go);
@@ -237,6 +260,24 @@ export default function ReferralCardsScreen() {
           {t("ENDO_REFERRALS_SUBTITLE")}
         </p>
       </header>
+      <div className="flex flex-wrap items-center gap-4">
+        <Input
+          aria-label={t("COMMON_SEARCH_ARIA")}
+          className="max-w-sm"
+          onChange={(e) => setTyped(e.target.value)}
+          placeholder={t("COMMON_SEARCH_PLACEHOLDER")}
+          type="search"
+          value={typed}
+        />
+        <Checkbox
+          checked={activeOnly}
+          label={t("ENDO_REFERRALS_ACTIVE_ONLY_LABEL")}
+          onChange={(e) => {
+            setActiveOnly(e.target.checked);
+            setPage(1);
+          }}
+        />
+      </div>
       {error ? (
         <Card className="grid gap-2 p-4" role="alert">
           <p className="text-sm">{t(errorToLabelKey(error))}</p>
