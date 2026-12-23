@@ -9094,5 +9094,21 @@
   "ADMIN_BOOK_TYPES_LOAD_ERROR": {
     "type": "STRING",
     "value": "We could not load the appointment types."
+  },
+  "ADMIN_SCHED_ERROR_SLOT_BLOCKED": {
+    "type": "STRING",
+    "value": "That time is blocked (leave or a holiday) — pick another time"
+  },
+  "ADMIN_SCHED_ERROR_SLOT_CLOSED": {
+    "type": "STRING",
+    "value": "The clinic is closed at that time — pick another time"
+  },
+  "ADMIN_SCHED_ERROR_SLOT_PAST": {
+    "type": "STRING",
+    "value": "That time has already passed — pick another time"
+  },
+  "ADMIN_SCHED_ERROR_SLOT_MODE": {
+    "type": "STRING",
+    "value": "That doctor does not see patients that way at this time — pick another time or mode"
   }
 }

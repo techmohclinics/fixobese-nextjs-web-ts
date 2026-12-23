@@ -2477,6 +2477,10 @@ export const UI_LABEL = {
   PATIENT_LIST_SORT_NEXT_VISIT: "Next visit",
   ENDO_PRESCRIBE_CURRENT_NEXT: " · changes on {date}",
   ADMIN_BOOK_TYPES_LOAD_ERROR: "We could not load the appointment types.",
+  ADMIN_SCHED_ERROR_SLOT_BLOCKED: "That time is blocked (leave or a holiday) — pick another time",
+  ADMIN_SCHED_ERROR_SLOT_CLOSED: "The clinic is closed at that time — pick another time",
+  ADMIN_SCHED_ERROR_SLOT_PAST: "That time has already passed — pick another time",
+  ADMIN_SCHED_ERROR_SLOT_MODE: "That doctor does not see patients that way at this time — pick another time or mode",
 } as const;
 
 export type UiLabelKey = keyof typeof UI_LABEL;

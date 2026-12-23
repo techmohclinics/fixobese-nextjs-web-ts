@@ -14,7 +14,19 @@ export function refusalText(
   };
   switch (code) {
     case "slot_taken":
-      return t("ADMIN_SCHED_ERROR_SLOT_TAKEN");
+      // Guide v5 (W9): why the time is not free. Anything else keeps the plain message.
+      switch (details?.reason) {
+        case "blocked":
+          return t("ADMIN_SCHED_ERROR_SLOT_BLOCKED");
+        case "closed":
+          return t("ADMIN_SCHED_ERROR_SLOT_CLOSED");
+        case "past":
+          return t("ADMIN_SCHED_ERROR_SLOT_PAST");
+        case "mode":
+          return t("ADMIN_SCHED_ERROR_SLOT_MODE");
+        default:
+          return t("ADMIN_SCHED_ERROR_SLOT_TAKEN");
+      }
     case "no_nutritionist":
       return t("ADMIN_SCHED_ERROR_NO_NUTRITIONIST");
     case "visit_not_open":
