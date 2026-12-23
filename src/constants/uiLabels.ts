@@ -56,7 +56,7 @@ export const UI_LABEL = {
     "Too many attempts — this account is locked for 15 minutes. Reset your password to unlock it now.",
   AUTH_ACCOUNT_DEACTIVATED:
     "This account has been deactivated. Contact your super-admin.",
-  AUTH_ROLE_FORBIDDEN: "This account doesn't have access to the staff portal.",
+  AUTH_ROLE_FORBIDDEN: "This account doesn't have portal access.",
   AUTH_GENERIC_ERROR: "We could not sign you in. Please try again.",
   AUTH_VERIFICATION_REQUIRED: "Sign-in successful. Continue to verification.",
   AUTH_BACK_TO_SIGN_IN: "Back to sign in",

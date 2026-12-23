@@ -201,7 +201,7 @@
   },
   "AUTH_ROLE_FORBIDDEN": {
     "type": "STRING",
-    "value": "This account doesn't have access to the staff portal."
+    "value": "This account doesn't have portal access."
   },
   "AUTH_GENERIC_ERROR": {
     "type": "STRING",

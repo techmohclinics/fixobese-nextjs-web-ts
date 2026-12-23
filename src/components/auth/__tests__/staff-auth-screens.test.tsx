@@ -193,6 +193,40 @@ describe("TC-FND-008 verify screen", () => {
     );
   });
 
+  it("TC-FND-008-13 at sign-in a locked code says how long to wait (a password reset does not clear it); a password lock still points to the reset; no portal role says so", async () => {
+    const user = userEvent.setup();
+    const signIn = async () => {
+      await user.type(screen.getByLabelText(/Work Email/), "a@b.co");
+      await user.type(screen.getByLabelText(/^Password/), "Passw0rd1");
+      await user.click(screen.getByRole("button", { name: "Sign In" }));
+      return screen.findByRole("alert");
+    };
+    for (const [code, status, details, text] of [
+      [
+        "otp_locked",
+        429,
+        { retryIn: 600 },
+        "Too many incorrect codes. Please wait 10 minutes and sign in again.",
+      ],
+      [
+        "account_locked",
+        429,
+        { retryIn: 900 },
+        "Reset your password to unlock it now.",
+      ],
+      ["no_portal_access", 403, {}, "This account doesn't have portal access."],
+    ] as const) {
+      server.use(
+        http.post(`${ORIGIN}/api/auth/sign-in`, () =>
+          apiError(code, status, details),
+        ),
+      );
+      const view = renderWithProviders(<SignInForm />);
+      expect(await signIn()).toHaveTextContent(text);
+      view.unmount();
+    }
+  });
+
   it("TC-FND-008-07 success goes to the role home", async () => {
     const user = userEvent.setup();
     server.use(
@@ -258,6 +292,12 @@ describe("TC-FND-008 verify screen", () => {
 });
 
 describe("TC-FND-009 forgot and reset password", () => {
+  // The page checks the link on open (auth.reset_inspect); a good link by default.
+  beforeEach(() =>
+    server.use(
+      http.post(`${ORIGIN}/api/auth/reset-password`, () => ok({ valid: true })),
+    ),
+  );
   it("TC-FND-009-01 rejects an empty or invalid email without a request", async () => {
     const user = userEvent.setup();
     const calls = vi.fn();
@@ -327,13 +367,12 @@ describe("TC-FND-009 forgot and reset password", () => {
     const user = userEvent.setup();
     let body: unknown;
     server.use(
-      http.post(
-        `${ORIGIN}/api/auth/reset-password`,
-        async ({ request }) => (
-          (body = await request.json()),
-          ok({ reset: true })
-        ),
-      ),
+      http.post(`${ORIGIN}/api/auth/reset-password`, async ({ request }) => {
+        const sent = (await request.json()) as object;
+        if (!("password" in sent)) return ok({ valid: true });
+        body = sent;
+        return ok({ reset: true });
+      }),
     );
     window.history.replaceState(null, "", "/reset-password?token=TOK");
     renderWithProviders(<ResetPasswordScreen />);
@@ -347,8 +386,10 @@ describe("TC-FND-009 forgot and reset password", () => {
   it("TC-FND-009-05 an expired or used link shows the message and a link to request a new one", async () => {
     const user = userEvent.setup();
     server.use(
-      http.post(`${ORIGIN}/api/auth/reset-password`, () =>
-        apiError("reset_link_invalid", 410),
+      http.post(`${ORIGIN}/api/auth/reset-password`, async ({ request }) =>
+        "password" in ((await request.json()) as object)
+          ? apiError("reset_link_invalid", 410)
+          : ok({ valid: true }),
       ),
     );
     window.history.replaceState(null, "", "/reset-password?token=TOK");
@@ -362,6 +403,34 @@ describe("TC-FND-009 forgot and reset password", () => {
     expect(
       screen.getByRole("link", { name: "Request a new link" }),
     ).toHaveAttribute("href", "/forgot-password");
+  });
+
+  it("TC-FND-009-10 a link the ERP says is invalid is refused when the page opens, before any password is typed", async () => {
+    server.use(
+      http.post(`${ORIGIN}/api/auth/reset-password`, () =>
+        apiError("reset_link_invalid", 410),
+      ),
+    );
+    window.history.replaceState(null, "", "/reset-password?token=TOK");
+    renderWithProviders(<ResetPasswordScreen />);
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "This reset link has expired or was already used.",
+    );
+    expect(screen.queryByLabelText(/^New Password/)).toBeNull();
+    expect(
+      screen.getByRole("link", { name: "Request a new link" }),
+    ).toHaveAttribute("href", "/forgot-password");
+  });
+
+  it("TC-FND-009-11 if the link check itself fails, the form still opens (the reset checks the link)", async () => {
+    server.use(
+      http.post(`${ORIGIN}/api/auth/reset-password`, () =>
+        apiError("unavailable", 503),
+      ),
+    );
+    window.history.replaceState(null, "", "/reset-password?token=TOK");
+    renderWithProviders(<ResetPasswordScreen />);
+    expect(await screen.findByLabelText(/^New Password/)).toBeVisible();
   });
 
   it("TC-FND-009-08 removes the token from the address bar once read", async () => {

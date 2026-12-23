@@ -92,9 +92,19 @@ export default function SignInForm({ portal }: { portal?: PortalRole }) {
           break;
         }
         case "account_locked":
-        case "otp_locked":
           setError(getUiLabel("AUTH_ACCOUNT_LOCKED"));
           break;
+        case "otp_locked": {
+          // The code lock is not cleared by a password reset (ERP answer, 23 Dec): say how long to wait.
+          const details = requestError.details as
+            { retryIn?: number } | undefined;
+          setError(
+            getUiLabel("AUTH_OTP_LOCKED", {
+              minutes: Math.max(1, Math.ceil((details?.retryIn ?? 900) / 60)),
+            }),
+          );
+          break;
+        }
         case "account_deactivated":
           setError(getUiLabel("AUTH_ACCOUNT_DEACTIVATED"));
           break;

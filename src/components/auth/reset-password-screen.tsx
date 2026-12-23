@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import AuthCard from "@/components/auth/auth-card";
 import NewPasswordForm from "@/components/auth/new-password-form";
 import useApiRequest from "@/hooks/use-api-request";
@@ -17,6 +17,27 @@ export default function ResetPasswordScreen() {
   const { execute, isLoading } = useApiRequest();
   const [error, setError] = useState("");
   const [linkInvalid, setLinkInvalid] = useState(false);
+  const [checked, setChecked] = useState(false);
+
+  // Check the link when the page opens (guide: auth.reset_inspect). Only a definite "invalid"
+  // blocks the form; if the check itself fails, the reset still checks the link.
+  useEffect(() => {
+    if (!token) return;
+    let cancelled = false;
+    execute("/api/auth/reset-password", { method: "POST", body: { token } })
+      .catch((e) => {
+        if (
+          !cancelled &&
+          e instanceof ApiClientError &&
+          e.code === "reset_link_invalid"
+        )
+          setLinkInvalid(true);
+      })
+      .finally(() => !cancelled && setChecked(true));
+    return () => {
+      cancelled = true;
+    };
+  }, [token, execute]);
 
   async function submit(password: string) {
     setError("");
@@ -51,6 +72,15 @@ export default function ResetPasswordScreen() {
         >
           {getUiLabel("AUTH_REQUEST_NEW_LINK")}
         </Link>
+      </AuthCard>
+    );
+  }
+  if (!checked) {
+    return (
+      <AuthCard titleKey="AUTH_RESET_TITLE">
+        <p className="mt-6 text-sm text-muted-foreground" role="status">
+          {getUiLabel("AUTH_CHECKING_LINK")}
+        </p>
       </AuthCard>
     );
   }

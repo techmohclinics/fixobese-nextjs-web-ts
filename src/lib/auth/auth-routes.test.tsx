@@ -308,6 +308,29 @@ describe("TC-FND-007-20 optional 2-step code (code_required)", () => {
     );
   });
 
+  it("TC-FND-009-21 a reset link is checked on open without a password, and an invalid one is the same expired answer", async () => {
+    let sent: unknown;
+    server.use(
+      http.post(`${V1}auth.reset_inspect`, async ({ request }) => {
+        sent = await request.json();
+        return sent && (sent as { token: string }).token === "GOOD"
+          ? HttpResponse.json({ data: { valid: true, expires_in: 1500 } })
+          : HttpResponse.json(
+              { error: { code: "RESET_LINK_INVALID", message: "x" } },
+              { status: 410 },
+            );
+      }),
+    );
+    const { POST } = await import("@/app/api/auth/reset-password/route");
+    const ok = await POST(post("/api/auth/reset-password", { token: "GOOD" }));
+    expect(ok.status).toBe(200);
+    expect(sent).toEqual({ token: "GOOD" });
+    const bad = await POST(post("/api/auth/reset-password", { token: "OLD" }));
+    expect(bad.status).toBe(410);
+    expect((await bad.json()).error.code).toBe("reset_link_invalid");
+    expect((await POST(post("/api/auth/reset-password", {}))).status).toBe(422);
+  });
+
   it("TC-FND-009-20 an invite is inspected before activation and signs in when the code is off", async () => {
     const order: string[] = [];
     server.use(
