@@ -98,6 +98,20 @@ export default function ConsultationsList({
       : getUiLabel("CONSULT_STATUS_IN_DAYS_LABEL", { n: days });
   };
 
+  /** Status as a badge: Attended green, Due now / Awaiting outcome amber, Didn't attend red, "in 17 min" neutral. */
+  const statusBadge = (row: ConsultationRow) => {
+    const variant =
+      row.status === "ATTENDED"
+        ? "success"
+        : row.status === "DIDNT_ATTEND"
+          ? "destructive"
+          : row.status === "AWAITING_OUTCOME" ||
+              minutesUntil(row.startsAt, clock) === null
+            ? "warning"
+            : "neutral";
+    return <Badge variant={variant}>{statusText(row)}</Badge>;
+  };
+
   const join = async (row: ConsultationRow) => {
     setBusy(row.id);
     setMessage(null);
@@ -153,9 +167,18 @@ export default function ConsultationsList({
   };
 
   const modeCell = (row: ConsultationRow) => {
-    if (!row.online) return getUiLabel("CONSULT_MODE_IN_CLINIC_LABEL");
+    if (!row.online)
+      return (
+        <Badge variant="neutral">
+          {getUiLabel("CONSULT_MODE_IN_CLINIC_LABEL")}
+        </Badge>
+      );
     if (!row.provider || row.linkPending)
-      return getUiLabel("CONSULT_MODE_LINK_PENDING_LABEL");
+      return (
+        <Badge variant="warning">
+          {getUiLabel("CONSULT_MODE_LINK_PENDING_LABEL")}
+        </Badge>
+      );
     return (
       <LabelButton
         aria-label={getUiLabel("CONSULT_JOIN_ARIA", {
@@ -194,7 +217,14 @@ export default function ConsultationsList({
         <p className="text-sm text-muted-foreground">{getUiLabel(emptyKey)}</p>
       ) : (
         <div className="overflow-x-auto">
-          <table className="w-full text-sm">
+          <table className="w-full table-fixed text-sm">
+            <colgroup>
+              <col className="w-[18%]" />
+              <col className="w-[24%]" />
+              <col className="w-[24%]" />
+              <col className="w-[18%]" />
+              <col className="w-[16%]" />
+            </colgroup>
             <caption className="sr-only">{getUiLabel(title)}</caption>
             <thead>
               <tr className="text-left text-muted-foreground">
@@ -210,7 +240,7 @@ export default function ConsultationsList({
                 <th className="py-1 pr-3 font-medium">
                   {getUiLabel("CONSULT_COLUMN_STATUS")}
                 </th>
-                <th className="py-1 font-medium">
+                <th className="py-1 text-right font-medium">
                   <span className="sr-only">
                     {getUiLabel("CONSULT_COLUMN_ACTIONS")}
                   </span>
@@ -219,7 +249,7 @@ export default function ConsultationsList({
             </thead>
             <tbody>
               {rows.map((row) => (
-                <tr className="border-t align-top" key={row.id}>
+                <tr className="border-t align-middle" key={row.id}>
                   <td className="py-2 pr-3">
                     <span className="grid">
                       <span>
@@ -242,10 +272,10 @@ export default function ConsultationsList({
                       </span>
                     ) : null}
                   </td>
-                  <td className="py-2 pr-3">{modeCell(row)}</td>
-                  <td className="py-2 pr-3">{statusText(row)}</td>
-                  <td className="py-2">
-                    <span className="flex flex-wrap gap-2">
+                  <td className="py-2 pr-3 align-middle">{modeCell(row)}</td>
+                  <td className="py-2 pr-3 align-middle">{statusBadge(row)}</td>
+                  <td className="py-2 align-middle">
+                    <span className="flex flex-wrap justify-end gap-2">
                       <Link
                         aria-label={getUiLabel("CONSULT_OPEN_ARIA", {
                           patient: row.patient.name,

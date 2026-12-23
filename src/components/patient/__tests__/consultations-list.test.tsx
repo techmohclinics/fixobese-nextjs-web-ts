@@ -171,6 +171,41 @@ describe("SHR-010 consultations", () => {
     expect(screen.getByText("in 1 day")).toBeVisible();
   });
 
+  it("TC-SHR-010-31 status and mode are badges: Attended green, Due now amber, a future time neutral, Link pending amber, In clinic neutral", async () => {
+    const at = (min: number) =>
+      new Date(NOW.getTime() + min * 60_000).toISOString();
+    request.mockResolvedValue(
+      list(
+        [
+          row({
+            appointment: "a",
+            mode: "in_person",
+            link: null,
+            status: "Attended",
+            can_mark_attended: false,
+          }),
+          row({ appointment: "b", link: null, link_pending: true }),
+        ],
+        [
+          row({
+            appointment: "c",
+            starts_at: at(25),
+            status: "Booked",
+            can_mark_attended: false,
+          }),
+        ],
+      ),
+    );
+    show();
+    const badge = async (text: string) =>
+      (await screen.findByText(text)).closest("span") as HTMLElement;
+    expect(await badge("Attended")).toHaveClass("bg-success-soft");
+    expect(await badge("Due now")).toHaveClass("bg-warning-soft");
+    expect(await badge("Link pending")).toHaveClass("bg-warning-soft");
+    expect(await badge("in 25 min")).toHaveClass("bg-secondary");
+    expect(await badge("In clinic")).toHaveClass("bg-secondary");
+  });
+
   it("TC-SHR-010-06 Join asks the server, opens the link in a new tab with noopener and noreferrer", async () => {
     request.mockResolvedValueOnce(list([row()]));
     request.mockResolvedValueOnce({
