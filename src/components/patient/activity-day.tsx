@@ -462,16 +462,20 @@ function WeekView({ date, patientId }: { patientId: string; date: string }) {
  * and `week_grid`, and a side panel from `exercise_log`. There is no marking, undo or edit.
  */
 export default function ActivityDay({
+  fixedMode,
   patientId,
   today,
 }: {
   patientId: string;
   /** The clinic's day (`patient_summary.today`). */
   today: string;
+  /** The Endocrinologist's Today and Week sub-tabs choose the view; the toggle is then hidden. */
+  fixedMode?: "day" | "week";
 }) {
   const { getUiLabel: t } = useUiLabels();
   const [date, setDate] = useState(today);
-  const [mode, setMode] = useState<"day" | "week">("day");
+  const [chosen, setMode] = useState<"day" | "week">("day");
+  const mode = fixedMode ?? chosen;
   return (
     <Card className="grid gap-3 p-4">
       <div className="flex flex-wrap items-center gap-2">
@@ -501,24 +505,29 @@ export default function ActivityDay({
         >
           ›
         </Button>
-        <div className="ml-auto flex gap-2" role="group">
-          {(
-            [
-              ["day", "ADMIN_ACTIVITY_DAY_TOGGLE"],
-              ["week", "ADMIN_ACTIVITY_WEEK_TOGGLE"],
-            ] as const
-          ).map(([id, label]) => (
-            <button
-              aria-pressed={mode === id}
-              className={`rounded-md border px-3 py-1 text-sm ${mode === id ? "bg-primary text-primary-foreground" : ""}`}
-              key={id}
-              onClick={() => setMode(id)}
-              type="button"
-            >
-              {t(label)}
-            </button>
-          ))}
-        </div>
+        {fixedMode ? null : (
+          <div
+            className={`ml-auto flex gap-2${fixedMode ? "hidden" : ""}`}
+            role="group"
+          >
+            {(
+              [
+                ["day", "ADMIN_ACTIVITY_DAY_TOGGLE"],
+                ["week", "ADMIN_ACTIVITY_WEEK_TOGGLE"],
+              ] as const
+            ).map(([id, label]) => (
+              <button
+                aria-pressed={mode === id}
+                className={`rounded-md border px-3 py-1 text-sm ${mode === id ? "bg-primary text-primary-foreground" : ""}`}
+                key={id}
+                onClick={() => setMode(id)}
+                type="button"
+              >
+                {t(label)}
+              </button>
+            ))}
+          </div>
+        )}
       </div>
       {mode === "day" ? (
         <DayView date={date} key={date} patientId={patientId} today={today} />

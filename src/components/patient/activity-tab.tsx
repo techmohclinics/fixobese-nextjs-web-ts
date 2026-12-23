@@ -21,7 +21,18 @@ type Props = {
   canEndPlan?: boolean;
   /** `workout_plan.edit`: Extend plan. */
   canExtendPlan?: boolean;
+  /** Endocrinologist: five read-only sub-tabs (Today, Week, Plan, Personal Plan, Progress), FRD 4.12. */
+  sections?: boolean;
 };
+
+type Section = "today" | "week" | "plan" | "personal" | "progress";
+const SECTIONS = [
+  ["today", "ENDO_ACTIVITY_TAB_TODAY"],
+  ["week", "ENDO_ACTIVITY_TAB_WEEK"],
+  ["plan", "ENDO_ACTIVITY_TAB_PLAN"],
+  ["personal", "ENDO_ACTIVITY_TAB_PERSONAL_PLAN"],
+  ["progress", "ENDO_ACTIVITY_TAB_PROGRESS"],
+] as const;
 
 /**
  * Activity tab (ADM-080): the header's Personal trainer line from `portal.activity.trainer`.
@@ -32,6 +43,7 @@ export default function ActivityTab({
   canEndPlan = false,
   canExtendPlan = false,
   patientId,
+  sections = false,
 }: Props) {
   const { getUiLabel: t } = useUiLabels();
   const [trainer, setTrainer] = useState<PatientTrainer | null>(null);
@@ -39,6 +51,7 @@ export default function ActivityTab({
   const [loading, setLoading] = useState(true);
   const [assigning, setAssigning] = useState(false);
   const [today, setToday] = useState<string | null>(null);
+  const [section, setSection] = useState<Section>("today");
   const planRef = useRef<HTMLDivElement>(null);
   const onAssign = canAssign ? () => setAssigning(true) : undefined;
 
@@ -132,21 +145,79 @@ export default function ActivityTab({
       <ActivitySummary
         onLoaded={setToday}
         onViewPlan={() =>
-          planRef.current?.scrollIntoView({
-            behavior: "smooth",
-            block: "start",
-          })
+          sections
+            ? setSection("plan")
+            : planRef.current?.scrollIntoView({
+                behavior: "smooth",
+                block: "start",
+              })
         }
         patientId={patientId}
       />
-      {today ? <ActivityDay patientId={patientId} today={today} /> : null}
-      <div ref={planRef}>
-        <PlanPanel
-          canEnd={canEndPlan}
-          canExtend={canExtendPlan}
-          patientId={patientId}
-        />
-      </div>
+      {sections ? (
+        <div className="grid gap-3">
+          <p className="text-sm text-muted-foreground">
+            {t("ENDO_ACTIVITY_VIEW_ONLY_NOTE")}
+          </p>
+          <div
+            aria-label={t("ENDO_ACTIVITY_TABS_ARIA")}
+            className="flex flex-wrap gap-2"
+            role="tablist"
+          >
+            {SECTIONS.map(([id, label]) => (
+              <button
+                aria-selected={section === id}
+                className={`rounded-md border px-3 py-1.5 text-sm ${section === id ? "bg-primary text-primary-foreground" : ""}`}
+                key={id}
+                onClick={() => setSection(id)}
+                role="tab"
+                type="button"
+              >
+                {t(label)}
+              </button>
+            ))}
+          </div>
+          <div role="tabpanel">
+            {section === "today" || section === "week" ? (
+              today ? (
+                <ActivityDay
+                  fixedMode={section === "today" ? "day" : "week"}
+                  key={section}
+                  patientId={patientId}
+                  today={today}
+                />
+              ) : (
+                <div aria-busy="true" className="min-h-24" />
+              )
+            ) : section === "plan" || section === "personal" ? (
+              <PlanPanel
+                canEnd={canEndPlan}
+                canExtend={canExtendPlan}
+                fixedView={section === "plan" ? "trainer" : "personal"}
+                key={section}
+                patientId={patientId}
+              />
+            ) : (
+              <Card className="p-4">
+                <p className="text-sm text-muted-foreground">
+                  {t("ENDO_ACTIVITY_PROGRESS_UNAVAILABLE")}
+                </p>
+              </Card>
+            )}
+          </div>
+        </div>
+      ) : (
+        <>
+          {today ? <ActivityDay patientId={patientId} today={today} /> : null}
+          <div ref={planRef}>
+            <PlanPanel
+              canEnd={canEndPlan}
+              canExtend={canExtendPlan}
+              patientId={patientId}
+            />
+          </div>
+        </>
+      )}
     </div>
   );
 }

@@ -45,6 +45,7 @@ export default async function Page({
             }
             canRecordReading={can(me, "measurement.record_body_comp")}
             packageOnOverview={portals.includes("endocrinologist")}
+            activitySections={portals.includes("endocrinologist")}
             listHref="/patients"
             patientId={id}
             tabs={[

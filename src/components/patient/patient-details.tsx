@@ -84,6 +84,8 @@ type Props = {
   canUploadDocuments?: boolean;
   /** `prescription.issue` in the Endocrinologist portal: "Prescribe & Titrate" and "Prescribe" (END-009). */
   canPrescribe?: boolean;
+  /** Endocrinologist: the Activity tab has five read-only sub-tabs (FRD 4.12). */
+  activitySections?: boolean;
   /** The Package card sits on Overview instead of Profile & settings (Endocrinologist). */
   packageOnOverview?: boolean;
   /** Admin: where staff are linked to clinics (`masters.staff_clinics`); none today. */
@@ -113,6 +115,7 @@ export default function PatientDetails({
   canRecordMeasurement = false,
   canViewWellbeing = false,
   canBook = false,
+  activitySections = false,
   canSetActive = false,
   canAssignTrainer = false,
   canEndPlan = false,
@@ -422,6 +425,7 @@ export default function PatientDetails({
                 canEndPlan={canEndPlan}
                 canExtendPlan={canExtendPlan}
                 patientId={patientId}
+                sections={activitySections}
               />
             ) : tab === "records" ? (
               <RecordsTab

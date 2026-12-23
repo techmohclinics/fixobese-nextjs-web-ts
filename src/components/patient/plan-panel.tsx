@@ -508,35 +508,41 @@ function PersonalPlanView({ patientId }: { patientId: string }) {
 export default function PlanPanel({
   canEnd = false,
   canExtend = false,
+  fixedView,
   patientId,
 }: {
   patientId: string;
   canEnd?: boolean;
   canExtend?: boolean;
+  /** The Endocrinologist's Plan and Personal Plan sub-tabs choose the view; the inner tabs are then hidden. */
+  fixedView?: "trainer" | "personal";
 }) {
   const { getUiLabel: t } = useUiLabels();
-  const [tab, setTab] = useState<"trainer" | "personal">("trainer");
+  const [chosen, setTab] = useState<"trainer" | "personal">("trainer");
+  const tab = fixedView ?? chosen;
   return (
     <div className="grid gap-3">
-      <div className="flex gap-2" role="tablist">
-        {(
-          [
-            ["trainer", "ADMIN_PLAN_VIEW_TITLE"],
-            ["personal", "ADMIN_PERSONAL_TAB"],
-          ] as const
-        ).map(([id, label]) => (
-          <button
-            aria-selected={tab === id}
-            className={`rounded-md border px-3 py-1.5 text-sm ${tab === id ? "bg-primary text-primary-foreground" : ""}`}
-            key={id}
-            onClick={() => setTab(id)}
-            role="tab"
-            type="button"
-          >
-            {t(label)}
-          </button>
-        ))}
-      </div>
+      {fixedView ? null : (
+        <div className="flex gap-2" role="tablist">
+          {(
+            [
+              ["trainer", "ADMIN_PLAN_VIEW_TITLE"],
+              ["personal", "ADMIN_PERSONAL_TAB"],
+            ] as const
+          ).map(([id, label]) => (
+            <button
+              aria-selected={tab === id}
+              className={`rounded-md border px-3 py-1.5 text-sm ${tab === id ? "bg-primary text-primary-foreground" : ""}`}
+              key={id}
+              onClick={() => setTab(id)}
+              role="tab"
+              type="button"
+            >
+              {t(label)}
+            </button>
+          ))}
+        </div>
+      )}
       <div role="tabpanel">
         {tab === "trainer" ? (
           <TrainerPlan

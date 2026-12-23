@@ -2511,6 +2511,14 @@ export const UI_LABEL = {
   ADMIN_PATIENT_SET_ACTIVE_TOAST_INACTIVE: "{patient} is now inactive.",
   ADMIN_PATIENT_SET_ACTIVE_TOAST_ACTIVE: "{patient} is now active.",
   ADMIN_PATIENT_SET_ACTIVE_ERROR: "We could not change the status. Try again.",
+  ENDO_ACTIVITY_TAB_TODAY: "Today",
+  ENDO_ACTIVITY_TAB_WEEK: "Week",
+  ENDO_ACTIVITY_TAB_PLAN: "Plan",
+  ENDO_ACTIVITY_TAB_PERSONAL_PLAN: "Personal Plan",
+  ENDO_ACTIVITY_TAB_PROGRESS: "Progress",
+  ENDO_ACTIVITY_TABS_ARIA: "Activity views",
+  ENDO_ACTIVITY_VIEW_ONLY_NOTE: "View only. Plans are created and edited by the personal trainer, or by Admin / Super-admin on the trainer's behalf.",
+  ENDO_ACTIVITY_PROGRESS_UNAVAILABLE: "Progress is not available yet. Completion per plan week and the highest weight per session will show here once the clinic system provides them.",
 } as const;
 
 export type UiLabelKey = keyof typeof UI_LABEL;
