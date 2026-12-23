@@ -1,6 +1,6 @@
 # Questions for the ERP team (2026-12-22)
 
-Open items from the web team. Items marked "Answered in guide v5" were settled by the ERP guide of 2026-12-22 and are built or need nothing from the ERP team; do not send those. Answered questions from `ERP-ANSWERS-2026-12-17.md` are not repeated. Sections A to E come from the Endocrinologist FRD check and the earlier task notes; section F comes from the sign-in, 2-step verification, forgot-password and invite checks.
+Open items from the web team. Items marked "Answered in guide v5" were settled by the ERP guide of 2026-12-22 and are built or need nothing from the ERP team; do not send those. Section F was answered on 23 Dec 2026 except question 47 (the email placeholder domain, open with Dhruv). Answered questions from `ERP-ANSWERS-2026-12-17.md` are not repeated. Sections A to E come from the Endocrinologist FRD check and the earlier task notes; section F comes from the sign-in, 2-step verification, forgot-password and invite checks.
 
 ## A. Endocrinologist portal (from the FRD check)
 
@@ -58,26 +58,26 @@ Open items from the web team. Items marked "Answered in guide v5" were settled b
 
 **Forgot / reset password**
 
-35. **Reset link check on open.** Can you add an endpoint such as `auth.reset_inspect(token)` that says whether a reset link is still valid, like `invite_inspect` does for invites? With it, the portal can show "expired" as soon as the link is opened, instead of after the person types a new password.
-36. **Reset link rules.** Please confirm the reset link expires after 30 minutes, works once only, and is replaced when a new link is requested (the older link stops working).
-37. **Lock on reset.** Does a successful `auth.reset_password` clear the account lock (5 failed attempts / 15 minutes) straight away?
-38. **Sessions after reset.** Does a password reset sign out sessions and refresh tokens that were already open?
-39. **Forgot-password response.** Please confirm `auth.forgot_password` returns success for unknown emails, deactivated accounts and wrong-role accounts, so the portal can show one message for every address. Is there a rate limit on this call, and which error code does it use?
+35. **Answered 23 Dec — `auth.reset_inspect` added (MR 221); built (the reset page checks the link on open).** ~~**Reset link check on open.** Can you add an endpoint such as `auth.reset_inspect(token)` that says whether a reset link is still valid, like `invite_inspect` does for invites? With it, the portal can show "expired" as soon as the link is opened, instead of after the person types a new password.~~
+36. **Answered 23 Dec — confirmed: 30 minutes, once, a newer link replaces the older.** ~~**Reset link rules.** Please confirm the reset link expires after 30 minutes, works once only, and is replaced when a new link is requested (the older link stops working).~~
+37. **Answered 23 Dec — yes for the password lock; the code lock is not cleared (sign-in now says how long to wait).** ~~**Lock on reset.** Does a successful `auth.reset_password` clear the account lock (5 failed attempts / 15 minutes) straight away?~~
+38. **Answered 23 Dec — yes, every session and refresh token ends.** ~~**Sessions after reset.** Does a password reset sign out sessions and refresh tokens that were already open?~~
+39. **Answered 23 Dec — same success for every address; 10/h per email and IP, 60/h per IP (RATE_LIMITED); already handled.** ~~**Forgot-password response.** Please confirm `auth.forgot_password` returns success for unknown emails, deactivated accounts and wrong-role accounts, so the portal can show one message for every address. Is there a rate limit on this call, and which error code does it use?~~
 
 **2-step verification**
 
-40. **Delivery channel.** Is the code sent by WhatsApp or by SMS? The FRD says SMS, and the portal says WhatsApp. Which should we show?
-41. **Expired code.** Does `auth.staff_verify_otp` return a separate code for an expired code (distinct from a wrong one)? Today both show "That code is incorrect or has expired.", which matches the FRD.
-42. **Expiry and resend.** Please confirm the code lasts 10 minutes and `resend_in` is 30 seconds. Does a resend invalidate the earlier code?
-43. **Wrong-code limit.** How many wrong codes lead to a lock, and for how long? The portal shows "Please wait N minutes and sign in again" using `retry_in`.
+40. **Answered 23 Dec — WhatsApp; the FRD's SMS is out of date. Our text already says WhatsApp.** ~~**Delivery channel.** Is the code sent by WhatsApp or by SMS? The FRD says SMS, and the portal says WhatsApp. Which should we show?~~
+41. **Answered 23 Dec — no separate code; expired reads as OTP_INVALID. Matches the FRD.** ~~**Expired code.** Does `auth.staff_verify_otp` return a separate code for an expired code (distinct from a wrong one)? Today both show "That code is incorrect or has expired.", which matches the FRD.~~
+42. **Answered 23 Dec — 10 minutes, `resend_in` 30 s, a resend replaces the earlier code; already handled.** ~~**Expiry and resend.** Please confirm the code lasts 10 minutes and `resend_in` is 30 seconds. Does a resend invalidate the earlier code?~~
+43. **Answered 23 Dec — 5 wrong in 15 minutes lock for 15 minutes (`retry_in`); already handled.** ~~**Wrong-code limit.** How many wrong codes lead to a lock, and for how long? The portal shows "Please wait N minutes and sign in again" using `retry_in`.~~
 
 **Sign-in**
 
-44. **Role check timing.** The role check runs after the 2-step code. Can `auth.staff_login` return the person's roles, or a `NO_PORTAL_ACCESS` refusal, before the code step? The FRD expects the "no Endocrinologist access" message from the sign-in button.
-45. **Audit trail.** The FRD says every failed attempt and lock is written to the audit trail. Please confirm failed sign-ins, lock-outs, failed codes and role refusals are all logged. The 17 Dec answers said capability refusals are not logged yet.
-46. **Attempts count.** Does `INVALID_CREDENTIALS` always send `attempts_left`, including when it reaches 1 and 0? (The portal now shows "1 attempt left.")
+44. **Answered 23 Dec — the role check already runs before the code (NO_PORTAL_ACCESS / ACCOUNT_DEACTIVATED); our message now reads "This account doesn't have portal access."** ~~**Role check timing.** The role check runs after the 2-step code. Can `auth.staff_login` return the person's roles, or a `NO_PORTAL_ACCESS` refusal, before the code step? The FRD expects the "no Endocrinologist access" message from the sign-in button.~~
+45. **Answered 23 Dec — everything is logged, role refusals too; nothing to build.** ~~**Audit trail.** The FRD says every failed attempt and lock is written to the audit trail. Please confirm failed sign-ins, lock-outs, failed codes and role refusals are all logged. The 17 Dec answers said capability refusals are not logged yet.~~
+46. **Answered 23 Dec — 4, 3, 2, 1, then ACCOUNT_LOCKED; already handled.** ~~**Attempts count.** Does `INVALID_CREDENTIALS` always send `attempts_left`, including when it reaches 1 and 0? (The portal now shows "1 attempt left.")~~
 47. **Email domain.** Which email domain should the sign-in placeholder use now that the brand is MOH Clinics? It is `name@example.com` for now.
 
 **Invite**
 
-48. **Invite email.** The invite email and its link come from the ERP. Please confirm who sends it, the link address (`/activate?token=`), and how long the invite lasts.
+48. **Answered 23 Dec — sent by the ERP from Desk, `<portal>/activate?token=`, 7 days, once; already as built. The email text still says FIXOBESE until the brand moves.** ~~**Invite email.** The invite email and its link come from the ERP. Please confirm who sends it, the link address (`/activate?token=`), and how long the invite lasts.~~
