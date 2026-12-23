@@ -6,7 +6,7 @@
 | Portal | Shared (server/BFF layer used by all three portals) |
 | Type | Feature |
 | Priority | P0 |
-| Initial status | TO DO |
+| Initial status | READY FOR REVIEW |
 | Blocked by | OD-1 (ERPNext endpoint contracts and error envelope). Also OD-7 (identity ownership) for how the session identity maps to practitioner/clinic scope |
 | Depends on | FND-001, FND-004 (API client, error mapping labels) |
 | FRD reference | DEVELOPMENT_PLAN §2 (authorization rules), §3.6, §7 (Patients/access, Visits, Clinical rows), §13; Endo §2.4, §3, §4, §5, §11; Dietitian §2.4, §4, §5, §6, §12 |
@@ -69,3 +69,26 @@
 | TC-SHR-011-LBL | Unit | P2 | none | Label check | Every error code maps to an existing key; no hard-coded messages in the adapter layer | all |
 
 Status transition notes: moves from WAITING EXTERNAL to TO DO when OD-1 delivers endpoint contracts and a sandbox with the fixtures in AC-13.
+
+## Completed (2026-12-23)
+
+Checked against the code. The adapter layer was built route by route against the ERP (`staffCall` / `erpV1` plus a zod schema per endpoint in `src/lib/patient`, `src/lib/masters`, `src/lib/prescribing`), not as one `PatientSurfaceApi` port with a fixture twin.
+
+| AC | State |
+|---|---|
+| AC-2 strict parsing | Met. Every route parses with zod; a contract mismatch is 503 with no data and no values in logs. |
+| AC-3 scope from the session only | Met; proven by `shared-scope.test.ts` (forged `clinic`, `role`, `userId`, `X-Role` are never forwarded). |
+| AC-4, AC-5 list, search, sort, sizes, pending count | Met (`erp-patients.ts`; `pending` ignores chip and search). |
+| AC-6 same not-found for unknown and out of scope | Met on every read and write route (SHR-012). |
+| AC-7 normalised errors, no raw text | Met (`v1ToAppError`, `errorToLabelKey`). |
+| AC-8 timeout, retries | Met with different numbers: 15 s default (60 s uploads), at most 2 retries on network/5xx for reads only, abort on unmount. |
+| AC-9 idempotency keys | Met on every mutation (comment, attended, join, issue, assign, ...). |
+| AC-10 no-store, no PHI in logs or storage | Met; sign-out clears cookies; the details page drops data when the patient is refused (SHR-012). |
+| AC-11 local dates | Met (`datetime.ts`). |
+| AC-12 no ERP URL or key in the browser | Met (`client:check`, all ERP calls are server-side). |
+| AC-14 contract questions | Met: `ERP-QUESTIONS-*.md`, answered in guides v2 to v5 and the 23 Dec answers. |
+| AC-15 audit of denied writes | The portal records denied writes (`src/lib/audit`); the ERP's own audit is its side. |
+| **AC-1, AC-13 port interface and fixture adapter (60 synthetic patients)** | **Not built, by decision:** the ERP sandbox exists, and the route tests use per-test mock ERPs. Nothing in the portal needs a second adapter. |
+
+Still open: running the same checks against the real dev ERP (TC-SHR-011-01 as written no longer applies; replace it with a live smoke test).
+

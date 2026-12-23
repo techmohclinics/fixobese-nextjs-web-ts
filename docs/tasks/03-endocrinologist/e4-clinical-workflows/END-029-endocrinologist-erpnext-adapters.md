@@ -6,7 +6,7 @@
 | Portal | Endocrinologist |
 | Type | Task |
 | Priority | P0 |
-| Initial status | IN PROGRESS (prescribing adapters done; masters, flags, referrals, readings, packages open) |
+| Initial status | READY FOR REVIEW |
 | Blocked by | OD-1 (endpoint contracts and error envelope); OD-9; OD-11 |
 | Depends on | FND-001 (API client), FND-004, SHR-011 |
 | FRD reference | DEVELOPMENT_PLAN 7 (Clinical row), 3.6, 8 |
@@ -55,3 +55,20 @@
 | TC-END-029-09 | API | P0 | Each family | 401, 403, 404, 409, 422, 429, 5xx, malformed, timeout | Normalised errors and messages | AC-8 |
 | TC-END-029-10 | Authz | P0 | Spoofed clinic param | Request patients for Clinic B | Server ignores/denies | AC-9 |
 | TC-END-029-LBL | Component | P1 | Labels | Label check | Pass | all |
+
+## Completed (2026-12-23)
+
+Checked against the code: every Endocrinologist adapter named in the scope now exists as a route with a zod schema, an idempotency key for writes and the same error mapping.
+
+- Prescribing: issue, attachment upload ticket, PDF (`src/lib/prescribing`, `/api/patients/<id>/prescriptions/*`).
+- Masters: medications, dosage forms, dosages, durations, lab tests, medicine slots, medication settings, packages (`src/lib/masters`, `/api/masters/*`; edits send `id` plus `modified`, a stale one is a 409).
+- Wellbeing flags (`/api/wellbeing-flags`, `/action`), referrals (GET with search, POST save), readings (`/api/patients/<id>/readings`), packages (assign, trial, end date), consultations (list, join, attended), notifications, activity, health data.
+- AC-1, AC-3, AC-9: met (parsing, idempotency, scope never from the browser).
+- AC-4: reads abort on unmount; a timeout after an issue is resolved by sending the same Idempotency-Key again, which returns the same prescription (the ERP has no separate status-by-key call).
+- AC-5: list paging and search are in the patient and masters routes; the 2500 check against the real ERP is still to do.
+- AC-7: redaction in `src/lib/security/redact.ts`, no clinical text in logs.
+- **AC-2 and AC-6 changed:** the ERP answers prescription problems as field messages, not codes such as `RX_STALE_COURSE`; they are shown on the row, and the stale case is handled in END-017 AC-10. The "stub behind a flag" gate is not needed any more because the endpoints exist.
+- AC-8: route tests cover 401, 403, 404, 409, 422, malformed answers and the idempotency cases; 429, 5xx and timeouts are covered once, in the shared client tests.
+
+Still open: the run against the real dev ERP (2500 page size, 429).
+
