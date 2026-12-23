@@ -6,14 +6,14 @@ Generated 2026-12-23 from the task files (`python docs/tasks/build-completed.py`
 
 | Portal | Tasks | Built | In progress | Blocked or waiting | Not started | Cancelled | Test cases in built tasks |
 | --- | --: | --: | --: | --: | --: | --: | --: |
-| Foundation and sign-in (all portals) | 19 | 18 | 1 | 0 | 0 | 0 | 225 |
+| Foundation and sign-in (all portals) | 19 | 19 | 0 | 0 | 0 | 0 | 239 |
 | Shared patient screens (used by all portals) | 15 | 13 | 1 | 0 | 1 | 0 | 195 |
 | Endocrinologist portal | 31 | 24 | 3 | 2 | 2 | 0 | 291 |
 | Admin / Support portal | 141 | 96 | 4 | 21 | 4 | 16 | 767 |
 | Hardening and release (all portals) | 11 | 0 | 4 | 1 | 6 | 0 | 0 |
 | Dietitian portal | 30 | 0 | 0 | 17 | 13 | 0 | 0 |
 | Personal Trainer portal | 32 | 0 | 0 | 9 | 23 | 0 | 0 |
-| **Total** | **279** | **151** | **13** | **50** | **49** | **16** | **1478** |
+| **Total** | **279** | **152** | **12** | **50** | **49** | **16** | **1492** |
 
 The Dietitian and Personal Trainer portals have not been started (by decision). Their screens are listed in the task files but nothing is built yet.
 
@@ -26,7 +26,7 @@ The Dietitian and Personal Trainer portals have not been started (by decision). 
 | A — Platform foundation | 5 | 5 | 53 |
 | B — Design system and charts | 4 | 4 | 56 |
 | C — Portal shell and notifications | 3 | 3 | 35 |
-| D — Staff authentication, session and authorization | 5 | 6 | 70 |
+| D — Staff authentication, session and authorization | 6 | 6 | 84 |
 | E — Submit safety | 1 | 1 | 11 |
 
 #### A — Platform foundation
@@ -64,6 +64,7 @@ The Dietitian and Personal Trainer portals have not been started (by decision). 
 | FND-008 | Two-step verification via WhatsApp OTP | P0 | 16 |  |
 | FND-009 | Forgot password and reset password | P0 | 11 |  |
 | FND-010 | Invite activation | P0 | 9 |  |
+| FND-011 | Session lifecycle (idle timeout, keep-signed-in, logout, revocation) | P0 | 14 |  |
 | FND-012 | Route guards, RBAC and server-side scope enforcement | P0 | 16 |  |
 
 #### E — Submit safety
@@ -368,7 +369,6 @@ The Dietitian and Personal Trainer portals have not been started (by decision). 
 
 | Portal | ID | Task | Why it is not finished |
 | --- | --- | --- | --- |
-| Foundation and sign-in (all portals) | FND-011 | Session lifecycle (idle timeout, keep-signed-in, logout, revocation) |  |
 | Shared patient screens (used by all portals) | SHR-012 | Shared-surface authorization and scope isolation tests |  |
 | Endocrinologist portal | END-013 | Prescribe screen shell and patient selection |  |
 | Endocrinologist portal | END-017 | Prescription validations and exact error messages |  |

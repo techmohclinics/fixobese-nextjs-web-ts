@@ -48,7 +48,7 @@ How to read it: **Owner** says who has to act. Items marked *ERP* need the ERP t
 | [x] | Retry `auth.logout` after a 401 (refresh once, call again) so the ERP session is closed. Done 2026-12-16: the logout route goes through `staffCall`. | FND-007, FND-011 |
 | [x] | Re-read the refresh cookie on `REFRESH_INVALID` (another tab may have refreshed). Done 2026-12-16 in a different shape: the server cannot re-read a cookie inside one request, so a `REFRESH_INVALID` now answers 401 `refresh_invalid` without clearing the cookies, `apiRequest` retries once (the browser then sends the other tab's new cookie) and only a second refusal calls sign-out. | FND-011 |
 | [x] | Route-level rate limit on our sign-in route (AC-12); the ERP also limits. Done 2026-12-16: 5 a minute per email hash, 10 per address, 429 `rate_limited` with Retry-After; the counter is in one server instance's memory, so with several instances the ERP's limit is the real ceiling. | FND-007 |
-| [ ] | Absolute-session (12 h) messaging | FND-011 |
+| [x] | Absolute-session (12 h) messaging. Done 2026-12-23: `SESSION_EXPIRED` redirects once with "Your sign-in has ended." | FND-011 |
 | [ ] | Server-side scope for lists (AC-10) and denied-write audit (AC-8): built per feature endpoint | FND-012 |
 | [ ] | Wire `useSafeSubmit`, `SubmitFeedback` and the unsaved guard into `FormDialog` (its close prompt and in-flight guard still use local code) | FND-013, FND-017 |
 | [ ] | Unsaved guard does not intercept browser Back inside the app (Next.js has no hook) | FND-017 |
@@ -82,7 +82,7 @@ How to read it: **Owner** says who has to act. Items marked *ERP* need the ERP t
 | [ ] | Untracked `AGENTS.md` in the repo root: decide to commit or delete | not created by this work |
 | [ ] | Full test run needs `--testTimeout=30000` on this machine; raise the default in the vitest config so `npm test` is stable | 5 to 6 different tests time out otherwise |
 | [ ] | Line endings: git warns LF will become CRLF; add a `.gitattributes` | cosmetic |
-| [ ] | FND-011 is still IN PROGRESS in the tracker; move it to READY FOR REVIEW after the browser-restart check | FND-011 |
+| [x] | FND-011 moved to READY FOR REVIEW on 2026-12-23 (the browser-restart check above is still to do by hand) | FND-011 |
 | [ ] | Branch `feature/platform-foundation` has nothing pushed; open a PR when ready | PR description ends with the Claude Code line |
 | [ ] | CI is skipped by decision; revisit before release | FND-019 |
 

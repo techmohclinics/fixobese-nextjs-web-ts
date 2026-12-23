@@ -6,7 +6,7 @@
 | Portal | All three |
 | Type | Feature |
 | Priority | P0 |
-| Initial status | IN PROGRESS |
+| Initial status | READY FOR REVIEW |
 | Blocked by | OD-7 (session model: ERPNext session vs own signed cookie), OD-6 (idle-activity definition) |
 | Depends on | FND-007, FND-001, FND-002 |
 | FRD reference | Dietitian 1.5; Endocrinologist 1.5; DEVELOPMENT_PLAN.md section 4 and 6; Trainer FRD 1.2 (revocation, session replaced by standard deactivation) |
@@ -75,3 +75,11 @@ Update 2026-12-09: logout button in the shell now calls `POST /api/auth/logout`,
 - `IdleWarning` (in `PortalFrame`) shows a dialog 5 minutes before the ERP's 30-minute idle sign-out, with a countdown and "Stay signed in". That button makes one real call (`/api/auth/session` → `portal.me.get`), which the ERP counts as activity; nothing runs on a timer to keep a session alive (auth.md "Staff activity").
 - The idle clock (`src/lib/idle.ts`) restarts on every successful call made through `apiRequest`, except `/api/notifications` polling. At zero it checks once: still signed in resets the clock, otherwise it goes to sign-in with `?reason=timeout`.
 - Tests TC-FND-011-21..23. Open: whether the ERP counts the notification poll as activity (assumed not); full-page navigations are not tracked (the warning may show slightly early).
+
+## Completed (2026-12-23)
+
+- **One redirect when the session is over:** `apiRequest` now sends the browser to sign-in once (`src/lib/api/session-end.ts`) when a screen call fails with `session_idle` (`?reason=timeout`), `session_expired`, `unauthenticated` or `refresh_invalid` (`?reason=session`), or `account_deactivated` (`?reason=deactivated`, banner "This account has been deactivated. Contact your super-admin."). Several failing calls cause a single redirect (AC-1, 6, 8). The `/api/auth/*` calls and the sign-in page handle their own errors.
+- **Absolute limit (12 h):** the ERP ends the session with `SESSION_EXPIRED`; the portal shows "Your sign-in has ended. Please sign in again." (AC-12).
+- **Keep signed in:** tested that a ticked box gives a refresh cookie with the ERP's lifetime and an unticked one gives a session cookie (AC-2). TC-FND-011-26 to 30.
+- **Not ours or not done:** audit of sign-in, logout, timeout and revocation is written by the ERP (open question in PENDING.md); a real browser-restart check and the Playwright two-tab test need a browser; no idle warning wording was specified beyond the dialog built on 2026-12-10.
+
