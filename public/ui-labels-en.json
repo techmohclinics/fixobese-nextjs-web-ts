@@ -9190,5 +9190,9 @@
   "ADMIN_PLAN_ALREADY_ENDED": {
     "type": "STRING",
     "value": "This plan has already ended."
+  },
+  "ENDO_PRESCRIBE_STALE_ERROR": {
+    "type": "STRING",
+    "value": "This patient's medicines changed while you were prescribing. Check the Current lines and issue again."
   }
 }

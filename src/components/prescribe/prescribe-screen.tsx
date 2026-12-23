@@ -97,6 +97,7 @@ export default function PrescribeScreen({
   const [historyVersion, setHistoryVersion] = useState(0);
   const [search, setSearch] = useState("");
   const [matches, setMatches] = useState<Patient[] | null>(null);
+  const [activeMatch, setActiveMatch] = useState(0);
   const [confirmSwitch, setConfirmSwitch] = useState<Patient | null>(null);
   const idempotencyKey = useRef<string | null>(null);
 
@@ -359,6 +360,16 @@ export default function PrescribeScreen({
         focusAfterIssue.current = true;
         // The ERP refused it, so nothing was created: a fresh key is safe.
         idempotencyKey.current = null;
+        // Our form passed, but the ERP says a course is (not) ongoing: the medicines changed
+        // since this page loaded (END-017 AC-10). Reload the Current lines, keep every entry.
+        if (
+          Object.keys(fields).some((k) =>
+            /^(lines|rows)\.\d+\.change_type$/.test(k),
+          )
+        ) {
+          setFormError(getUiLabel("ENDO_PRESCRIBE_STALE_ERROR"));
+          void loadData(patient.id);
+        }
       } else if (code === "not_a_doctor")
         setFormError(getUiLabel("ENDO_PRESCRIBE_NOT_DOCTOR_ERROR"));
       else if (
@@ -382,6 +393,7 @@ export default function PrescribeScreen({
   const guard = useUnsavedGuard(dirty);
   const ready = patient && masters && card;
   const problems = Object.keys(errors).length;
+  const open = search.trim() !== "";
   const formRef = useRef<HTMLDivElement>(null);
   const focusAfterIssue = useRef(false);
   useEffect(() => {
@@ -453,27 +465,63 @@ export default function PrescribeScreen({
             ) : (
               <>
                 <Input
+                  aria-activedescendant={
+                    open && matches?.length
+                      ? `prescribe-match-${activeMatch}`
+                      : undefined
+                  }
+                  aria-autocomplete="list"
+                  aria-controls="prescribe-matches"
+                  aria-expanded={open}
                   aria-invalid={errors.patient ? true : undefined}
                   id="prescribe-patient"
-                  onChange={(e) => setSearch(e.target.value)}
+                  onChange={(e) => {
+                    setSearch(e.target.value);
+                    setActiveMatch(0);
+                  }}
+                  onKeyDown={(e) => {
+                    if (!open || !matches?.length) return;
+                    if (e.key === "ArrowDown") {
+                      e.preventDefault();
+                      setActiveMatch((n) => (n + 1) % matches.length);
+                    } else if (e.key === "ArrowUp") {
+                      e.preventDefault();
+                      setActiveMatch(
+                        (n) => (n - 1 + matches.length) % matches.length,
+                      );
+                    } else if (e.key === "Enter") {
+                      e.preventDefault();
+                      choosePatient(matches[activeMatch] ?? matches[0]);
+                    } else if (e.key === "Escape") setSearch("");
+                  }}
                   placeholder={getUiLabel("ENDO_PRESCRIBE_PATIENT_PLACEHOLDER")}
+                  role="combobox"
                   value={search}
                 />
                 {errors.patient ? (
                   <p className="text-xs text-destructive">{errors.patient}</p>
                 ) : null}
-                {search.trim() && matches ? (
+                {open && matches ? (
                   matches.length ? (
-                    <ul className="grid gap-1">
-                      {matches.map((m) => (
-                        <li key={m.id}>
-                          <button
-                            className="w-full rounded-md border px-3 py-2 text-left text-sm hover:bg-muted"
-                            onClick={() => choosePatient(m)}
-                            type="button"
-                          >
-                            {m.name} ({m.id})
-                          </button>
+                    <ul
+                      aria-label={getUiLabel("ENDO_PRESCRIBE_PATIENT_LABEL")}
+                      className="grid gap-1"
+                      id="prescribe-matches"
+                      role="listbox"
+                    >
+                      {matches.map((m, index) => (
+                        <li
+                          aria-selected={index === activeMatch}
+                          className={
+                            "w-full cursor-pointer rounded-md border px-3 py-2 text-left text-sm hover:bg-muted" +
+                            (index === activeMatch ? " bg-muted" : "")
+                          }
+                          id={`prescribe-match-${index}`}
+                          key={m.id}
+                          onClick={() => choosePatient(m)}
+                          role="option"
+                        >
+                          {m.name} ({m.id})
                         </li>
                       ))}
                     </ul>

@@ -184,7 +184,7 @@ describe("END-013 page and patient", () => {
     expect(screen.queryByText("Drug prescription")).toBeNull();
     await u.type(screen.getByLabelText("Patient"), "anita");
     await u.click(
-      await screen.findByRole("button", { name: "Anita Shah (FXO-0012)" }),
+      await screen.findByRole("option", { name: "Anita Shah (FXO-0012)" }),
     );
     expect(await screen.findByText("Drug prescription")).toBeVisible();
   });
@@ -195,6 +195,35 @@ describe("END-013 page and patient", () => {
     show(null);
     await u.type(screen.getByLabelText("Patient"), "zzz");
     expect(await screen.findByText("No patients match.")).toBeVisible();
+  });
+
+  it("TC-END-013-10 the patient picker works from the keyboard: arrows move, Enter chooses", async () => {
+    serve();
+    const base = request.getMockImplementation()!;
+    request.mockImplementation(async (path: string, options?: unknown) =>
+      path === "/api/patients"
+        ? {
+            data: {
+              rows: [
+                { id: "FXO-0011", name: "Anil Shah" },
+                { id: "FXO-0012", name: "Anita Shah" },
+              ],
+              total: 2,
+            },
+          }
+        : base(path, options),
+    );
+    const u = userEvent.setup();
+    show(null);
+    const box = screen.getByRole("combobox", { name: "Patient" });
+    expect(box).toHaveAttribute("aria-expanded", "false");
+    await u.type(box, "an");
+    await screen.findByRole("listbox");
+    expect(box).toHaveAttribute("aria-expanded", "true");
+    expect(screen.getAllByRole("option")).toHaveLength(2);
+    await u.keyboard("{ArrowDown}{Enter}");
+    expect(await screen.findByText("Drug prescription")).toBeVisible();
+    expect(screen.getByText("Anita Shah (FXO-0012)")).toBeVisible();
   });
 
   it("TC-END-013-03 opened from Patient Details: patient preselected, subtitle and back link", async () => {
@@ -477,6 +506,42 @@ describe("END-019 issue", () => {
     expect(
       screen.getByRole("button", { name: "Issue Prescription" }),
     ).toBeEnabled();
+  });
+
+  it("TC-END-017-10 when the ERP says a course changed, the Current lines reload, the entries stay and a banner says why", async () => {
+    serve();
+    const base = request.getMockImplementation()!;
+    let cardLoads = 0;
+    request.mockImplementation(async (path: string, options?: unknown) => {
+      if (path.endsWith("/prescriptions")) cardLoads += 1;
+      if (path.endsWith("/issue"))
+        throw new AppError({
+          kind: "validation",
+          code: "validation_error",
+          status: 422,
+          details: {
+            fields: {
+              "lines.0.change_type":
+                "Semaglutide is already ongoing — use Maintain, Step-up or Step-down",
+            },
+          },
+        });
+      return base(path, options);
+    });
+    const u = userEvent.setup();
+    show();
+    await fill(u);
+    const before = cardLoads;
+    await u.click(screen.getByRole("button", { name: "Issue Prescription" }));
+    expect(
+      await screen.findByText(
+        "This patient's medicines changed while you were prescribing. Check the Current lines and issue again.",
+      ),
+    ).toBeVisible();
+    await waitFor(() => expect(cardLoads).toBeGreaterThan(before));
+    expect(within(row()).getByLabelText("Medication")).toHaveValue(
+      "Semaglutide",
+    );
   });
 
   it("TC-END-019-10 a retry after a failure reuses the same idempotency key", async () => {
