@@ -9090,5 +9090,9 @@
   "ENDO_PRESCRIBE_CURRENT_NEXT": {
     "type": "STRING",
     "value": " · changes on {date}"
+  },
+  "ADMIN_BOOK_TYPES_LOAD_ERROR": {
+    "type": "STRING",
+    "value": "We could not load the appointment types."
   }
 }

@@ -7,7 +7,6 @@ import { formatFullDay } from "@/lib/appointments";
 import type { BookService, Practitioner } from "@/lib/booking";
 import type { PackageTile } from "@/lib/package-tiles";
 import { cn } from "@/lib/utils";
-import Badge from "@/components/ui/badge";
 import LabelButton from "@/components/ui/label-button";
 
 /**
@@ -59,12 +58,9 @@ export default function BookStepDoctor({
   }, [load]);
 
   const nextFree = (p: Practitioner) => {
-    const dates = [
-      p.inPerson ? p.nextFree.inPerson : null,
-      p.online ? p.nextFree.online : null,
-    ].filter((d): d is string => Boolean(d));
-    if (dates.length === 0) return t("ADMIN_BOOK_DOCTOR_NO_FREE_TIME");
-    const date = formatFullDay(dates.sort()[0]);
+    // The ERP sends the first free day only when asked with a type and a mode (Step 4 has them).
+    if (!p.nextFree) return null;
+    const date = formatFullDay(p.nextFree);
     return p.inPerson && p.online
       ? t("ADMIN_BOOK_DOCTOR_NEXT_FREE_BOTH", { date })
       : p.online
@@ -123,21 +119,15 @@ export default function BookStepDoctor({
               >
                 <span className="flex flex-wrap items-center gap-2 font-medium">
                   {p.name}
-                  {!p.bookableInApp ? (
-                    <Badge variant="neutral">
-                      {t("ADMIN_BOOK_DOCTOR_FRONT_DESK_BADGE")}
-                    </Badge>
-                  ) : null}
                 </span>
-                {p.years !== null ? (
+                {p.serviceLabel ? (
                   <span className="text-muted-foreground">
-                    {t("ADMIN_BOOK_DOCTOR_EXPERIENCE", {
-                      service: serviceName,
-                      years: p.years,
-                    })}
+                    {p.serviceLabel}
                   </span>
                 ) : null}
-                <span className="text-muted-foreground">{nextFree(p)}</span>
+                {nextFree(p) ? (
+                  <span className="text-muted-foreground">{nextFree(p)}</span>
+                ) : null}
               </button>
             </li>
           ))}

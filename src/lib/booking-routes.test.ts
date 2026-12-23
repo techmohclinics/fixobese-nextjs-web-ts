@@ -123,24 +123,25 @@ describe("ADM-059 to ADM-063 booking routes", () => {
       http.get(`${V1}scheduling.practitioners`, ({ request }) => {
         asked = new URL(request.url).search;
         return HttpResponse.json({
-          data: [
-            {
-              id: "DR-1",
-              name: "Dr Meera Shah",
-              years: 12,
-              sees: ["in_person", "online"],
-              bookable_in_app: false,
-              next_free: { in_person: "2026-12-21", online: null },
-            },
-          ],
+          data: {
+            practitioners: [
+              {
+                id: "DR-1",
+                name: "Dr Meera Shah",
+                service: "endocrinologist",
+                service_label: "Endocrinologist",
+                sees: ["in_person", "online"],
+                next_free: "2026-12-21",
+              },
+            ],
+          },
         });
       }),
     );
     const { GET } = await import("@/app/api/scheduling/practitioners/route");
-    expect((await GET(new Request("http://x/a?clinic=T1"))).status).toBe(422);
+    expect((await GET(new Request("http://x/a"))).status).toBe(422);
     expect(
-      (await GET(new Request("http://x/a?clinic=T1&service=gym_trainer")))
-        .status,
+      (await GET(new Request("http://x/a?clinic=T1&service=surgeon"))).status,
     ).toBe(422);
     const ok = await GET(
       new Request("http://x/a?clinic=T1&service=endocrinologist"),
@@ -150,11 +151,11 @@ describe("ADM-059 to ADM-063 booking routes", () => {
     expect(asked).toContain("service=endocrinologist");
     expect((await ok.json()).data.practitioners[0]).toMatchObject({
       id: "DR-1",
-      years: 12,
+      service: "endocrinologist",
+      serviceLabel: "Endocrinologist",
       inPerson: true,
       online: true,
-      bookableInApp: false,
-      nextFree: { inPerson: "2026-12-21", online: null },
+      nextFree: "2026-12-21",
     });
 
     server.use(
@@ -194,5 +195,62 @@ describe("ADM-059 to ADM-063 booking routes", () => {
     expect(asked).toContain("appointment_type=FIRST");
     expect((await res.json()).data).toEqual({ name: null, startsAt: null });
     expect((await GET(new Request("http://x/a?clinic=T1"))).status).toBe(422);
+  });
+});
+
+describe("guide v5 W1 booking lists", () => {
+  it("TC-ADM-059-08 practitioners forward the type, mode and patient; appointment types forward the service and map", async () => {
+    let asked = "";
+    let askedTypes = "";
+    server.use(
+      http.get(`${V1}scheduling.practitioners`, ({ request }) => {
+        asked = new URL(request.url).search;
+        return HttpResponse.json({ data: { practitioners: [] } });
+      }),
+      http.get(`${V1}scheduling.appointment_types`, ({ request }) => {
+        askedTypes = new URL(request.url).search;
+        return HttpResponse.json({
+          data: {
+            appointment_types: [
+              {
+                id: "FIRST",
+                name: "First visit",
+                minutes: 30,
+                online_allowed: false,
+                service: null,
+                who_can_book: "clinic_only",
+              },
+            ],
+          },
+        });
+      }),
+    );
+    const p = await import("@/app/api/scheduling/practitioners/route");
+    const ok = await p.GET(
+      new Request(
+        "http://x/a?clinic=T1&service=gym_trainer&appointmentType=FIRST&mode=online&patient=FXO-1",
+      ),
+    );
+    expect(ok.status).toBe(200);
+    expect(asked).toContain("service=gym_trainer");
+    expect(asked).toContain("appointment_type=FIRST");
+    expect(asked).toContain("mode=online");
+    expect(asked).toContain("patient=FXO-1");
+
+    const t = await import("@/app/api/scheduling/appointment-types/route");
+    const res = await t.GET(new Request("http://x/a?service=nutritionist"));
+    expect(askedTypes).toContain("service=nutritionist");
+    expect((await res.json()).data.appointmentTypes).toEqual([
+      {
+        id: "FIRST",
+        name: "First visit",
+        minutes: 30,
+        onlineAllowed: false,
+        service: null,
+      },
+    ]);
+    expect(
+      (await t.GET(new Request("http://x/a?service=surgeon"))).status,
+    ).toBe(422);
   });
 });

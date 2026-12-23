@@ -52,11 +52,11 @@ const TILES = {
 const doctor = (over: object = {}) => ({
   id: "DR-1",
   name: "Dr Meera Shah",
-  years: 12,
+  service: "endocrinologist",
+  serviceLabel: "Endocrinologist",
   inPerson: true,
   online: true,
-  bookableInApp: true,
-  nextFree: { inPerson: "2026-12-21", online: "2026-12-21" },
+  nextFree: "2026-12-21",
   ...over,
 });
 // 10:00 and 10:30 IST on Monday 21 December 2026.
@@ -92,6 +92,10 @@ const serve = (plan: Plan = {}) =>
             ...TILES,
             appointmentTypes: plan.types ?? TILES.appointmentTypes,
           },
+        };
+      if (path === "/api/scheduling/appointment-types")
+        return {
+          data: { appointmentTypes: plan.types ?? TILES.appointmentTypes },
         };
       if (path === "/api/scheduling/practitioners") {
         if (plan.doctors === "fail")
@@ -179,25 +183,27 @@ const bookCall = () =>
   request.mock.calls.find((c) => c[0] === "/api/scheduling/book");
 
 describe("ADM-059 Step 3 choose the doctor", () => {
-  it("TC-ADM-059-01 a card shows the name, years, next free date and modes; the header has the visit counts", async () => {
+  it("TC-ADM-059-01 a card shows the name, the role, next free date and modes; the header has the visit counts", async () => {
     serve();
     const { dialog } = await toStep(3);
     expect(
       await within(dialog).findByText("Doctor · 2 of 3 visits left"),
     ).toBeVisible();
     const card = within(dialog).getByRole("button", { name: /Dr Meera Shah/ });
-    expect(card).toHaveTextContent("Doctor · 12 yrs");
+    expect(card).toHaveTextContent("Endocrinologist");
     expect(card).toHaveTextContent("in person & online");
     expect(card).toHaveTextContent("Mon, 21 Dec 2026");
   });
 
-  it("TC-ADM-059-02 a practitioner the app does not offer shows front desk only and can still be chosen", async () => {
-    serve({ doctors: [doctor({ bookableInApp: false })] });
+  it("TC-ADM-059-02 a practitioner whose role the ERP does not know is listed without a role line and can be chosen", async () => {
+    serve({
+      doctors: [doctor({ service: null, serviceLabel: null, nextFree: null })],
+    });
     const { u, dialog } = await toStep(3);
     const card = await within(dialog).findByRole("button", {
       name: /Dr Meera Shah/,
     });
-    expect(card).toHaveTextContent("front desk only");
+    expect(card).not.toHaveTextContent("Endocrinologist");
     await u.click(card);
     expect(
       within(dialog).getByRole("button", { name: "Continue" }),
@@ -260,7 +266,7 @@ describe("ADM-060, ADM-061 and ADM-062 Step 4 date and time", () => {
     });
     expect(within(days).getByRole("button", { name: "Sun 20" })).toBeDisabled();
     expect(
-      within(dialog).getByRole("button", { name: "10:00 AM" }),
+      await within(dialog).findByRole("button", { name: "10:00 AM" }),
     ).toBeEnabled();
     expect(
       within(dialog).getByRole("button", { name: "10:30 AM" }),

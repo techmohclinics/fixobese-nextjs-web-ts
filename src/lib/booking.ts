@@ -1,58 +1,77 @@
 import { z } from "zod";
 
 /**
- * Booking wizard data (ADM-059 to ADM-063). The practitioner list is the contract the ERP team
- * promised on 2026-12-17 (`portal.scheduling.practitioners`); it is not in guide v4 yet, so
- * the route answers 503 until it ships and the doctor step shows its error state.
+ * Booking wizard data (ADM-059 to ADM-063), shapes from guide v5 (W1):
+ * `portal.scheduling.practitioners` and `portal.scheduling.appointment_types`.
  */
-export const BOOK_SERVICES = ["endocrinologist", "nutritionist"] as const;
+export const BOOK_SERVICES = [
+  "endocrinologist",
+  "nutritionist",
+  "gym_trainer",
+  "counselling",
+  "psychologist",
+] as const;
 export type BookService = (typeof BOOK_SERVICES)[number];
 
 const practitioner = z.object({
   id: z.string(),
   name: z.string(),
-  years: z.number().nullish(),
+  service: z.string().nullish(),
+  service_label: z.string().nullish(),
   sees: z.array(z.enum(["in_person", "online"])).default(["in_person"]),
-  bookable_in_app: z.boolean().default(true),
-  next_free: z
-    .object({
-      in_person: z.string().nullish(),
-      online: z.string().nullish(),
-    })
-    .nullish(),
+  next_free: z.string().nullish(),
 });
-const practitioners = z.union([
-  z.array(practitioner),
-  z.object({ practitioners: z.array(practitioner) }),
-]);
+const practitioners = z.object({ practitioners: z.array(practitioner) });
 
 export type Practitioner = {
   id: string;
   name: string;
-  years: number | null;
+  /** A key of the service filter; null when the ERP does not know the role. */
+  service: string | null;
+  serviceLabel: string | null;
   inPerson: boolean;
   online: boolean;
-  /** False: the clinic's front desk books them, but staff can still choose them. */
-  bookableInApp: boolean;
-  nextFree: { inPerson: string | null; online: string | null };
+  /** First day with a free slot (`YYYY-MM-DD`); only sent with an appointment type and a mode. */
+  nextFree: string | null;
 };
 
-export const mapPractitioners = (data: unknown): Practitioner[] => {
-  const parsed = practitioners.parse(data);
-  const list = Array.isArray(parsed) ? parsed : parsed.practitioners;
-  return list.map((p) => ({
+export const mapPractitioners = (data: unknown): Practitioner[] =>
+  practitioners.parse(data).practitioners.map((p) => ({
     id: p.id,
     name: p.name,
-    years: p.years ?? null,
+    service: p.service ?? null,
+    serviceLabel: p.service_label ?? null,
     inPerson: p.sees.includes("in_person"),
     online: p.sees.includes("online"),
-    bookableInApp: p.bookable_in_app,
-    nextFree: {
-      inPerson: p.next_free?.in_person ?? null,
-      online: p.next_free?.online ?? null,
-    },
+    nextFree: p.next_free ?? null,
   }));
+
+const typeChoice = z.object({
+  id: z.string(),
+  name: z.string(),
+  minutes: z.number().int(),
+  online_allowed: z.boolean(),
+  service: z.string().nullish(),
+});
+export type BookAppointmentType = {
+  id: string;
+  name: string;
+  minutes: number;
+  onlineAllowed: boolean;
+  service: string | null;
 };
+/** `portal.scheduling.appointment_types`: every type, by name; the portal books clinic-only ones too. */
+export const mapAppointmentTypes = (data: unknown): BookAppointmentType[] =>
+  z
+    .object({ appointment_types: z.array(typeChoice) })
+    .parse(data)
+    .appointment_types.map((a) => ({
+      id: a.id,
+      name: a.name,
+      minutes: a.minutes,
+      onlineAllowed: a.online_allowed,
+      service: a.service ?? null,
+    }));
 
 const after = z.object({
   nutritionist: z.object({ id: z.string(), name: z.string() }).nullable(),

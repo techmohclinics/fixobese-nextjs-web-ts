@@ -2476,6 +2476,7 @@ export const UI_LABEL = {
   PATIENT_LIST_SORT_NAME: "Name A–Z",
   PATIENT_LIST_SORT_NEXT_VISIT: "Next visit",
   ENDO_PRESCRIBE_CURRENT_NEXT: " · changes on {date}",
+  ADMIN_BOOK_TYPES_LOAD_ERROR: "We could not load the appointment types.",
 } as const;
 
 export type UiLabelKey = keyof typeof UI_LABEL;

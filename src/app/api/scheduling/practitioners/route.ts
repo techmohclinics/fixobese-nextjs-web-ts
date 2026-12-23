@@ -6,14 +6,17 @@ import { failScheduling } from "@/lib/scheduling-errors";
 
 const query = z.object({
   clinic: z.string().min(1).max(140),
-  service: z.enum(BOOK_SERVICES),
+  service: z.enum(BOOK_SERVICES).optional(),
+  appointmentType: z.string().min(1).max(140).optional(),
+  mode: z.enum(["in_person", "online"]).optional(),
+  patient: z.string().min(1).max(140).optional(),
 });
 
 /**
- * GET /api/scheduling/practitioners?clinic&service (`portal.scheduling.practitioners`,
- * `appointment.book`): Step 3 of Book appointment. Promised by the ERP team on 2026-12-17,
- * not in guide v4 yet: until it ships the ERP's answer is an error and the step shows its
- * try-again state. Practitioners are never guessed from `day_view`.
+ * GET /api/scheduling/practitioners?clinic&service&appointmentType&mode&patient
+ * (`portal.scheduling.practitioners`, `appointment.book`): Step 3 of Book appointment.
+ * `appointmentType` with `mode` adds each practitioner's first free day (one diary search
+ * each, so send them only when it is shown).
  */
 export async function GET(request: Request) {
   const parsed = query.safeParse(
@@ -26,7 +29,13 @@ export async function GET(request: Request) {
       undefined,
       {
         http: "GET",
-        query: { clinic: parsed.data.clinic, service: parsed.data.service },
+        query: {
+          clinic: parsed.data.clinic,
+          service: parsed.data.service,
+          appointment_type: parsed.data.appointmentType,
+          mode: parsed.data.mode,
+          patient: parsed.data.patient,
+        },
       },
     );
     const res = apiSuccess({ practitioners: mapPractitioners(data) });

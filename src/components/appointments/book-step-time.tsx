@@ -42,6 +42,7 @@ export default function BookStepTime({
   patientId,
   practitioner,
   types,
+  dietTypes = types,
   value,
   withDietitian,
 }: {
@@ -49,6 +50,8 @@ export default function BookStepTime({
   patientId: string;
   practitioner: Practitioner;
   types: AppointmentType[];
+  /** The dietitian's own list (guide v5 filters types by service); the same list when not given. */
+  dietTypes?: AppointmentType[];
   withDietitian: boolean;
   value: TimeChoice | null;
   onChange: (choice: TimeChoice | null) => void;
@@ -60,7 +63,7 @@ export default function BookStepTime({
   const [mode, setMode] = useState<BookMode>(value?.mode ?? firstMode);
   const [typeId, setTypeId] = useState(value?.typeId ?? types[0]?.id ?? "");
   const [dietTypeId, setDietTypeId] = useState(
-    value?.dietitianTypeId ?? types[0]?.id ?? "",
+    value?.dietitianTypeId ?? dietTypes[0]?.id ?? "",
   );
   const [days, setDays] = useState<FreeDays | null>(null);
   const [day, setDay] = useState<string | null>(value?.day ?? null);
@@ -293,7 +296,7 @@ export default function BookStepTime({
                     }}
                     value={dietTypeId}
                   >
-                    {types.map((x) => (
+                    {dietTypes.map((x) => (
                       <option key={x.id} value={x.id}>
                         {x.name}
                       </option>

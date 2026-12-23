@@ -9,7 +9,12 @@ import BookStepService, {
   type ServiceChoice,
 } from "@/components/appointments/book-step-service";
 import type { PackageTiles, TileService } from "@/lib/package-tiles";
-import type { Booked, BookService, Practitioner } from "@/lib/booking";
+import type {
+  Booked,
+  BookAppointmentType,
+  BookService,
+  Practitioner,
+} from "@/lib/booking";
 import BookStepDoctor from "@/components/appointments/book-step-doctor";
 import BookStepTime, {
   type TimeChoice,
@@ -84,6 +89,11 @@ export default function BookAppointmentDialog({
   const [time, setTime] = useState<TimeChoice | null>(null);
   /** The choices kept when the ERP sent the user back to Step 4. */
   const [draft, setDraft] = useState<TimeChoice | null>(null);
+  const [types, setTypes] = useState<{
+    main: BookAppointmentType[];
+    diet: BookAppointmentType[];
+  } | null>(null);
+  const [typesFailed, setTypesFailed] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
   const [booked, setBooked] = useState<Booked | null>(null);
   const [tiles, setTiles] = useState<PackageTiles | null>(null);
@@ -140,6 +150,36 @@ export default function BookAppointmentDialog({
     };
   }, [query, open, presetPatient]);
 
+  // Step 4's appointment types, for the chosen doctor's service (guide v5, W1).
+  const wantDietitian = Boolean(choice?.withDietitian);
+  const doctorKey = doctor ? `${doctor.id}|${doctor.service ?? ""}` : "";
+  const loadTypes = useCallback(async () => {
+    if (!doctor) return;
+    setTypesFailed(false);
+    setTypes(null);
+    const fetchTypes = async (service?: string) => {
+      const { data } = await apiRequest<{
+        appointmentTypes: BookAppointmentType[];
+      }>("/api/scheduling/appointment-types", {
+        params: service ? { service } : {},
+      });
+      return data.appointmentTypes;
+    };
+    try {
+      const main = await fetchTypes(doctor.service ?? undefined);
+      const diet = wantDietitian ? await fetchTypes("nutritionist") : main;
+      setTypes({ main, diet });
+    } catch {
+      setTypesFailed(true);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [doctorKey, wantDietitian]);
+  useEffect(() => {
+    if (!open || step !== 4 || !doctor) return;
+    const go = setTimeout(() => void loadTypes(), 0);
+    return () => clearTimeout(go);
+  }, [open, step, doctor, loadTypes]);
+
   const close = (next: boolean) => {
     onOpenChange(next);
     if (!next) {
@@ -148,6 +188,7 @@ export default function BookAppointmentDialog({
       setDoctor(null);
       setTime(null);
       setDraft(null);
+      setTypes(null);
       setNotice(null);
       setBooked(null);
       setTiles(null);
@@ -361,14 +402,28 @@ export default function BookAppointmentDialog({
             withDietitian={choice.withDietitian}
           />
         ) : null}
-        {step === 4 && patient && doctor && choice && !booked ? (
+        {step === 4 && doctor && !booked && typesFailed ? (
+          <div className="grid justify-items-start gap-2" role="alert">
+            <p className="text-sm text-destructive">
+              {t("ADMIN_BOOK_TYPES_LOAD_ERROR")}
+            </p>
+            <LabelButton
+              labelKey="COMMON_BUTTON_TRY_AGAIN"
+              onClick={() => void loadTypes()}
+              variant="outline"
+            />
+          </div>
+        ) : step === 4 && doctor && !booked && !types ? (
+          <div aria-busy="true" className="min-h-16" />
+        ) : step === 4 && patient && doctor && choice && types && !booked ? (
           <BookStepTime
             clinicId={clinicId}
             notice={notice}
             onChange={setTime}
             patientId={patient.id}
             practitioner={doctor}
-            types={tiles?.appointmentTypes ?? []}
+            dietTypes={types.diet}
+            types={types.main}
             value={time ?? draft}
             withDietitian={choice.withDietitian}
           />

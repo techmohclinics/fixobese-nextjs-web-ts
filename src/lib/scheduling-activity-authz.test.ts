@@ -213,6 +213,13 @@ const ROWS: Row[] = [
       ),
   },
   {
+    route: "scheduling/appointment-types",
+    method: "GET",
+    erp: "portal.scheduling.appointment_types",
+    scoped: false,
+    req: () => get("?service=nutritionist"),
+  },
+  {
     route: "scheduling/practitioners",
     method: "GET",
     erp: "portal.scheduling.practitioners",
