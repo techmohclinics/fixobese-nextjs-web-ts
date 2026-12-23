@@ -8,12 +8,12 @@ Generated 2026-12-23 from the task files (`python docs/tasks/build-completed.py`
 | --- | --: | --: | --: | --: | --: | --: | --: |
 | Foundation and sign-in (all portals) | 19 | 19 | 0 | 0 | 0 | 0 | 239 |
 | Shared patient screens (used by all portals) | 15 | 13 | 1 | 0 | 1 | 0 | 195 |
-| Endocrinologist portal | 31 | 24 | 3 | 2 | 2 | 0 | 291 |
+| Endocrinologist portal | 31 | 26 | 1 | 2 | 2 | 0 | 316 |
 | Admin / Support portal | 141 | 96 | 4 | 21 | 4 | 16 | 767 |
 | Hardening and release (all portals) | 11 | 0 | 4 | 1 | 6 | 0 | 0 |
 | Dietitian portal | 30 | 0 | 0 | 17 | 13 | 0 | 0 |
 | Personal Trainer portal | 32 | 0 | 0 | 9 | 23 | 0 | 0 |
-| **Total** | **279** | **152** | **12** | **50** | **49** | **16** | **1492** |
+| **Total** | **279** | **154** | **10** | **50** | **49** | **16** | **1517** |
 
 The Dietitian and Personal Trainer portals have not been started (by decision). Their screens are listed in the task files but nothing is built yet.
 
@@ -103,7 +103,7 @@ The Dietitian and Personal Trainer portals have not been started (by decision). 
 | --- | --: | --: | --: |
 | E1 Endocrinologist shell and masters | 7 | 7 | 79 |
 | E2 Patient details endocrinologist actions | 4 | 5 | 45 |
-| E3 Prescribe & Titrate | 8 | 11 | 108 |
+| E3 Prescribe & Titrate | 10 | 11 | 133 |
 | E4 Clinical workflows | 5 | 8 | 59 |
 
 #### E1 Endocrinologist shell and masters
@@ -131,9 +131,11 @@ The Dietitian and Personal Trainer portals have not been started (by decision). 
 
 | ID | What was built | Priority | Test cases | Delivery note |
 | --- | --- | --- | --: | --- |
+| END-013 | Prescribe screen shell and patient selection | P0 | 11 |  |
 | END-014 | Drug prescription table rows and master-driven dropdowns | P0 | 13 |  |
 | END-015 | Change type logic | P0 | 11 |  |
 | END-016 | Start date and end-date calculation | P0 | 12 |  |
+| END-017 | Prescription validations and exact error messages | P0 | 14 |  |
 | END-018 | Note and attachment | P1 | 11 |  |
 | END-019 | Issue prescription transaction | P0 | 18 |  |
 | END-020 | Prescription PDF generation and viewer | P0 | 15 |  |
@@ -370,8 +372,6 @@ The Dietitian and Personal Trainer portals have not been started (by decision). 
 | Portal | ID | Task | Why it is not finished |
 | --- | --- | --- | --- |
 | Shared patient screens (used by all portals) | SHR-012 | Shared-surface authorization and scope isolation tests |  |
-| Endocrinologist portal | END-013 | Prescribe screen shell and patient selection |  |
-| Endocrinologist portal | END-017 | Prescription validations and exact error messages |  |
 | Endocrinologist portal | END-029 | Endocrinologist ERPNext adapters |  |
 | Hardening and release (all portals) | HRD-003 | Accessibility audit and fixes | Automated axe pass on what was built since 2026-12-17 (jsdom, contrast and region rules off): appointment details dialog (read view with a paired visit and a past visit, Change date or time panel,… |
 | Hardening and release (all portals) | HRD-005 | Visual regression snapshots (shell and component showcase) | Built the showcase half: playwright.visual.config.ts and npm run test:visual (1440x900 and 390x844, light only, animations off, locale en-IN, Asia/Kolkata, clock frozen at 2026-12-08T09:15Z,… |

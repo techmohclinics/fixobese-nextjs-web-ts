@@ -6,7 +6,7 @@
 | Portal | Endocrinologist |
 | Type | Feature |
 | Priority | P0 |
-| Initial status | IN PROGRESS |
+| Initial status | READY FOR REVIEW |
 | Blocked by | none |
 | Depends on | END-001, END-009, FND-013, FND-017 |
 | FRD reference | Endocrinologist.txt 6, 6.1 |
@@ -67,3 +67,9 @@
 - AC-8: a test proves nothing typed is kept in localStorage or sessionStorage. The 30-minute session end itself belongs to FND-011 (OD-7) and is not built here.
 - Still different from the task: the picker is a search box with a result list, not a full combobox (TC-END-013-10 keyboard check not done); no breadcrumb (AC-1); the form is hidden, not disabled, until a patient is chosen.
 - Tests: TC-END-013-04, 08, 09 in `src/components/prescribe/__tests__/prescribe-screen.test.tsx`.
+
+## Completed (2026-12-23)
+- AC-1: the breadcrumb "Clinical / Prescribe & titrate" comes from the portal top bar, so the page does not repeat it.
+- TC-END-013-10: the patient picker is now an ARIA combobox (`role="combobox"`, listbox of options, ArrowUp/ArrowDown, Enter to choose, Escape to clear, `aria-expanded`, `aria-activedescendant`).
+- Still different from the task: the form is hidden, not shown disabled, until a patient is chosen (the subtitle and picker explain what to do). Not checked in a browser or against the real ERP.
+

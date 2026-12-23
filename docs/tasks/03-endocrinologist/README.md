@@ -89,6 +89,6 @@ Order: END-001 first; END-002 builds the shared list/dialog framework; END-003, 
 | ---- | ----- | ---------- | ---------- |
 | [E1 Endocrinologist shell and masters](e1-endocrinologist-shell-and-masters/README.md) | 7 | 79 | 7 READY FOR REVIEW |
 | [E2 Patient details endocrinologist actions](e2-patient-details-endocrinologist-actions/README.md) | 5 | 61 | 1 BACKLOG · 4 READY FOR REVIEW |
-| [E3 Prescribe & Titrate](e3-prescribe-titrate/README.md) | 11 | 145 | 1 WAITING EXTERNAL · 2 IN PROGRESS · 8 READY FOR REVIEW |
+| [E3 Prescribe & Titrate](e3-prescribe-titrate/README.md) | 11 | 145 | 1 WAITING EXTERNAL · 10 READY FOR REVIEW |
 | [E4 Clinical workflows](e4-clinical-workflows/README.md) | 8 | 92 | 1 BACKLOG · 1 WAITING EXTERNAL · 1 IN PROGRESS · 5 READY FOR REVIEW |
 <!-- EPIC_TABLE:END -->

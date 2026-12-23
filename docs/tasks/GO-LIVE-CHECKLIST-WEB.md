@@ -23,7 +23,7 @@ Scope: the web portals only (mobile, ERP, DevOps are tracked elsewhere). Built f
 ## 2. Must finish before going live (ours)
 
 - [x] **FND-011** Session lifecycle (built 2026-12-23; do the browser-restart check on dev).
-- [ ] **END-013** Prescribe screen shell (in progress) and **END-017** validation messages (in progress, needs clinical sign-off on wording).
+- [x] **END-013** Prescribe screen shell and **END-017** validation messages (built 2026-12-23). Still needed: clinical sign-off on the proposed message wording.
 - [ ] **SHR-012** scope isolation tests, final run against a real sandbox.
 - [ ] **SHR-011 / END-029** data adapters: marked TO DO / IN PROGRESS in the tracker but the screens already use the real endpoints. Check the cards and close or update them.
 - [ ] **ADM-010** Mark patient active/inactive: needs the business rule (what deactivation changes).
