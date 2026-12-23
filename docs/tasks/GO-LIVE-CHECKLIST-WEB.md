@@ -31,7 +31,7 @@ Scope: the web portals only (mobile, ERP, DevOps are tracked elsewhere). Built f
 - [ ] Run the **full test suite** once (last full run was before the booking, W3, W13, W6 and reset-link changes).
 - [ ] Run the **client/server import check** and a real **smoke test on dev** (sign-in, 2-step, My Patients, patient details, booking, prescribe, notifications).
 - [x] Endocrinologist Activity tab: five sub-tabs built 2026-12-23 (Progress shows "not available yet": the ERP has no data for it).
-- [ ] Decide: whether to hide "Profile & settings" for the Endocrinologist.
+- [x] Decided 2026-12-23: the Endocrinologist keeps the "Profile & settings" tab (no change needed).
 
 ## 3. Waiting on the ERP (re-checked against guide v5)
 
