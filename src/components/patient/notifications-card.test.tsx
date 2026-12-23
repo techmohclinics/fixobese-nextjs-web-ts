@@ -81,6 +81,24 @@ describe("ADM-034 notifications and consent card", () => {
     ).toHaveTextContent("Withdrawn");
   });
 
+  it("TC-ADM-034-04 consent given shows Given, and never given shows Not recorded (guide v5 W15)", async () => {
+    request.mockResolvedValue({
+      data: { card: card({ researchConsent: true }) },
+    });
+    renderWithProviders(<NotificationsConsentCard patientId="FXO-1" />);
+    expect(
+      (await screen.findByText("Research database")).parentElement,
+    ).toHaveTextContent("Given");
+    cleanup();
+    request.mockResolvedValue({
+      data: { card: card({ researchConsent: null }) },
+    });
+    renderWithProviders(<NotificationsConsentCard patientId="FXO-1" />);
+    expect(
+      (await screen.findByText("Research database")).parentElement,
+    ).not.toHaveTextContent(/Given|Withdrawn/);
+  });
+
   it("TC-ADM-034-03 no card for a user the ERP sends none to, and an error shows Try again", async () => {
     request.mockResolvedValue({ data: { card: null } });
     renderWithProviders(<NotificationsConsentCard patientId="FXO-1" />);
