@@ -8,12 +8,12 @@ Generated 2026-12-23 from the task files (`python docs/tasks/build-completed.py`
 | --- | --: | --: | --: | --: | --: | --: | --: |
 | Foundation and sign-in (all portals) | 19 | 19 | 0 | 0 | 0 | 0 | 239 |
 | Shared patient screens (used by all portals) | 15 | 15 | 0 | 0 | 0 | 0 | 232 |
-| Endocrinologist portal | 31 | 27 | 0 | 2 | 2 | 0 | 327 |
+| Endocrinologist portal | 31 | 28 | 0 | 2 | 1 | 0 | 343 |
 | Admin / Support portal | 141 | 97 | 4 | 21 | 3 | 16 | 774 |
 | Hardening and release (all portals) | 11 | 0 | 4 | 1 | 6 | 0 | 0 |
 | Dietitian portal | 30 | 0 | 0 | 17 | 13 | 0 | 0 |
 | Personal Trainer portal | 32 | 0 | 0 | 9 | 23 | 0 | 0 |
-| **Total** | **279** | **158** | **8** | **50** | **47** | **16** | **1572** |
+| **Total** | **279** | **159** | **8** | **50** | **46** | **16** | **1588** |
 
 The Dietitian and Personal Trainer portals have not been started (by decision). Their screens are listed in the task files but nothing is built yet.
 
@@ -104,7 +104,7 @@ The Dietitian and Personal Trainer portals have not been started (by decision). 
 | Module | Built | Of | Test cases |
 | --- | --: | --: | --: |
 | E1 Endocrinologist shell and masters | 7 | 7 | 79 |
-| E2 Patient details endocrinologist actions | 4 | 5 | 45 |
+| E2 Patient details endocrinologist actions | 5 | 5 | 61 |
 | E3 Prescribe & Titrate | 10 | 11 | 133 |
 | E4 Clinical workflows | 6 | 8 | 70 |
 
@@ -127,6 +127,7 @@ The Dietitian and Personal Trainer portals have not been started (by decision). 
 | END-008 | My Patients wiring for Endocrinologist | P0 | 11 | The composition already existed from SHR-001 (the shared /patients page with the Endocrinologist's text, scope from the server, no Add patient button without patient.create, footer 'N of M ·… |
 | END-009 | Patient details Endocrinologist actions | P0 | 10 | Added the Endocrinologist's Prescribe buttons: 'Prescribe & Titrate' in the patient header (a link to Prescribe with the patient chosen), 'Prescribe' and 'See dose history' in the Prescriptions card… |
 | END-010 | Record body-fat / muscle reading | P1 | 12 | Built: + Record reading in the labs card (shown when the person holds measurement.record_body_comp), dialog with validation, POST /api/patients/{id}/readings calling portal.health.record_body_comp… |
+| END-011 | Activity tab (view-only) | P2 | 16 |  |
 | END-012 | Package card and Assign Package | P2 | 12 | The same PackageCard serves the endocrinologist (Overview, since that role has no Profile tab): usage, Assign package, replace note, end date from the ERP, and the dietitian trial switch… |
 
 #### E3 Prescribe & Titrate

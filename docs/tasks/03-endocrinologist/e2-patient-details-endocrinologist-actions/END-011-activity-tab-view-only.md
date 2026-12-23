@@ -6,8 +6,8 @@
 | Portal | Endocrinologist |
 | Type | Feature |
 | Priority | P2 |
-| Initial status | BACKLOG |
-| Blocked by | OD-8 (settings affecting display); data endpoints via END-029 |
+| Initial status | READY FOR REVIEW |
+| Blocked by | Progress data from the ERP (see the 2026-12-23 note); OD-8 |
 | Depends on | SHR-002, END-029; coordinate component reuse with the Personal trainer workout page (TRN tasks) |
 | FRD reference | Endocrinologist.txt 4.12; Gym_Trainer.txt 4.2–4.5; m1.txt 2.5, 4.3, 7 |
 
@@ -123,3 +123,13 @@ Not built, and not buildable from the current data:
 - AC-7 Progress (completion per plan week, and the highest weight per session chart). The ERP's plan read has no completion per plan week and there is no exercise-log history endpoint to chart from. It needs the ERP to add one (same data TRN-011 and TRN-027 want).
 - The layout is Admin's (Today / Week toggle, Plan and Personal tabs), not five separate sub-tabs. Whether the Endocrinologist wants the five-tab layout is a product question; the content is the same.
 - AC-12: the Admin views use clinic time (Asia/Kolkata); OD-6 is still open.
+
+## Built (2026-12-23): five sub-tabs for the Endocrinologist
+
+- The Endocrinologist's Activity tab now shows the five sub-tabs of FRD 4.12: **Today, Week, Plan, Personal Plan, Progress**, with the view-only note ("View only. Plans are created and edited by the personal trainer, or by Admin / Super-admin on the trainer's behalf."). It sits under the trainer line and the 7-day summary. "View plan" in the summary opens the Plan sub-tab.
+- Today and Week reuse the Admin day view and week grid; Plan and Personal Plan reuse the plan views. Their own Day/Week and Trainer/Personal toggles are not drawn here, because the sub-tabs choose. Admin keeps its existing layout (a `sections` flag set only for the Endocrinologist portal).
+- **Progress is a placeholder:** "Progress is not available yet. Completion per plan week and the highest weight per session will show here once the clinic system provides them." The ERP has no completion per plan week and no exercise-log history to chart (the same data TRN-011 and TRN-027 want). AC-7 stays open until the ERP adds them.
+- AC-10 (writes refused): no write control exists in this role, and the route matrix refuses the write routes.
+- Still open: AC-7 (Progress data), AC-12 (OD-6, clinic time zone). Not checked in a browser.
+- Tests TC-END-011-01 to 05 in `activity-tab.test.tsx` (the card's TC-END-011-02 to 15 descriptions were written for a separate build; the Admin components keep their own tests ADM-080 to 084).
+
