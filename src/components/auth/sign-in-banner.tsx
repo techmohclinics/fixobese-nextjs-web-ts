@@ -12,6 +12,7 @@ const REASONS: Record<
   "password-reset": { key: "AUTH_RESET_SUCCESS", variant: "success" },
   timeout: { key: "AUTH_IDLE_TIMEOUT", variant: "warning" },
   session: { key: "AUTH_SESSION_ENDED", variant: "warning" },
+  deactivated: { key: "AUTH_ACCOUNT_DEACTIVATED", variant: "warning" },
 };
 
 /** Shows the `?reason=` message once and removes it from the address bar (FND-007 AC-11). */

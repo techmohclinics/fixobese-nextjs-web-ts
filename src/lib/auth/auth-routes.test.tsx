@@ -280,6 +280,38 @@ describe("TC-FND-007-20 optional 2-step code (code_required)", () => {
     expect(cookie).toMatch(/HttpOnly/i);
   });
 
+  it("TC-FND-011-26 keep-signed-in gives a persistent refresh cookie; unticked gives a session cookie that ends with the browser", async () => {
+    server.use(
+      http.post(`${V1}auth.staff_login`, () =>
+        HttpResponse.json({
+          data: { ...verified("FX Dietitian").data, code_required: false },
+        }),
+      ),
+    );
+    const { POST } = await import("@/app/api/auth/sign-in/route");
+    const signIn = async (keepSignedIn: boolean) => {
+      const res = await POST(
+        post("/api/auth/sign-in", {
+          email: `k${keepSignedIn ? 1 : 0}@fixobese.in`,
+          password: "Passw0rd1",
+          portal: "dietitian",
+          keepSignedIn,
+        }),
+      );
+      return res.headers.getSetCookie();
+    };
+    const kept = await signIn(true);
+    const keptRefresh = kept.find((c) => c.startsWith("fixobese_refresh="));
+    expect(keptRefresh).toMatch(/Max-Age=43199/i);
+    const plain = await signIn(false);
+    const plainRefresh = plain.find((c) => c.startsWith("fixobese_refresh="));
+    expect(plainRefresh).not.toMatch(/Max-Age|Expires/i);
+    // The short access cookie follows the access token either way.
+    expect(plain.find((c) => c.startsWith("fixobese_access="))).toMatch(
+      /Max-Age=899/i,
+    );
+  });
+
   it("TC-FND-007-21 ends the session and keeps nothing when the no-code sign-in is for another portal", async () => {
     let loggedOut = false;
     server.use(

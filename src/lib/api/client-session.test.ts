@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { apiRequest } from "@/lib/api/client";
+import { resetSessionEnd, sessionEnd } from "@/lib/api/session-end";
 
 afterEach(() => vi.unstubAllGlobals());
 
@@ -49,5 +50,70 @@ describe("FND-011 refresh token refused", () => {
       status: 401,
     });
     expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  describe("one redirect when the session is over", () => {
+    afterEach(() => {
+      window.history.pushState(null, "", "/");
+      vi.restoreAllMocks();
+    });
+    const arrange = () => {
+      resetSessionEnd();
+      window.history.pushState(null, "", "/patients");
+      const spy = vi
+        .spyOn(sessionEnd, "go")
+        .mockImplementation(() => undefined);
+      spy.mockClear();
+      return spy;
+    };
+    const callWith = async (code: string, status = 401) => {
+      vi.stubGlobal("fetch", vi.fn().mockResolvedValue(failure(code, status)));
+      await expect(apiRequest("/api/patients/x")).rejects.toBeDefined();
+    };
+
+    it("TC-FND-011-27 an idle or expired session sends the browser to sign-in with the matching reason", async () => {
+      const go = arrange();
+      await callWith("session_idle");
+      expect(go).toHaveBeenCalledWith("/?reason=timeout");
+      const again = arrange();
+      await callWith("session_expired");
+      expect(again).toHaveBeenCalledWith("/?reason=session");
+    });
+
+    it("TC-FND-011-28 a deactivated account is signed out with its own message", async () => {
+      const go = arrange();
+      await callWith("account_deactivated", 403);
+      expect(go).toHaveBeenCalledWith("/?reason=deactivated");
+    });
+
+    it("TC-FND-011-29 several failing calls and tampered cookies cause one redirect, and other errors cause none", async () => {
+      const go = arrange();
+      vi.stubGlobal(
+        "fetch",
+        vi.fn().mockImplementation(async () => failure("unauthenticated")),
+      );
+      await Promise.allSettled([
+        apiRequest("/api/a"),
+        apiRequest("/api/b"),
+        apiRequest("/api/c"),
+      ]);
+      expect(go).toHaveBeenCalledTimes(1);
+      const quiet = arrange();
+      await callWith("forbidden", 403);
+      await callWith("not_found", 404);
+      expect(quiet).not.toHaveBeenCalled();
+    });
+
+    it("TC-FND-011-30 the sign-in screen and the auth routes are left to handle their own errors", async () => {
+      const go = arrange();
+      vi.stubGlobal(
+        "fetch",
+        vi.fn().mockResolvedValue(failure("unauthenticated")),
+      );
+      await expect(apiRequest("/api/auth/verify")).rejects.toBeDefined();
+      window.history.pushState(null, "", "/");
+      await callWith("session_idle");
+      expect(go).not.toHaveBeenCalled();
+    });
   });
 });
