@@ -9194,5 +9194,41 @@
   "ENDO_PRESCRIBE_STALE_ERROR": {
     "type": "STRING",
     "value": "This patient's medicines changed while you were prescribing. Check the Current lines and issue again."
+  },
+  "ADMIN_PATIENT_MARK_INACTIVE_BUTTON": {
+    "type": "STRING",
+    "value": "Mark inactive"
+  },
+  "ADMIN_PATIENT_MARK_ACTIVE_BUTTON": {
+    "type": "STRING",
+    "value": "Mark active"
+  },
+  "ADMIN_PATIENT_SET_ACTIVE_CONFIRM_TITLE_INACTIVE": {
+    "type": "STRING",
+    "value": "Mark {patient} inactive?"
+  },
+  "ADMIN_PATIENT_SET_ACTIVE_CONFIRM_TITLE_ACTIVE": {
+    "type": "STRING",
+    "value": "Mark {patient} active?"
+  },
+  "ADMIN_PATIENT_SET_ACTIVE_CONFIRM_BODY_INACTIVE": {
+    "type": "STRING",
+    "value": "The patient will show as inactive in lists and filters. The patient keeps the app."
+  },
+  "ADMIN_PATIENT_SET_ACTIVE_CONFIRM_BODY_ACTIVE": {
+    "type": "STRING",
+    "value": "The patient will show as active in lists and filters."
+  },
+  "ADMIN_PATIENT_SET_ACTIVE_TOAST_INACTIVE": {
+    "type": "STRING",
+    "value": "{patient} is now inactive."
+  },
+  "ADMIN_PATIENT_SET_ACTIVE_TOAST_ACTIVE": {
+    "type": "STRING",
+    "value": "{patient} is now active."
+  },
+  "ADMIN_PATIENT_SET_ACTIVE_ERROR": {
+    "type": "STRING",
+    "value": "We could not change the status. Try again."
   }
 }
