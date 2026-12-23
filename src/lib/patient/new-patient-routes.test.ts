@@ -1755,6 +1755,7 @@ describe("ADM-072 / ADM-050 meeting-link and online-links routes", () => {
   });
   it("TC-ADM-072-10 online-links takes Needed from the ERP's links_needed list and Added from the open online visits with a link, orders by time and never returns a URL", async () => {
     let neededQuery = "";
+    const addedQueries: string[] = [];
     server.use(
       http.get(`${V1}portal.scheduling.links_needed`, ({ request }) => {
         neededQuery = new URL(request.url).search;
@@ -1780,6 +1781,8 @@ describe("ADM-072 / ADM-050 meeting-link and online-links routes", () => {
       }),
       http.get(`${V1}portal.scheduling.appointments`, ({ request }) => {
         const tab = new URL(request.url).searchParams.get("tab");
+        addedQueries.push(new URL(request.url).search);
+        // The ERP applies link=added: online visits with a link only.
         const rows =
           tab === "today"
             ? []
@@ -1788,8 +1791,6 @@ describe("ADM-072 / ADM-050 meeting-link and online-links routes", () => {
                   url: "https://zoom.us/j/1",
                   provider: "zoom",
                 }),
-                visit("U-INPERSON", "in_person", null),
-                visit("U-NOLINK", "online", null),
                 visit(
                   "U-STARTED",
                   "online",
@@ -1813,6 +1814,8 @@ describe("ADM-072 / ADM-050 meeting-link and online-links routes", () => {
     const res = await GET(new Request("https://p.test/x"));
     const body = await res.json();
     expect(neededQuery).toContain("days=30");
+    expect(addedQueries.length).toBeGreaterThan(0);
+    expect(addedQueries.every((q) => q.includes("link=added"))).toBe(true);
     expect(body.data.needed.map((r: { id: string }) => r.id)).toEqual([
       "T-NOLINK",
     ]);

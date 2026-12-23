@@ -44,9 +44,8 @@ const toRow = (r: z.infer<typeof needed>["rows"][number]): ApptRow => ({
 /**
  * GET /api/appointments/online-links?clinic (ADM-072): Needed is the ERP's own list
  * (`portal.scheduling.links_needed`: online, open, no link, today and the next 30 days,
- * soonest first). Added is built from `portal.scheduling.appointments`, which has no online
- * filter, so it reads up to 5 × 100 visits per tab. Either may be cut at that size, and the
- * answer says so. The link itself is never sent.
+ * soonest first). Added is `portal.scheduling.appointments` with `link=added` (guide v5, W3),
+ * read up to 5 × 100 visits per tab. Either may be cut at that size, and the answer says so. The link itself is never sent.
  */
 export async function GET(request: Request) {
   const parsed = query.safeParse(
@@ -88,6 +87,8 @@ export async function GET(request: Request) {
             query: {
               tab,
               service: "all",
+              // Guide v5 (W3): the ERP keeps online visits with a link; counts and paging follow it.
+              link: "added",
               clinic: parsed.data.clinic,
               page,
               page_size: PAGE,
@@ -97,11 +98,7 @@ export async function GET(request: Request) {
         finishLast = finish;
         const list = mapAppointments(data);
         for (const r of list.rows) {
-          if (
-            r.online &&
-            r.provider &&
-            (r.status === "Booked" || r.status === "Moved")
-          )
+          if (r.online && (r.status === "Booked" || r.status === "Moved"))
             seen.set(r.id, r);
         }
         if (page * PAGE >= list.total) break;
