@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getUiLabels } from "@/lib/services/ui-labels";
 import { getUiLabelValue } from "@/lib/ui-label-messages";
+import TrainerWorkoutPage from "@/components/trainer/trainer-workout-page";
 import PatientDetails from "@/components/patient/patient-details";
 import { can } from "@/lib/auth/session";
 import RouteGate from "@/components/shell/route-gate";
@@ -21,6 +22,9 @@ export default async function Page({
   return (
     <RouteGate route="/patients/[id]">
       {({ me, portals }) => {
+        // The Personal trainer has their own patient page (TRN-007 to 009).
+        if (portals[0] === "personal_trainer")
+          return <TrainerWorkoutPage patientId={id} />;
         const view = patientViewFor(portals);
         return (
           <PatientDetails

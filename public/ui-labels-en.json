@@ -10526,5 +10526,29 @@
   "TRAINER_PATIENTS_ERROR": {
     "type": "STRING",
     "value": "We couldn't load your patients."
+  },
+  "TRAINER_WORKOUT_TAB_TODAY": {
+    "type": "STRING",
+    "value": "Today"
+  },
+  "TRAINER_WORKOUT_TAB_PLAN": {
+    "type": "STRING",
+    "value": "Plan"
+  },
+  "TRAINER_WORKOUT_TAB_PERSONAL": {
+    "type": "STRING",
+    "value": "Personal Plan"
+  },
+  "TRAINER_WORKOUT_TABS_ARIA": {
+    "type": "STRING",
+    "value": "Patient workout sections"
+  },
+  "TRAINER_WORKOUT_HEALTH_NOTES_HELPER": {
+    "type": "STRING",
+    "value": "Current prescriptions, shown so you can see medicines that affect training. You can't change them."
+  },
+  "TRAINER_WORKOUT_ERROR": {
+    "type": "STRING",
+    "value": "We couldn't load this patient's workout page."
   }
 }

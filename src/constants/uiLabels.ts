@@ -2835,6 +2835,12 @@ export const UI_LABEL = {
   TRAINER_PATIENTS_NO_MATCH: "No patients match your search.",
   TRAINER_PATIENTS_CLEAR_FILTERS: "Clear filters",
   TRAINER_PATIENTS_ERROR: "We couldn't load your patients.",
+  TRAINER_WORKOUT_TAB_TODAY: "Today",
+  TRAINER_WORKOUT_TAB_PLAN: "Plan",
+  TRAINER_WORKOUT_TAB_PERSONAL: "Personal Plan",
+  TRAINER_WORKOUT_TABS_ARIA: "Patient workout sections",
+  TRAINER_WORKOUT_HEALTH_NOTES_HELPER: "Current prescriptions, shown so you can see medicines that affect training. You can't change them.",
+  TRAINER_WORKOUT_ERROR: "We couldn't load this patient's workout page.",
 } as const;
 
 export type UiLabelKey = keyof typeof UI_LABEL;
