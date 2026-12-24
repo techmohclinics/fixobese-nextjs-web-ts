@@ -97,6 +97,6 @@ Plan status badges `TRAINER_PLAN_STATUS_ACTIVE` "Active", `TRAINER_PLAN_STATUS_E
 | [T3 My Patients and workout page](t3-my-patients-and-workout-page/README.md) | 6 | 74 | 2 BACKLOG · 4 IN PROGRESS |
 | [T4 Exercise library](t4-exercise-library/README.md) | 2 | 23 | 2 BACKLOG |
 | [T5 Plan builder](t5-plan-builder/README.md) | 9 | 115 | 6 BACKLOG · 3 WAITING EXTERNAL |
-| [T6 Marking](t6-marking/README.md) | 5 | 72 | 2 BACKLOG · 1 TO DO · 2 WAITING EXTERNAL |
+| [T6 Marking](t6-marking/README.md) | 5 | 72 | 5 IN PROGRESS |
 | [T7](t7/README.md) | 5 | 47 | 2 BACKLOG · 3 WAITING EXTERNAL |
 <!-- EPIC_TABLE:END -->

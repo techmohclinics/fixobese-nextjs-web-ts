@@ -6,7 +6,7 @@
 | Portal | Personal trainer |
 | Type | Feature |
 | Priority | P0 |
-| Initial status | WAITING EXTERNAL (OD-6 clinic timezone and cutoff source; OD-8 Undo window setting) - builds with documented default "end of the same local day" |
+| Initial status | IN PROGRESS |
 | Blocked by | OD-6, OD-8 |
 | Depends on | TRN-024, TRN-030 |
 | FRD reference | Gym_Trainer.txt 6.1 (Undo); m1.txt 4.1; DEVELOPMENT_PLAN 13.1 #3 |
@@ -72,3 +72,8 @@
 | TC-TRN-025-LBL | Unit | P1 | none | Label check | Keys exist | all |
 
 **Status transition notes** — QA must run midnight boundary cases with the deterministic clock; UAT confirms cutoff with product owner (OD-6).
+
+## Progress (2026-12-24)
+- Built: Undo on a row when the ERP says `can_undo` (the trainer's own marking, made today; the ERP uses the clinic day, the trainer's browser time is never used), a confirm "Remove your marking?", the toast "Marking removed", and our own wording for "Undo is no longer available for this marking." and "Only the person who marked it can undo it."; a retry after a lost answer (the ERP says already removed) reloads the day and counts as done. Tests TC-TRN-025-01, 03 and TC-TRN-025-30.
+- Differences from the card: the ERP does **not** bring the patient's earlier entry back on undo; the exercise becomes unmarked and the patient's values stay in the history (ERP question 52). The cutoff, the window setting and the audit record are the ERP's, so the DST-zone cutoff test is not ours. No Idempotency-Key (question 53).
+- Not checked in a browser or against the real ERP.

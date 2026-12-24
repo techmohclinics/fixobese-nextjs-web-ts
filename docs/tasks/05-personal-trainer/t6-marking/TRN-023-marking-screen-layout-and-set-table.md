@@ -6,7 +6,7 @@
 | Portal | Personal trainer |
 | Type | Feature |
 | Priority | P0 |
-| Initial status | BACKLOG |
+| Initial status | IN PROGRESS |
 | Blocked by | none |
 | Depends on | TRN-002, TRN-027, TRN-030 |
 | FRD reference | Gym_Trainer.txt 6, 6.1; m1.txt 4 |
@@ -95,3 +95,7 @@
 | TC-TRN-023-16 | Authz | P0 | Unassigned patient; future date | Open URLs | Not-found state; "Future dates can't be marked." | AC-12 |
 | TC-TRN-023-17 | A11y | P1 | Screen reader, keyboard | Tab through set row | Tick labelled "Set 2 done"; errors linked | AC-3 |
 | TC-TRN-023-LBL | Unit | P1 | none | Label check | Keys exist | all |
+
+## Progress (2026-12-24)
+- Built: the marking screen at `/patients/{id}/mark?date=` (Mark exercises on Today and on the patient page open it). Trainer exercises first, then the patient's own under "Personal exercises (set by patient)"; each row shows name, body part, target, status (Not marked / Not done / Marked by You / Marked by Patient) and expands one at a time; the set table is prefilled with the target and starts unticked; reps (numeric keyboard), weight (decimal keyboard, only for weight exercises), duration in hours and minutes (duration exercises); Done tick with a green row; "+ Add set" copies the last row, labels sets beyond the target "Extra", stops at 10 with the reason, and an extra row has a remove button; inline errors for reps and weight and duration with the card's wording; leaving with unsaved changes asks first (and the browser asks on close); a future date, an unknown patient and a failed load have their own states; a day with no trainer exercises says so and still lists personal ones; summary card with the date picker, "{done} / {total} trainer exercises" and the day's focus. Tests TC-TRN-023-01, 03, 05, 07, 09, 12 and TC-TRN-023-20, 21.
+- Not built: the sticky bottom action bar on a phone (each exercise has its own buttons; the summary sits below the list on a phone) and one-open-at-a-time is used on every size; the two-column layout is at laptop width only. Not checked at 375 and 768 px, in a browser, or against the real ERP.

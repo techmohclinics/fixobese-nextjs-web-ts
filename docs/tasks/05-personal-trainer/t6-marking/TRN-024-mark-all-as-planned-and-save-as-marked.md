@@ -6,7 +6,7 @@
 | Portal | Personal trainer |
 | Type | Feature |
 | Priority | P0 |
-| Initial status | BACKLOG |
+| Initial status | IN PROGRESS |
 | Blocked by | none (adapter stub); real data needs OD-1 |
 | Depends on | TRN-023, TRN-027, TRN-029, TRN-030, FND-015, FND-017 |
 | FRD reference | Gym_Trainer.txt 6, 6.1; m1.txt 4.3, 4.4, 7 |
@@ -82,3 +82,8 @@
 | TC-TRN-024-LBL | Unit | P1 | none | Label check | Keys exist | all |
 
 **Status transition notes** — UAT with the mobile team to confirm banner wording and replacement display on the patient app.
+
+## Progress (2026-12-24)
+- Built: "Save as marked" per exercise (needs a tick; the ERP stores the trainer as marker and the time, replaces the patient's entry and keeps theirs in the history; one marking per exercise per date), "Mark all as planned" per exercise and "Mark all exercises as planned" for the day (they tick every set with the target values; a question first if you had typed other values; nothing is sent until Save), toasts "Saved as marked", "Exercise saved as marked" (all sets ticked) and "All exercises for this day are marked." (last trainer exercise), a failed save keeps the ticks with "We couldn't save. Your ticks are still here. Try again.", a changed plan and a same-moment save have their own messages, and buttons are disabled while saving. Tests TC-TRN-024-01, 02, 03, 11, 12 and TC-TRN-024-30.
+- Differences from the card, all from the ERP: it has no Idempotency-Key on marking (ERP question 53), so a double tap is stopped on screen only; no notification is sent to the patient (question 53); the audit record is the ERP's (`exercise.marked` / `exercise.changed`). Day-level "Mark all" only ticks the screen; each exercise is still saved with its own button.
+- Not checked in a browser or against the real ERP.

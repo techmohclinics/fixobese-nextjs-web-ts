@@ -6,7 +6,7 @@
 | Portal | Personal trainer |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | WAITING EXTERNAL (OD-8 window setting; default 2 days per m1.txt 4.5) |
+| Initial status | IN PROGRESS |
 | Blocked by | OD-8 |
 | Depends on | TRN-023, TRN-030 |
 | FRD reference | Gym_Trainer.txt 6.2; m1.txt 4.5; DEVELOPMENT_PLAN 13.1 #4, 13.4 |
@@ -69,3 +69,8 @@
 | TC-TRN-026-LBL | Unit | P1 | none | Label check | Keys exist | all |
 
 **Status transition notes** — QA includes day N and N+1 boundary at clinic midnight (DEVELOPMENT_PLAN 13.4).
+
+## Progress (2026-12-24)
+- Built: a date picker on the marking screen (native date control, no future dates; unsaved ticks are asked about first), a future date typed in the address is refused with "Future dates can't be marked." without asking the ERP, and a day the ERP says cannot be marked (outside the back-dated window, or a role that may not mark) opens read only with the recorded values and no Save, Mark all or Undo. The window itself (days back, the clinic date, the plan version of that day) is applied by the ERP. Tests TC-TRN-026-01 (the window rule in the library), 03, 04.
+- Not built: the exact message "Days more than {n} days ago can no longer be marked." because the window is not in the day answer (ERP question 54); a generic read-only line is shown instead. The "Mark exercises" shortcut hiding on the workout page's Today tab is not done.
+- Not checked in a browser or against the real ERP.

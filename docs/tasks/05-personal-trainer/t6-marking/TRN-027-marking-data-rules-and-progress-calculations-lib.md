@@ -6,7 +6,7 @@
 | Portal | Personal trainer |
 | Type | Task (pure library) |
 | Priority | P0 |
-| Initial status | TO DO |
+| Initial status | IN PROGRESS |
 | Blocked by | none |
 | Depends on | none |
 | FRD reference | m1.txt 2.3, 7; Gym_Trainer.txt 2.2, 3, 4.2, 4.5, 6.1; DEVELOPMENT_PLAN 8, 13.3 |
@@ -73,3 +73,7 @@
 | TC-TRN-027-15 | Unit | P0 | Clinic Asia/Kolkata; 18:29:59Z and 18:30:00Z | `canUndo`, `clinicToday` | Same day / next day boundary correct | AC-7 |
 | TC-TRN-027-16 | Unit | P1 | Static analysis | Search module for string literals shown to users | None | AC-8 |
 | TC-TRN-027-17 | Unit | P1 | Coverage run | Run | 100% branches | AC-7 |
+
+## Progress (2026-12-24)
+- Built: `src/lib/trainer/marking-rules.ts` (pure, no clock, no text): `roundHalfUp`, `dayProgress` (personal and unscheduled rows left out; none gives null), `ringColour`, `exerciseStatus` (Pending today, Not done on a past day), `isWithinBackdateWindow`, `addDays`, the set checks (`repsValid`, `weightValid`, `durationValid`, `checkSet`, `hasTick`) and the tracking helpers. The marking screen uses them for its live summary and checks. Tests TC-TRN-027-01, 02, 04, TC-TRN-026-01, TC-TRN-023-20, 21.
+- Not built here, because the ERP works them out and the screens show what it sends: `planStatus`, `weekOfPlan`, `last7Days`, `planCompletion` and `canUndo`. If the portal ever has to compute them itself they belong in this file. 100% branch coverage was not measured.
