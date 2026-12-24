@@ -10326,5 +10326,61 @@
   "TRAINER_PLAN_STATUS_NONE": {
     "type": "STRING",
     "value": "No plan"
+  },
+  "TRAINER_ALERTS_TITLE": {
+    "type": "STRING",
+    "value": "Alerts"
+  },
+  "TRAINER_ALERTS_REGION_ARIA": {
+    "type": "STRING",
+    "value": "Alerts, {count}"
+  },
+  "TRAINER_ALERTS_EMPTY": {
+    "type": "STRING",
+    "value": "No alerts right now."
+  },
+  "TRAINER_ALERTS_ERROR": {
+    "type": "STRING",
+    "value": "We couldn't load your alerts."
+  },
+  "TRAINER_ALERT_ENDING_SOON": {
+    "type": "STRING",
+    "value": "{patient}: plan ending soon"
+  },
+  "TRAINER_ALERT_FINISHED_NO_PLAN": {
+    "type": "STRING",
+    "value": "{patient}: plan finished, no new plan"
+  },
+  "TRAINER_ALERT_NO_PLAN": {
+    "type": "STRING",
+    "value": "{patient} has no plan yet"
+  },
+  "TRAINER_ALERT_SESSION_REQUEST": {
+    "type": "STRING",
+    "value": "{patient} requested a gym trainer session"
+  },
+  "TRAINER_ALERT_ADMIN_EDIT": {
+    "type": "STRING",
+    "value": "{patient}: plan edited by Admin"
+  },
+  "TRAINER_ALERT_ASSIGNED": {
+    "type": "STRING",
+    "value": "{patient} was assigned to you"
+  },
+  "TRAINER_ALERT_DISMISS_BUTTON": {
+    "type": "STRING",
+    "value": "Dismiss"
+  },
+  "TRAINER_ALERT_DISMISS_ARIA": {
+    "type": "STRING",
+    "value": "Dismiss alert for {patient}"
+  },
+  "TRAINER_ALERT_DISMISSED_TOAST": {
+    "type": "STRING",
+    "value": "Alert dismissed"
+  },
+  "TRAINER_ALERT_DISMISS_ERROR": {
+    "type": "STRING",
+    "value": "We couldn't dismiss this alert. Try again."
   }
 }

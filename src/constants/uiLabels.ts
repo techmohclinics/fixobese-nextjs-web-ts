@@ -2785,6 +2785,20 @@ export const UI_LABEL = {
   TRAINER_PLAN_STATUS_ENDING_SOON: "Ending soon",
   TRAINER_PLAN_STATUS_FINISHED: "Finished",
   TRAINER_PLAN_STATUS_NONE: "No plan",
+  TRAINER_ALERTS_TITLE: "Alerts",
+  TRAINER_ALERTS_REGION_ARIA: "Alerts, {count}",
+  TRAINER_ALERTS_EMPTY: "No alerts right now.",
+  TRAINER_ALERTS_ERROR: "We couldn't load your alerts.",
+  TRAINER_ALERT_ENDING_SOON: "{patient}: plan ending soon",
+  TRAINER_ALERT_FINISHED_NO_PLAN: "{patient}: plan finished, no new plan",
+  TRAINER_ALERT_NO_PLAN: "{patient} has no plan yet",
+  TRAINER_ALERT_SESSION_REQUEST: "{patient} requested a gym trainer session",
+  TRAINER_ALERT_ADMIN_EDIT: "{patient}: plan edited by Admin",
+  TRAINER_ALERT_ASSIGNED: "{patient} was assigned to you",
+  TRAINER_ALERT_DISMISS_BUTTON: "Dismiss",
+  TRAINER_ALERT_DISMISS_ARIA: "Dismiss alert for {patient}",
+  TRAINER_ALERT_DISMISSED_TOAST: "Alert dismissed",
+  TRAINER_ALERT_DISMISS_ERROR: "We couldn't dismiss this alert. Try again.",
 } as const;
 
 export type UiLabelKey = keyof typeof UI_LABEL;

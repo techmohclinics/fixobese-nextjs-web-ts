@@ -7,6 +7,7 @@ import { apiRequest } from "@/lib/api/client";
 import { formatFlagDay } from "@/lib/wellbeing/flags";
 import type { PlanStatus, Today, TodayRow } from "@/lib/trainer/today";
 import Badge from "@/components/ui/badge";
+import TrainerAlerts from "./trainer-alerts";
 import { Card } from "@/components/ui/card";
 import LabelButton from "@/components/ui/label-button";
 
@@ -130,6 +131,7 @@ export default function TrainerToday() {
           </p>
         ) : null}
       </header>
+      <TrainerAlerts />
       {failed ? (
         <div className="grid justify-items-start gap-2" role="alert">
           <p className="text-sm text-destructive">
