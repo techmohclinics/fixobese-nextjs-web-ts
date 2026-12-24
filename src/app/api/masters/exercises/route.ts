@@ -13,13 +13,25 @@ import {
 } from "@/lib/masters/activity";
 
 /** GET /api/masters/exercises: the exercise library, every record including inactive ones, no paging. */
-export async function GET() {
+export async function GET(request?: Request) {
+  // The library's own filters go to the ERP, which searches and filters (TRN-012).
+  const incoming = new URL(request?.url ?? "https://portal.test/").searchParams;
+  const query: Record<string, string> = {};
+  for (const [from, to] of [
+    ["search", "search"],
+    ["bodyPart", "body_part"],
+    ["type", "type"],
+    ["tracking", "tracking"],
+  ] as const) {
+    const v = incoming.get(from)?.trim();
+    if (v) query[to] = v.slice(0, 1000);
+  }
   try {
     // One after another so a token refresh happens once.
     const list = await staffCall<unknown>(
       "portal.activity_masters.exercises",
       undefined,
-      { http: "GET" },
+      { http: "GET", ...(Object.keys(query).length ? { query } : {}) },
     );
     const options = await staffCall<unknown>(
       "portal.activity_masters.exercise_options",

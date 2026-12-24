@@ -484,3 +484,67 @@ describe("TRN-020 to TRN-022 published plan", () => {
     expect(screen.queryByLabelText(/Plan name/)).not.toBeInTheDocument();
   });
 });
+
+describe("TRN-013 new exercise from the builder", () => {
+  it("TC-TRN-013-08 + New exercise in the picker saves, and the new exercise is added to the day at once", async () => {
+    const created = {
+      ...lib("Step-ups", "Sets × reps", { sets: 3, reps: 12, weight: null }),
+      addedBy: "Rohan Mehta",
+    };
+    request.mockImplementation(
+      answers({
+        "/api/masters/exercises": {
+          data: { rows: LIBRARY, options: { bodyParts: ["Legs"] } },
+        },
+        "/api/trainer/exercises/image": { data: { ticket: "T1" } },
+        "/api/trainer/exercises": { data: created },
+      }),
+    );
+    navigation.reset("/patients/FX-1/plan");
+    renderWithProviders(
+      <PlanBuilder
+        canAddExercise
+        canEnd
+        patientId="FX-1"
+        planId={null}
+        trainerName="Rohan Mehta"
+      />,
+    );
+    await userEvent.click(
+      await screen.findByRole("button", { name: /^Mon /i }),
+    );
+    await userEvent.click(
+      screen.getByRole("button", { name: "+ Add exercise" }),
+    );
+    await userEvent.click(
+      await screen.findByRole("button", { name: "+ New exercise" }),
+    );
+    const dlg = (await screen.findAllByRole("dialog")).at(-1) as HTMLElement;
+    await userEvent.type(
+      within(dlg).getByLabelText("Exercise name"),
+      "Step-ups",
+    );
+    await userEvent.selectOptions(
+      within(dlg).getByLabelText("Body part"),
+      "Legs",
+    );
+    await userEvent.selectOptions(
+      within(dlg).getByLabelText("Type"),
+      "Strength",
+    );
+    await userEvent.selectOptions(
+      within(dlg).getByLabelText("Tracking"),
+      "Sets × reps",
+    );
+    await userEvent.upload(
+      within(dlg).getByTestId("exercise-image"),
+      new File([new Uint8Array([1])], "a.png"),
+    );
+    await within(dlg).findByText("a.png is ready.");
+    await userEvent.click(within(dlg).getByRole("button", { name: "Save" }));
+    expect(
+      await screen.findByLabelText(/Step-ups, exercise/),
+    ).toBeInTheDocument();
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  });
+});

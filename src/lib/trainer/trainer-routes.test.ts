@@ -776,3 +776,204 @@ describe("TRN-014 to TRN-020 plan builder routes", () => {
     expect(res.status).toBe(404);
   });
 });
+
+describe("TRN-013 new exercise routes", () => {
+  const jpost = (b: unknown) =>
+    new Request("https://p.test/x", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify(b),
+    });
+  const exerciseRow = {
+    id: "Step-ups",
+    modified: "m",
+    updated: "u",
+    exercise: "Step-ups",
+    body_part: "Legs",
+    type: "Strength",
+    tracking: "Sets × reps",
+    default_sets: 3,
+    default_reps: 12,
+    default_weight: null,
+    default_duration: null,
+    equipment: null,
+    description: null,
+    video_url: null,
+    shown_to_patients: false,
+    active: true,
+    added_by: "Rohan Mehta",
+    images: [{ id: "i", url: "https://s/x.png", url_expires_in: 3600 }],
+  };
+
+  it("TC-TRN-013-20 add_exercise gets the ERP's names, the image ticket and nothing that decides visibility; the answer is the new exercise", async () => {
+    let sent: Record<string, unknown> = {};
+    server.use(
+      http.post(
+        `${V1}portal.activity_masters.add_exercise`,
+        async ({ request }) => {
+          sent = (await request.json()) as Record<string, unknown>;
+          return HttpResponse.json({ data: exerciseRow });
+        },
+      ),
+    );
+    const { POST } = await import("@/app/api/trainer/exercises/route");
+    const res = (await POST(
+      jpost({
+        name: "Step-ups",
+        bodyPart: "Legs",
+        type: "Strength",
+        tracking: "Sets × reps",
+        sets: 3,
+        reps: 12,
+        tickets: ["T1"],
+        shown: true,
+        shownToPatients: true,
+      }),
+    )) as Response;
+    expect(sent).toEqual({
+      exercise: "Step-ups",
+      body_part: "Legs",
+      type: "Strength",
+      tracking: "Sets × reps",
+      default_sets: 3,
+      default_reps: 12,
+      default_weight: null,
+      default_duration: null,
+      image_tickets: ["T1"],
+    });
+    expect((await res.json()).data).toMatchObject({
+      id: "Step-ups",
+      name: "Step-ups",
+      addedBy: "Rohan Mehta",
+      shown: false,
+      image: "https://s/x.png",
+    });
+    expect(
+      (
+        (await POST(
+          jpost({
+            name: "x",
+            bodyPart: "Legs",
+            type: "Strength",
+            tracking: "Sets × reps",
+            tickets: [],
+          }),
+        )) as Response
+      ).status,
+    ).toBe(400);
+    expect(
+      (
+        (await POST(
+          jpost({
+            name: "x",
+            bodyPart: "Legs",
+            type: "Other",
+            tracking: "Duration",
+            tickets: ["t"],
+          }),
+        )) as Response
+      ).status,
+    ).toBe(400);
+  });
+
+  it("TC-TRN-013-21 a duplicate or a bad field comes back as the ERP's field names without its text", async () => {
+    server.use(
+      http.post(`${V1}portal.activity_masters.add_exercise`, () =>
+        HttpResponse.json(
+          {
+            error: {
+              code: "VALIDATION_ERROR",
+              message: "Raw ERP text",
+              fields: { exercise: "A record with this name already exists." },
+            },
+          },
+          { status: 422 },
+        ),
+      ),
+    );
+    const { POST } = await import("@/app/api/trainer/exercises/route");
+    const res = (await POST(
+      jpost({
+        name: "Step-ups",
+        bodyPart: "Legs",
+        type: "Strength",
+        tracking: "Duration",
+        duration: 20,
+        tickets: ["T"],
+      }),
+    )) as Response;
+    const text = await res.text();
+    expect(res.status).toBe(422);
+    expect(text).toContain("exercise");
+    expect(text).not.toContain("Raw ERP text");
+  });
+
+  it("TC-TRN-013-22 the image goes to the ERP's upload link from the server and only the ticket comes back; a wrong type or size never reaches the ERP", async () => {
+    let asked: Record<string, unknown> = {};
+    let put: { type: string | null; size: number } | null = null;
+    server.use(
+      http.post(
+        `${V1}portal.activity_masters.exercise_image_upload`,
+        async ({ request }) => {
+          asked = (await request.json()) as Record<string, unknown>;
+          return HttpResponse.json({
+            data: {
+              upload_url: "https://files.test/up/1",
+              method: "PUT",
+              headers: { "Content-Type": "image/png" },
+              ticket: "TICKET-9",
+              ticket_expires_in: 3600,
+              upload_expires_in: 300,
+            },
+          });
+        },
+      ),
+      http.put("https://files.test/up/1", async ({ request }) => {
+        put = {
+          type: request.headers.get("content-type"),
+          size: (await request.arrayBuffer()).byteLength,
+        };
+        return new HttpResponse(null, { status: 200 });
+      }),
+    );
+    const { POST } = await import("@/app/api/trainer/exercises/image/route");
+    const form = (name: string, bytes = 3) => {
+      const f = new FormData();
+      f.set("file", new File([new Uint8Array(bytes)], name));
+      return new Request("https://p.test/x", { method: "POST", body: f });
+    };
+    const res = (await POST(form("squat.png"))) as Response;
+    expect(asked).toEqual({ file_name: "squat.png", size: 3 });
+    expect(put).toEqual({ type: "image/png", size: 3 });
+    expect((await res.json()).data).toEqual({ ticket: "TICKET-9" });
+    asked = {};
+    expect(((await POST(form("a.heic"))) as Response).status).toBe(400);
+    expect((await POST(jpost({}))).status).toBe(400);
+    expect(asked).toEqual({});
+  });
+
+  it("TC-TRN-012-20 the library's search and filters go to the ERP in its names", async () => {
+    let seen = "";
+    server.use(
+      http.get(`${V1}portal.activity_masters.exercises`, ({ request }) => {
+        seen = new URL(request.url).search;
+        return HttpResponse.json({ data: { count: 0, exercises: [] } });
+      }),
+      http.get(`${V1}portal.activity_masters.exercise_options`, () =>
+        HttpResponse.json({
+          data: { body_parts: ["Legs"], types: [], trackings: [], targets: {} },
+        }),
+      ),
+    );
+    const { GET } = await import("@/app/api/masters/exercises/route");
+    await GET(
+      new Request(
+        "https://p.test/x?search=split&bodyPart=Legs&type=Strength&tracking=Duration",
+      ),
+    );
+    expect(seen).toContain("search=split");
+    expect(seen).toContain("body_part=Legs");
+    expect(seen).toContain("type=Strength");
+    expect(seen).toContain("tracking=Duration");
+  });
+});

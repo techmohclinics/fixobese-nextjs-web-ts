@@ -29,9 +29,11 @@ export default async function Page({
           redirect(`/patients/${encodeURIComponent(id)}`);
         return (
           <PlanBuilder
+            canAddExercise={can(me, "exercise.add")}
             canEnd={can(me, "workout_plan.end")}
             patientId={id}
             planId={plan ?? null}
+            trainerName={me.user.full_name}
           />
         );
       }}

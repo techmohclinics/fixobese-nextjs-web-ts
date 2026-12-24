@@ -25,6 +25,7 @@ export default function PlanExercisePicker({
   loadFailed,
   onAdd,
   onClose,
+  onNew,
 }: {
   /** Library ids already on this day. */
   alreadyIn: string[];
@@ -32,6 +33,8 @@ export default function PlanExercisePicker({
   loadFailed: boolean;
   onAdd: (picked: ExerciseRow[]) => void;
   onClose: () => void;
+  /** "+ New exercise" (TRN-013); absent without `exercise.add`. */
+  onNew?: () => void;
 }) {
   const { getUiLabel: t } = useUiLabels();
   const [typed, setTyped] = useState("");
@@ -100,6 +103,15 @@ export default function PlanExercisePicker({
       title={t("TRAINER_PLAN_BUILDER_PICKER_TITLE")}
     >
       <div className="grid gap-3">
+        {onNew ? (
+          <div>
+            <LabelButton
+              labelKey="TRAINER_LIBRARY_NEW_BUTTON"
+              onClick={onNew}
+              variant="outline"
+            />
+          </div>
+        ) : null}
         <Input
           aria-label={t("TRAINER_PLAN_BUILDER_PICKER_SEARCH_ARIA")}
           className="h-11 md:h-10"

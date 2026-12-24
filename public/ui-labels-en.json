@@ -11538,5 +11538,329 @@
   "TRAINER_PLAN_BUILDER_WEEK_TAB_ARIA": {
     "type": "STRING",
     "value": "Week {week}, {dates}"
+  },
+  "TRAINER_LIBRARY_TITLE": {
+    "type": "STRING",
+    "value": "Exercise library"
+  },
+  "TRAINER_LIBRARY_COLUMN_EXERCISE": {
+    "type": "STRING",
+    "value": "Exercise"
+  },
+  "TRAINER_LIBRARY_COLUMN_BODY_PART": {
+    "type": "STRING",
+    "value": "Body part"
+  },
+  "TRAINER_LIBRARY_COLUMN_TYPE": {
+    "type": "STRING",
+    "value": "Type"
+  },
+  "TRAINER_LIBRARY_COLUMN_TRACKING": {
+    "type": "STRING",
+    "value": "Tracking"
+  },
+  "TRAINER_LIBRARY_COLUMN_DEFAULT_TARGET": {
+    "type": "STRING",
+    "value": "Default target"
+  },
+  "TRAINER_LIBRARY_COLUMN_EQUIPMENT": {
+    "type": "STRING",
+    "value": "Equipment"
+  },
+  "TRAINER_LIBRARY_COLUMN_SHOWN": {
+    "type": "STRING",
+    "value": "Shown to patients"
+  },
+  "TRAINER_LIBRARY_COLUMN_ADDED_BY": {
+    "type": "STRING",
+    "value": "Added by"
+  },
+  "TRAINER_LIBRARY_SHOWN_YES": {
+    "type": "STRING",
+    "value": "Yes"
+  },
+  "TRAINER_LIBRARY_SHOWN_NO": {
+    "type": "STRING",
+    "value": "No"
+  },
+  "TRAINER_LIBRARY_SEARCH_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "Search exercises..."
+  },
+  "TRAINER_LIBRARY_SEARCH_ARIA": {
+    "type": "STRING",
+    "value": "Search exercises by name"
+  },
+  "TRAINER_LIBRARY_FILTER_BODY_PART": {
+    "type": "STRING",
+    "value": "Body part"
+  },
+  "TRAINER_LIBRARY_FILTER_TYPE": {
+    "type": "STRING",
+    "value": "Type"
+  },
+  "TRAINER_LIBRARY_FILTER_TRACKING": {
+    "type": "STRING",
+    "value": "Tracking"
+  },
+  "TRAINER_LIBRARY_FILTER_INCLUDE_INACTIVE": {
+    "type": "STRING",
+    "value": "Include inactive"
+  },
+  "TRAINER_LIBRARY_FILTER_ALL": {
+    "type": "STRING",
+    "value": "All"
+  },
+  "TRAINER_LIBRARY_CLEAR_FILTERS": {
+    "type": "STRING",
+    "value": "Clear filters"
+  },
+  "TRAINER_LIBRARY_INACTIVE_BADGE": {
+    "type": "STRING",
+    "value": "Inactive"
+  },
+  "TRAINER_LIBRARY_VIEW_BUTTON": {
+    "type": "STRING",
+    "value": "View"
+  },
+  "TRAINER_LIBRARY_VIEW_ARIA": {
+    "type": "STRING",
+    "value": "View {exercise}"
+  },
+  "TRAINER_LIBRARY_VIEW_TITLE": {
+    "type": "STRING",
+    "value": "{exercise}"
+  },
+  "TRAINER_LIBRARY_DESCRIPTION_LABEL": {
+    "type": "STRING",
+    "value": "Description"
+  },
+  "TRAINER_LIBRARY_DESCRIPTION_EMPTY": {
+    "type": "STRING",
+    "value": "No description added."
+  },
+  "TRAINER_LIBRARY_DEMO_LINK": {
+    "type": "STRING",
+    "value": "Watch demo"
+  },
+  "TRAINER_LIBRARY_DEMO_EMPTY": {
+    "type": "STRING",
+    "value": "No demo video."
+  },
+  "TRAINER_LIBRARY_IMAGE_ALT": {
+    "type": "STRING",
+    "value": "{exercise} demonstration"
+  },
+  "TRAINER_LIBRARY_NONE": {
+    "type": "STRING",
+    "value": "None"
+  },
+  "TRAINER_LIBRARY_NEW_BUTTON": {
+    "type": "STRING",
+    "value": "+ New exercise"
+  },
+  "TRAINER_LIBRARY_EMPTY": {
+    "type": "STRING",
+    "value": "No exercises in the library yet."
+  },
+  "TRAINER_LIBRARY_NO_MATCH": {
+    "type": "STRING",
+    "value": "No exercises match your search."
+  },
+  "TRAINER_LIBRARY_ERROR": {
+    "type": "STRING",
+    "value": "We couldn't load the exercise library."
+  },
+  "TRAINER_TRACKING_SETS_REPS": {
+    "type": "STRING",
+    "value": "Sets × reps"
+  },
+  "TRAINER_TRACKING_SETS_REPS_WEIGHT": {
+    "type": "STRING",
+    "value": "Sets × reps + weight"
+  },
+  "TRAINER_TRACKING_REPS_ONLY": {
+    "type": "STRING",
+    "value": "Reps only"
+  },
+  "TRAINER_TRACKING_DURATION": {
+    "type": "STRING",
+    "value": "Duration"
+  },
+  "TRAINER_TARGET_SETS_REPS": {
+    "type": "STRING",
+    "value": "{sets} sets × {reps} reps"
+  },
+  "TRAINER_TARGET_SETS_REPS_WEIGHT": {
+    "type": "STRING",
+    "value": "{sets} sets × {reps} reps · {weight} kg"
+  },
+  "TRAINER_TARGET_REPS": {
+    "type": "STRING",
+    "value": "{reps} reps"
+  },
+  "TRAINER_TARGET_DURATION": {
+    "type": "STRING",
+    "value": "{minutes} min"
+  },
+  "TRAINER_EXERCISE_FORM_TITLE": {
+    "type": "STRING",
+    "value": "New exercise"
+  },
+  "TRAINER_EXERCISE_NAME_LABEL": {
+    "type": "STRING",
+    "value": "Exercise name"
+  },
+  "TRAINER_EXERCISE_NAME_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "For example Goblet squat"
+  },
+  "TRAINER_EXERCISE_NAME_ERROR_REQUIRED": {
+    "type": "STRING",
+    "value": "Enter an exercise name."
+  },
+  "TRAINER_EXERCISE_NAME_ERROR_DUPLICATE": {
+    "type": "STRING",
+    "value": "An exercise with this name already exists."
+  },
+  "TRAINER_EXERCISE_NAME_ERROR_LENGTH": {
+    "type": "STRING",
+    "value": "Exercise name can be at most 60 characters."
+  },
+  "TRAINER_EXERCISE_NAME_ERROR_INVALID": {
+    "type": "STRING",
+    "value": "Exercise name can't contain < or >."
+  },
+  "TRAINER_EXERCISE_BODY_PART_LABEL": {
+    "type": "STRING",
+    "value": "Body part"
+  },
+  "TRAINER_EXERCISE_BODY_PART_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "Choose a body part"
+  },
+  "TRAINER_EXERCISE_BODY_PART_ERROR": {
+    "type": "STRING",
+    "value": "Choose a body part."
+  },
+  "TRAINER_EXERCISE_TYPE_LABEL": {
+    "type": "STRING",
+    "value": "Type"
+  },
+  "TRAINER_EXERCISE_TYPE_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "Choose a type"
+  },
+  "TRAINER_EXERCISE_TYPE_ERROR": {
+    "type": "STRING",
+    "value": "Choose a type."
+  },
+  "TRAINER_EXERCISE_TRACKING_LABEL": {
+    "type": "STRING",
+    "value": "Tracking"
+  },
+  "TRAINER_EXERCISE_TRACKING_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "Choose how it is tracked"
+  },
+  "TRAINER_EXERCISE_TRACKING_ERROR": {
+    "type": "STRING",
+    "value": "Choose how this exercise is tracked."
+  },
+  "TRAINER_EXERCISE_DEFAULT_TARGET_LABEL": {
+    "type": "STRING",
+    "value": "Default target"
+  },
+  "TRAINER_EXERCISE_SETS_LABEL": {
+    "type": "STRING",
+    "value": "Sets"
+  },
+  "TRAINER_EXERCISE_SETS_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "3"
+  },
+  "TRAINER_EXERCISE_REPS_LABEL": {
+    "type": "STRING",
+    "value": "Reps"
+  },
+  "TRAINER_EXERCISE_REPS_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "12"
+  },
+  "TRAINER_EXERCISE_WEIGHT_LABEL": {
+    "type": "STRING",
+    "value": "Weight (kg)"
+  },
+  "TRAINER_EXERCISE_WEIGHT_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "10"
+  },
+  "TRAINER_EXERCISE_HOURS_LABEL": {
+    "type": "STRING",
+    "value": "Hours"
+  },
+  "TRAINER_EXERCISE_HOURS_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "0"
+  },
+  "TRAINER_EXERCISE_MINUTES_LABEL": {
+    "type": "STRING",
+    "value": "Minutes"
+  },
+  "TRAINER_EXERCISE_MINUTES_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "30"
+  },
+  "TRAINER_EXERCISE_IMAGE_LABEL": {
+    "type": "STRING",
+    "value": "Exercise image"
+  },
+  "TRAINER_EXERCISE_IMAGE_CHOOSE": {
+    "type": "STRING",
+    "value": "Choose image"
+  },
+  "TRAINER_EXERCISE_IMAGE_CHANGE": {
+    "type": "STRING",
+    "value": "Change image"
+  },
+  "TRAINER_EXERCISE_IMAGE_HELP": {
+    "type": "STRING",
+    "value": "JPG, PNG, GIF or WebP, up to 10 MB."
+  },
+  "TRAINER_EXERCISE_IMAGE_UPLOADING": {
+    "type": "STRING",
+    "value": "Uploading image..."
+  },
+  "TRAINER_EXERCISE_IMAGE_READY": {
+    "type": "STRING",
+    "value": "{name} is ready."
+  },
+  "TRAINER_EXERCISE_IMAGE_ERROR_REQUIRED": {
+    "type": "STRING",
+    "value": "Add an image of the exercise."
+  },
+  "TRAINER_EXERCISE_IMAGE_ERROR_TYPE": {
+    "type": "STRING",
+    "value": "Use a JPG, PNG, GIF or WebP image."
+  },
+  "TRAINER_EXERCISE_IMAGE_ERROR_SIZE": {
+    "type": "STRING",
+    "value": "The image can be at most 10 MB."
+  },
+  "TRAINER_EXERCISE_IMAGE_ERROR_UPLOAD": {
+    "type": "STRING",
+    "value": "We couldn't upload the image. Try again."
+  },
+  "TRAINER_EXERCISE_ADDED_BY_NOTE": {
+    "type": "STRING",
+    "value": "This exercise will be saved as added by {trainer}. Admin decides whether patients can see it, and only an Admin can change it afterwards."
+  },
+  "TRAINER_EXERCISE_SAVE_TOAST": {
+    "type": "STRING",
+    "value": "Exercise added"
+  },
+  "TRAINER_EXERCISE_SAVE_ERROR": {
+    "type": "STRING",
+    "value": "We couldn't save this exercise. Try again."
   }
 }

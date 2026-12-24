@@ -32,6 +32,7 @@ const exercise = z.object({
   shown_to_patients: z.boolean(),
   active: z.boolean(),
   added_by: z.string(),
+  images: z.array(z.object({ url: z.string() })).optional(),
 });
 const options = z.object({
   body_parts: z.array(z.string()),
@@ -70,6 +71,8 @@ export type ExerciseRow = {
   shown: boolean;
   active: boolean;
   addedBy: string;
+  /** The first image's signed link (it expires: read it again, never store it). */
+  image?: string | null;
 };
 export type ExerciseOptions = { bodyParts: string[] };
 export type BodyPartRow = {
@@ -110,6 +113,7 @@ const mapExercise = (e: z.infer<typeof exercise>): ExerciseRow => ({
   shown: e.shown_to_patients,
   active: e.active,
   addedBy: e.added_by,
+  image: e.images?.[0]?.url ?? null,
 });
 const mapPart = (b: z.infer<typeof bodyPart>): BodyPartRow => ({
   id: b.id,

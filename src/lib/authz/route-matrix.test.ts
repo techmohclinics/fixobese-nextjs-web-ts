@@ -129,6 +129,8 @@ type Override = {
   q?: string;
   body?: Record<string, unknown>;
   params?: Record<string, string>;
+  /** A multipart upload: the smallest valid image as `file`. */
+  file?: boolean;
 };
 const SLOT = "2026-12-21T04:30:00.000Z";
 const SCHED_Q = "clinic=T1&practitioner=DR-1&type=FIRST&mode=in_person";
@@ -330,6 +332,18 @@ const OVERRIDES: Record<string, Override> = {
       copy: { kind: "week", fromWeek: 1, toWeeks: [2] },
     },
   },
+  "POST /api/trainer/exercises": {
+    body: {
+      name: "Step-ups",
+      bodyPart: "Legs",
+      type: "Strength",
+      tracking: "Sets × reps",
+      sets: 3,
+      reps: 12,
+      tickets: ["t1"],
+    },
+  },
+  "POST /api/trainer/exercises/image": { file: true },
   "GET /api/trainer/day": { q: "patient=FXO-1&date=2026-12-24" },
   "POST /api/trainer/mark": {
     body: {
@@ -409,6 +423,14 @@ const call = async (key: string, id = "FXO-1", req?: Request) => {
       for (const n of SMUGGLED)
         if (extra.has(n)) url.searchParams.set(n, extra.get(n) as string);
       req = new Request(url, { headers: req?.headers });
+    } else if (o.file) {
+      const form = new FormData();
+      form.set("file", new File([new Uint8Array([1, 2, 3])], "a.png"));
+      req = new Request("https://p.test/x", {
+        method,
+        headers: { "Idempotency-Key": "k-1" },
+        body: form,
+      });
     } else {
       const sent = req ? await req.clone().json() : {};
       const added = Object.fromEntries(

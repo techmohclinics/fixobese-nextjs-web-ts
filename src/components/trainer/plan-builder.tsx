@@ -41,6 +41,7 @@ import PlanCopyDialog, {
   type CopyRequest,
 } from "@/components/trainer/plan-copy-dialog";
 import PlanDayEditor from "@/components/trainer/plan-day-editor";
+import TrainerExerciseForm from "@/components/trainer/trainer-exercise-form";
 import PlanExercisePicker, {
   libraryTracking,
 } from "@/components/trainer/plan-exercise-picker";
@@ -73,7 +74,9 @@ const hasContent = (days: Record<string, DayState>, weeks: number) =>
  * the same rules first so most mistakes never leave the page.
  */
 export default function PlanBuilder({
+  canAddExercise = false,
   canEnd,
+  trainerName = "",
   patientId,
   planId,
 }: {
@@ -81,6 +84,9 @@ export default function PlanBuilder({
   planId: string | null;
   /** `workout_plan.end`. */
   canEnd: boolean;
+  /** `exercise.add`: "+ New exercise" in the picker. */
+  canAddExercise?: boolean;
+  trainerName?: string;
 }) {
   const { getUiLabel: t } = useUiLabels();
   const router = useRouter();
@@ -92,6 +98,8 @@ export default function PlanBuilder({
   const [loadError, setLoadError] = useState<unknown>(null);
   const [patientName, setPatientName] = useState<string | null>(null);
   const [library, setLibrary] = useState<ExerciseRow[]>([]);
+  const [bodyParts, setBodyParts] = useState<string[]>([]);
+  const [creating, setCreating] = useState(false);
   const [libraryFailed, setLibraryFailed] = useState(false);
   const [focuses, setFocuses] = useState<FocusRow[]>([]);
   const [plan, setPlan] = useState<BuilderPlan | null>(null);
@@ -163,8 +171,14 @@ export default function PlanBuilder({
     setLoadError(null);
     try {
       const [lib, foc, who] = await Promise.all([
-        apiRequest<{ rows: ExerciseRow[] }>("/api/masters/exercises")
-          .then((r) => r.data.rows)
+        apiRequest<{
+          rows: ExerciseRow[];
+          options?: { bodyParts: string[] };
+        }>("/api/masters/exercises")
+          .then((r) => {
+            setBodyParts(r.data.options?.bodyParts ?? []);
+            return r.data.rows;
+          })
           .catch(() => null),
         apiRequest<{ rows: FocusRow[] }>("/api/masters/workout-focuses")
           .then((r) => r.data.rows)
@@ -1290,6 +1304,42 @@ export default function PlanBuilder({
           loadFailed={libraryFailed}
           onAdd={addExercises}
           onClose={() => setPicker(null)}
+          onNew={canAddExercise ? () => setCreating(true) : undefined}
+        />
+      ) : null}
+      {creating ? (
+        <TrainerExerciseForm
+          bodyParts={bodyParts}
+          existingNames={library.map((e) => e.name)}
+          onClose={() => setCreating(false)}
+          onSaved={(created) => {
+            // Selectable at once and added to the day the picker was opened for (TRN-013 AC-8).
+            setLibrary((l) => [...l, created]);
+            setCreating(false);
+            if (picker) {
+              const day = dayOf(form, picker.week, picker.day);
+              setDay(picker.week, picker.day, {
+                ...day,
+                rows: [
+                  ...day.rows,
+                  rowFrom({
+                    row: null,
+                    exercise: created.id,
+                    name: created.name,
+                    bodyPart: created.bodyPart,
+                    tracking: libraryTracking(created),
+                    sets: created.sets,
+                    reps: created.reps,
+                    weight: created.weight,
+                    duration: created.duration,
+                    note: null,
+                  }),
+                ],
+              });
+              setPicker(null);
+            }
+          }}
+          trainerName={trainerName}
         />
       ) : null}
       {copy ? (
