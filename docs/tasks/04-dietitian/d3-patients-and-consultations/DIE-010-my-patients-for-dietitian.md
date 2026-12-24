@@ -56,3 +56,6 @@
 | TC-DIE-010-06 | Component | P2 | Search "zzz" | Filter | "No patients match these filters." | AC-6 |
 | TC-DIE-010-07 | Authz | P1 | Removed from care team | Reload; open old URL | Not listed; not-found | AC-7 |
 | TC-DIE-010-LBL | Component | P1 | keys | Label check | Pass | all |
+
+## Progress (2026-12-24)
+- No new screen was needed: the shared My patients list (SHR-001) already gives the Dietitian the care-team scope from the ERP, the exact subtitle with the clinic and the plural/singular pending count, the filter chips, the footer and the empty text, and the page draws no Add patient button for someone without `patient.create`. New tests pin the Dietitian's subtitle (TC-DIE-010-02) and empty text (TC-DIE-010-06). The care-team scope, create refusal (TC-DIE-010-01, 03, 07) and removed-from-care-team not-found are decided by the ERP and not tested here. Not checked in a browser or against the real ERP.

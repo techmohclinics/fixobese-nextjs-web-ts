@@ -66,3 +66,6 @@
 | TC-DIE-012-10 | E2E | P1 | — | Double-click Mark Attended | One activity entry | AC-8 |
 | TC-DIE-012-11 | Component | P2 | No visits | Render | Both empty texts | AC-9 |
 | TC-DIE-012-LBL | Component | P1 | keys | Label check | Pass | all |
+
+## Progress (2026-12-24)
+- No new screen was needed: the shared Consultations list (SHR-010) already shows the Dietitian's own visits with the exact subtitle and info note, Join, Mark attended (today or past, no undo, idempotent), and Open to Macro targets with the patient chosen. Series context comes from the ERP's `uses` text (for example the nutritionist trial, or `3 of 7 dietitian visits`) because the ERP's `series_label` is always null (open ERP question). The free-consult-attended flag and its warning (AC-6, AC-7) happen on the ERP side; the portal has no call for them. Tests TC-DIE-012-01, 02, 04, 11. Not checked in a browser or against the real ERP.

@@ -65,3 +65,6 @@
 | TC-DIE-011-08 | Component | P2 | Adherence card | Render | Values from SHR-006; no controls | AC-6 |
 | TC-DIE-011-09 | E2E | P1 | — | Click Adjust plan | Macro targets with patient preselected | AC-7 |
 | TC-DIE-011-LBL | Component | P1 | keys | Label check | Pass | all |
+
+## Progress (2026-12-24)
+- Added the Diet plan card to the Dietitian's Patient details Overview: status Not set, Draft or Published, last published date and time (or a dash), Open plan to the plan screen and Adjust plan to Macro targets with the patient chosen. With no dietitian consult the status is Not set and Open plan is disabled with the reason. The rest of the details (care team, visits, prescriptions view only, comments) is the shared view-only composition. Tests TC-DIE-011-05, 06, 10, 11. Edit refusals for the role (TC-DIE-011-03) are the ERP's. Not checked in a browser or against the real ERP.
