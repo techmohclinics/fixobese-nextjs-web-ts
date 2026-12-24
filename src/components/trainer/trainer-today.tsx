@@ -193,7 +193,7 @@ export default function TrainerToday() {
                   <span className="flex flex-wrap gap-2">
                     <Link
                       className="inline-flex min-h-11 cursor-pointer items-center rounded-full border border-primary px-3 text-sm text-primary hover:border-primary-hover focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none md:min-h-8"
-                      href={`/patients/${id}?tab=activity`}
+                      href={`/patients/${id}/mark`}
                     >
                       {getUiLabel("TRAINER_TODAY_MARK_BUTTON")}
                     </Link>

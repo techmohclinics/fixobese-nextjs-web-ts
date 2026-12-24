@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import useUiLabels from "@/hooks/use-ui-label";
 import { apiRequest } from "@/lib/api/client";
@@ -160,6 +161,12 @@ export default function TrainerWorkoutPage({
             )}
           </p>
         </div>
+        <Link
+          className="inline-flex min-h-12 items-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:ml-auto md:min-h-10"
+          href={`/patients/${encodeURIComponent(patientId)}/mark`}
+        >
+          {getUiLabel("TRAINER_TODAY_MARK_BUTTON")}
+        </Link>
       </header>
       <div className="grid gap-4 md:grid-cols-2">
         {overview.careTeam ? (

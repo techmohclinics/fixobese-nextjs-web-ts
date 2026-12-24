@@ -71,6 +71,9 @@ describe("TRN-007 to TRN-009 trainer's patient page", () => {
     expect(screen.getByText("rx viewOnly=true prescribe=no")).toBeVisible();
     expect(screen.getByText(/You can't change them/)).toBeVisible();
     expect(request).toHaveBeenCalledWith("/api/patients/FX-1042");
+    expect(
+      screen.getByRole("link", { name: "Mark exercises" }),
+    ).toHaveAttribute("href", "/patients/FX-1042/mark");
   });
 
   it("TC-TRN-007-07 the tabs are Today, Plan and Personal Plan with Today first; Today shows the day view for today's date, read only", async () => {

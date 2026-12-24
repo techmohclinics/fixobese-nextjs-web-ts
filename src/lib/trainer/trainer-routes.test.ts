@@ -251,3 +251,207 @@ describe("TRN-006 trainer patients route", () => {
     expect(await res.text()).not.toContain("trainer_home");
   });
 });
+
+const markRow = {
+  slot: "plan:P:1:1:1",
+  source: "Plan",
+  exercise: "Squat",
+  exercise_name: "Squat",
+  body_part: "Legs",
+  tracking: "Sets × reps + weight",
+  sets: 3,
+  reps: 12,
+  weight: 10,
+  duration: null,
+  note: null,
+  status: "Pending",
+  scheduled: true,
+  can_mark: true,
+  can_undo: false,
+  marking: null,
+};
+
+describe("TRN-023 to TRN-026 marking routes", () => {
+  it("TC-TRN-023-30 the day route sends patient and date, maps the tracking and slot, and an out-of-scope patient is a 404", async () => {
+    let seen = "";
+    server.use(
+      http.get(`${V1}portal.exercise_logs.exercise_day`, ({ request }) => {
+        seen = new URL(request.url).search;
+        return HttpResponse.json({
+          data: {
+            date: "2026-12-24",
+            can_mark: true,
+            plan: "P",
+            plan_name: "Starter",
+            rest_day: false,
+            focus: "Legs",
+            trainer_exercises: [markRow],
+            personal_exercises: [],
+          },
+        });
+      }),
+    );
+    const { GET } = await import("@/app/api/trainer/day/route");
+    const res = (await GET(
+      new Request("https://p.test/x?patient=FXO-1&date=2026-12-24"),
+    )) as Response;
+    const body = await res.json();
+    expect(seen).toContain("patient=FXO-1");
+    expect(body.data.trainer[0]).toMatchObject({
+      slot: "plan:P:1:1:1",
+      tracking: "SETS_REPS_WEIGHT",
+      canMark: true,
+      status: "PENDING",
+    });
+    expect(
+      (
+        (await GET(
+          new Request("https://p.test/x?patient=FXO-1&date=24-12-2026"),
+        )) as Response
+      ).status,
+    ).toBe(422);
+    server.use(
+      http.get(`${V1}portal.exercise_logs.exercise_day`, () =>
+        HttpResponse.json(
+          { error: { code: "OUT_OF_SCOPE", message: "x" } },
+          { status: 403 },
+        ),
+      ),
+    );
+    expect(
+      (
+        (await GET(
+          new Request("https://p.test/x?patient=FXO-9&date=2026-12-24"),
+        )) as Response
+      ).status,
+    ).toBe(404);
+  });
+
+  it("TC-TRN-024-30 mark sends the sets (or as_planned) in the ERP's names, refuses more than 10 sets before the ERP, and passes the field errors on", async () => {
+    const sent: unknown[] = [];
+    server.use(
+      http.post(
+        `${V1}portal.exercise_logs.mark_exercise`,
+        async ({ request }) => {
+          sent.push(await request.json());
+          return HttpResponse.json({
+            data: {
+              ...markRow,
+              status: "Done",
+              can_undo: true,
+              marking: {
+                log: "L1",
+                marked_at: "2026-12-24T03:00:00.000Z",
+                marked_by: "Trainer",
+                marked_by_name: "Rohan",
+                ticked_at_gym: true,
+                sets_done: 1,
+                sets_total: 3,
+                sets: [
+                  {
+                    set: 1,
+                    reps: 12,
+                    weight: 10,
+                    duration: null,
+                    done: true,
+                    extra: false,
+                  },
+                ],
+              },
+            },
+          });
+        },
+      ),
+    );
+    const { POST } = await import("@/app/api/trainer/mark/route");
+    const post = (b: unknown) =>
+      POST(
+        new Request("https://p.test/x", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify(b),
+        }),
+      ) as Promise<Response>;
+    const base = {
+      patient: "FXO-1",
+      date: "2026-12-24",
+      slot: "plan:P:1:1:1",
+      exercise: "Squat",
+    };
+    const ok = await post({
+      ...base,
+      sets: [{ done: true, reps: 12, weight: 10 }],
+    });
+    expect(ok.status).toBe(200);
+    expect(sent[0]).toMatchObject({
+      patient: "FXO-1",
+      sets: [{ done: true, reps: 12, weight: 10 }],
+    });
+    expect((await ok.json()).data).toMatchObject({
+      status: "DONE",
+      canUndo: true,
+      marking: { log: "L1", markedBy: "Trainer" },
+    });
+    await post({ ...base, asPlanned: true });
+    expect(sent[1]).toMatchObject({ as_planned: true });
+    expect(sent[1]).not.toHaveProperty("sets");
+    const many = await post({
+      ...base,
+      sets: Array.from({ length: 11 }, () => ({ done: true, reps: 1 })),
+    });
+    expect(many.status).toBe(422);
+    expect(sent).toHaveLength(2);
+    server.use(
+      http.post(`${V1}portal.exercise_logs.mark_exercise`, () =>
+        HttpResponse.json(
+          {
+            error: {
+              code: "VALIDATION_ERROR",
+              message: "Raw ERP text",
+              fields: { "set1.reps": "Reps must be between 0 and 200." },
+            },
+          },
+          { status: 422 },
+        ),
+      ),
+    );
+    const bad = await post({ ...base, sets: [{ done: true, reps: 500 }] });
+    expect(bad.status).toBe(422);
+    expect((await bad.json()).error.code).toBe("validation_error");
+  });
+
+  it("TC-TRN-025-30 undo sends the log; the ERP's closed-window and not-yours answers come through as codes, not ERP text", async () => {
+    server.use(
+      http.post(`${V1}portal.exercise_logs.undo_marking`, () =>
+        HttpResponse.json({ data: markRow }),
+      ),
+    );
+    const { POST } = await import("@/app/api/trainer/undo/route");
+    const post = (b: unknown) =>
+      POST(
+        new Request("https://p.test/x", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify(b),
+        }),
+      ) as Promise<Response>;
+    const ok = await post({ log: "L1" });
+    expect((await ok.json()).data.marking).toBeNull();
+    expect((await post({})).status).toBe(422);
+    for (const code of ["UNDO_CLOSED", "NOT_YOUR_MARKING", "NOT_MARKED"]) {
+      server.use(
+        http.post(`${V1}portal.exercise_logs.undo_marking`, () =>
+          HttpResponse.json(
+            { error: { code, message: "Raw ERP text" } },
+            { status: 409 },
+          ),
+        ),
+      );
+      const res = await post({ log: "L1" });
+      expect(res.status).toBe(409);
+      const text = await res.text();
+      expect(text).toContain(code.toLowerCase());
+      expect(text).not.toContain("Raw ERP text");
+    }
+  });
+});

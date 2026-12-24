@@ -111,7 +111,7 @@ describe("TRN-004 Today", () => {
       expect(await screen.findByText(t)).toBeVisible();
   });
 
-  it("TC-TRN-004-07 Mark exercises opens the patient's Activity tab and Open opens the patient", async () => {
+  it("TC-TRN-004-07 Mark exercises opens the marking screen and Open opens the patient", async () => {
     request.mockImplementation(route([row()]));
     renderWithProviders(<TrainerToday />);
     const li = (await screen.findByText("Anita Rao, 42, Female")).closest(
@@ -119,7 +119,7 @@ describe("TRN-004 Today", () => {
     )!;
     expect(
       within(li).getByRole("link", { name: "Mark exercises" }),
-    ).toHaveAttribute("href", "/patients/FXO-0042?tab=activity");
+    ).toHaveAttribute("href", "/patients/FXO-0042/mark");
     expect(within(li).getByRole("link", { name: "Open" })).toHaveAttribute(
       "href",
       "/patients/FXO-0042",

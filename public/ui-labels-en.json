@@ -10550,5 +10550,317 @@
   "TRAINER_WORKOUT_ERROR": {
     "type": "STRING",
     "value": "We couldn't load this patient's workout page."
+  },
+  "TRAINER_MARK_TITLE": {
+    "type": "STRING",
+    "value": "Mark exercises"
+  },
+  "TRAINER_MARK_SUBTITLE": {
+    "type": "STRING",
+    "value": "{patient} · {date}"
+  },
+  "TRAINER_MARK_PROGRESS": {
+    "type": "STRING",
+    "value": "{done} / {total} trainer exercises"
+  },
+  "TRAINER_MARK_BACK": {
+    "type": "STRING",
+    "value": "← Back to patient"
+  },
+  "TRAINER_MARK_DATE_LABEL": {
+    "type": "STRING",
+    "value": "Date"
+  },
+  "TRAINER_MARK_FOCUS": {
+    "type": "STRING",
+    "value": "Focus: {focus}"
+  },
+  "TRAINER_MARK_TRAINER_SECTION": {
+    "type": "STRING",
+    "value": "Trainer exercises"
+  },
+  "TRAINER_MARK_PERSONAL_SECTION": {
+    "type": "STRING",
+    "value": "Personal exercises (set by patient)"
+  },
+  "TRAINER_MARK_SET_BY_PATIENT": {
+    "type": "STRING",
+    "value": "Set by patient"
+  },
+  "TRAINER_MARK_EMPTY_TRAINER": {
+    "type": "STRING",
+    "value": "No trainer exercises are planned for this day."
+  },
+  "TRAINER_MARK_STATUS_NOT_MARKED": {
+    "type": "STRING",
+    "value": "Not marked"
+  },
+  "TRAINER_MARK_STATUS_NOT_DONE": {
+    "type": "STRING",
+    "value": "Not done"
+  },
+  "TRAINER_MARK_STATUS_BY_YOU": {
+    "type": "STRING",
+    "value": "Marked by You"
+  },
+  "TRAINER_MARK_STATUS_BY_PATIENT": {
+    "type": "STRING",
+    "value": "Marked by Patient"
+  },
+  "TRAINER_MARK_STATUS_BY_OTHER": {
+    "type": "STRING",
+    "value": "Marked by {name}"
+  },
+  "TRAINER_MARK_MARKED_META": {
+    "type": "STRING",
+    "value": "{when}"
+  },
+  "TRAINER_MARK_PATIENT_ENTRY_NOTE": {
+    "type": "STRING",
+    "value": "The patient marked this. Saving replaces their entry; theirs stays in the history."
+  },
+  "TRAINER_MARK_TARGET_SETS_REPS": {
+    "type": "STRING",
+    "value": "{sets} sets × {reps} reps"
+  },
+  "TRAINER_MARK_TARGET_REPS": {
+    "type": "STRING",
+    "value": "{reps} reps"
+  },
+  "TRAINER_MARK_TARGET_WEIGHT": {
+    "type": "STRING",
+    "value": " · {weight} kg"
+  },
+  "TRAINER_MARK_TARGET_DURATION": {
+    "type": "STRING",
+    "value": "{minutes} min"
+  },
+  "TRAINER_MARK_TARGET_NONE": {
+    "type": "STRING",
+    "value": "No target set"
+  },
+  "TRAINER_MARK_NOTE_LABEL": {
+    "type": "STRING",
+    "value": "Note"
+  },
+  "TRAINER_MARK_SET_TABLE_ARIA": {
+    "type": "STRING",
+    "value": "Sets for {exercise}"
+  },
+  "TRAINER_MARK_COLUMN_SET": {
+    "type": "STRING",
+    "value": "Set"
+  },
+  "TRAINER_MARK_COLUMN_REPS": {
+    "type": "STRING",
+    "value": "Reps"
+  },
+  "TRAINER_MARK_COLUMN_WEIGHT": {
+    "type": "STRING",
+    "value": "Weight (kg)"
+  },
+  "TRAINER_MARK_COLUMN_DURATION": {
+    "type": "STRING",
+    "value": "Duration"
+  },
+  "TRAINER_MARK_COLUMN_DONE": {
+    "type": "STRING",
+    "value": "Done"
+  },
+  "TRAINER_MARK_HOURS_ARIA": {
+    "type": "STRING",
+    "value": "Hours, set {set}"
+  },
+  "TRAINER_MARK_MINUTES_ARIA": {
+    "type": "STRING",
+    "value": "Minutes, set {set}"
+  },
+  "TRAINER_MARK_REPS_ARIA": {
+    "type": "STRING",
+    "value": "Reps, set {set}"
+  },
+  "TRAINER_MARK_WEIGHT_ARIA": {
+    "type": "STRING",
+    "value": "Weight in kg, set {set}"
+  },
+  "TRAINER_MARK_DONE_ARIA": {
+    "type": "STRING",
+    "value": "Set {set} done"
+  },
+  "TRAINER_MARK_HOURS_UNIT": {
+    "type": "STRING",
+    "value": "h"
+  },
+  "TRAINER_MARK_MINUTES_UNIT": {
+    "type": "STRING",
+    "value": "min"
+  },
+  "TRAINER_MARK_EXTRA_TAG": {
+    "type": "STRING",
+    "value": "Extra"
+  },
+  "TRAINER_MARK_ADD_SET": {
+    "type": "STRING",
+    "value": "+ Add set"
+  },
+  "TRAINER_MARK_ADD_SET_MAX": {
+    "type": "STRING",
+    "value": "You can add at most 10 sets."
+  },
+  "TRAINER_MARK_REMOVE_SET_ARIA": {
+    "type": "STRING",
+    "value": "Remove set {set}"
+  },
+  "TRAINER_MARK_ERROR_REPS": {
+    "type": "STRING",
+    "value": "Enter reps from 0 to 200."
+  },
+  "TRAINER_MARK_ERROR_WEIGHT": {
+    "type": "STRING",
+    "value": "Enter a weight from 0 to 300 kg, one decimal place at most."
+  },
+  "TRAINER_MARK_ERROR_DURATION": {
+    "type": "STRING",
+    "value": "Enter a duration of up to 5 hours, with minutes from 0 to 59."
+  },
+  "TRAINER_MARK_ERROR_NO_TICK": {
+    "type": "STRING",
+    "value": "Tick at least one set to save it as marked."
+  },
+  "TRAINER_MARK_MARK_ALL_EXERCISE": {
+    "type": "STRING",
+    "value": "Mark all as planned"
+  },
+  "TRAINER_MARK_MARK_ALL_DAY": {
+    "type": "STRING",
+    "value": "Mark all exercises as planned"
+  },
+  "TRAINER_MARK_REPLACE_TITLE": {
+    "type": "STRING",
+    "value": "Replace your changes?"
+  },
+  "TRAINER_MARK_REPLACE_BODY": {
+    "type": "STRING",
+    "value": "Replace your changes with the planned values?"
+  },
+  "TRAINER_MARK_REPLACE_CONFIRM": {
+    "type": "STRING",
+    "value": "Replace"
+  },
+  "TRAINER_MARK_SAVE": {
+    "type": "STRING",
+    "value": "Save as marked"
+  },
+  "TRAINER_MARK_SAVE_ARIA": {
+    "type": "STRING",
+    "value": "Save {exercise} as marked"
+  },
+  "TRAINER_MARK_TOAST_SAVED": {
+    "type": "STRING",
+    "value": "Saved as marked"
+  },
+  "TRAINER_MARK_TOAST_SAVED_ALL": {
+    "type": "STRING",
+    "value": "Exercise saved as marked"
+  },
+  "TRAINER_MARK_TOAST_DAY_COMPLETE": {
+    "type": "STRING",
+    "value": "All exercises for this day are marked."
+  },
+  "TRAINER_MARK_ERROR_SAVE": {
+    "type": "STRING",
+    "value": "We couldn't save. Your ticks are still here. Try again."
+  },
+  "TRAINER_MARK_ERROR_CHANGED": {
+    "type": "STRING",
+    "value": "The plan changed. Reload and try again."
+  },
+  "TRAINER_MARK_ERROR_WINDOW": {
+    "type": "STRING",
+    "value": "This date can no longer be marked."
+  },
+  "TRAINER_MARK_ERROR_BUSY": {
+    "type": "STRING",
+    "value": "This exercise was marked at the same moment. Reload and try again."
+  },
+  "TRAINER_MARK_ERROR_FUTURE": {
+    "type": "STRING",
+    "value": "Future dates can't be marked."
+  },
+  "TRAINER_MARK_RELOAD": {
+    "type": "STRING",
+    "value": "Reload"
+  },
+  "TRAINER_MARK_UNDO": {
+    "type": "STRING",
+    "value": "Undo"
+  },
+  "TRAINER_MARK_UNDO_ARIA": {
+    "type": "STRING",
+    "value": "Undo marking of {exercise}"
+  },
+  "TRAINER_MARK_UNDO_TITLE": {
+    "type": "STRING",
+    "value": "Remove your marking?"
+  },
+  "TRAINER_MARK_UNDO_BODY": {
+    "type": "STRING",
+    "value": "The exercise goes back to not marked. You can mark it again."
+  },
+  "TRAINER_MARK_UNDO_CONFIRM": {
+    "type": "STRING",
+    "value": "Remove marking"
+  },
+  "TRAINER_MARK_TOAST_UNDONE": {
+    "type": "STRING",
+    "value": "Marking removed"
+  },
+  "TRAINER_MARK_ERROR_UNDO": {
+    "type": "STRING",
+    "value": "We couldn't remove the marking. Try again."
+  },
+  "TRAINER_MARK_ERROR_UNDO_CLOSED": {
+    "type": "STRING",
+    "value": "Undo is no longer available for this marking."
+  },
+  "TRAINER_MARK_ERROR_UNDO_OTHER": {
+    "type": "STRING",
+    "value": "Only the person who marked it can undo it."
+  },
+  "TRAINER_MARK_READ_ONLY": {
+    "type": "STRING",
+    "value": "This day can't be marked, so it is shown as recorded."
+  },
+  "TRAINER_MARK_LEAVE_TITLE": {
+    "type": "STRING",
+    "value": "Leave without saving?"
+  },
+  "TRAINER_MARK_LEAVE_BODY": {
+    "type": "STRING",
+    "value": "You have ticks that aren't saved."
+  },
+  "TRAINER_MARK_LEAVE_CONFIRM": {
+    "type": "STRING",
+    "value": "Leave"
+  },
+  "TRAINER_MARK_ERROR_LOAD": {
+    "type": "STRING",
+    "value": "We couldn't load this day."
+  },
+  "TRAINER_MARK_REPS_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "Reps"
+  },
+  "TRAINER_MARK_WEIGHT_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "kg"
+  },
+  "TRAINER_MARK_HOURS_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "0"
+  },
+  "TRAINER_MARK_MINUTES_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "0"
   }
 }
