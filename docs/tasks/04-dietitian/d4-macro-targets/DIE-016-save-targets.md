@@ -6,8 +6,8 @@
 | Portal | Dietitian |
 | Type | Feature |
 | Priority | P0 |
-| Initial status | BLOCKED (DIE-014; ERPNext contract OD-1) |
-| Blocked by | DIE-014, OD-1 |
+| Initial status | READY FOR REVIEW |
+| Blocked by | none |
 | Depends on | DIE-014, DIE-009, DIE-002, FND-015, FND-017 |
 | FRD reference | Dietitian.txt 7.4, 1.5; m3.txt 2 (rings) |
 
@@ -70,3 +70,6 @@
 | TC-DIE-016-11 | Authz | P0 | Endocrinologist and Personal trainer sessions | POST save | 403 | AC-1 |
 | TC-DIE-016-12 | API | P1 | Audit | Save | Audit row with user, role, action, record, ISO timestamp | AC-11 |
 | TC-DIE-016-LBL | Component | P1 | keys | Label check | Pass | all |
+
+## Completed (2026-12-24)
+- Save posts today's five targets (`nutrition.save_macro_targets`); the success message shows only after the ERP answers, then the card reloads and shows "Last saved by … on …". Differences from the card: the ERP has no concurrent-edit conflict and no separate patient-app step (a second save the same day replaces the first, last save wins), so AC-3, AC-7 and AC-8 have nothing to build; the audit entry is the ERP's. A failed save keeps the typed values. Tests TC-DIE-016-01, 02, 10 to 13. Not checked in a browser or against the real ERP.

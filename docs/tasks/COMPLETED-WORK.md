@@ -11,9 +11,9 @@ Generated 2026-12-24 from the task files (`python docs/tasks/build-completed.py`
 | Endocrinologist portal | 31 | 28 | 0 | 2 | 1 | 0 | 343 |
 | Admin / Support portal | 141 | 97 | 4 | 21 | 3 | 16 | 774 |
 | Hardening and release (all portals) | 11 | 0 | 4 | 1 | 6 | 0 | 0 |
-| Dietitian portal | 30 | 7 | 0 | 16 | 7 | 0 | 68 |
+| Dietitian portal | 30 | 12 | 0 | 13 | 5 | 0 | 119 |
 | Personal Trainer portal | 32 | 0 | 0 | 9 | 23 | 0 | 0 |
-| **Total** | **279** | **166** | **8** | **49** | **40** | **16** | **1656** |
+| **Total** | **279** | **171** | **8** | **46** | **38** | **16** | **1707** |
 
 The Dietitian and Personal Trainer portals have not been started (by decision). Their screens are listed in the task files but nothing is built yet.
 
@@ -377,6 +377,7 @@ The Dietitian and Personal Trainer portals have not been started (by decision). 
 | Module | Built | Of | Test cases |
 | --- | --: | --: | --: |
 | D2 Diet Tracking | 7 | 7 | 68 |
+| D4 Macro targets | 5 | 5 | 51 |
 
 #### D2 Diet Tracking
 
@@ -389,6 +390,16 @@ The Dietitian and Personal Trainer portals have not been started (by decision). 
 | DIE-007 | Daily log table | P1 | 9 |  |
 | DIE-008 | Diet tracking calculations library | P0 | 10 |  |
 | DIE-009 | Diet tracking ERPNext adapters | P0 | 7 |  |
+
+#### D4 Macro targets
+
+| ID | What was built | Priority | Test cases | Delivery note |
+| --- | --- | --- | --: | --- |
+| DIE-013 | Macro targets screen and patient selection | P0 | 8 |  |
+| DIE-014 | Target fields and validation | P0 | 10 |  |
+| DIE-015 | Apply template | P1 | 10 |  |
+| DIE-016 | Save targets | P0 | 13 |  |
+| DIE-017 | Last 7 days vs target bar chart and Recent log | P1 | 10 |  |
 
 ## 3. In progress (partly built)
 

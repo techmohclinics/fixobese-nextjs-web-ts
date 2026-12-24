@@ -6,8 +6,8 @@
 | Portal | Dietitian |
 | Type | Feature |
 | Priority | P0 |
-| Initial status | TO DO |
-| Blocked by | OD-4 for final range confirmation (proposed defaults implemented as config constants) |
+| Initial status | READY FOR REVIEW |
+| Blocked by | none |
 | Depends on | DIE-013, DIE-008, FND-004, FND-017 |
 | FRD reference | Dietitian.txt 7.2 |
 
@@ -73,3 +73,6 @@
 | TC-DIE-014-LBL | Component | P1 | keys | Label check | Pass | all |
 
 **Status transition notes** — UAT requires the client's dietitian to confirm the ranges (OD-4) before DONE.
+
+## Completed (2026-12-24)
+- Five fields with the ERP's ranges (shared with the diet templates master), whole numbers only, trimmed, with required, whole-number and range messages, and the live 4/4/9 soft warning (Save stays on). Tests TC-DIE-014-01 to 04 (`macro.test.ts`) and TC-DIE-014-10, 11. Not checked in a browser or against the real ERP.

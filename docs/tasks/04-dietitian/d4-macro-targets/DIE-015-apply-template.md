@@ -6,8 +6,8 @@
 | Portal | Dietitian |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | BLOCKED (DIE-014, DIE-026) |
-| Blocked by | DIE-014, DIE-026 |
+| Initial status | READY FOR REVIEW |
+| Blocked by | none |
 | Depends on | DIE-014, DIE-026 |
 | FRD reference | Dietitian.txt 7.3 |
 
@@ -61,3 +61,6 @@
 | TC-DIE-015-08 | E2E | P1 | Applied; template deleted in Admin session | Save targets | Save succeeds with applied values | AC-8 |
 | TC-DIE-015-09 | E2E | P1 | New template added via DIE-027 | Return to dropdown | New template present | AC-1 |
 | TC-DIE-015-LBL | Component | P1 | keys | Label check | Pass | all |
+
+## Completed (2026-12-24)
+- Template dropdown (alphabetical, from the Diet templates master, loaded on open) and Apply template: fills the form, says "Template applied — review, then save.", saves nothing. The template name is sent only while the numbers still match the template; editing a number afterwards sends none (the ERP wants null for hand-edited values). Tests TC-DIE-015-01, 02. Not checked in a browser or against the real ERP.

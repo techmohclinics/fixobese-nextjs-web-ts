@@ -6,7 +6,7 @@
 | Portal | Dietitian |
 | Type | Feature |
 | Priority | P0 |
-| Initial status | TO DO |
+| Initial status | READY FOR REVIEW |
 | Blocked by | none |
 | Depends on | DIE-002, DIE-001 |
 | FRD reference | Dietitian.txt 7, 7.1 |
@@ -64,3 +64,6 @@
 | TC-DIE-013-06 | Component | P2 | Zero eligible | Render | Empty message | AC-7 |
 | TC-DIE-013-07 | E2E | P1 | Unsaved edit; idle 30 min | Wait | Signed out; message; reopening shows saved targets only | AC-8 |
 | TC-DIE-013-LBL | Component | P1 | keys | Label check | Pass | all |
+
+## Completed (2026-12-24)
+- Page `/macro-targets` built (`macro-targets-screen.tsx`): patient dropdown ("Name · ID", alphabetical, from the ERP's consult list, first 50 patients), `?patient=` preselect (the Adjust plan button on Diet tracking links here), subtitle with the patient's name, blocked state with the ERP's rule for a patient without a dietitian consult, a not-available message for an out-of-scope patient, and a Discard unsaved changes? prompt when switching. If a dietitian has more than 50 consult patients the dropdown shows only the first 50 (the link still works for any patient). Tests TC-DIE-013-01 to 05. Not checked in a browser or against the real ERP.

@@ -6,8 +6,8 @@
 | Portal | Dietitian |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | BLOCKED (DIE-009 data) - buildable against mock |
-| Blocked by | DIE-009 (real data) |
+| Initial status | READY FOR REVIEW |
+| Blocked by | none |
 | Depends on | DIE-013, DIE-008, DIE-009, FND-005 |
 | FRD reference | Dietitian.txt 7.5 |
 
@@ -63,3 +63,6 @@
 | TC-DIE-017-08 | A11y | P2 | — | Axe | Summary and table present | AC-8 |
 | TC-DIE-017-09 | Authz | P1 | Out-of-scope patient id in query | Request | Not found | AC-1 |
 | TC-DIE-017-LBL | Component | P1 | keys | Label check | Pass | all |
+
+## Completed (2026-12-24)
+- Last 7 days vs target bar chart (the ERP's seven days ending today, weekday labels, target line and red bars from the shared chart, legend text) and Recent log (10 latest entries as `Food (portion) · kcal · P g`), both showing "No food logged yet." for a patient who never logged. Tests TC-DIE-017-01, 02, 10. Not checked in a browser or against the real ERP.
