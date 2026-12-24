@@ -300,6 +300,36 @@ const OVERRIDES: Record<string, Override> = {
   "GET /api/diet-plans/[patient]/versions/[id]": {
     params: { patient: "FXO-1", id: "P-1" },
   },
+  "GET /api/trainer/plans/[plan]": { params: { plan: "FXWP-1" } },
+  "GET /api/trainer/plans/defaults": { q: "patient=FXO-1" },
+  "GET /api/trainer/plans/template": { q: "patient=FXO-1&source=last" },
+  "POST /api/trainer/plans/save": {
+    body: {
+      patient: "FXO-1",
+      planName: "Starter",
+      startDate: "2027-01-11",
+      weeks: 1,
+      days: [{ week: 1, day: 1, rest: true }],
+    },
+  },
+  "POST /api/trainer/plans/publish": {
+    body: { plan: "FXWP-1", modified: "2026-12-16T11:02:45.118204" },
+  },
+  "POST /api/trainer/plans/edit": {
+    body: {
+      plan: "FXWP-1",
+      modified: "2026-12-16T11:02:45.118204",
+      planName: "Starter",
+      days: [{ week: 1, day: 1, rest: true }],
+    },
+  },
+  "POST /api/trainer/plans/copy": {
+    body: {
+      weeks: 1,
+      days: [{ week: 1, day: 1, rest: true }],
+      copy: { kind: "week", fromWeek: 1, toWeeks: [2] },
+    },
+  },
   "GET /api/trainer/day": { q: "patient=FXO-1&date=2026-12-24" },
   "POST /api/trainer/mark": {
     body: {

@@ -10862,5 +10862,681 @@
   "TRAINER_MARK_MINUTES_PLACEHOLDER": {
     "type": "STRING",
     "value": "0"
+  },
+  "TRAINER_PLAN_BUILDER_TITLE_NEW": {
+    "type": "STRING",
+    "value": "Create plan"
+  },
+  "TRAINER_PLAN_BUILDER_TITLE_EDIT": {
+    "type": "STRING",
+    "value": "Edit plan"
+  },
+  "TRAINER_PLAN_BUILDER_SUBTITLE": {
+    "type": "STRING",
+    "value": "{patient}"
+  },
+  "TRAINER_PLAN_BUILDER_BACK": {
+    "type": "STRING",
+    "value": "← Back to patient"
+  },
+  "TRAINER_PLAN_BUILDER_LOAD_ERROR": {
+    "type": "STRING",
+    "value": "We couldn't load the plan builder."
+  },
+  "TRAINER_PLAN_BUILDER_PAGE_TITLE": {
+    "type": "STRING",
+    "value": "Plan builder"
+  },
+  "TRAINER_PLAN_BUILDER_PICKER_BODY": {
+    "type": "STRING",
+    "value": "Choose a patient to create a workout plan for."
+  },
+  "TRAINER_PLAN_BUILDER_PICKER_LABEL": {
+    "type": "STRING",
+    "value": "Patient"
+  },
+  "TRAINER_PLAN_BUILDER_PICKER_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "Choose a patient"
+  },
+  "TRAINER_PLAN_BUILDER_PICKER_CONTINUE": {
+    "type": "STRING",
+    "value": "Continue"
+  },
+  "TRAINER_PLAN_BUILDER_PICKER_ERROR": {
+    "type": "STRING",
+    "value": "Choose a patient."
+  },
+  "TRAINER_PLAN_BUILDER_PICKER_EMPTY": {
+    "type": "STRING",
+    "value": "No patients are assigned to you yet."
+  },
+  "TRAINER_PLAN_BUILDER_FIELD_PLAN_NAME": {
+    "type": "STRING",
+    "value": "Plan name"
+  },
+  "TRAINER_PLAN_BUILDER_PLAN_NAME_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "e.g. Strength foundation"
+  },
+  "TRAINER_PLAN_BUILDER_PLAN_NAME_COUNT": {
+    "type": "STRING",
+    "value": "{count}/40"
+  },
+  "TRAINER_PLAN_BUILDER_FIELD_START_DATE": {
+    "type": "STRING",
+    "value": "Start date"
+  },
+  "TRAINER_PLAN_BUILDER_FIELD_WEEKS": {
+    "type": "STRING",
+    "value": "Number of weeks"
+  },
+  "TRAINER_PLAN_BUILDER_FIELD_END_DATE": {
+    "type": "STRING",
+    "value": "End date"
+  },
+  "TRAINER_PLAN_BUILDER_ERROR_NAME": {
+    "type": "STRING",
+    "value": "Enter a plan name."
+  },
+  "TRAINER_PLAN_BUILDER_ERROR_START_PAST": {
+    "type": "STRING",
+    "value": "Start date can't be in the past."
+  },
+  "TRAINER_PLAN_BUILDER_ERROR_START_FAR": {
+    "type": "STRING",
+    "value": "Start date can be at most a year from today."
+  },
+  "TRAINER_PLAN_BUILDER_ERROR_START_OVERLAP": {
+    "type": "STRING",
+    "value": "These dates overlap another published plan of this patient. Choose another start date."
+  },
+  "TRAINER_PLAN_BUILDER_ERROR_WEEKS": {
+    "type": "STRING",
+    "value": "Enter a whole number of weeks from 1 to 12."
+  },
+  "TRAINER_PLAN_BUILDER_ERROR_NO_TRAINER": {
+    "type": "STRING",
+    "value": "Assign a gym trainer to this patient before publishing."
+  },
+  "TRAINER_PLAN_BUILDER_START_FROM": {
+    "type": "STRING",
+    "value": "Start from"
+  },
+  "TRAINER_PLAN_BUILDER_START_BLANK": {
+    "type": "STRING",
+    "value": "Blank plan"
+  },
+  "TRAINER_PLAN_BUILDER_START_LAST": {
+    "type": "STRING",
+    "value": "Copy patient's last plan"
+  },
+  "TRAINER_PLAN_BUILDER_START_LAST_NONE": {
+    "type": "STRING",
+    "value": "This patient has no earlier plan."
+  },
+  "TRAINER_PLAN_BUILDER_START_OTHER": {
+    "type": "STRING",
+    "value": "Copy from another patient"
+  },
+  "TRAINER_PLAN_BUILDER_START_OTHER_PATIENT": {
+    "type": "STRING",
+    "value": "Other patient"
+  },
+  "TRAINER_PLAN_BUILDER_START_OTHER_PLAN": {
+    "type": "STRING",
+    "value": "Plan"
+  },
+  "TRAINER_PLAN_BUILDER_START_OTHER_NONE": {
+    "type": "STRING",
+    "value": "This patient has no published plans."
+  },
+  "TRAINER_PLAN_BUILDER_START_PICK_PATIENT": {
+    "type": "STRING",
+    "value": "Choose a patient"
+  },
+  "TRAINER_PLAN_BUILDER_START_PICK_PLAN": {
+    "type": "STRING",
+    "value": "Choose a plan"
+  },
+  "TRAINER_PLAN_BUILDER_START_REPLACE_TITLE": {
+    "type": "STRING",
+    "value": "Replace what you've entered?"
+  },
+  "TRAINER_PLAN_BUILDER_START_REPLACE_BODY": {
+    "type": "STRING",
+    "value": "Changing where the plan starts from replaces the days you have entered."
+  },
+  "TRAINER_PLAN_BUILDER_START_REPLACE_CONFIRM": {
+    "type": "STRING",
+    "value": "Replace"
+  },
+  "TRAINER_PLAN_BUILDER_START_ERROR": {
+    "type": "STRING",
+    "value": "We couldn't copy that plan. Try again."
+  },
+  "TRAINER_PLAN_BUILDER_START_INACTIVE": {
+    "type": "STRING",
+    "value": "Some exercises in the copied plan are no longer active. Replace or remove them: {names}"
+  },
+  "TRAINER_PLAN_BUILDER_WEEK_TABS_ARIA": {
+    "type": "STRING",
+    "value": "Weeks"
+  },
+  "TRAINER_PLAN_BUILDER_WEEK_TAB": {
+    "type": "STRING",
+    "value": "W{week}"
+  },
+  "TRAINER_PLAN_BUILDER_WEEK_CAPTION": {
+    "type": "STRING",
+    "value": "Week {week} · {dates}"
+  },
+  "TRAINER_PLAN_BUILDER_WEEKS_REMOVE_TITLE": {
+    "type": "STRING",
+    "value": "Remove weeks?"
+  },
+  "TRAINER_PLAN_BUILDER_WEEKS_REMOVE_BODY": {
+    "type": "STRING",
+    "value": "The weeks you are removing have exercises in them. They will be lost."
+  },
+  "TRAINER_PLAN_BUILDER_WEEKS_REMOVE_CONFIRM": {
+    "type": "STRING",
+    "value": "Remove weeks"
+  },
+  "TRAINER_PLAN_BUILDER_DAY_HEADING": {
+    "type": "STRING",
+    "value": "{weekday} {date}"
+  },
+  "TRAINER_PLAN_BUILDER_DAY_TYPE": {
+    "type": "STRING",
+    "value": "Day type"
+  },
+  "TRAINER_PLAN_BUILDER_DAY_WORKOUT": {
+    "type": "STRING",
+    "value": "Workout"
+  },
+  "TRAINER_PLAN_BUILDER_DAY_REST": {
+    "type": "STRING",
+    "value": "Rest day"
+  },
+  "TRAINER_PLAN_BUILDER_FOCUS": {
+    "type": "STRING",
+    "value": "Focus"
+  },
+  "TRAINER_PLAN_BUILDER_FOCUS_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "Choose a focus"
+  },
+  "TRAINER_PLAN_BUILDER_FOCUS_NONE": {
+    "type": "STRING",
+    "value": "No focus options available"
+  },
+  "TRAINER_PLAN_BUILDER_ERROR_FOCUS": {
+    "type": "STRING",
+    "value": "Choose a focus for this day."
+  },
+  "TRAINER_PLAN_BUILDER_SUMMARY": {
+    "type": "STRING",
+    "value": "{focus} · {count} exercises"
+  },
+  "TRAINER_PLAN_BUILDER_SUMMARY_ONE": {
+    "type": "STRING",
+    "value": "{focus} · 1 exercise"
+  },
+  "TRAINER_PLAN_BUILDER_SUMMARY_NO_FOCUS": {
+    "type": "STRING",
+    "value": "No focus"
+  },
+  "TRAINER_PLAN_BUILDER_SUMMARY_REST": {
+    "type": "STRING",
+    "value": "Rest day · nothing assigned"
+  },
+  "TRAINER_PLAN_BUILDER_REST_CONFIRM_TITLE": {
+    "type": "STRING",
+    "value": "Make this a rest day?"
+  },
+  "TRAINER_PLAN_BUILDER_REST_CONFIRM_BODY": {
+    "type": "STRING",
+    "value": "The focus and exercises on this day will be removed."
+  },
+  "TRAINER_PLAN_BUILDER_REST_CONFIRM": {
+    "type": "STRING",
+    "value": "Make rest day"
+  },
+  "TRAINER_PLAN_BUILDER_ADD_EXERCISE": {
+    "type": "STRING",
+    "value": "+ Add exercise"
+  },
+  "TRAINER_PLAN_BUILDER_MAX_EXERCISES": {
+    "type": "STRING",
+    "value": "A day can have at most 15 exercises."
+  },
+  "TRAINER_PLAN_BUILDER_ERROR_NO_EXERCISES": {
+    "type": "STRING",
+    "value": "Add at least one exercise."
+  },
+  "TRAINER_PLAN_BUILDER_LOCKED": {
+    "type": "STRING",
+    "value": "Past days can't be changed"
+  },
+  "TRAINER_PLAN_BUILDER_TODAY_MARKED": {
+    "type": "STRING",
+    "value": "Today's marked exercise keeps its marking. The change starts tomorrow."
+  },
+  "TRAINER_PLAN_BUILDER_FIELD_SETS": {
+    "type": "STRING",
+    "value": "Sets"
+  },
+  "TRAINER_PLAN_BUILDER_FIELD_REPS": {
+    "type": "STRING",
+    "value": "Reps"
+  },
+  "TRAINER_PLAN_BUILDER_FIELD_WEIGHT": {
+    "type": "STRING",
+    "value": "Weight (kg)"
+  },
+  "TRAINER_PLAN_BUILDER_FIELD_DURATION": {
+    "type": "STRING",
+    "value": "Duration"
+  },
+  "TRAINER_PLAN_BUILDER_UNIT_HOURS": {
+    "type": "STRING",
+    "value": "h"
+  },
+  "TRAINER_PLAN_BUILDER_UNIT_MINUTES": {
+    "type": "STRING",
+    "value": "min"
+  },
+  "TRAINER_PLAN_BUILDER_FIELD_NOTE": {
+    "type": "STRING",
+    "value": "Note for the patient"
+  },
+  "TRAINER_PLAN_BUILDER_NOTE_COUNT": {
+    "type": "STRING",
+    "value": "{count}/300"
+  },
+  "TRAINER_PLAN_BUILDER_NOTE_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "e.g. Keep your back straight"
+  },
+  "TRAINER_PLAN_BUILDER_SETS_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "3"
+  },
+  "TRAINER_PLAN_BUILDER_REPS_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "12"
+  },
+  "TRAINER_PLAN_BUILDER_WEIGHT_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "kg"
+  },
+  "TRAINER_PLAN_BUILDER_HOURS_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "0"
+  },
+  "TRAINER_PLAN_BUILDER_MINUTES_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "0"
+  },
+  "TRAINER_PLAN_BUILDER_ERROR_SETS": {
+    "type": "STRING",
+    "value": "Enter sets from 1 to 10."
+  },
+  "TRAINER_PLAN_BUILDER_ERROR_REPS": {
+    "type": "STRING",
+    "value": "Enter reps from 1 to 200."
+  },
+  "TRAINER_PLAN_BUILDER_ERROR_WEIGHT": {
+    "type": "STRING",
+    "value": "Enter a weight from 0 to 300 kg, one decimal place at most."
+  },
+  "TRAINER_PLAN_BUILDER_ERROR_DURATION": {
+    "type": "STRING",
+    "value": "Enter a duration from 1 minute to 5 hours."
+  },
+  "TRAINER_PLAN_BUILDER_ERROR_NOTE": {
+    "type": "STRING",
+    "value": "Keep the note to 300 characters."
+  },
+  "TRAINER_PLAN_BUILDER_ROW_ARIA": {
+    "type": "STRING",
+    "value": "{exercise}, exercise {position} of {total}"
+  },
+  "TRAINER_PLAN_BUILDER_MOVE_UP": {
+    "type": "STRING",
+    "value": "Move up"
+  },
+  "TRAINER_PLAN_BUILDER_MOVE_DOWN": {
+    "type": "STRING",
+    "value": "Move down"
+  },
+  "TRAINER_PLAN_BUILDER_MOVE_UP_ARIA": {
+    "type": "STRING",
+    "value": "Move {exercise} up"
+  },
+  "TRAINER_PLAN_BUILDER_MOVE_DOWN_ARIA": {
+    "type": "STRING",
+    "value": "Move {exercise} down"
+  },
+  "TRAINER_PLAN_BUILDER_MOVED": {
+    "type": "STRING",
+    "value": "{exercise} moved to position {position} of {total}"
+  },
+  "TRAINER_PLAN_BUILDER_REMOVE_ARIA": {
+    "type": "STRING",
+    "value": "Remove {exercise}"
+  },
+  "TRAINER_PLAN_BUILDER_REMOVED_TOAST": {
+    "type": "STRING",
+    "value": "Exercise removed"
+  },
+  "TRAINER_PLAN_BUILDER_UNDO": {
+    "type": "STRING",
+    "value": "Undo"
+  },
+  "TRAINER_PLAN_BUILDER_INACTIVE_TAG": {
+    "type": "STRING",
+    "value": "No longer active"
+  },
+  "TRAINER_PLAN_BUILDER_PICKER_TITLE": {
+    "type": "STRING",
+    "value": "Add exercises"
+  },
+  "TRAINER_PLAN_BUILDER_PICKER_SEARCH": {
+    "type": "STRING",
+    "value": "Search by name, body part or type"
+  },
+  "TRAINER_PLAN_BUILDER_PICKER_ALREADY": {
+    "type": "STRING",
+    "value": "Already added"
+  },
+  "TRAINER_PLAN_BUILDER_PICKER_ADD_ONE": {
+    "type": "STRING",
+    "value": "Add 1 exercise"
+  },
+  "TRAINER_PLAN_BUILDER_PICKER_ADD_MANY": {
+    "type": "STRING",
+    "value": "Add {count} exercises"
+  },
+  "TRAINER_PLAN_BUILDER_PICKER_REMAINING": {
+    "type": "STRING",
+    "value": "You can add {remaining} more"
+  },
+  "TRAINER_PLAN_BUILDER_PICKER_NO_MATCH": {
+    "type": "STRING",
+    "value": "No exercises match your search."
+  },
+  "TRAINER_PLAN_BUILDER_PICKER_LOAD_ERROR": {
+    "type": "STRING",
+    "value": "We couldn't load the exercise library."
+  },
+  "TRAINER_PLAN_BUILDER_PICKER_EMPTY_LIBRARY": {
+    "type": "STRING",
+    "value": "The exercise library is empty."
+  },
+  "TRAINER_PLAN_BUILDER_PICKER_ROW_ARIA": {
+    "type": "STRING",
+    "value": "{exercise}, {bodyPart}"
+  },
+  "TRAINER_PLAN_BUILDER_PICKER_CLOSE": {
+    "type": "STRING",
+    "value": "Cancel"
+  },
+  "TRAINER_PLAN_BUILDER_COPY_DAY": {
+    "type": "STRING",
+    "value": "Copy day to"
+  },
+  "TRAINER_PLAN_BUILDER_COPY_WEEK": {
+    "type": "STRING",
+    "value": "Copy week to"
+  },
+  "TRAINER_PLAN_BUILDER_COPY_TITLE_DAY": {
+    "type": "STRING",
+    "value": "Copy {day} to"
+  },
+  "TRAINER_PLAN_BUILDER_COPY_TITLE_WEEK": {
+    "type": "STRING",
+    "value": "Copy week {week} to"
+  },
+  "TRAINER_PLAN_BUILDER_COPY_ALL_WEEKS": {
+    "type": "STRING",
+    "value": "All weeks (the same weekday)"
+  },
+  "TRAINER_PLAN_BUILDER_COPY_DAYS": {
+    "type": "STRING",
+    "value": "Days"
+  },
+  "TRAINER_PLAN_BUILDER_COPY_WEEKS": {
+    "type": "STRING",
+    "value": "Weeks"
+  },
+  "TRAINER_PLAN_BUILDER_COPY_INCREASE": {
+    "type": "STRING",
+    "value": "Increase by (optional)"
+  },
+  "TRAINER_PLAN_BUILDER_COPY_INCREASE_REPS": {
+    "type": "STRING",
+    "value": "Reps"
+  },
+  "TRAINER_PLAN_BUILDER_COPY_INCREASE_WEIGHT": {
+    "type": "STRING",
+    "value": "Weight (kg)"
+  },
+  "TRAINER_PLAN_BUILDER_COPY_REPLACES": {
+    "type": "STRING",
+    "value": "This replaces the focus and exercises of: {targets}"
+  },
+  "TRAINER_PLAN_BUILDER_COPY_CONFIRM": {
+    "type": "STRING",
+    "value": "Copy"
+  },
+  "TRAINER_PLAN_BUILDER_COPY_DONE": {
+    "type": "STRING",
+    "value": "Copied"
+  },
+  "TRAINER_PLAN_BUILDER_COPY_UNDO": {
+    "type": "STRING",
+    "value": "Undo copy"
+  },
+  "TRAINER_PLAN_BUILDER_COPY_ERROR": {
+    "type": "STRING",
+    "value": "We couldn't copy. Try again."
+  },
+  "TRAINER_PLAN_BUILDER_COPY_ERROR_LIMIT": {
+    "type": "STRING",
+    "value": "The increase takes reps above 200 or weight above 300 kg. Use a smaller increase."
+  },
+  "TRAINER_PLAN_BUILDER_COPY_NO_TARGET": {
+    "type": "STRING",
+    "value": "Choose where to copy to."
+  },
+  "TRAINER_PLAN_BUILDER_COPY_DAY_OPTION": {
+    "type": "STRING",
+    "value": "{weekday} {date}"
+  },
+  "TRAINER_PLAN_BUILDER_COPY_WEEK_OPTION": {
+    "type": "STRING",
+    "value": "Week {week}"
+  },
+  "TRAINER_PLAN_BUILDER_COPY_LOCKED": {
+    "type": "STRING",
+    "value": "Past day"
+  },
+  "TRAINER_PLAN_BUILDER_SAVE_DRAFT": {
+    "type": "STRING",
+    "value": "Save draft"
+  },
+  "TRAINER_PLAN_BUILDER_PREVIEW": {
+    "type": "STRING",
+    "value": "Preview"
+  },
+  "TRAINER_PLAN_BUILDER_BACK_TO_EDIT": {
+    "type": "STRING",
+    "value": "Back to editing"
+  },
+  "TRAINER_PLAN_BUILDER_PUBLISH": {
+    "type": "STRING",
+    "value": "Publish"
+  },
+  "TRAINER_PLAN_BUILDER_SAVE_CHANGES": {
+    "type": "STRING",
+    "value": "Save changes"
+  },
+  "TRAINER_PLAN_BUILDER_PUBLISH_TITLE": {
+    "type": "STRING",
+    "value": "Publish this plan?"
+  },
+  "TRAINER_PLAN_BUILDER_PUBLISH_BODY": {
+    "type": "STRING",
+    "value": "The patient sees it from its start date and is told their new plan is ready."
+  },
+  "TRAINER_PLAN_BUILDER_PUBLISH_CONFIRM": {
+    "type": "STRING",
+    "value": "Publish"
+  },
+  "TRAINER_PLAN_BUILDER_TOAST_DRAFT": {
+    "type": "STRING",
+    "value": "Draft saved"
+  },
+  "TRAINER_PLAN_BUILDER_TOAST_PUBLISHED": {
+    "type": "STRING",
+    "value": "Plan published"
+  },
+  "TRAINER_PLAN_BUILDER_TOAST_EDITED": {
+    "type": "STRING",
+    "value": "Plan updated"
+  },
+  "TRAINER_PLAN_BUILDER_TOAST_NO_CHANGE": {
+    "type": "STRING",
+    "value": "Nothing changed"
+  },
+  "TRAINER_PLAN_BUILDER_ERROR_SAVE": {
+    "type": "STRING",
+    "value": "We couldn't save the plan. Try again."
+  },
+  "TRAINER_PLAN_BUILDER_ERROR_STALE": {
+    "type": "STRING",
+    "value": "This plan was changed by someone else. Reload to see the latest version."
+  },
+  "TRAINER_PLAN_BUILDER_RELOAD": {
+    "type": "STRING",
+    "value": "Reload"
+  },
+  "TRAINER_PLAN_BUILDER_ERROR_PUBLISHED": {
+    "type": "STRING",
+    "value": "This plan is already published."
+  },
+  "TRAINER_PLAN_BUILDER_ERROR_PAST_DAYS": {
+    "type": "STRING",
+    "value": "Past days can't be changed."
+  },
+  "TRAINER_PLAN_BUILDER_ERROR_ENDED": {
+    "type": "STRING",
+    "value": "This plan has ended."
+  },
+  "TRAINER_PLAN_BUILDER_ERROR_NOT_RUNNING": {
+    "type": "STRING",
+    "value": "Only a plan that is running today can be changed this way."
+  },
+  "TRAINER_PLAN_BUILDER_PROBLEMS": {
+    "type": "STRING",
+    "value": "{count} problems to fix"
+  },
+  "TRAINER_PLAN_BUILDER_PROBLEMS_ONE": {
+    "type": "STRING",
+    "value": "1 problem to fix"
+  },
+  "TRAINER_PLAN_BUILDER_PROBLEM_FOCUS": {
+    "type": "STRING",
+    "value": "Week {week}, {weekday}: choose a focus"
+  },
+  "TRAINER_PLAN_BUILDER_PROBLEM_NO_EXERCISES": {
+    "type": "STRING",
+    "value": "Week {week}, {weekday}: add an exercise"
+  },
+  "TRAINER_PLAN_BUILDER_PROBLEM_ROW": {
+    "type": "STRING",
+    "value": "Week {week}, {weekday}, exercise {position}: complete the targets"
+  },
+  "TRAINER_PLAN_BUILDER_PROBLEM_NAME": {
+    "type": "STRING",
+    "value": "Enter a plan name"
+  },
+  "TRAINER_PLAN_BUILDER_PROBLEM_START": {
+    "type": "STRING",
+    "value": "Check the start date"
+  },
+  "TRAINER_PLAN_BUILDER_STATUS_DRAFT": {
+    "type": "STRING",
+    "value": "Draft"
+  },
+  "TRAINER_PLAN_BUILDER_STATUS_PUBLISHED": {
+    "type": "STRING",
+    "value": "Published"
+  },
+  "TRAINER_PLAN_BUILDER_STARTS_ON": {
+    "type": "STRING",
+    "value": "Starts {date}"
+  },
+  "TRAINER_PLAN_BUILDER_EDITED_BY_ADMIN": {
+    "type": "STRING",
+    "value": "Edited by {name} (Admin)"
+  },
+  "TRAINER_PLAN_BUILDER_TRAINER_LINE": {
+    "type": "STRING",
+    "value": "Trainer: {name}"
+  },
+  "TRAINER_PLAN_BUILDER_LEAVE_TITLE": {
+    "type": "STRING",
+    "value": "Leave without saving?"
+  },
+  "TRAINER_PLAN_BUILDER_LEAVE_BODY": {
+    "type": "STRING",
+    "value": "You have changes that aren't saved."
+  },
+  "TRAINER_PLAN_BUILDER_LEAVE_CONFIRM": {
+    "type": "STRING",
+    "value": "Leave"
+  },
+  "TRAINER_PLAN_BUILDER_PREVIEW_HELPER": {
+    "type": "STRING",
+    "value": "This is how the plan will look to the patient."
+  },
+  "TRAINER_PLAN_BUILDER_PREVIEW_NOTE": {
+    "type": "STRING",
+    "value": "Note from your trainer"
+  },
+  "TRAINER_PLAN_BUILDER_PREVIEW_TARGET_SETS": {
+    "type": "STRING",
+    "value": "{sets} sets × {reps} reps"
+  },
+  "TRAINER_PLAN_BUILDER_PREVIEW_TARGET_REPS": {
+    "type": "STRING",
+    "value": "{reps} reps"
+  },
+  "TRAINER_WORKOUT_CREATE_PLAN_BUTTON": {
+    "type": "STRING",
+    "value": "Create plan"
+  },
+  "TRAINER_WORKOUT_EDIT_PLAN_BUTTON": {
+    "type": "STRING",
+    "value": "Edit plan"
+  },
+  "TRAINER_WORKOUT_CONTINUE_DRAFT": {
+    "type": "STRING",
+    "value": "Continue draft"
+  },
+  "TRAINER_PLAN_BUILDER_PICKER_NO_TRACKING": {
+    "type": "STRING",
+    "value": "Set a tracking type for this exercise in the library first."
+  },
+  "TRAINER_PLAN_BUILDER_PICKER_SEARCH_ARIA": {
+    "type": "STRING",
+    "value": "Search exercises"
+  },
+  "TRAINER_PLAN_BUILDER_WEEK_TAB_ARIA": {
+    "type": "STRING",
+    "value": "Week {week}, {dates}"
   }
 }

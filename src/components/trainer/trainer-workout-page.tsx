@@ -7,6 +7,8 @@ import useUiLabels from "@/hooks/use-ui-label";
 import { apiRequest } from "@/lib/api/client";
 import { errorToLabelKey } from "@/lib/errors/app-error";
 import { formatIdentityLine, type PatientOverview } from "@/lib/patient";
+import type { PlanSummary } from "@/lib/patient/workout-plan";
+import { clinicToday } from "@/lib/patient/datetime";
 import ActivityDay from "@/components/patient/activity-day";
 import ActivitySummary from "@/components/patient/activity-summary";
 import CareTeamCard from "@/components/patient/care-team-card";
@@ -43,11 +45,17 @@ const initialsOf = (name: string) =>
  * marking screen (TRN-023); the Progress tab with TRN-011.
  */
 export default function TrainerWorkoutPage({
+  canEndPlan = false,
+  canExtendPlan = false,
   patientId,
   listHref = "/patients",
 }: {
   patientId: string;
   listHref?: string;
+  /** `workout_plan.end`: End plan on the Plan tab (the ERP says when a plan can be ended). */
+  canEndPlan?: boolean;
+  /** `workout_plan.edit`: Extend plan. */
+  canExtendPlan?: boolean;
 }) {
   const { getUiLabel } = useUiLabels();
   const router = useRouter();
@@ -57,6 +65,7 @@ export default function TrainerWorkoutPage({
   const [error, setError] = useState<unknown>(null);
   const [loading, setLoading] = useState(true);
   const [today, setToday] = useState<string | null>(null);
+  const [plans, setPlans] = useState<PlanSummary[]>([]);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -76,9 +85,17 @@ export default function TrainerWorkoutPage({
   }, [patientId]);
 
   useEffect(() => {
-    const start = setTimeout(() => void load(), 0);
+    const start = setTimeout(() => {
+      void load();
+      // The plan buttons need the plans; a failure only hides them.
+      apiRequest<PlanSummary[]>(
+        `/api/patients/${encodeURIComponent(patientId)}/workout-plans`,
+      )
+        .then((r) => setPlans(Array.isArray(r.data) ? r.data : []))
+        .catch(() => setPlans([]));
+    }, 0);
     return () => clearTimeout(start);
-  }, [load]);
+  }, [load, patientId]);
 
   const tabParam = search.get("tab");
   const active: TrainerTab = TABS.includes(tabParam as TrainerTab)
@@ -134,6 +151,13 @@ export default function TrainerWorkoutPage({
   }
 
   const { header } = overview;
+  const todayDate = clinicToday();
+  const running = plans.find(
+    (p) => p.status === "Published" && p.endDate >= todayDate,
+  );
+  const draft = plans.find((p) => p.status === "Draft");
+  const secondaryButton =
+    "inline-flex min-h-12 items-center rounded-md border border-border px-4 text-sm font-medium hover:border-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none md:min-h-10";
   return (
     <div className="grid min-w-0 grid-cols-1 gap-4">
       {back}
@@ -161,12 +185,37 @@ export default function TrainerWorkoutPage({
             )}
           </p>
         </div>
-        <Link
-          className="inline-flex min-h-12 items-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:ml-auto md:min-h-10"
-          href={`/patients/${encodeURIComponent(patientId)}/mark`}
-        >
-          {getUiLabel("TRAINER_TODAY_MARK_BUTTON")}
-        </Link>
+        <span className="flex flex-wrap gap-2 sm:ml-auto">
+          {running ? (
+            <Link
+              className={secondaryButton}
+              href={`/patients/${encodeURIComponent(patientId)}/plan?plan=${encodeURIComponent(running.id)}`}
+            >
+              {getUiLabel("TRAINER_WORKOUT_EDIT_PLAN_BUTTON")}
+            </Link>
+          ) : (
+            <Link
+              className={secondaryButton}
+              href={`/patients/${encodeURIComponent(patientId)}/plan`}
+            >
+              {getUiLabel("TRAINER_WORKOUT_CREATE_PLAN_BUTTON")}
+            </Link>
+          )}
+          {draft ? (
+            <Link
+              className={secondaryButton}
+              href={`/patients/${encodeURIComponent(patientId)}/plan?plan=${encodeURIComponent(draft.id)}`}
+            >
+              {getUiLabel("TRAINER_WORKOUT_CONTINUE_DRAFT")}
+            </Link>
+          ) : null}
+          <Link
+            className="inline-flex min-h-12 items-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none md:min-h-10"
+            href={`/patients/${encodeURIComponent(patientId)}/mark`}
+          >
+            {getUiLabel("TRAINER_TODAY_MARK_BUTTON")}
+          </Link>
+        </span>
       </header>
       <div className="grid gap-4 md:grid-cols-2">
         {overview.careTeam ? (
@@ -199,8 +248,8 @@ export default function TrainerWorkoutPage({
               )
             ) : (
               <PlanPanel
-                canEnd={false}
-                canExtend={false}
+                canEnd={canEndPlan}
+                canExtend={canExtendPlan}
                 fixedView={tab === "plan" ? "trainer" : "personal"}
                 patientId={patientId}
               />

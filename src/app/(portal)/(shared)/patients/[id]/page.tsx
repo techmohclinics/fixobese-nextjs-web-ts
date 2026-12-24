@@ -24,7 +24,13 @@ export default async function Page({
       {({ me, portals }) => {
         // The Personal trainer has their own patient page (TRN-007 to 009).
         if (portals[0] === "personal_trainer")
-          return <TrainerWorkoutPage patientId={id} />;
+          return (
+            <TrainerWorkoutPage
+              canEndPlan={can(me, "workout_plan.end")}
+              canExtendPlan={can(me, "workout_plan.edit")}
+              patientId={id}
+            />
+          );
         const view = patientViewFor(portals);
         return (
           <PatientDetails

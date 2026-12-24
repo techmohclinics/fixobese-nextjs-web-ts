@@ -1,7 +1,7 @@
 import { z } from "zod";
 import type { Tracking } from "@/lib/trainer/marking-rules";
 
-const TRACKING: Record<string, Tracking> = {
+export const TRACKING: Record<string, Tracking> = {
   "Sets × reps + weight": "SETS_REPS_WEIGHT",
   "Sets × reps": "SETS_REPS",
   "Reps only": "REPS_ONLY",

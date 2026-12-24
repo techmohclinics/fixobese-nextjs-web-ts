@@ -53,6 +53,8 @@ const overview = {
   },
   careTeam: { endocrinologist: ["Dr Shah"], dietitian: [] },
 };
+const plansAware = async (url: string) =>
+  url.endsWith("/workout-plans") ? { data: [] } : { data: overview };
 const show = (url = "/patients/FX-1042") => {
   navigation.reset(url);
   return renderWithProviders(<TrainerWorkoutPage patientId="FX-1042" />);
@@ -60,7 +62,7 @@ const show = (url = "/patients/FX-1042") => {
 
 describe("TRN-007 to TRN-009 trainer's patient page", () => {
   it("TC-TRN-007-01 the header shows the name, ID, clinic and the identity line; the care team is the trainer's variant; the prescriptions are view only with no way to prescribe", async () => {
-    request.mockResolvedValue({ data: overview });
+    request.mockImplementation(plansAware);
     show();
     expect(
       await screen.findByRole("heading", { name: "Anita Rao" }),
@@ -77,7 +79,7 @@ describe("TRN-007 to TRN-009 trainer's patient page", () => {
   });
 
   it("TC-TRN-007-07 the tabs are Today, Plan and Personal Plan with Today first; Today shows the day view for today's date, read only", async () => {
-    request.mockResolvedValue({ data: overview });
+    request.mockImplementation(plansAware);
     show();
     expect(await screen.findByRole("tab", { name: "Today" })).toHaveAttribute(
       "aria-selected",
@@ -89,7 +91,7 @@ describe("TRN-007 to TRN-009 trainer's patient page", () => {
   });
 
   it("TC-TRN-007-12 a tab is kept in the address: choosing Plan sets ?tab=plan, and a link with ?tab=plan opens it; no plan control (end or extend) is offered", async () => {
-    request.mockResolvedValue({ data: overview });
+    request.mockImplementation(plansAware);
     show();
     await userEvent.click(await screen.findByRole("tab", { name: "Plan" }));
     expect(navigation.url).toContain("tab=plan");
@@ -126,7 +128,7 @@ describe("TRN-007 to TRN-009 trainer's patient page", () => {
     request.mockRejectedValueOnce(
       new AppError({ kind: "network", code: "network_error" }),
     );
-    request.mockResolvedValue({ data: overview });
+    request.mockImplementation(plansAware);
     show();
     await userEvent.click(
       await screen.findByRole("button", { name: "Try again" }),

@@ -182,7 +182,7 @@ describe("TRN-006 My patients (trainer)", () => {
     ).toHaveLength(1);
     expect(
       screen.getByRole("link", { name: "Create plan for Nobody" }),
-    ).toHaveAttribute("href", "/patients/B?tab=activity");
+    ).toHaveAttribute("href", "/patients/B/plan");
     expect(screen.getByRole("link", { name: "Open Running" })).toHaveAttribute(
       "href",
       "/patients/A",

@@ -266,7 +266,7 @@ export default function TrainerPatients() {
                 link,
                 "border-primary text-primary hover:border-primary-hover",
               )}
-              href={`/patients/${encodeURIComponent(r.patientId)}?tab=activity`}
+              href={`/patients/${encodeURIComponent(r.patientId)}/plan`}
             >
               {getUiLabel("TRAINER_PATIENTS_ACTION_CREATE_PLAN")}
             </Link>

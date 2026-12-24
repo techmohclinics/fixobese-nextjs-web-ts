@@ -455,3 +455,324 @@ describe("TRN-023 to TRN-026 marking routes", () => {
     }
   });
 });
+
+describe("TRN-014 to TRN-020 plan builder routes", () => {
+  const planRow = {
+    id: "WP-1",
+    patient: "FXO-1",
+    plan_name: "Starter",
+    status: "Draft",
+    start_date: "2027-01-11",
+    end_date: "2027-01-17",
+    weeks: 1,
+    modified: "2026-12-16T11:02:45.118204",
+    plan_weeks: [{ week: 1, start: "2027-01-11", end: "2027-01-17", days: [] }],
+  };
+  const jpost = (b: unknown, headers: Record<string, string> = {}) =>
+    new Request("https://p.test/x", {
+      method: "POST",
+      headers: { "content-type": "application/json", ...headers },
+      body: JSON.stringify(b),
+    });
+
+  it("TC-TRN-014-31 defaults and template are read with the patient and source, in the ERP's names", async () => {
+    let seen = "";
+    server.use(
+      http.get(
+        `${V1}portal.workout_plans.workout_plan_defaults`,
+        ({ request }) => {
+          seen = new URL(request.url).search;
+          return HttpResponse.json({
+            data: {
+              start_date: "2027-01-11",
+              weeks: 4,
+              trainer: "S-1",
+              trainer_name: "Rohan",
+            },
+          });
+        },
+      ),
+      http.get(
+        `${V1}portal.workout_plans.workout_plan_template`,
+        ({ request }) => {
+          seen = new URL(request.url).search;
+          return HttpResponse.json({
+            data: {
+              found: true,
+              plan_name: "Starter",
+              weeks: 1,
+              days: [
+                {
+                  week: 1,
+                  day: 1,
+                  rest: false,
+                  focus: "Legs",
+                  exercises: [
+                    {
+                      exercise: "Squat",
+                      row: null,
+                      sets: 3,
+                      reps: 12,
+                      weight: 10,
+                      duration: null,
+                      note: null,
+                    },
+                  ],
+                },
+              ],
+              inactive: ["Old"],
+            },
+          });
+        },
+      ),
+    );
+    const d = await import("@/app/api/trainer/plans/defaults/route");
+    const r1 = await (
+      (await d.GET(new Request("https://p.test/x?patient=FXO-1"))) as Response
+    ).json();
+    expect(seen).toContain("patient=FXO-1");
+    expect(r1.data).toEqual({
+      startDate: "2027-01-11",
+      weeks: 4,
+      trainerName: "Rohan",
+    });
+    expect(
+      ((await d.GET(new Request("https://p.test/x"))) as Response).status,
+    ).toBe(422);
+    const tpl = await import("@/app/api/trainer/plans/template/route");
+    const r2 = await (
+      (await tpl.GET(
+        new Request("https://p.test/x?patient=FXO-1&source=WP-9"),
+      )) as Response
+    ).json();
+    expect(seen).toContain("source=WP-9");
+    expect(r2.data).toMatchObject({
+      found: true,
+      name: "Starter",
+      inactive: ["Old"],
+      days: [{ week: 1, day: 1, focus: "Legs" }],
+    });
+  });
+
+  it("TC-TRN-019-30 save sends a new draft without plan, a re-save with plan and modified, in the ERP's names; a stale save is the conflict code", async () => {
+    const sent: Record<string, unknown>[] = [];
+    server.use(
+      http.post(
+        `${V1}portal.workout_plans.save_workout_plan`,
+        async ({ request }) => {
+          sent.push((await request.json()) as Record<string, unknown>);
+          return HttpResponse.json({ data: planRow });
+        },
+      ),
+    );
+    const { POST } = await import("@/app/api/trainer/plans/save/route");
+    const base = {
+      patient: "FXO-1",
+      planName: "Starter",
+      startDate: "2027-01-11",
+      weeks: 1,
+      days: [{ week: 1, day: 1, rest: true }],
+    };
+    const ok = (await POST(jpost(base))) as Response;
+    expect(ok.status).toBe(200);
+    expect(sent[0]).toMatchObject({
+      patient: "FXO-1",
+      plan_name: "Starter",
+      start_date: "2027-01-11",
+      weeks: 1,
+    });
+    expect(sent[0]).not.toHaveProperty("plan");
+    expect((await ok.json()).data).toMatchObject({
+      id: "WP-1",
+      status: "Draft",
+      modified: "2026-12-16T11:02:45.118204",
+    });
+    await POST(
+      jpost({ ...base, plan: "WP-1", modified: "2026-12-16T11:02:45.118204" }),
+    );
+    expect(sent[1]).toMatchObject({
+      plan: "WP-1",
+      modified: "2026-12-16T11:02:45.118204",
+    });
+    expect(
+      ((await POST(jpost({ ...base, weeks: 13 }))) as Response).status,
+    ).toBe(422);
+    expect(
+      (
+        (await POST(
+          jpost({
+            ...base,
+            days: Array.from({ length: 85 }, () => ({ week: 1, day: 1 })),
+          }),
+        )) as Response
+      ).status,
+    ).toBe(422);
+    expect(sent).toHaveLength(2);
+    server.use(
+      http.post(`${V1}portal.workout_plans.save_workout_plan`, () =>
+        HttpResponse.json(
+          { error: { code: "CONFLICT", message: "Raw ERP text" } },
+          { status: 409 },
+        ),
+      ),
+    );
+    const stale = (await POST(
+      jpost({ ...base, plan: "WP-1", modified: "x" }),
+    )) as Response;
+    expect(stale.status).toBe(409);
+    const text = await stale.text();
+    expect(text).toContain("conflict");
+    expect(text).not.toContain("Raw ERP text");
+  });
+
+  it("TC-TRN-019-31 publish and edit need an Idempotency-Key; edit returns whether anything changed; the field errors pass on by key, never as ERP text", async () => {
+    server.use(
+      http.post(`${V1}portal.workout_plans.publish_workout_plan`, () =>
+        HttpResponse.json({ data: { ...planRow, status: "Published" } }),
+      ),
+      http.post(`${V1}portal.workout_plans.edit_workout_plan`, () =>
+        HttpResponse.json({
+          data: { changed: false, plan: { ...planRow, status: "Published" } },
+        }),
+      ),
+    );
+    const pub = await import("@/app/api/trainer/plans/publish/route");
+    const ed = await import("@/app/api/trainer/plans/edit/route");
+    const p = { plan: "WP-1", modified: "2026-12-16T11:02:45.118204" };
+    expect(((await pub.POST(jpost(p))) as Response).status).toBe(400);
+    expect(
+      ((await pub.POST(jpost(p, { "Idempotency-Key": "k1" }))) as Response)
+        .status,
+    ).toBe(200);
+    expect(
+      ((await ed.POST(jpost({ ...p, planName: "S", days: [] }))) as Response)
+        .status,
+    ).toBe(400);
+    const done = await (
+      (await ed.POST(
+        jpost({ ...p, planName: "S", days: [] }, { "Idempotency-Key": "k2" }),
+      )) as Response
+    ).json();
+    expect(done.data).toMatchObject({ changed: false, plan: { id: "WP-1" } });
+    server.use(
+      http.post(`${V1}portal.workout_plans.publish_workout_plan`, () =>
+        HttpResponse.json(
+          {
+            error: {
+              code: "VALIDATION_ERROR",
+              message: "Raw ERP text",
+              fields: {
+                "week1.day2.focus": "Choose a focus for this workout day.",
+                trainer: "Assign a gym trainer before publishing the plan.",
+              },
+            },
+          },
+          { status: 422 },
+        ),
+      ),
+    );
+    const bad = (await pub.POST(
+      jpost(p, { "Idempotency-Key": "k3" }),
+    )) as Response;
+    const body = await bad.json();
+    expect(bad.status).toBe(422);
+    expect(body.error.details.fields).toHaveProperty("trainer");
+  });
+
+  it("TC-TRN-018-30 copy sends the day or week to copy in the ERP's names and returns the days it made", async () => {
+    let sent: Record<string, unknown> = {};
+    server.use(
+      http.post(
+        `${V1}portal.workout_plans.copy_workout_days`,
+        async ({ request }) => {
+          sent = (await request.json()) as Record<string, unknown>;
+          return HttpResponse.json({
+            data: {
+              days: [
+                {
+                  week: 2,
+                  day: 1,
+                  rest: false,
+                  focus: "Legs",
+                  exercises: [
+                    {
+                      exercise: "Squat",
+                      row: null,
+                      sets: 3,
+                      reps: 13,
+                      weight: 10,
+                      duration: null,
+                      note: null,
+                    },
+                  ],
+                },
+              ],
+            },
+          });
+        },
+      ),
+    );
+    const { POST } = await import("@/app/api/trainer/plans/copy/route");
+    const res = (await POST(
+      jpost({
+        weeks: 2,
+        days: [
+          {
+            week: 1,
+            day: 1,
+            focus: "Legs",
+            exercises: [{ exercise: "Squat", sets: 3, reps: 12, weight: 10 }],
+          },
+        ],
+        copy: {
+          kind: "day",
+          fromWeek: 1,
+          fromDay: 1,
+          allWeeks: true,
+          increaseReps: 1,
+        },
+      }),
+    )) as Response;
+    expect(sent).toMatchObject({
+      weeks: 2,
+      copy: {
+        kind: "day",
+        from_week: 1,
+        from_day: 1,
+        all_weeks: true,
+        increase_reps: 1,
+        increase_weight: 0,
+        to_days: [],
+        to_weeks: [],
+      },
+    });
+    expect((await res.json()).data[0]).toMatchObject({
+      week: 2,
+      day: 1,
+      exercises: [{ reps: 13 }],
+    });
+    expect(
+      (
+        (await POST(
+          jpost({ weeks: 2, days: [], copy: { kind: "month", fromWeek: 1 } }),
+        )) as Response
+      ).status,
+    ).toBe(422);
+  });
+
+  it("TC-TRN-014-32 a plan out of reach is a 404", async () => {
+    server.use(
+      http.get(`${V1}portal.workout_plans.workout_plan`, () =>
+        HttpResponse.json(
+          { error: { code: "OUT_OF_SCOPE", message: "x" } },
+          { status: 403 },
+        ),
+      ),
+    );
+    const { GET } = await import("@/app/api/trainer/plans/[plan]/route");
+    const res = (await GET(new Request("https://p.test/x"), {
+      params: Promise.resolve({ plan: "WP-9" }),
+    })) as Response;
+    expect(res.status).toBe(404);
+  });
+});
