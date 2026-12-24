@@ -6,7 +6,7 @@
 | Portal | Personal trainer |
 | Type | Task (test suite) |
 | Priority | P0 |
-| Initial status | BACKLOG |
+| Initial status | IN PROGRESS |
 | Blocked by | none |
 | Depends on | TRN-002 and the feature tasks it covers |
 | FRD reference | DEVELOPMENT_PLAN 2, 8, 13; Gym_Trainer.txt overview, 4.1, 7 |
@@ -54,3 +54,6 @@
 | TC-TRN-031-09 | Authz | P0 | Hidden-control list | Call each API directly | Rejected with proper code | AC-9 |
 | TC-TRN-031-10 | Authz | P1 | Denied writes | Check audit | Records exist; no health data | AC-10 |
 | TC-TRN-031-LBL | Unit | P2 | none | Label check | N/A (no labels): confirm no keys needed | all |
+
+## Progress (2026-12-24)
+- Portal-side matrix built: every `/api/trainer/*` route has a row in the route matrix and the matrix lists no trainer route that does not exist (TC-TRN-031-01); the trainer's write routes are exactly ten and none is for prescriptions, diet, records, demographics, care team or packages, so those writes cannot be reached from the trainer's API (TC-TRN-031-02); no route edits or deactivates an exercise or sets 'shown to patients' (TC-TRN-031-04); other portals' screens and the trainer's screens are refused across roles (TC-TRN-031-06); a refused write is audited without the body (TC-TRN-031-10). The shared route-matrix tests already check, for every route, 401 without a session and with an expired one, 403 for a refused capability and the same 404 for out-of-scope as unknown (they replace the replay check, TC-TRN-031-08). Not verifiable here: the ERP's own refusals for prescriptions, diet, records and another author's exercise (the portal has no such route to call), and the hidden-control calls (Create plan while one runs, Undo after the cut-off, Mark a future date) which the ERP refuses. Checked with unit, route and component tests only; not checked in a browser or against the real ERP.

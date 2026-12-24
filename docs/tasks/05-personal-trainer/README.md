@@ -92,11 +92,11 @@ Plan status badges `TRAINER_PLAN_STATUS_ACTIVE` "Active", `TRAINER_PLAN_STATUS_E
 
 | Epic | Tasks | Test cases | Status mix |
 | ---- | ----- | ---------- | ---------- |
-| [T1 Setup and access](t1-setup-and-access/README.md) | 3 | 32 | 3 TO DO |
+| [T1 Setup and access](t1-setup-and-access/README.md) | 3 | 32 | 3 IN PROGRESS |
 | [T2 Today and alerts](t2-today-and-alerts/README.md) | 2 | 29 | 2 IN PROGRESS |
 | [T3 My Patients and workout page](t3-my-patients-and-workout-page/README.md) | 6 | 74 | 6 IN PROGRESS |
 | [T4 Exercise library](t4-exercise-library/README.md) | 2 | 23 | 2 IN PROGRESS |
 | [T5 Plan builder](t5-plan-builder/README.md) | 9 | 115 | 9 IN PROGRESS |
 | [T6 Marking](t6-marking/README.md) | 5 | 72 | 5 IN PROGRESS |
-| [T7](t7/README.md) | 5 | 47 | 2 BACKLOG · 3 WAITING EXTERNAL |
+| [T7](t7/README.md) | 5 | 47 | 1 BACKLOG · 1 WAITING EXTERNAL · 3 IN PROGRESS |
 <!-- EPIC_TABLE:END -->

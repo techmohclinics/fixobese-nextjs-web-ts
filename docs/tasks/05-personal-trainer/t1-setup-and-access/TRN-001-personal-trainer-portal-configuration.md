@@ -6,7 +6,7 @@
 | Portal | Personal trainer |
 | Type | Feature |
 | Priority | P0 |
-| Initial status | TO DO |
+| Initial status | IN PROGRESS |
 | Blocked by | none |
 | Depends on | FND-003 (labels), FND-006 (shell), FND-007 (sign-in), FND-012 (route guards) |
 | FRD reference | Gym_Trainer.txt 2.1; DEVELOPMENT_PLAN 4 (Personal Trainer), 5.C.9 |
@@ -76,3 +76,6 @@
 | TC-TRN-001-LBL | Unit | P1 | none | Run label check | Every key above exists in `uiLabels.ts` and `ui-labels-en.json`; rendering with labels replaced by keys shows no hard-coded English | all |
 
 **Status transition notes** — none.
+
+## Progress (2026-12-24)
+- Built (on the shared shell, no new shell): the trainer menu is Today, My patients, Plan builder, Exercise library, Weekly availability, Session dates in that order with Today as the landing item, the role chip uses the shared Personal trainer label, and the other portals' screens are refused to a trainer and the trainer's screens to the other roles (test TC-TRN-001-02, 05, 06 and TC-TRN-031-06). Every screen has a page and a RouteGate. Deviations: URLs are flat (`/home`, `/patients`, `/plan-builder`, `/exercise-library`, `/weekly-availability`, `/session-dates`), with no `/trainer/*` group and no `/today`; the menu has no descriptive tooltip text (the shared menu items have no description field). Not re-checked for the trainer role: the sign-in subtitle, the 375/768 px drawer and `aria-current`, which belong to the shared shell tests. Checked with unit, route and component tests only; not checked in a browser or against the real ERP.

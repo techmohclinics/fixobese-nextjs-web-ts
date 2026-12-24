@@ -6,7 +6,7 @@
 | Portal | Personal trainer |
 | Type | Feature (navigation) |
 | Priority | P2 |
-| Initial status | WAITING EXTERNAL (OD-10 specs for cases E1, E2, E3 missing) |
+| Initial status | IN PROGRESS |
 | Blocked by | OD-10 |
 | Depends on | TRN-001, TRN-005 |
 | FRD reference | Gym_Trainer.txt 2.1, 8 |
@@ -53,3 +53,6 @@
 | TC-TRN-028-04 | Component | P2 | OD-10 pending | Open | "This screen isn't available yet." | AC-4 |
 | TC-TRN-028-05 | E2E | P2 | 375 / 768 | Use drawer | Reachable | AC-5 |
 | TC-TRN-028-LBL | Unit | P1 | none | Label check | Keys exist | all |
+
+## Progress (2026-12-24)
+- Built: `/weekly-availability` is the trainer's own week from the ERP (case E1, which the ERP guide v5 now documents): Monday to Sunday with Previous, Next and This week, times per clinic (from, to) for the clinics the trainer is linked to, days before today read only, up to 10 times a day, the end after the start and no overlaps (touching is fine), Save availability with the ERP's version and an Idempotency-Key, a week changed elsewhere keeps the typed times and offers Reload, leaving with unsaved changes asks first. `/session-dates` stays in the menu and says 'This screen isn't available yet.' (the ERP has not built case E2). A session-request alert on Today now offers Add session date, which opens Session dates. Deviations: the card only asked for links and a placeholder, the real E1 screen is extra because the ERP now supports it; the URL is `/weekly-availability`, not `/availability`; a clinic entering availability for a trainer is not built here. Checked with unit, route and component tests only; not checked in a browser or against the real ERP.

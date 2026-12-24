@@ -6,7 +6,7 @@
 | Portal | Personal trainer |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | WAITING EXTERNAL (OD-9 owner of scheduled pushes, OD-11 patient push contract, OD-1) |
+| Initial status | IN PROGRESS |
 | Blocked by | OD-9, OD-11 |
 | Depends on | FND-014, TRN-030 |
 | FRD reference | Gym_Trainer.txt 9; m1.txt 8; DEVELOPMENT_PLAN 13.2 |
@@ -82,3 +82,6 @@
 | TC-TRN-029-LBL | Unit | P1 | none | Label check | Keys exist | all |
 
 **Status transition notes** — OD-9 must name who runs scheduled pushes before QA of AC-3.
+
+## Progress (2026-12-24)
+- Portal side only. The trainer's alerts on Today are the ERP's six kinds (assigned, plan ending soon, finished with no new plan, no plan, session request, plan edited by Admin), each worded from our labels and linked to the patient, with Dismiss (TRN-005); the bell panel is the shared one. The pushes to patients, the ending-soon scheduler, the duplicate prevention and the removal of an alert when a patient is unassigned are the ERP's (the ERP derives the alerts from current data and records dismissals by key); the portal creates no alert and sends no push (TC-TRN-029-01). Not built or not verifiable here: inactivity alerts (ERP phase 3), the patient push texts and mute settings, the warning toast when a push fails (the ERP sends them, so the portal never sees a failure), the history of alerts. Checked with unit, route and component tests only; not checked in a browser or against the real ERP.

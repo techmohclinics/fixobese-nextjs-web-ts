@@ -12,8 +12,8 @@ Generated 2026-12-24 from the task files (`python docs/tasks/build-completed.py`
 | Admin / Support portal | 141 | 97 | 4 | 21 | 3 | 16 | 774 |
 | Hardening and release (all portals) | 11 | 0 | 4 | 1 | 6 | 0 | 0 |
 | Dietitian portal | 30 | 12 | 8 | 7 | 3 | 0 | 119 |
-| Personal Trainer portal | 32 | 0 | 24 | 3 | 5 | 0 | 0 |
-| **Total** | **279** | **171** | **40** | **34** | **18** | **16** | **1707** |
+| Personal Trainer portal | 32 | 0 | 30 | 1 | 1 | 0 | 0 |
+| **Total** | **279** | **171** | **46** | **32** | **14** | **16** | **1707** |
 
 The Dietitian and Personal Trainer portals have not been started (by decision). Their screens are listed in the task files but nothing is built yet.
 
@@ -413,6 +413,9 @@ The Dietitian and Personal Trainer portals have not been started (by decision). 
 | Dietitian portal | DIE-024 | Save draft, Publish and versions |  |
 | Dietitian portal | DIE-025 | Diet plan ERPNext and Bon Happetee adapters |  |
 | Dietitian portal | DIE-029 | Dietitian permission matrix and negative tests |  |
+| Personal Trainer portal | TRN-001 | Personal trainer portal configuration |  |
+| Personal Trainer portal | TRN-002 | Trainer scope service |  |
+| Personal Trainer portal | TRN-003 | Trainer sign-in adoption and verification |  |
 | Personal Trainer portal | TRN-004 | Today list |  |
 | Personal Trainer portal | TRN-005 | Alerts panel |  |
 | Personal Trainer portal | TRN-006 | My Patients list |  |
@@ -437,6 +440,9 @@ The Dietitian and Personal Trainer portals have not been started (by decision). 
 | Personal Trainer portal | TRN-025 | Undo trainer marking |  |
 | Personal Trainer portal | TRN-026 | Other dates (back-dated marking window) |  |
 | Personal Trainer portal | TRN-027 | Marking data rules and progress calculations library |  |
+| Personal Trainer portal | TRN-028 | Weekly availability and Session dates links |  |
+| Personal Trainer portal | TRN-029 | Trainer notifications matrix |  |
+| Personal Trainer portal | TRN-031 | Trainer permission matrix and negative tests |  |
 | Hardening and release (all portals) | HRD-003 | Accessibility audit and fixes | Automated axe pass on what was built since 2026-12-17 (jsdom, contrast and region rules off): appointment details dialog (read view with a paired visit and a past visit, Change date or time panel,… |
 | Hardening and release (all portals) | HRD-005 | Visual regression snapshots (shell and component showcase) | Built the showcase half: playwright.visual.config.ts and npm run test:visual (1440x900 and 390x844, light only, animations off, locale en-IN, Asia/Kolkata, clock frozen at 2026-12-08T09:15Z,… |
 | Hardening and release (all portals) | HRD-006 | Monitoring, logging hygiene and operational runbook | Built the part that needs no vendor or decision: src/lib/logging/log.ts (JSON lines with UTC time, level, event; values redacted, only short scalars kept; opaqueId; routePattern), one erp_call line… |

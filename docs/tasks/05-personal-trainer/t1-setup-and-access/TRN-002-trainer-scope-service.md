@@ -6,7 +6,7 @@
 | Portal | Personal trainer |
 | Type | Feature |
 | Priority | P0 |
-| Initial status | TO DO (built against a stub adapter; real data piece tracked in TRN-030) |
+| Initial status | IN PROGRESS |
 | Blocked by | none for the service; contract OD-1 for real data |
 | Depends on | FND-001, FND-012, TRN-001 |
 | FRD reference | Gym_Trainer.txt 1.2 (last line), 3, 4; DEVELOPMENT_PLAN 2 authorization rules |
@@ -63,3 +63,6 @@
 | TC-TRN-002-09 | Unit | P1 | Cache TTL 30 s | Revoke at t=10 s, mutate at t=11 s | Mutation re-checks scope and fails despite cache | AC-5, AC-6 |
 | TC-TRN-002-10 | Unit | P2 | Trainer authorized at two clinics | Assign patient at clinic 2 only | Patient visible; patient at third clinic not | AC-3, AC-7 |
 | TC-TRN-002-LBL | Unit | P1 | none | Label check | All keys exist; no hard-coded text | all |
+
+## Progress (2026-12-24)
+- Built differently from the card: the ERP decides scope on every call (assigned patient, clinic, active account), and the portal passes an out-of-scope patient on as the same not-found answer as an unknown one (the route-matrix tests check this for every route, including the trainer's, and that no ERP text or id leaks). A deactivated account ends the session through the shared session handling. When the assignment ends while the marking screen or the plan builder is open, a save answers 'This patient is no longer assigned to you.', the typed values are dropped and the trainer goes to My patients (TC-TRN-002-05). A refused write is audited by the portal's shared audit with the endpoint, the code and one record id, never the body (TC-TRN-031-10). Not built: the `assertTrainerScope` service, the `withTrainerScope` wrapper and the 30-second cache (the ERP's own check on each call replaces them and a cache could show a revoked patient); the patient page reload after unassignment shows the plain not-found text (the same as an unknown patient, AC-2) rather than the 'no longer assigned' sentence. Checked with unit, route and component tests only; not checked in a browser or against the real ERP.

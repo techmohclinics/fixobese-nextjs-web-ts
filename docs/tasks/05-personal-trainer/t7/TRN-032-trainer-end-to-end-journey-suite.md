@@ -54,3 +54,6 @@
 | TC-TRN-032-09 | A11y | P1 | Five key pages | axe on 3 viewports | No serious/critical | AC-9 |
 | TC-TRN-032-10 | Manual | P2 | CI | Check gate config | Suite required to merge release | AC-10 |
 | TC-TRN-032-LBL | Unit | P1 | none | Label check | Tests use catalogue keys | all |
+
+## Progress (2026-12-24)
+- Not started. The suite needs a test ERP (or a fake one with fixtures for sign-in, OTP, clock and every trainer call), because the pages read the session and the ERP on the server, so browser-side route mocks cannot stand in for it; the repository has only a one-page Playwright smoke test and a visual showcase. Nothing was written or run for the journeys A to H, the three viewports or the axe checks, and it is not part of any pipeline (DevOps owns that). Status left as it was.

@@ -6,7 +6,7 @@
 | Portal | Personal trainer |
 | Type | Task (verification + contract) |
 | Priority | P0 |
-| Initial status | TO DO |
+| Initial status | IN PROGRESS |
 | Blocked by | OD-1, OD-12 |
 | Depends on | FND-007, FND-008, FND-009, FND-010, FND-011, TRN-001 |
 | FRD reference | DEVELOPMENT_PLAN 4 (Personal Trainer), 10 |
@@ -59,3 +59,6 @@
 | TC-TRN-003-LBL | Unit | P1 | none | Label check | No new hard-coded text on trainer sign-in pages | all |
 
 **Status transition notes** — remains WAITING EXTERNAL until OD-1 trainer-role contract is received; UAT needs BA confirmation that the FRD is re-issued (OD-12).
+
+## Progress (2026-12-24)
+- Verification only. The shared sign-in flows (email and password, WhatsApp code and resend wait, lockout and attempts left, forgot and reset, invite activation, wrong-portal refusal) have their own tests (FND-007 to 010) and the trainer role is recognised from the ERP's `FX Gym Trainer` role (src/lib/auth/roles.test.ts, guard and sign-in tests with the personal_trainer portal). Not verified: any of it with a real trainer account against the ERP (invite, WhatsApp delivery, five-failure lock, 30-minute idle end, deactivation while signed in), and the contract note for OD-1 is not written. Checked with unit, route and component tests only; not checked in a browser or against the real ERP.
