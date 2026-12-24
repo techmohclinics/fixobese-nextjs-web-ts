@@ -41,3 +41,7 @@ Most useful first: 2 (capability codes, a wrong code hides pages from real users
 ## F. Sign-in, 2-step verification, forgot password and invite
 
 47. **Email domain.** Which email domain should the sign-in placeholder use now that the brand is MOH Clinics? It is `name@example.com` for now.
+
+## G. Added 2026-12-24 (diet plan builder)
+
+49. **Meal slots for a patient with no plan.** `diet_plans.plan` lists the meal slots only inside a draft or published plan, so for a patient with neither we read the slots from `food_log.day`, which leaves out a slot hidden from Today when it has no food. Can `plan` return the current meal slots (key, name, default time, share) even when there is no plan, or can a read endpoint for the meal slots master be added?

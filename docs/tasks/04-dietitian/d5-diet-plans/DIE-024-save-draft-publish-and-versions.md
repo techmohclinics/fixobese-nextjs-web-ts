@@ -6,8 +6,8 @@
 | Portal | Dietitian |
 | Type | Feature |
 | Priority | P0 |
-| Initial status | BLOCKED (DIE-022, DIE-025, DIE-016) |
-| Blocked by | DIE-022, DIE-016, DIE-025, FND-014 |
+| Initial status | IN PROGRESS |
+| Blocked by | none |
 | Depends on | DIE-022, DIE-016, DIE-025, FND-014, FND-015, FND-017 |
 | FRD reference | Dietitian.txt 8.7; m3.txt 12, 14; DEVELOPMENT_PLAN 13.2 |
 
@@ -83,3 +83,6 @@
 | TC-DIE-024-LBL | Component | P1 | keys | Label check | Pass | all |
 
 **Status transition notes** — Needs dietitian sign-off on the publish flow (UAT) and mobile-team verification of the "on its way" state and the notification setting.
+
+## Progress (2026-12-24, step 2: the builder)
+- Save draft built: sends the whole plan (unchanged foods by row with their note, new or changed foods by food, measure and quantity), with an Idempotency-Key that stays the same only for a retry of the same save; the Saved message shows only after the ERP answers, and a failed save keeps every edit. The ERP has no conflict check (last save wins). Still to build: Publish and the Save macro targets first rule, plus Copy day and Copy meal (DIE-023). Tests TC-DIE-024-10 to 12, 20 to 22, 30 to 33. Not checked in a browser or against the real ERP.

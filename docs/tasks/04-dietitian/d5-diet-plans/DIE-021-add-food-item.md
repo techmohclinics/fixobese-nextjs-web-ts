@@ -6,8 +6,8 @@
 | Portal | Dietitian |
 | Type | Feature |
 | Priority | P0 |
-| Initial status | BLOCKED (DIE-020; Bon Happetee contract - DIE-025) |
-| Blocked by | DIE-020, DIE-025 |
+| Initial status | IN PROGRESS |
+| Blocked by | none |
 | Depends on | DIE-020, DIE-025 |
 | FRD reference | Dietitian.txt 8.4; m3.txt 1, 13 |
 
@@ -92,3 +92,6 @@
 | TC-DIE-021-13 | A11y | P2 | — | Keyboard-only add and reorder | Fully operable; results announced | AC-7 |
 | TC-DIE-021-14 | Authz | P0 | No-consult patient | POST item | Rejected | AC-6 |
 | TC-DIE-021-LBL | Component | P1 | keys | Label check | Pass | all |
+
+## Progress (2026-12-24, step 2: the builder)
+- Add food built: search (two letters or more, 300 ms), pick a food, choose a measure and a quantity (more than 0, up to 1000, two decimals), a note of up to 100 characters, and the Cal and macros worked out by the ERP before adding; Change and Remove on every food; at most 15 foods a meal. Only the provider's foods (the ERP does not accept custom foods). Tests TC-DIE-021-10, 20 to 22, 30, 31. Not checked in a browser or against the real ERP.

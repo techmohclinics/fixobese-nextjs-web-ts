@@ -83,3 +83,6 @@ Meal names (Early morning, Breakfast, ...) come from the master data, not label 
 
 ## Progress (2026-12-24, step 1 of the diet plan work)
 - Read-only body built: one section per meal slot in the ERP's order with its time and `planned of target Cal`, foods with their macros, No items yet. for an empty slot, the day total, and the over/under warning when a day is more than 10% from today's calorie target (exactly 10% gives none); one plan for every day, or Mon to Sun tabs. Not built yet: the Same every day toggle, editing slot times and the discard prompt (step 2). Tests TC-DIE-020-01 to 03. Not checked in a browser or against the real ERP.
+
+## Progress (2026-12-24, step 2: the builder)
+- Builder body built: Same every day toggle (off gives a copy for Mon to Sun; on again with different days asks "Use Monday's plan for every day?"), a section per meal slot with an editable time, planned of target Cal, No items yet, day total and the over/under warning, leave prompt (Cancel or Back with unsaved changes, and the browser's own prompt). With no plan yet the meal slots come from the patient's food log, which may leave out a slot hidden from Today (question 49 to the ERP). Tests TC-DIE-020-10 to 13, 20 to 23. Not checked in a browser or against the real ERP.

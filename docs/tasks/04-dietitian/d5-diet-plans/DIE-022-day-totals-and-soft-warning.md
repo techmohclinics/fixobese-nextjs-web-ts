@@ -6,8 +6,8 @@
 | Portal | Dietitian |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | BLOCKED (DIE-021) |
-| Blocked by | DIE-021 |
+| Initial status | IN PROGRESS |
+| Blocked by | none |
 | Depends on | DIE-021, DIE-008 |
 | FRD reference | Dietitian.txt 8.5, 8.4 (published day needs an item) |
 
@@ -60,3 +60,6 @@
 | TC-DIE-022-07 | Unit | P1 | Items 2 x 130.4 and 1 x 99.6 | Sum | Equals sum of saved values | AC-6 |
 | TC-DIE-022-08 | Component | P2 | Per-day mode | Switch tab | Own totals per day | AC-7 |
 | TC-DIE-022-LBL | Component | P1 | keys | Label check | Pass | all |
+
+## Progress (2026-12-24, step 2: the builder)
+- Totals built with DIE-020: each meal's planned Cal against its target, the day's calories and macros, and the 10% warning, all updating as foods change. The ERP works the same totals out again on save. Not checked in a browser or against the real ERP.

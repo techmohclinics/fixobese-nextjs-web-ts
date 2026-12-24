@@ -70,3 +70,6 @@
 
 ## Progress (2026-12-24, step 1 of the diet plan work)
 - Read-only header built on `portal.diet_plans.plan`: patient name, plan name, start date, status line (draft saved, or version published and by whom), today's daily targets with an Edit targets link to Macro targets, the blocked message for a patient without a consult, and a Draft / Published switch when both exist. Not built yet: editing the plan name and start date, the patient picker, and the 60-character and start-date rules (they come with the builder, step 2). Tests TC-DIE-019-01 to 05. Not checked in a browser or against the real ERP.
+
+## Progress (2026-12-24, step 2: the builder)
+- Header is now editable (Edit plan or Create plan, for someone with `diet_plan.edit` and a patient who has had a dietitian consult): plan name (60 characters at most), start date (today or later; a plan whose start date has passed starts again from today), Daily targets with Edit targets. Not built: choosing a patient inside the builder (the plan always opens for one patient from the list). Tests TC-DIE-019-10, 20. Not checked in a browser or against the real ERP.
