@@ -9658,5 +9658,261 @@
   "DIET_ADJUST_PLAN": {
     "type": "STRING",
     "value": "Adjust plan"
+  },
+  "DIET_PLANS_TITLE": {
+    "type": "STRING",
+    "value": "Diet plans"
+  },
+  "DIET_PLANS_SUBTITLE": {
+    "type": "STRING",
+    "value": "Patients with a dietitian consult and where their diet plan stands."
+  },
+  "DIET_PLANS_FILTER_ARIA": {
+    "type": "STRING",
+    "value": "Plan status"
+  },
+  "DIET_PLANS_FILTER_ALL": {
+    "type": "STRING",
+    "value": "All"
+  },
+  "DIET_PLANS_FILTER_NOT_SET": {
+    "type": "STRING",
+    "value": "Not set"
+  },
+  "DIET_PLANS_FILTER_DRAFT": {
+    "type": "STRING",
+    "value": "Draft"
+  },
+  "DIET_PLANS_FILTER_PUBLISHED": {
+    "type": "STRING",
+    "value": "Published"
+  },
+  "DIET_PLANS_SEARCH_LABEL": {
+    "type": "STRING",
+    "value": "Search patients"
+  },
+  "DIET_PLANS_SEARCH_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "Name or ID"
+  },
+  "DIET_PLANS_TABLE_CAPTION": {
+    "type": "STRING",
+    "value": "Patients and their diet plan status"
+  },
+  "DIET_PLANS_COLUMN_PATIENT": {
+    "type": "STRING",
+    "value": "Patient"
+  },
+  "DIET_PLANS_COLUMN_STATUS": {
+    "type": "STRING",
+    "value": "Plan status"
+  },
+  "DIET_PLANS_COLUMN_LAST_PUBLISHED": {
+    "type": "STRING",
+    "value": "Last published"
+  },
+  "DIET_PLANS_COLUMN_CALORIES": {
+    "type": "STRING",
+    "value": "Daily calories"
+  },
+  "DIET_PLANS_STATUS_NOT_SET": {
+    "type": "STRING",
+    "value": "Not set"
+  },
+  "DIET_PLANS_STATUS_DRAFT": {
+    "type": "STRING",
+    "value": "Draft"
+  },
+  "DIET_PLANS_STATUS_PUBLISHED": {
+    "type": "STRING",
+    "value": "Published"
+  },
+  "DIET_PLANS_DRAFT_WAITING": {
+    "type": "STRING",
+    "value": "Draft waiting"
+  },
+  "DIET_PLANS_CALORIES_BOTH": {
+    "type": "STRING",
+    "value": "{planned} / {target} kcal"
+  },
+  "DIET_PLANS_CALORIES_PLAN_ONLY": {
+    "type": "STRING",
+    "value": "{planned} kcal"
+  },
+  "DIET_PLANS_CALORIES_TARGET_ONLY": {
+    "type": "STRING",
+    "value": "— / {target} kcal"
+  },
+  "DIET_PLANS_OPEN": {
+    "type": "STRING",
+    "value": "Open"
+  },
+  "DIET_PLANS_OPEN_ARIA": {
+    "type": "STRING",
+    "value": "Open the diet plan of {patient}"
+  },
+  "DIET_PLANS_EMPTY_FILTERED": {
+    "type": "STRING",
+    "value": "No patients match these filters."
+  },
+  "DIET_PLANS_EMPTY": {
+    "type": "STRING",
+    "value": "No patients with a dietitian consult yet."
+  },
+  "DIET_PLAN_BREADCRUMB": {
+    "type": "STRING",
+    "value": "Diet plan"
+  },
+  "DIET_PLAN_BACK": {
+    "type": "STRING",
+    "value": "Back to Diet plans"
+  },
+  "DIET_PLAN_SUBTITLE": {
+    "type": "STRING",
+    "value": "{patient} · what the patient sees in the app, meal by meal"
+  },
+  "DIET_PLAN_LOAD_ERROR": {
+    "type": "STRING",
+    "value": "The diet plan can't be loaded right now."
+  },
+  "DIET_PLAN_NO_PLAN": {
+    "type": "STRING",
+    "value": "No diet plan yet."
+  },
+  "DIET_PLAN_SHOWN_ARIA": {
+    "type": "STRING",
+    "value": "Plan shown"
+  },
+  "DIET_PLAN_SHOWN_DRAFT": {
+    "type": "STRING",
+    "value": "Draft"
+  },
+  "DIET_PLAN_SHOWN_PUBLISHED": {
+    "type": "STRING",
+    "value": "Published"
+  },
+  "DIET_PLAN_VERSION_VIEWING": {
+    "type": "STRING",
+    "value": "Version {version}"
+  },
+  "DIET_PLAN_NAME_LABEL": {
+    "type": "STRING",
+    "value": "Plan name"
+  },
+  "DIET_PLAN_NAME_NONE": {
+    "type": "STRING",
+    "value": "Untitled plan"
+  },
+  "DIET_PLAN_START_LABEL": {
+    "type": "STRING",
+    "value": "Start date"
+  },
+  "DIET_PLAN_STATUS_LABEL": {
+    "type": "STRING",
+    "value": "Status"
+  },
+  "DIET_PLAN_STATUS_DRAFT_LINE": {
+    "type": "STRING",
+    "value": "Draft · saved {when}"
+  },
+  "DIET_PLAN_STATUS_DRAFT_LINE_BY": {
+    "type": "STRING",
+    "value": "Draft · saved {when} by {name}"
+  },
+  "DIET_PLAN_STATUS_PUBLISHED_LINE": {
+    "type": "STRING",
+    "value": "Version {version} · published {when}"
+  },
+  "DIET_PLAN_STATUS_PUBLISHED_LINE_BY": {
+    "type": "STRING",
+    "value": "Version {version} · published {when} by {name}"
+  },
+  "DIET_PLAN_STATUS_REPLACED_LINE": {
+    "type": "STRING",
+    "value": "Version {version} · replaced · published {when}"
+  },
+  "DIET_PLAN_TARGETS_TITLE": {
+    "type": "STRING",
+    "value": "Daily targets"
+  },
+  "DIET_PLAN_TARGETS_NONE": {
+    "type": "STRING",
+    "value": "No macro targets saved yet."
+  },
+  "DIET_PLAN_TARGETS_LINE": {
+    "type": "STRING",
+    "value": "{calories} kcal · P {protein} g · C {carbs} g · F {fat} g · Fibre {fibre} g"
+  },
+  "DIET_PLAN_EDIT_TARGETS": {
+    "type": "STRING",
+    "value": "Edit targets"
+  },
+  "DIET_PLAN_DAY_ARIA": {
+    "type": "STRING",
+    "value": "Day of the plan"
+  },
+  "DIET_PLAN_MEAL_SUMMARY": {
+    "type": "STRING",
+    "value": "{planned} of {target} Cal"
+  },
+  "DIET_PLAN_MEAL_SUMMARY_NO_TARGET": {
+    "type": "STRING",
+    "value": "{planned} Cal"
+  },
+  "DIET_PLAN_MEAL_TIME": {
+    "type": "STRING",
+    "value": "at {time}"
+  },
+  "DIET_PLAN_MEAL_EMPTY": {
+    "type": "STRING",
+    "value": "No items yet."
+  },
+  "DIET_PLAN_ITEM": {
+    "type": "STRING",
+    "value": "{food} · {quantity} {measure}"
+  },
+  "DIET_PLAN_ITEM_MACROS": {
+    "type": "STRING",
+    "value": "{calories} Cal · P {protein} g · C {carbs} g · F {fat} g"
+  },
+  "DIET_PLAN_DAY_TOTALS": {
+    "type": "STRING",
+    "value": "Day total: {calories} Cal · P {protein} g · C {carbs} g · F {fat} g · Fibre {fibre} g"
+  },
+  "DIET_PLAN_WARNING_OVER": {
+    "type": "STRING",
+    "value": "This day is {kcal} kcal over the target."
+  },
+  "DIET_PLAN_WARNING_UNDER": {
+    "type": "STRING",
+    "value": "This day is {kcal} kcal under the target."
+  },
+  "DIET_PLAN_VERSIONS_TITLE": {
+    "type": "STRING",
+    "value": "Versions"
+  },
+  "DIET_PLAN_VERSION_LINE": {
+    "type": "STRING",
+    "value": "Version {version} · starts {start} · published {when}"
+  },
+  "DIET_PLAN_VERSION_LINE_BY": {
+    "type": "STRING",
+    "value": "Version {version} · starts {start} · published {when} by {name}"
+  },
+  "DIET_PLAN_VERSION_LIVE": {
+    "type": "STRING",
+    "value": "Live now"
+  },
+  "DIET_PLAN_VERSION_VIEW": {
+    "type": "STRING",
+    "value": "View"
+  },
+  "DIET_PLAN_VERSION_VIEW_ARIA": {
+    "type": "STRING",
+    "value": "View version {version}"
+  },
+  "DIET_PLAN_VERSION_LOAD_ERROR": {
+    "type": "STRING",
+    "value": "That version can't be loaded right now."
   }
 }

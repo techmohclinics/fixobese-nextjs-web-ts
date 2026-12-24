@@ -296,6 +296,10 @@ const OVERRIDES: Record<string, Override> = {
       startsAt: SLOT,
     },
   },
+  "GET /api/diet-plans/[patient]": { params: { patient: "FXO-1" } },
+  "GET /api/diet-plans/[patient]/versions/[id]": {
+    params: { patient: "FXO-1", id: "P-1" },
+  },
   "GET /api/diet-tracking/review": { q: "patient=FXO-1&days=15" },
   "GET /api/diet-tracking/summary": { q: "days=15&page=1&pageSize=20" },
   "GET /api/scheduling/appointment-types": { q: "service=nutritionist" },

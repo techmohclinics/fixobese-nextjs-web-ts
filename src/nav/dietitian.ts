@@ -29,6 +29,7 @@ export const dietitianNav: NavItem[] = [
     id: "diet-plans",
     labelKey: "SHELL_NAV_DIET_PLANS",
     href: "/diet-plans",
+    detailLabelKey: "DIET_PLAN_BREADCRUMB",
     groupKey: "SHELL_NAV_GROUP_NUTRITION",
   },
   {
