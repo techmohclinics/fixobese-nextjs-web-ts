@@ -287,6 +287,8 @@ const OVERRIDES: Record<string, Override> = {
       startsAt: SLOT,
     },
   },
+  "GET /api/diet-tracking/review": { q: "patient=FXO-1&days=15" },
+  "GET /api/diet-tracking/summary": { q: "days=15&page=1&pageSize=20" },
   "GET /api/scheduling/appointment-types": { q: "service=nutritionist" },
   "GET /api/scheduling/free-days": { q: SCHED_Q },
   "GET /api/scheduling/free-slots": { q: `${SCHED_Q}&day=2026-12-21` },

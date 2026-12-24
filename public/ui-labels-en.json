@@ -9262,5 +9262,225 @@
   "ENDO_ACTIVITY_PROGRESS_UNAVAILABLE": {
     "type": "STRING",
     "value": "Progress is not available yet. Completion per plan week and the highest weight per session will show here once the clinic system provides them."
+  },
+  "DIET_HOME_TITLE": {
+    "type": "STRING",
+    "value": "Diet tracking"
+  },
+  "DIET_HOME_SUBTITLE": {
+    "type": "STRING",
+    "value": "How your patients logged their food against their targets. The period ends yesterday."
+  },
+  "DIET_PERIOD_ARIA": {
+    "type": "STRING",
+    "value": "Review period"
+  },
+  "DIET_PERIOD_7": {
+    "type": "STRING",
+    "value": "7 days"
+  },
+  "DIET_PERIOD_15": {
+    "type": "STRING",
+    "value": "15 days"
+  },
+  "DIET_PERIOD_30": {
+    "type": "STRING",
+    "value": "30 days"
+  },
+  "DIET_PERIOD_RANGE": {
+    "type": "STRING",
+    "value": "{start} to {end}"
+  },
+  "DIET_TABLE_CAPTION": {
+    "type": "STRING",
+    "value": "Patients and how they logged over the period"
+  },
+  "DIET_COLUMN_PATIENT": {
+    "type": "STRING",
+    "value": "Patient"
+  },
+  "DIET_COLUMN_DAYS_LOGGED": {
+    "type": "STRING",
+    "value": "Days logged"
+  },
+  "DIET_COLUMN_AVG_CALORIES": {
+    "type": "STRING",
+    "value": "Avg calories"
+  },
+  "DIET_COLUMN_TARGET": {
+    "type": "STRING",
+    "value": "Target"
+  },
+  "DIET_COLUMN_ON_TARGET": {
+    "type": "STRING",
+    "value": "On target"
+  },
+  "DIET_COLUMN_OVER": {
+    "type": "STRING",
+    "value": "Over"
+  },
+  "DIET_COLUMN_PHOTO_LOGS": {
+    "type": "STRING",
+    "value": "Photo logs"
+  },
+  "DIET_COLUMN_FROM_PLAN": {
+    "type": "STRING",
+    "value": "From plan"
+  },
+  "DIET_COLUMN_STATUS": {
+    "type": "STRING",
+    "value": "Status"
+  },
+  "DIET_DAYS_LOGGED_VALUE": {
+    "type": "STRING",
+    "value": "{logged} of {period}"
+  },
+  "DIET_FROM_PLAN_VALUE": {
+    "type": "STRING",
+    "value": "{logged} / {planned}"
+  },
+  "DIET_VALUE_NONE": {
+    "type": "STRING",
+    "value": "—"
+  },
+  "DIET_STATUS_COMMITTED": {
+    "type": "STRING",
+    "value": "Committed"
+  },
+  "DIET_STATUS_PARTLY": {
+    "type": "STRING",
+    "value": "Partly logging"
+  },
+  "DIET_STATUS_NOT_LOGGING": {
+    "type": "STRING",
+    "value": "Not logging"
+  },
+  "DIET_EMPTY": {
+    "type": "STRING",
+    "value": "No patients with a dietitian consult yet."
+  },
+  "DIET_SELECT_PATIENT_ARIA": {
+    "type": "STRING",
+    "value": "Review {patient}"
+  },
+  "DIET_REVIEW_SET_BY": {
+    "type": "STRING",
+    "value": "Personalised target set by {name}"
+  },
+  "DIET_REVIEW_NO_TARGETS": {
+    "type": "STRING",
+    "value": "No targets set yet"
+  },
+  "DIET_REVIEW_SET_TARGETS": {
+    "type": "STRING",
+    "value": "Set targets"
+  },
+  "DIET_REVIEW_NO_CONSULT_ERROR": {
+    "type": "STRING",
+    "value": "This patient hasn't had a dietitian consult."
+  },
+  "DIET_TILE_AVG_CALORIES": {
+    "type": "STRING",
+    "value": "Avg calories"
+  },
+  "DIET_TILE_AVG_PROTEIN": {
+    "type": "STRING",
+    "value": "Avg protein"
+  },
+  "DIET_TILE_ON_TARGET": {
+    "type": "STRING",
+    "value": "Days on target (±10%)"
+  },
+  "DIET_TILE_ON_TARGET_VALUE": {
+    "type": "STRING",
+    "value": "{count} of {logged}"
+  },
+  "DIET_TILE_OVER": {
+    "type": "STRING",
+    "value": "Days over target"
+  },
+  "DIET_TILE_TARGET": {
+    "type": "STRING",
+    "value": "Target {value}"
+  },
+  "DIET_UNIT_KCAL": {
+    "type": "STRING",
+    "value": "kcal"
+  },
+  "DIET_UNIT_GRAM": {
+    "type": "STRING",
+    "value": "g"
+  },
+  "DIET_CHART_CALORIES": {
+    "type": "STRING",
+    "value": "Calories"
+  },
+  "DIET_CHART_PROTEIN": {
+    "type": "STRING",
+    "value": "Protein"
+  },
+  "DIET_CHART_CARBS": {
+    "type": "STRING",
+    "value": "Carbs"
+  },
+  "DIET_CHART_FAT": {
+    "type": "STRING",
+    "value": "Fat"
+  },
+  "DIET_CHART_FIBRE": {
+    "type": "STRING",
+    "value": "Fibre"
+  },
+  "DIET_CHART_AVERAGE": {
+    "type": "STRING",
+    "value": "Average {value} · target {target}"
+  },
+  "DIET_CHART_AVERAGE_NO_TARGET": {
+    "type": "STRING",
+    "value": "Average {value} · no target"
+  },
+  "DIET_DAILY_TITLE": {
+    "type": "STRING",
+    "value": "Daily log"
+  },
+  "DIET_DAILY_CAPTION": {
+    "type": "STRING",
+    "value": "Food logged each day of the period, newest first"
+  },
+  "DIET_DAILY_DATE": {
+    "type": "STRING",
+    "value": "Date"
+  },
+  "DIET_DAILY_ENTRIES": {
+    "type": "STRING",
+    "value": "Entries"
+  },
+  "DIET_DAILY_PHOTOS": {
+    "type": "STRING",
+    "value": "Photos"
+  },
+  "DIET_DAILY_RESULT": {
+    "type": "STRING",
+    "value": "Result"
+  },
+  "DIET_VERDICT_ON_TARGET": {
+    "type": "STRING",
+    "value": "On target"
+  },
+  "DIET_VERDICT_OVER": {
+    "type": "STRING",
+    "value": "Over by {n}"
+  },
+  "DIET_VERDICT_UNDER": {
+    "type": "STRING",
+    "value": "Under"
+  },
+  "DIET_VERDICT_NO_LOG": {
+    "type": "STRING",
+    "value": "No log"
+  },
+  "DIET_VERDICT_NO_TARGET": {
+    "type": "STRING",
+    "value": "No target"
   }
 }
