@@ -13,7 +13,7 @@ import { getNavigation, routeAccessFor } from "@/nav";
  * menu items do not exist for this role, the ERP's refusals reach the browser as a generic 403
  * or 404 (never a success, never the ERP's wording), "not yours" looks like "does not exist",
  * and nothing offers an undo of an attended visit. The matrix itself is in
- * `docs/tasks/04-dietitian/d6-masters-and-notifications/DIETITIAN-PERMISSION-MATRIX.md`.
+ * `docs/tasks/04-dietitian/d6-masters-and-notifications/dietitian_permission_matrix.md`.
  */
 const DIET = [
   "prescription.view",
