@@ -65,3 +65,7 @@
 | TC-DIE-029-06 | Authz | P1 | Attended visit | Try to revert status | 403 | AC-6 |
 | TC-DIE-029-07 | API | P1 | Denied attempts above | Check audit | Entries with user, role, action, record, ISO timestamp | AC-7 |
 | TC-DIE-029-08 | Manual | P2 | Finance terms | Search UI for payment/billing/package features | None present | AC-1 |
+
+## Progress (2026-12-24)
+- Built: `src/lib/dietitian-permissions.test.ts` (TC-DIE-029-01 to 06, 08, 09) and the matrix document [DIETITIAN-PERMISSION-MATRIX.md](DIETITIAN-PERMISSION-MATRIX.md). It proves 15 'No' writes come back as a generic 403 with none of the ERP's wording, the nine 'Yes' writes reach the ERP and succeed, an out-of-scope patient looks the same as an unknown one (on reads and on the plan and target writes), other roles' screens are closed and absent from the menu, no finance or package item exists in the menu, there is no undo or delete route for an attended visit or a diet plan, and a missing session gives 401 with no data.
+- Not covered here: TC-DIE-029-03 for a deactivated dietitian and TC-DIE-029-07 (audit rows for denied writes) are the ERP's. They need the real ERP.

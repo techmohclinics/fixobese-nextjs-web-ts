@@ -52,3 +52,8 @@
 | TC-DIE-030-08 | E2E | P1 | Events | Journey H | Rows, navigation, read state | AC-8 |
 | TC-DIE-030-09 | A11y | P2 | All screens | axe scan | No serious violations | AC-1..8 |
 | TC-DIE-030-10 | E2E | P2 | CI | Run suite twice (mock and nightly) | Stable, artefacts stored | AC-9 |
+
+## Status (2026-12-24)
+- Not started. These are Playwright journeys against a seeded ERP (Raj Chauhan, clinics A and B, patients FXO-0042, 0043, 0099, 0100) and a mock Bon Happetee, as the card says, and none of that environment exists. The e2e folder holds only a sign-in smoke test, and running the suite in CI is DevOps's work (not ours).
+- Most steps of journeys A to G are already proved piece by piece in component and route tests (DIE-003 to 027, DIE-029). What only a real run can prove is the whole flow: sign-in, the effective-dating of targets, the patient-app side effects, activity and audit rows, and the notification events (journey H also needs DIE-028, an ERP gap).
+- Needs from the team: a dev ERP login for the portal with seeded patients, or a mock server for the ERP's methods, and a decision on whether the journeys run against dev ERP or a mock.
