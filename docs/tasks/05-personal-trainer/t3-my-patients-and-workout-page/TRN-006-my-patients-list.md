@@ -6,7 +6,7 @@
 | Portal | Personal trainer |
 | Type | Feature |
 | Priority | P0 |
-| Initial status | BACKLOG |
+| Initial status | IN PROGRESS |
 | Blocked by | none |
 | Depends on | TRN-002, TRN-027, TRN-030, FND-013 (list conventions) |
 | FRD reference | Gym_Trainer.txt 3; DEVELOPMENT_PLAN 5.C.2, 5.C.9 |
@@ -94,3 +94,8 @@
 | TC-TRN-006-14 | E2E | P1 | Viewports 375 and 768 | Open, use filter sheet | Cards; sheet works; targets >= 44 px | AC-12 |
 | TC-TRN-006-15 | A11y | P2 | Screen reader | Read a row | Status read as text; bars have alt text | AC-4, AC-6 |
 | TC-TRN-006-LBL | Unit | P1 | none | Label check | Keys exist | all |
+
+## Progress (2026-12-24)
+- Built: My patients for the Personal trainer (`/patients` shows it when the person's portal is Personal trainer; every other role keeps the shared list). It uses the ERP's `portal.trainer.trainer_patients` (capability `trainer_home.view`): Patient (name, age, gender, ID), Current plan ("Strength foundation · 6 Oct – 2 Nov", "Draft plan" when only a draft exists, a Draft chip beside a running plan, "No plan"), Week ("Week 3 of 4" or a dash), Last 7 days (seven bars named done / partly done / not done / rest day, the percentage, and a text alternative), Last activity ("29 Oct, 11:20 AM", read as the clinic time the ERP gives, never converted), Status as a text badge (Active green, Ending soon amber, Finished grey, No plan red), and Open and Create plan (Create plan only where the ERP says no plan runs). The ERP does the searching (name, mobile, patient ID), the plan-status filter and the paging (20, 100, 500, 2500); the filter and the search are kept in the address. Empty, no-match (with Clear filters), loading and error with Try again. Tests TC-TRN-006-02, 04, 05, 07, 09, 10, 11, 16, 20, 21, 30 to 32.
+- Not built, and why: the **Session this week** toggle (the ERP says sessions are not built, ERP question 50). **Create plan** opens the patient's Activity tab for now, because the trainer's plan builder is TRN-014. The phone filter sheet is not built (the filter is one dropdown that fits a phone); the table scrolls sideways on a phone rather than turning into cards.
+- Not checked in a browser or against the real ERP.
