@@ -63,3 +63,6 @@
 | TC-DIE-023-07 | E2E | P1 | Slot times differ | Copy day | Target slot times unchanged | AC-7 |
 | TC-DIE-023-08 | E2E | P1 | Copy then reload without save | Reload | Plan unchanged; after Save draft persists | AC-8 |
 | TC-DIE-023-LBL | Component | P1 | keys | Label check | Pass | all |
+
+## Progress (2026-12-24, step 3: copy and publish)
+- Copy day to… and Copy meal to… built on the saved draft (the ERP copies the saved draft, so they are offered when the draft is shown, not while editing). Copy day replaces the ticked days and is offered only when Same every day is off; Copy meal adds the meal's foods after the foods already in each ticked meal (15 at most). Each copy is one ERP call with its own Idempotency-Key. Tests TC-DIE-023-20, 21, 30, 31. Not checked in a browser or against the real ERP.

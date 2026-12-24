@@ -86,3 +86,6 @@
 
 ## Progress (2026-12-24, step 2: the builder)
 - Save draft built: sends the whole plan (unchanged foods by row with their note, new or changed foods by food, measure and quantity), with an Idempotency-Key that stays the same only for a retry of the same save; the Saved message shows only after the ERP answers, and a failed save keeps every edit. The ERP has no conflict check (last save wins). Still to build: Publish and the Save macro targets first rule, plus Copy day and Copy meal (DIE-023). Tests TC-DIE-024-10 to 12, 20 to 22, 30 to 33. Not checked in a browser or against the real ERP.
+
+## Progress (2026-12-24, step 3: copy and publish)
+- Publish built (with DIE-025): a confirmation says when it goes live and that the patient is told; one request with an Idempotency-Key; Publish is off, with a reason, when the patient has no macro targets; the ERP's refusals (consult, targets, past start date, a day with no food) show one generic message. Draft, copy and publish are now all built. Tests TC-DIE-025-20, 21, 30 to 32. Not checked in a browser or against the real ERP.

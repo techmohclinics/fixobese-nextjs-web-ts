@@ -58,3 +58,6 @@
 
 ## Progress (2026-12-24, step 1 of the diet plan work)
 - Read side built as three routes: `/api/diet-plans`, `/api/diet-plans/<patient>` and `/api/diet-plans/<patient>/versions/<id>`, with zod mapping in `src/lib/diet-plans/types.ts`. Version list shows the live one and opens an old version read only. Still to build: save draft, copy day, copy meal, portion, publish, and the food search (the Bon Happetee side is the ERP's foods endpoints, a console provider with test foods for now). Tests TC-DIE-025-10 to 13. Not checked in a browser or against the real ERP.
+
+## Progress (2026-12-24, step 3: copy and publish)
+- Publish and the draft/published display are built; the versions list was built in step 1. Not built: any change to the live-version rule (the ERP decides it). Not checked in a browser or against the real ERP.
