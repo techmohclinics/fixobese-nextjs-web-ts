@@ -21,6 +21,7 @@ vi.mock("next/link", () => ({
     </a>
   ),
 }));
+vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn() }) }));
 const request = vi.fn();
 vi.mock("@/lib/api/client", async (orig) => ({
   ...(await orig<object>()),

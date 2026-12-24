@@ -300,6 +300,19 @@ const OVERRIDES: Record<string, Override> = {
   "GET /api/diet-plans/[patient]/versions/[id]": {
     params: { patient: "FXO-1", id: "P-1" },
   },
+  "POST /api/diet-plans/[patient]/draft": {
+    params: { patient: "FXO-1" },
+    body: {
+      plan_name: null,
+      start_date: "2026-12-30",
+      same_every_day: true,
+      meal_times: null,
+      days: [{ day: "all", meals: [] }],
+    },
+  },
+  "GET /api/foods/[id]": { params: { id: "F1" } },
+  "GET /api/foods/portion": { q: "id=F1&measure=plate&quantity=1" },
+  "GET /api/foods/search": { q: "q=poha&page=1" },
   "GET /api/diet-tracking/review": { q: "patient=FXO-1&days=15" },
   "GET /api/diet-tracking/summary": { q: "days=15&page=1&pageSize=20" },
   "GET /api/scheduling/appointment-types": { q: "service=nutritionist" },

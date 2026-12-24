@@ -127,6 +127,19 @@ export function clinicDateIso(
   return `${y}-${m}-${d}`;
 }
 
+/** Today as a clinic day, `YYYY-MM-DD`, in the clinic timezone. */
+export function clinicToday(
+  now: Date = new Date(),
+  timeZone = CLINIC_TIMEZONE,
+) {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(now);
+}
+
 /** The clinic-local time of an instant as `HH:MM` (24-hour). */
 export function clinicTimeHm(
   instant: Date | string,

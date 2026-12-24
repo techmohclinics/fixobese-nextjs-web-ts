@@ -9914,5 +9914,201 @@
   "DIET_PLAN_VERSION_LOAD_ERROR": {
     "type": "STRING",
     "value": "That version can't be loaded right now."
+  },
+  "DIET_PLAN_EDIT_BUTTON": {
+    "type": "STRING",
+    "value": "Edit plan"
+  },
+  "DIET_PLAN_CREATE_BUTTON": {
+    "type": "STRING",
+    "value": "Create plan"
+  },
+  "DIET_PLAN_SAVE_DRAFT": {
+    "type": "STRING",
+    "value": "Save draft"
+  },
+  "DIET_PLAN_CANCEL_EDIT": {
+    "type": "STRING",
+    "value": "Cancel"
+  },
+  "DIET_PLAN_SAVED_TOAST": {
+    "type": "STRING",
+    "value": "Draft saved"
+  },
+  "DIET_PLAN_SAVE_ERROR": {
+    "type": "STRING",
+    "value": "The draft could not be saved. Try again."
+  },
+  "DIET_PLAN_SAVE_BLOCKED": {
+    "type": "STRING",
+    "value": "Fix the highlighted fields first."
+  },
+  "DIET_PLAN_NAME_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "For example 1,800 kcal vegetarian — weeks 1–4"
+  },
+  "DIET_PLAN_NAME_LONG_ERROR": {
+    "type": "STRING",
+    "value": "Plan name can be at most 60 characters."
+  },
+  "DIET_PLAN_START_REQUIRED_ERROR": {
+    "type": "STRING",
+    "value": "Choose a start date."
+  },
+  "DIET_PLAN_START_PAST_ERROR": {
+    "type": "STRING",
+    "value": "Start date cannot be in the past."
+  },
+  "DIET_PLAN_START_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "Start date"
+  },
+  "DIET_PLAN_TIME_LABEL": {
+    "type": "STRING",
+    "value": "Time for {meal}"
+  },
+  "DIET_PLAN_TIME_ERROR": {
+    "type": "STRING",
+    "value": "Enter a time as HH:MM."
+  },
+  "DIET_PLAN_SAME_EVERY_DAY": {
+    "type": "STRING",
+    "value": "Same every day"
+  },
+  "DIET_PLAN_JOIN_TITLE": {
+    "type": "STRING",
+    "value": "Use Monday's plan for every day?"
+  },
+  "DIET_PLAN_JOIN_BODY": {
+    "type": "STRING",
+    "value": "Other days will be replaced."
+  },
+  "DIET_PLAN_JOIN_CONFIRM": {
+    "type": "STRING",
+    "value": "Use Monday's plan"
+  },
+  "DIET_PLAN_ADD_FOOD": {
+    "type": "STRING",
+    "value": "Add food"
+  },
+  "DIET_PLAN_ADD_FOOD_ARIA": {
+    "type": "STRING",
+    "value": "Add food to {meal}"
+  },
+  "DIET_PLAN_CHANGE_ARIA": {
+    "type": "STRING",
+    "value": "Change {food}"
+  },
+  "DIET_PLAN_REMOVE_ARIA": {
+    "type": "STRING",
+    "value": "Remove {food}"
+  },
+  "DIET_PLAN_CHANGE": {
+    "type": "STRING",
+    "value": "Change"
+  },
+  "DIET_PLAN_REMOVE": {
+    "type": "STRING",
+    "value": "Remove"
+  },
+  "DIET_PLAN_MEAL_FULL": {
+    "type": "STRING",
+    "value": "A meal can have up to 15 foods."
+  },
+  "DIET_PLAN_UNSAVED": {
+    "type": "STRING",
+    "value": "You have unsaved changes."
+  },
+  "DIET_PLAN_DISCARD_BODY": {
+    "type": "STRING",
+    "value": "The changes to this plan have not been saved."
+  },
+  "DIET_PLAN_SLOTS_ERROR": {
+    "type": "STRING",
+    "value": "The meal slots could not be loaded, so the plan can't be built right now."
+  },
+  "DIET_FOOD_TITLE_ADD": {
+    "type": "STRING",
+    "value": "Add a food to {meal}"
+  },
+  "DIET_FOOD_TITLE_CHANGE": {
+    "type": "STRING",
+    "value": "Change {food}"
+  },
+  "DIET_FOOD_SEARCH_LABEL": {
+    "type": "STRING",
+    "value": "Search foods"
+  },
+  "DIET_FOOD_SEARCH_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "Type at least 2 letters"
+  },
+  "DIET_FOOD_RESULT": {
+    "type": "STRING",
+    "value": "{name} · {calories} kcal per {measure}"
+  },
+  "DIET_FOOD_NO_RESULTS": {
+    "type": "STRING",
+    "value": "No foods found."
+  },
+  "DIET_FOOD_UNAVAILABLE": {
+    "type": "STRING",
+    "value": "Food search isn't available right now. Try again in a moment."
+  },
+  "DIET_FOOD_LOAD_ERROR": {
+    "type": "STRING",
+    "value": "This food can't be loaded right now."
+  },
+  "DIET_FOOD_QUANTITY_LABEL": {
+    "type": "STRING",
+    "value": "Quantity"
+  },
+  "DIET_FOOD_QUANTITY_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "For example 1.5"
+  },
+  "DIET_FOOD_QUANTITY_ERROR": {
+    "type": "STRING",
+    "value": "Enter a quantity more than 0, up to 1000, with at most 2 decimals."
+  },
+  "DIET_FOOD_MEASURE_LABEL": {
+    "type": "STRING",
+    "value": "Measure"
+  },
+  "DIET_FOOD_NOTE_LABEL": {
+    "type": "STRING",
+    "value": "Note (optional)"
+  },
+  "DIET_FOOD_NOTE_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "For example without oil"
+  },
+  "DIET_FOOD_NOTE_LONG_ERROR": {
+    "type": "STRING",
+    "value": "A note can be at most 100 characters."
+  },
+  "DIET_FOOD_PREVIEW": {
+    "type": "STRING",
+    "value": "{calories} Cal · P {protein} g · C {carbs} g · F {fat} g · Fibre {fibre} g"
+  },
+  "DIET_FOOD_PREVIEW_LOADING": {
+    "type": "STRING",
+    "value": "Working out calories…"
+  },
+  "DIET_FOOD_PREVIEW_ERROR": {
+    "type": "STRING",
+    "value": "The calories can't be worked out right now."
+  },
+  "DIET_FOOD_ADD_BUTTON": {
+    "type": "STRING",
+    "value": "Add to meal"
+  },
+  "DIET_FOOD_UPDATE_BUTTON": {
+    "type": "STRING",
+    "value": "Update food"
+  },
+  "DIET_FOOD_BACK_BUTTON": {
+    "type": "STRING",
+    "value": "Search again"
   }
 }

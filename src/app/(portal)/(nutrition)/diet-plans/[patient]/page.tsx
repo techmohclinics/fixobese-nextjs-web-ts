@@ -1,3 +1,4 @@
+import { can } from "@/lib/auth/session";
 import RouteGate from "@/components/shell/route-gate";
 import DietPlanScreen from "@/components/diet-plans/diet-plan-screen";
 
@@ -10,7 +11,12 @@ export default async function Page({
   const { patient } = await params;
   return (
     <RouteGate route="/diet-plans/[patient]">
-      <DietPlanScreen patientId={decodeURIComponent(patient)} />
+      {({ me }) => (
+        <DietPlanScreen
+          canEdit={can(me, "diet_plan.edit")}
+          patientId={decodeURIComponent(patient)}
+        />
+      )}
     </RouteGate>
   );
 }
