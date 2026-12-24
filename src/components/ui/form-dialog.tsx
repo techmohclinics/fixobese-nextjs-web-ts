@@ -33,6 +33,12 @@ type FormDialogProps = {
   onSave: () => Promise<void>;
   /** Send the delete (edit mode). Confirmed first via the confirmation dialog. */
   onDelete?: () => Promise<void>;
+  /** True when the fields differ from what the dialog opened with: closing then asks to discard (opt-in). */
+  dirty?: boolean;
+  /** The text of the discard question (with `dirty`). */
+  discardMessageKey?: PlainUiLabelKey;
+  /** Replaces the generic delete confirmation text (opt-in). */
+  deleteMessageKey?: PlainUiLabelKey;
   /** Called after a successful save or delete, after the dialog closes. */
   onDone?: () => void;
 };
@@ -44,6 +50,9 @@ type FormDialogProps = {
  */
 export default function FormDialog({
   children,
+  deleteMessageKey,
+  dirty = false,
+  discardMessageKey = "DIET_TEMPLATE_DISCARD_BODY",
   mode,
   onDelete,
   onDone,
@@ -70,6 +79,21 @@ export default function FormDialog({
     setErrors({});
     setFormError(null);
     onOpenChange(false);
+  }
+
+  /** Cancel, the close icon and Esc: with unsaved edits, ask before throwing them away. */
+  async function requestClose() {
+    if (busy) return;
+    if (dirty) {
+      const answer = await confirm({
+        confirmKey: "DIET_MACRO_DISCARD_CONFIRM",
+        destructive: true,
+        messageKey: discardMessageKey,
+        titleKey: "DIET_MACRO_DISCARD_TITLE",
+      });
+      if (answer !== "confirmed") return;
+    }
+    close();
   }
 
   function fail(error: unknown) {
@@ -122,7 +146,7 @@ export default function FormDialog({
     const answer = await confirm({
       confirmKey: "COMMON_BUTTON_DELETE",
       destructive: true,
-      messageKey: "COMMON_DELETE_CONFIRM_BODY",
+      messageKey: deleteMessageKey ?? "COMMON_DELETE_CONFIRM_BODY",
       titleKey: "COMMON_DELETE_CONFIRM_TITLE",
     });
     if (answer === "confirmed") await run(onDelete);
@@ -144,7 +168,7 @@ export default function FormDialog({
           <LabelButton
             disabled={busy}
             labelKey="COMMON_BUTTON_CANCEL"
-            onClick={close}
+            onClick={() => void requestClose()}
             variant="outline"
           />
           <LabelButton
@@ -155,7 +179,7 @@ export default function FormDialog({
           />
         </>
       }
-      onOpenChange={(next) => (next ? onOpenChange(true) : close())}
+      onOpenChange={(next) => (next ? onOpenChange(true) : void requestClose())}
       open={open}
       title={getUiLabel(titleKey)}
     >

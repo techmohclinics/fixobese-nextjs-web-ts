@@ -10230,5 +10230,13 @@
   "DIET_DETAILS_PLAN_LOAD_ERROR": {
     "type": "STRING",
     "value": "The diet plan could not be loaded."
+  },
+  "DIET_TEMPLATE_DELETE_CONFIRM_BODY": {
+    "type": "STRING",
+    "value": "Targets already saved for patients will not change."
+  },
+  "DIET_TEMPLATE_DISCARD_BODY": {
+    "type": "STRING",
+    "value": "The changes you made to this template have not been saved."
   }
 }

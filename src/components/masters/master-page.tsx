@@ -54,6 +54,10 @@ type Props<Row extends Base, Draft, Options> = {
   now?: () => Date;
   /** False for records that are never deleted, only made Inactive (packages). Default true. */
   canDelete?: boolean;
+  /** Ask before discarding edits when the dialog is closed (opt-in). */
+  confirmDiscard?: boolean;
+  /** Replaces the generic delete confirmation text (opt-in). */
+  deleteMessageKey?: PlainUiLabelKey;
   /** Drops the ID column when the name already is the ID (exercises, body parts, focus). */
   hideIdColumn?: boolean;
   /** Filters above the list; `filter` narrows the rows they describe (the ERP sends everything). */
@@ -77,6 +81,8 @@ export default function MasterPage<Row extends Base, Draft, Options>({
   labels,
   now = () => new Date(),
   canDelete = true,
+  confirmDiscard = false,
+  deleteMessageKey,
   filter,
   hideIdColumn = false,
   select,
@@ -93,6 +99,7 @@ export default function MasterPage<Row extends Base, Draft, Options>({
   const [editing, setEditing] = useState<Row | null>(null);
   const [open, setOpen] = useState(false);
   const [draft, setDraftState] = useState<Draft>(emptyDraft);
+  const [opened, setOpened] = useState(() => JSON.stringify(emptyDraft));
 
   const load = useCallback(async () => {
     try {
@@ -138,7 +145,9 @@ export default function MasterPage<Row extends Base, Draft, Options>({
 
   const openDialog = (row: Row | null) => {
     setEditing(row);
-    setDraftState(row ? toDraft(row) : emptyDraft);
+    const start = row ? toDraft(row) : emptyDraft;
+    setDraftState(start);
+    setOpened(JSON.stringify(start));
     setOpen(true);
   };
 
@@ -175,6 +184,8 @@ export default function MasterPage<Row extends Base, Draft, Options>({
         rows={filter ? rows.filter(filter) : rows}
       />
       <FormDialog
+        deleteMessageKey={deleteMessageKey}
+        dirty={confirmDiscard && JSON.stringify(draft) !== opened}
         mode={editing ? "edit" : "add"}
         onDelete={
           editing && canDelete

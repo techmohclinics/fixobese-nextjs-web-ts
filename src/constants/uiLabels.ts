@@ -2761,6 +2761,8 @@ export const UI_LABEL = {
   DIET_DETAILS_PLAN_OPEN_DISABLED_HINT: "Book a dietitian consult first to build a diet plan.",
   DIET_DETAILS_TARGETS_BUTTON: "Adjust plan",
   DIET_DETAILS_PLAN_LOAD_ERROR: "The diet plan could not be loaded.",
+  DIET_TEMPLATE_DELETE_CONFIRM_BODY: "Targets already saved for patients will not change.",
+  DIET_TEMPLATE_DISCARD_BODY: "The changes you made to this template have not been saved.",
 } as const;
 
 export type UiLabelKey = keyof typeof UI_LABEL;

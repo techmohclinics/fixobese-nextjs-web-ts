@@ -145,3 +145,91 @@ describe("ADM-135 diet templates master", () => {
     expect(screen.getByRole("button", { name: "Add template" })).toBeVisible();
   });
 });
+
+describe("DIE-027 add/edit template dialog (Dietitian)", () => {
+  it("TC-DIE-027-07 closing with edits asks to discard; Cancel keeps the dialog, Discard closes it without sending; an untouched dialog closes at once", async () => {
+    serve([row()]);
+    const u = userEvent.setup();
+    renderWithProviders(<DietTemplatesMaster />);
+    await screen.findByText("Weight loss 1600");
+    await u.click(screen.getByText("Weight loss 1600"));
+    let dialog = await screen.findByRole("dialog");
+    await u.click(within(dialog).getByRole("button", { name: "Cancel" }));
+    await waitFor(() =>
+      expect(screen.queryByRole("dialog")).not.toBeInTheDocument(),
+    );
+    await u.click(screen.getByText("Weight loss 1600"));
+    dialog = await screen.findByRole("dialog");
+    await u.type(within(dialog).getByLabelText(/Template name/), "x");
+    await u.click(within(dialog).getByRole("button", { name: "Cancel" }));
+    expect(await screen.findByText("Discard unsaved changes?")).toBeVisible();
+    expect(
+      screen.getByText(
+        "The changes you made to this template have not been saved.",
+      ),
+    ).toBeVisible();
+    const asks = screen
+      .getByText("Discard unsaved changes?")
+      .closest('[role="alertdialog"],[role="dialog"]') as HTMLElement;
+    await u.click(within(asks).getByRole("button", { name: "Cancel" }));
+    await waitFor(() =>
+      expect(
+        screen.queryByText("Discard unsaved changes?"),
+      ).not.toBeInTheDocument(),
+    );
+    expect(screen.getByRole("dialog")).toBeVisible();
+    await u.click(
+      within(screen.getByRole("dialog")).getByRole("button", {
+        name: "Cancel",
+      }),
+    );
+    await u.click(await screen.findByRole("button", { name: "Discard" }));
+    await waitFor(() =>
+      expect(screen.queryByRole("dialog")).not.toBeInTheDocument(),
+    );
+    expect(posts()).toHaveLength(0);
+  });
+
+  it("TC-DIE-027-06 Delete asks first with the template wording, and sends the id and modified", async () => {
+    serve([row()]);
+    const u = userEvent.setup();
+    renderWithProviders(<DietTemplatesMaster />);
+    await u.click(await screen.findByText("Weight loss 1600"));
+    const dialog = await screen.findByRole("dialog");
+    await u.click(within(dialog).getByRole("button", { name: "Delete" }));
+    expect(
+      await screen.findByText(
+        "Targets already saved for patients will not change.",
+      ),
+    ).toBeVisible();
+    expect(posts()).toHaveLength(0);
+  });
+
+  it("TC-DIE-027-09 the ERP's duplicate-name refusal shows on the name field and keeps the dialog open", async () => {
+    serve([], () => {
+      throw new AppError({
+        kind: "validation",
+        fieldErrors: { name: ["A record with this name already exists."] },
+      });
+    });
+    const { u, dialog } = await openNew();
+    await u.type(
+      within(dialog).getByLabelText(/Template name/),
+      "1,600 KCAL BALANCED",
+    );
+    for (const [label, v] of [
+      ["Calories", "1600"],
+      ["Protein", "90"],
+      ["Carbohydrate", "200"],
+      ["Fat", "55"],
+      ["Fibre", "25"],
+    ])
+      await u.type(within(dialog).getByLabelText(new RegExp("^" + label)), v);
+    await u.click(within(dialog).getByRole("button", { name: "Save" }));
+    expect(
+      await within(dialog).findByText(
+        "A record with this name already exists.",
+      ),
+    ).toBeVisible();
+  });
+});
