@@ -14,6 +14,7 @@ export default async function Page({
       {({ me }) => (
         <DietPlanScreen
           canEdit={can(me, "diet_plan.edit")}
+          canPublish={can(me, "diet_plan.publish")}
           patientId={decodeURIComponent(patient)}
         />
       )}

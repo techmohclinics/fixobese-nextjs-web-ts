@@ -292,4 +292,137 @@ describe("DIE-024 / DIE-021 draft and food routes", () => {
     const res = (await GET(new Request("https://p.test/x?q=poha"))) as Response;
     expect(res.status).toBe(503);
   });
+  it("TC-DIE-025-20 publish forwards the patient with the key, needs the key, and an out-of-scope patient is 404", async () => {
+    let sent: unknown = null;
+    let key: string | null = null;
+    server.use(
+      http.post(`${V1}portal.diet_plans.publish`, async ({ request }) => {
+        const b = (await request.json()) as { patient: string };
+        if (b.patient === "FXO-9")
+          return HttpResponse.json(
+            { error: { code: "OUT_OF_SCOPE", message: "no" } },
+            { status: 403 },
+          );
+        sent = b;
+        key = request.headers.get("Idempotency-Key");
+        return HttpResponse.json({ data: builderAnswer });
+      }),
+    );
+    const { POST } =
+      await import("@/app/api/diet-plans/[patient]/publish/route");
+    expect(
+      ((await POST(post({}, null), ctx({ patient: "FXO-1" }))) as Response)
+        .status,
+    ).toBe(400);
+    const ok = (await POST(post({}), ctx({ patient: "FXO-1" }))) as Response;
+    expect(sent).toEqual({ patient: "FXO-1" });
+    expect(key).toBe("k-1");
+    expect((await ok.json()).data).toMatchObject({ hadConsult: true });
+    expect(
+      ((await POST(post({}), ctx({ patient: "FXO-9" }))) as Response).status,
+    ).toBe(404);
+  });
+
+  it("TC-DIE-025-21 a publish the ERP refuses (no targets, past start date, empty day) comes back as 422, not a success", async () => {
+    server.use(
+      http.post(`${V1}portal.diet_plans.publish`, () =>
+        HttpResponse.json(
+          {
+            error: {
+              code: "VALIDATION_ERROR",
+              message: "Save macro targets first.",
+              details: { fields: { patient: "x" } },
+            },
+          },
+          { status: 422 },
+        ),
+      ),
+    );
+    const { POST } =
+      await import("@/app/api/diet-plans/[patient]/publish/route");
+    expect(
+      ((await POST(post({}), ctx({ patient: "FXO-1" }))) as Response).status,
+    ).toBe(422);
+  });
+
+  it("TC-DIE-023-20 copy day sends from_day and to_days; a day twice over the limit, an unknown weekday, or no target is refused before the ERP", async () => {
+    let sent: unknown = null;
+    let called = 0;
+    server.use(
+      http.post(`${V1}portal.diet_plans.copy_day`, async ({ request }) => {
+        called += 1;
+        sent = await request.json();
+        return HttpResponse.json({ data: builderAnswer });
+      }),
+    );
+    const { POST } =
+      await import("@/app/api/diet-plans/[patient]/copy-day/route");
+    const ok = (await POST(
+      post({ from_day: "mon", to_days: ["tue", "wed"] }),
+      ctx({ patient: "FXO-1" }),
+    )) as Response;
+    expect(ok.status).toBe(200);
+    expect(sent).toEqual({
+      patient: "FXO-1",
+      from_day: "mon",
+      to_days: ["tue", "wed"],
+    });
+    for (const bad of [
+      { from_day: "all", to_days: ["tue"] },
+      { from_day: "mon", to_days: [] },
+      {
+        from_day: "mon",
+        to_days: ["tue", "wed", "thu", "fri", "sat", "sun", "mon"],
+      },
+    ])
+      expect(
+        ((await POST(post(bad), ctx({ patient: "FXO-1" }))) as Response).status,
+      ).toBe(422);
+    expect(
+      (
+        (await POST(
+          post({ from_day: "mon", to_days: ["tue"] }, null),
+          ctx({ patient: "FXO-1" }),
+        )) as Response
+      ).status,
+    ).toBe(400);
+    expect(called).toBe(1);
+  });
+
+  it("TC-DIE-023-21 copy meal sends the source and its places, and refuses an empty list or an unknown day", async () => {
+    let sent: unknown = null;
+    server.use(
+      http.post(`${V1}portal.diet_plans.copy_meal`, async ({ request }) => {
+        sent = await request.json();
+        return HttpResponse.json({ data: builderAnswer });
+      }),
+    );
+    const { POST } =
+      await import("@/app/api/diet-plans/[patient]/copy-meal/route");
+    const b = {
+      day: "all",
+      meal: "breakfast",
+      to: [{ day: "all", meal: "lunch" }],
+    };
+    expect(
+      ((await POST(post(b), ctx({ patient: "FXO-1" }))) as Response).status,
+    ).toBe(200);
+    expect(sent).toEqual({ patient: "FXO-1", ...b });
+    expect(
+      (
+        (await POST(
+          post({ ...b, to: [] }),
+          ctx({ patient: "FXO-1" }),
+        )) as Response
+      ).status,
+    ).toBe(422);
+    expect(
+      (
+        (await POST(
+          post({ ...b, day: "someday" }),
+          ctx({ patient: "FXO-1" }),
+        )) as Response
+      ).status,
+    ).toBe(422);
+  });
 });

@@ -300,6 +300,19 @@ const OVERRIDES: Record<string, Override> = {
   "GET /api/diet-plans/[patient]/versions/[id]": {
     params: { patient: "FXO-1", id: "P-1" },
   },
+  "POST /api/diet-plans/[patient]/copy-day": {
+    params: { patient: "FXO-1" },
+    body: { from_day: "mon", to_days: ["tue"] },
+  },
+  "POST /api/diet-plans/[patient]/copy-meal": {
+    params: { patient: "FXO-1" },
+    body: {
+      day: "all",
+      meal: "breakfast",
+      to: [{ day: "all", meal: "lunch" }],
+    },
+  },
+  "POST /api/diet-plans/[patient]/publish": { params: { patient: "FXO-1" } },
   "POST /api/diet-plans/[patient]/draft": {
     params: { patient: "FXO-1" },
     body: {

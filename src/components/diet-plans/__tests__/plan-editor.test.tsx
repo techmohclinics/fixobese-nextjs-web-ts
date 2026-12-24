@@ -482,4 +482,176 @@ describe("DIE-019 to DIE-024 plan builder", () => {
       screen.queryByRole("button", { name: "Save draft" }),
     ).not.toBeInTheDocument();
   });
+  describe("DIE-023 / DIE-025 publish and copy", () => {
+    const withDraft = (over: object = {}) =>
+      builder({
+        draft: plan({
+          id: "D-1",
+          version: null,
+          status: "Draft",
+          name: "Draft plan",
+          publishedAt: null,
+          publishedBy: null,
+          days: [day("mon", 570), day("tue", 570)],
+          sameEveryDay: false,
+        }),
+        ...over,
+      });
+
+    it("TC-DIE-025-30 Publish asks first, then sends one request and shows the published plan", async () => {
+      request.mockImplementation(
+        async (url: string, opts?: { method?: string }) => {
+          if (url === "/api/diet-plans") return { data: { rows: [] } };
+          if (url.endsWith("/publish") && opts?.method === "POST")
+            return { data: builder() };
+          return { data: withDraft() };
+        },
+      );
+      renderWithProviders(
+        <DietPlanScreen canEdit canPublish patientId="FXO-1" />,
+      );
+      await userEvent.click(
+        await screen.findByRole("button", { name: "Publish" }),
+      );
+      expect(await screen.findByText("Publish this plan?")).toBeInTheDocument();
+      expect(posts()).toHaveLength(0);
+      await userEvent.click(
+        screen.getByRole("button", { name: "Publish plan" }),
+      );
+      await waitFor(() => expect(posts()).toHaveLength(1));
+      const [url, o] = posts()[0] as [
+        string,
+        { headers: Record<string, string> },
+      ];
+      expect(url).toBe("/api/diet-plans/FXO-1/publish");
+      expect(o.headers["Idempotency-Key"]).toBeTruthy();
+      expect(await screen.findByText("Veg plan")).toBeInTheDocument();
+      expect(
+        screen.queryByRole("button", { name: "Publish" }),
+      ).not.toBeInTheDocument();
+    });
+
+    it("TC-DIE-025-31 Publish is off without macro targets and says why; it is not offered to someone who cannot publish", async () => {
+      request.mockImplementation(async () => ({
+        data: withDraft({ targets: null }),
+      }));
+      renderWithProviders(
+        <DietPlanScreen canEdit canPublish patientId="FXO-1" />,
+      );
+      expect(
+        await screen.findByRole("button", { name: "Publish" }),
+      ).toBeDisabled();
+      expect(
+        screen.getByText("Save macro targets before publishing."),
+      ).toBeInTheDocument();
+      cleanup();
+      request.mockImplementation(async () => ({ data: withDraft() }));
+      renderWithProviders(<DietPlanScreen canEdit patientId="FXO-1" />);
+      await screen.findByText("Draft plan");
+      expect(
+        screen.queryByRole("button", { name: "Publish" }),
+      ).not.toBeInTheDocument();
+    });
+
+    it("TC-DIE-025-32 a refused publish shows an error in the dialog and keeps the draft", async () => {
+      request.mockImplementation(
+        async (url: string, opts?: { method?: string }) => {
+          if (url === "/api/diet-plans") return { data: { rows: [] } };
+          if (opts?.method === "POST")
+            throw new AppError({
+              kind: "validation",
+              code: "validation_error",
+              status: 422,
+            });
+          return { data: withDraft() };
+        },
+      );
+      renderWithProviders(
+        <DietPlanScreen canEdit canPublish patientId="FXO-1" />,
+      );
+      await userEvent.click(
+        await screen.findByRole("button", { name: "Publish" }),
+      );
+      await userEvent.click(
+        screen.getByRole("button", { name: "Publish plan" }),
+      );
+      expect(
+        await screen.findByText(/could not be published/),
+      ).toBeInTheDocument();
+      expect(screen.queryByText("Plan published")).not.toBeInTheDocument();
+    });
+
+    it("TC-DIE-023-30 Copy day sends the source and the ticked days and shows the answer", async () => {
+      request.mockImplementation(
+        async (url: string, opts?: { method?: string }) => {
+          if (url === "/api/diet-plans") return { data: { rows: [] } };
+          if (url.endsWith("/copy-day") && opts?.method === "POST")
+            return { data: withDraft() };
+          return { data: withDraft() };
+        },
+      );
+      renderWithProviders(<DietPlanScreen canEdit patientId="FXO-1" />);
+      await userEvent.click(
+        await screen.findByRole("button", { name: "Copy day to…" }),
+      );
+      const dialog = await screen.findByRole("dialog");
+      expect(
+        within(dialog).getByRole("button", { name: "Copy" }),
+      ).toBeDisabled();
+      await userEvent.click(
+        within(dialog).getByRole("checkbox", { name: "Tue" }),
+      );
+      await userEvent.click(
+        within(dialog).getByRole("button", { name: "Copy" }),
+      );
+      await waitFor(() => expect(posts()).toHaveLength(1));
+      const [url, o] = posts()[0] as [
+        string,
+        { body: unknown; headers: Record<string, string> },
+      ];
+      expect(url).toBe("/api/diet-plans/FXO-1/copy-day");
+      expect(o.body).toEqual({ from_day: "mon", to_days: ["tue"] });
+      expect(o.headers["Idempotency-Key"]).toBeTruthy();
+    });
+
+    it("TC-DIE-023-31 Copy meal lists every other meal of every day; the source is not offered; Copy day is hidden when Same every day is on", async () => {
+      request.mockImplementation(async () => ({
+        data: builder({
+          draft: plan({
+            id: "D-1",
+            version: null,
+            status: "Draft",
+            publishedAt: null,
+            publishedBy: null,
+          }),
+        }),
+      }));
+      renderWithProviders(<DietPlanScreen canEdit patientId="FXO-1" />);
+      await userEvent.click(
+        await screen.findByRole("button", { name: "Copy meal to…" }),
+      );
+      const dialog = await screen.findByRole("dialog");
+      expect(within(dialog).getAllByRole("checkbox")).toHaveLength(1);
+      expect(
+        within(dialog).getByRole("checkbox", { name: /Lunch/ }),
+      ).toBeInTheDocument();
+      cleanup();
+      request.mockImplementation(async () => ({
+        data: builder({
+          draft: plan({
+            id: "D-1",
+            version: null,
+            status: "Draft",
+            publishedAt: null,
+            publishedBy: null,
+          }),
+        }),
+      }));
+      renderWithProviders(<DietPlanScreen canEdit patientId="FXO-1" />);
+      await screen.findByRole("button", { name: "Copy meal to…" });
+      expect(
+        screen.queryByRole("button", { name: "Copy day to…" }),
+      ).not.toBeInTheDocument();
+    });
+  });
 });

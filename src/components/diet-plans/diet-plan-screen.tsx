@@ -6,6 +6,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import useUiLabels from "@/hooks/use-ui-label";
 import { apiRequest } from "@/lib/api/client";
 import { errorToLabelKey } from "@/lib/errors/app-error";
+import { useToast } from "@/providers/toast-provider";
 import { formatClinicDateTime } from "@/lib/patient/datetime";
 import { formatFlagDay } from "@/lib/wellbeing/flags";
 import type { Builder, Plan, PlanList } from "@/lib/diet-plans/types";
@@ -15,6 +16,7 @@ import { Card } from "@/components/ui/card";
 import Dialog from "@/components/ui/dialog";
 import LabelButton from "@/components/ui/label-button";
 import SegmentedControl from "@/components/ui/segmented-control";
+import CopyDialog from "./copy-dialog";
 import PlanEditor from "./plan-editor";
 import PlanView from "./plan-view";
 
@@ -31,11 +33,20 @@ type Shown = "draft" | "published" | { version: string };
 export default function DietPlanScreen({
   patientId,
   canEdit = false,
+  canPublish = false,
 }: {
   patientId: string;
   /** The person holds `diet_plan.edit` (the Dietitian). */
   canEdit?: boolean;
+  /** The person holds `diet_plan.publish` (the Dietitian). */
+  canPublish?: boolean;
 }) {
+  const { toast } = useToast();
+  const [copying, setCopying] = useState<"day" | "meal" | null>(null);
+  const [confirmPublish, setConfirmPublish] = useState(false);
+  const [publishing, setPublishing] = useState(false);
+  const [publishError, setPublishError] = useState<string | null>(null);
+  const [publishKey, setPublishKey] = useState(() => crypto.randomUUID());
   const { getUiLabel } = useUiLabels();
   const router = useRouter();
   const [editing, setEditing] = useState<{ slots: Slot[] } | null>(null);
@@ -121,6 +132,39 @@ export default function DietPlanScreen({
       });
     } catch {
       setSlotsError(true);
+    }
+  };
+
+  const publish = async () => {
+    if (publishing) return;
+    setPublishing(true);
+    setPublishError(null);
+    try {
+      const { data } = await apiRequest<Builder>(
+        `/api/diet-plans/${encodeURIComponent(patientId)}/publish`,
+        { method: "POST", headers: { "Idempotency-Key": publishKey } },
+      );
+      toast({
+        message: getUiLabel("DIET_PLAN_PUBLISHED_TOAST"),
+        tone: "success",
+      });
+      setBuilder(data);
+      setShown("published");
+      setConfirmPublish(false);
+      setPublishKey(crypto.randomUUID());
+    } catch (failure) {
+      const code = (failure as { code?: string }).code;
+      // A refusal means nothing was published, so the next try is a new request.
+      if (code && code !== "network_error") setPublishKey(crypto.randomUUID());
+      setPublishError(
+        getUiLabel(
+          code === "validation_error" || code === "VALIDATION_ERROR"
+            ? "DIET_PLAN_PUBLISH_ERROR"
+            : errorToLabelKey(failure),
+        ),
+      );
+    } finally {
+      setPublishing(false);
     }
   };
 
@@ -261,6 +305,42 @@ export default function DietPlanScreen({
               ) : null}
             </div>
           ) : null}
+          {builder.draft && !editing && (canEdit || canPublish) ? (
+            <div className="flex flex-wrap items-center gap-3">
+              {canEdit && !builder.draft.sameEveryDay ? (
+                <LabelButton
+                  labelKey="DIET_PLAN_COPY_DAY_BUTTON"
+                  onClick={() => setCopying("day")}
+                  type="button"
+                  variant="outline"
+                />
+              ) : null}
+              {canEdit ? (
+                <LabelButton
+                  labelKey="DIET_PLAN_COPY_MEAL_BUTTON"
+                  onClick={() => setCopying("meal")}
+                  type="button"
+                  variant="outline"
+                />
+              ) : null}
+              {canPublish && builder.hadConsult ? (
+                <LabelButton
+                  disabled={!builder.targets}
+                  labelKey="DIET_PLAN_PUBLISH_BUTTON"
+                  onClick={() => {
+                    setPublishError(null);
+                    setConfirmPublish(true);
+                  }}
+                  type="button"
+                />
+              ) : null}
+              {canPublish && !builder.targets ? (
+                <span className="text-sm text-muted-foreground">
+                  {getUiLabel("DIET_PLAN_PUBLISH_NO_TARGETS")}
+                </span>
+              ) : null}
+            </div>
+          ) : null}
           {editing ? (
             <PlanEditor
               onCancel={() => (dirty ? setLeaving("cancel") : setEditing(null))}
@@ -380,6 +460,52 @@ export default function DietPlanScreen({
           )}
         </>
       ) : null}
+      {copying && builder?.draft ? (
+        <CopyDialog
+          draft={builder.draft}
+          mode={copying}
+          onClose={() => setCopying(null)}
+          onDone={(next) => {
+            setBuilder(next);
+            setShown("draft");
+            setCopying(null);
+          }}
+          patientId={patientId}
+        />
+      ) : null}
+      <Dialog
+        footer={
+          <div className="flex gap-2">
+            <LabelButton
+              labelKey="COMMON_BUTTON_CANCEL"
+              onClick={() => setConfirmPublish(false)}
+              variant="outline"
+            />
+            <LabelButton
+              disabled={publishing}
+              isLoading={publishing}
+              labelKey="DIET_PLAN_PUBLISH_CONFIRM"
+              onClick={() => void publish()}
+            />
+          </div>
+        }
+        onOpenChange={(open) => {
+          if (!open) setConfirmPublish(false);
+        }}
+        open={confirmPublish}
+        title={getUiLabel("DIET_PLAN_PUBLISH_TITLE")}
+      >
+        <p className="text-sm">
+          {getUiLabel("DIET_PLAN_PUBLISH_BODY", {
+            date: builder?.draft ? longDay(builder.draft.startDate) : "",
+          })}
+        </p>
+        {publishError ? (
+          <p className="mt-2 text-sm text-destructive" role="alert">
+            {publishError}
+          </p>
+        ) : null}
+      </Dialog>
       <Dialog
         footer={
           <div className="flex gap-2">
