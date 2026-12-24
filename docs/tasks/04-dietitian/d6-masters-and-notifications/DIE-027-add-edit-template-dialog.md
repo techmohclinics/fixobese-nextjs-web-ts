@@ -71,3 +71,8 @@
 | TC-DIE-027-09 | API | P1 | Parallel creates same name | Save both | One succeeds; other gets duplicate message | AC-9 |
 | TC-DIE-027-10 | Authz | P0 | Personal trainer | POST/DELETE | 403 | AC-4,6 |
 | TC-DIE-027-LBL | Component | P1 | keys | Label check | Pass | all |
+
+## Progress (2026-12-24)
+- ERP confirmed (guide v5): `masters.diet_templates`, `save_diet_template` and `delete_diet_template` exist for the Dietitian, with the FRD's own messages (name required, 60 characters, duplicate ignoring case, the five ranges, whole numbers) and a `modified` check that gives 409 on a stale edit. A template is never "in use", so delete is always allowed and saved targets are never changed. No ERP question is left for this task.
+- The add/edit dialog already existed as the shared Diet templates master (ADM-135) on the same `/diet-templates` page the Dietitian's menu opens. What this task added: closing with unsaved edits (Cancel, the close icon or Esc) now asks "Discard unsaved changes?" (opt-in for this master only), and Delete says "Targets already saved for patients will not change." Tests TC-DIE-027-06, 07, 09. The ADM-135 tests cover the fields, ranges, whole numbers, save body and conflict message.
+- Not tested here (ERP side): the audit row under the dietitian's name, parallel creates (TC-DIE-027-09 API part), the Personal Trainer refusal (TC-DIE-027-10). Not checked in a browser or against the real ERP.
