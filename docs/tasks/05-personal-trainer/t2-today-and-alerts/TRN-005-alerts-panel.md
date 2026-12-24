@@ -6,7 +6,7 @@
 | Portal | Personal trainer |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | WAITING EXTERNAL (OD-8 warning period and inactivity count; OD-1 alert source) - build with documented defaults |
+| Initial status | IN PROGRESS |
 | Blocked by | OD-8 |
 | Depends on | TRN-004, TRN-029, TRN-030 |
 | FRD reference | Gym_Trainer.txt 2.3, 8, 9 |
@@ -90,3 +90,9 @@
 | TC-TRN-005-LBL | Unit | P1 | none | Label check | All keys exist | all |
 
 **Open question** — OD-8: warning period and inactivity count are not in the FRD; defaults 7 days and 3 planned days are assumptions.
+
+## Progress (2026-12-24)
+- The settings question is no longer a portal blocker: the ERP (`portal.trainer.trainer_alerts`) works the alerts out itself, with its own "ending soon" rule, so the portal never needs the warning period. Built: the Alerts panel on Today (a region "Alerts, N" with a count), each alert worded here from its kind (the ERP's sentence is dropped), a link to the patient, Dismiss that leaves the alert only after the ERP answers (with a toast, and an error that keeps it), empty and error states, 44 px buttons on a phone. Tests TC-TRN-005-08 to 11, 20 to 22.
+- Kinds the ERP gives: new session request, plan edited by Admin, newly assigned (this one is not in the FRD's six), plan ending soon, plan finished with no next plan, no plan.
+- Not built, and why: **inactivity alerts** (ERP Phase 3), so the inactivity count setting is not needed yet; the **days and date in the ending-soon text** ("ends on {date}"), because the ERP gives only a sentence with the days in it, which we do not show; **Add session date** on a session request (Session dates, TRN-028, is not built and waits on the ERP's trainer sessions, E2); **Alert history** on the patient page (the ERP keeps dismissals but has no read endpoint for them yet; added as ERP question 51).
+- Not checked in a browser or against the real ERP.

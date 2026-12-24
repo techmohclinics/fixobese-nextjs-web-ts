@@ -12,5 +12,5 @@ Module: Personal Trainer Portal
 | ID | Task | Pri | Status | Blocked by | Depends on | AC | TC |
 | -- | ---- | --- | ------ | ---------- | ---------- | -- | -- |
 | [TRN-004](TRN-004-today-list.md) | Today list | P0 | IN PROGRESS | none (uses TRN-030 stub) | TRN-002, TRN-027, TRN-030, FND-004, FND-005 (ring) | 10 | 14 |
-| [TRN-005](TRN-005-alerts-panel.md) | Alerts panel | P1 | WAITING EXTERNAL | OD-8 | TRN-004, TRN-029, TRN-030 | 11 | 15 |
+| [TRN-005](TRN-005-alerts-panel.md) | Alerts panel | P1 | IN PROGRESS | OD-8 | TRN-004, TRN-029, TRN-030 | 11 | 15 |
 <!-- TASK_TABLE:END -->
