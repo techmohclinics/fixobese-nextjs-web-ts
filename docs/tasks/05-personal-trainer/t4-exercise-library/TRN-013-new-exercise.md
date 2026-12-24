@@ -6,7 +6,7 @@
 | Portal | Personal trainer |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | BACKLOG |
+| Initial status | IN PROGRESS |
 | Blocked by | none |
 | Depends on | TRN-012, TRN-030, FND-017 (submit safety) |
 | FRD reference | Gym_Trainer.txt 5.3 (+ New exercise), 7; DEVELOPMENT_PLAN 2 |
@@ -83,3 +83,6 @@
 | TC-TRN-013-LBL | Unit | P1 | none | Label check | Keys exist | all |
 
 **Open question** — Name maximum length not in FRD; 80 is an assumption (OD-new: confirm with Admin FRD).
+
+## Progress (2026-12-24)
+- Built: + New exercise on the library and in the plan builder's picker (shown with `exercise.add`); fields name (at most 60 characters, the ERP's limit, not the card's 80), body part (active ones from the ERP), type, tracking, default target by tracking with the builder's limits, and one image (mandatory in the ERP: JPG, PNG, GIF or WebP up to 10 MB, uploaded through the portal's server). Saved active, added by the signed-in trainer, not shown to patients (the ERP decides); the toast follows the ERP's answer; from the builder it is added to the day at once. Deviations: no edit or deactivate for the trainer (the ERP lets only an Admin change an exercise after it is added, so AC-6/7 are the ERP's rule and there are no controls); no double-submit protection from a key (the ERP has none: a retry gets 'name already exists'). Open question for the ERP: whether trainers may edit their own exercises (the card assumed yes). Checked with unit, route and component tests only; not checked in a browser or against the real ERP.

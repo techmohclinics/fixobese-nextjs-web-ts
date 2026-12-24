@@ -11,6 +11,6 @@ Module: Personal Trainer Portal
 
 | ID | Task | Pri | Status | Blocked by | Depends on | AC | TC |
 | -- | ---- | --- | ------ | ---------- | ---------- | -- | -- |
-| [TRN-012](TRN-012-exercise-library-list-and-view.md) | Exercise library list and view | P1 | BACKLOG | none (adapter stub) | TRN-002, TRN-030, FND-013, FND-016 (safe link) | 9 | 11 |
-| [TRN-013](TRN-013-new-exercise.md) | New exercise | P1 | BACKLOG | none | TRN-012, TRN-030, FND-017 (submit safety) | 9 | 12 |
+| [TRN-012](TRN-012-exercise-library-list-and-view.md) | Exercise library list and view | P1 | IN PROGRESS | none (adapter stub) | TRN-002, TRN-030, FND-013, FND-016 (safe link) | 9 | 11 |
+| [TRN-013](TRN-013-new-exercise.md) | New exercise | P1 | IN PROGRESS | none | TRN-012, TRN-030, FND-017 (submit safety) | 9 | 12 |
 <!-- TASK_TABLE:END -->

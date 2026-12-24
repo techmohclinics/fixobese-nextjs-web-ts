@@ -6,7 +6,7 @@
 | Portal | Personal trainer |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | BACKLOG |
+| Initial status | IN PROGRESS |
 | Blocked by | none (adapter stub) |
 | Depends on | TRN-002, TRN-030, FND-013, FND-016 (safe link) |
 | FRD reference | Gym_Trainer.txt 7; DEVELOPMENT_PLAN 5.C.5 |
@@ -93,3 +93,6 @@
 | TC-TRN-012-09 | E2E | P1 | 375 / 768 viewports | Open and view | Cards, sheet, full-screen panel | AC-9 |
 | TC-TRN-012-10 | A11y | P2 | Keyboard | Open panel with Enter, Esc | Focus trapped and restored | AC-5 |
 | TC-TRN-012-LBL | Unit | P1 | none | Label check | Keys exist | all |
+
+## Progress (2026-12-24)
+- Built: `/exercise-library` (needs `exercise_library.view`): the eight columns, default target by tracking, search by name (debounced, done by the ERP), filters Body part, Type and Tracking (done by the ERP), Clear filters, Include inactive (off by default, Inactive badge), View panel with image, details, description and a Watch demo link only for http/https (new tab, `noopener noreferrer`; any other text stays plain), empty and no-match texts, cards on a phone. Read only. Deviation: the Status filter is a switch; the panel is a dialog, not full screen on a phone. The tracking labels and target formats are the portal's own labels. Checked with unit, route and component tests only; not checked in a browser or against the real ERP.

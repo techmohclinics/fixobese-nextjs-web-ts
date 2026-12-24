@@ -71,3 +71,4 @@
 
 ## Progress (2026-12-24)
 - Built: Add exercise opens a dialog with a 300 ms debounced search over name, body part and type, multi-select, active exercises only, 'Already added' for ones on the day, and the 15-per-day limit. Not built: '+ New exercise' (TRN-013 not built). Checked with unit, route and component tests only; not checked in a browser or against the real ERP.
+- Update (2026-12-24): '+ New exercise' now opens the new-exercise form from the picker (TRN-013) and adds the saved exercise to the day.
