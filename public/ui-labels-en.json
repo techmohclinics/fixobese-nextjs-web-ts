@@ -10382,5 +10382,149 @@
   "TRAINER_ALERT_DISMISS_ERROR": {
     "type": "STRING",
     "value": "We couldn't dismiss this alert. Try again."
+  },
+  "TRAINER_PATIENTS_TITLE": {
+    "type": "STRING",
+    "value": "My patients"
+  },
+  "TRAINER_PATIENTS_SUBTITLE": {
+    "type": "STRING",
+    "value": "Patients assigned to you, with their plan, the last 7 days and the last time an exercise was marked."
+  },
+  "TRAINER_PATIENTS_COLUMN_PATIENT": {
+    "type": "STRING",
+    "value": "Patient"
+  },
+  "TRAINER_PATIENTS_COLUMN_CURRENT_PLAN": {
+    "type": "STRING",
+    "value": "Current plan"
+  },
+  "TRAINER_PATIENTS_COLUMN_WEEK": {
+    "type": "STRING",
+    "value": "Week"
+  },
+  "TRAINER_PATIENTS_COLUMN_LAST7": {
+    "type": "STRING",
+    "value": "Last 7 days"
+  },
+  "TRAINER_PATIENTS_COLUMN_LAST_ACTIVITY": {
+    "type": "STRING",
+    "value": "Last activity"
+  },
+  "TRAINER_PATIENTS_COLUMN_STATUS": {
+    "type": "STRING",
+    "value": "Status"
+  },
+  "TRAINER_PATIENTS_COLUMN_ACTIONS": {
+    "type": "STRING",
+    "value": "Actions"
+  },
+  "TRAINER_PATIENTS_PATIENT_META": {
+    "type": "STRING",
+    "value": "{age}, {gender} · ID {patientId}"
+  },
+  "TRAINER_PATIENTS_PATIENT_META_ID_ONLY": {
+    "type": "STRING",
+    "value": "ID {patientId}"
+  },
+  "TRAINER_PATIENTS_PLAN_CELL": {
+    "type": "STRING",
+    "value": "{plan} · {start} – {end}"
+  },
+  "TRAINER_PATIENTS_PLAN_UNNAMED": {
+    "type": "STRING",
+    "value": "Plan"
+  },
+  "TRAINER_PATIENTS_WEEK_CELL": {
+    "type": "STRING",
+    "value": "Week {week} of {total}"
+  },
+  "TRAINER_PATIENTS_LAST7_TEXT": {
+    "type": "STRING",
+    "value": "{percent}%"
+  },
+  "TRAINER_PATIENTS_LAST7_ARIA": {
+    "type": "STRING",
+    "value": "{percent} percent of planned exercises done in the last 7 days"
+  },
+  "TRAINER_PATIENTS_LAST7_NONE_ARIA": {
+    "type": "STRING",
+    "value": "Nothing was planned in the last 7 days"
+  },
+  "TRAINER_PATIENTS_DAY_BAR_ARIA": {
+    "type": "STRING",
+    "value": "{day}: {state}"
+  },
+  "TRAINER_PATIENTS_BAR_DONE": {
+    "type": "STRING",
+    "value": "done"
+  },
+  "TRAINER_PATIENTS_BAR_PARTLY": {
+    "type": "STRING",
+    "value": "partly done"
+  },
+  "TRAINER_PATIENTS_BAR_NOT_DONE": {
+    "type": "STRING",
+    "value": "not done"
+  },
+  "TRAINER_PATIENTS_BAR_REST": {
+    "type": "STRING",
+    "value": "rest day"
+  },
+  "TRAINER_PATIENTS_ACTIVITY_CELL": {
+    "type": "STRING",
+    "value": "{date}, {time}"
+  },
+  "TRAINER_PATIENTS_SEARCH_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "Search patients..."
+  },
+  "TRAINER_PATIENTS_FILTER_PLAN_STATUS_LABEL": {
+    "type": "STRING",
+    "value": "Plan status"
+  },
+  "TRAINER_PATIENTS_FILTER_ALL": {
+    "type": "STRING",
+    "value": "All"
+  },
+  "TRAINER_PATIENTS_ACTION_OPEN": {
+    "type": "STRING",
+    "value": "Open"
+  },
+  "TRAINER_PATIENTS_ACTION_OPEN_ARIA": {
+    "type": "STRING",
+    "value": "Open {patient}"
+  },
+  "TRAINER_PATIENTS_ACTION_CREATE_PLAN": {
+    "type": "STRING",
+    "value": "Create plan"
+  },
+  "TRAINER_PATIENTS_ACTION_CREATE_PLAN_ARIA": {
+    "type": "STRING",
+    "value": "Create plan for {patient}"
+  },
+  "TRAINER_PATIENTS_DRAFT_CHIP": {
+    "type": "STRING",
+    "value": "Draft"
+  },
+  "TRAINER_PATIENTS_DRAFT_PLAN_CELL": {
+    "type": "STRING",
+    "value": "Draft plan"
+  },
+  "TRAINER_PATIENTS_EMPTY": {
+    "type": "STRING",
+    "value": "No patients are assigned to you at this clinic yet."
+  },
+  "TRAINER_PATIENTS_NO_MATCH": {
+    "type": "STRING",
+    "value": "No patients match your search."
+  },
+  "TRAINER_PATIENTS_CLEAR_FILTERS": {
+    "type": "STRING",
+    "value": "Clear filters"
+  },
+  "TRAINER_PATIENTS_ERROR": {
+    "type": "STRING",
+    "value": "We couldn't load your patients."
   }
 }

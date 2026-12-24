@@ -197,3 +197,57 @@ describe("TRN-005 trainer alert routes", () => {
     ).toBe(404);
   });
 });
+
+describe("TRN-006 trainer patients route", () => {
+  it("TC-TRN-006-20 sends the plan status, search and page to the ERP in its own names, and refuses a bad status or page size before the ERP", async () => {
+    let seen = "";
+    let called = 0;
+    server.use(
+      http.get(`${V1}portal.trainer.trainer_patients`, ({ request }) => {
+        called += 1;
+        seen = new URL(request.url).search;
+        return HttpResponse.json({
+          data: { page: 2, page_size: 100, total: 0, rows: [] },
+        });
+      }),
+    );
+    const { GET } = await import("@/app/api/trainer/patients/route");
+    const ok = (await GET(
+      new Request(
+        "https://p.test/x?planStatus=ending_soon&search=%2091&page=2&pageSize=100",
+      ),
+    )) as Response;
+    expect(ok.status).toBe(200);
+    expect(seen).toContain("plan_status=ending_soon");
+    expect(seen).toContain("page=2");
+    expect(seen).toContain("page_size=100");
+    expect(seen).toContain("search=91");
+    for (const bad of [
+      "planStatus=draft",
+      "pageSize=50",
+      "page=0",
+      `search=${"a".repeat(141)}`,
+    ])
+      expect(
+        ((await GET(new Request(`https://p.test/x?${bad}`))) as Response)
+          .status,
+        bad,
+      ).toBe(422);
+    expect(called).toBe(1);
+  });
+
+  it("TC-TRN-006-21 a refusal from the ERP is a failure; a patient it does not list is simply not there", async () => {
+    server.use(
+      http.get(`${V1}portal.trainer.trainer_patients`, () =>
+        HttpResponse.json(
+          { error: { code: "FORBIDDEN", message: "Needs trainer_home.view" } },
+          { status: 403 },
+        ),
+      ),
+    );
+    const { GET } = await import("@/app/api/trainer/patients/route");
+    const res = (await GET(new Request("https://p.test/x"))) as Response;
+    expect(res.status).toBe(403);
+    expect(await res.text()).not.toContain("trainer_home");
+  });
+});
