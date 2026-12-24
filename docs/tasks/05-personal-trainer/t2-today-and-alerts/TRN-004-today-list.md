@@ -6,7 +6,7 @@
 | Portal | Personal trainer |
 | Type | Feature |
 | Priority | P0 |
-| Initial status | BACKLOG |
+| Initial status | IN PROGRESS |
 | Blocked by | none (uses TRN-030 stub) |
 | Depends on | TRN-002, TRN-027, TRN-030, FND-004, FND-005 (ring) |
 | FRD reference | Gym_Trainer.txt 2.2; m1.txt 2.3 (ring colours); DEVELOPMENT_PLAN 5.C.1, 5.C.9 |
@@ -81,3 +81,9 @@
 | TC-TRN-004-12 | Authz | P0 | Unassigned patient with a session today | Open Today | Not listed; total unchanged | AC-1 |
 | TC-TRN-004-13 | A11y | P2 | Screen reader | Inspect ring and table | Ring reads "50 percent, 2 of 4 exercises done"; header cells have scope | AC-4 |
 | TC-TRN-004-LBL | Unit | P1 | none | Label check | Keys exist; no hard-coded text | all |
+
+## Progress (2026-12-24)
+- Built: the Personal trainer's landing page (`/home`) with the Today list from the ERP's `portal.trainer.trainer_today` (capability `trainer_home.view`). Six data points per row: patient as "Name, age, gender", day focus, "2 / 4" with a ring, plan badge, and Mark exercises and Open. The ERP picks the patients and does the counting and ring colour (grey 0, yellow 1 to 99, blue 100). The page looks again when it is shown after being hidden. Loading, empty and error (with Try again) states. Rows stack as cards on a phone, with 44 px links. Tests TC-TRN-004-02, 04, 06, 07, 08, 11, 14, 20, 21.
+- Not built, and why: **Session today** tag, the session-only patient rows (AC-1, 2, 8) and the rest day row: the ERP lists only patients with trainer exercises today and says Session today waits for the session feature (case E2, not built). Rest-day rows are left out by the ERP. These need an ERP answer (added to the open ERP questions as question 50).
+- **Mark exercises** opens the patient's Activity tab for now, because the marking screen is TRN-023 (not built).
+- Not checked in a browser or against the real ERP.

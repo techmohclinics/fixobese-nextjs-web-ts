@@ -45,3 +45,7 @@ Most useful first: 2 (capability codes, a wrong code hides pages from real users
 ## G. Added 2026-12-24 (diet plan builder)
 
 49. **Meal slots for a patient with no plan.** `diet_plans.plan` lists the meal slots only inside a draft or published plan, so for a patient with neither we read the slots from `food_log.day`, which leaves out a slot hidden from Today when it has no food. Can `plan` return the current meal slots (key, name, default time, share) even when there is no plan, or can a read endpoint for the meal slots master be added?
+
+## H. Added 2026-12-24 (Personal trainer Today)
+
+50. **Session today and rest days on the trainer's Today.** `trainer_today` lists only patients with trainer exercises planned today and leaves out rest days and session-only patients; the FRD (2.2) also lists a patient with a session booked today (with the time) and shows a rest-day patient with that session as "Rest day". Will the ERP add `session_today` (with the time) and include those rows, once trainer sessions (E2) exist?
