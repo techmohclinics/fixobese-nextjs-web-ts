@@ -11,9 +11,9 @@ Generated 2026-12-24 from the task files (`python docs/tasks/build-completed.py`
 | Endocrinologist portal | 31 | 28 | 0 | 2 | 1 | 0 | 343 |
 | Admin / Support portal | 141 | 97 | 4 | 21 | 3 | 16 | 774 |
 | Hardening and release (all portals) | 11 | 0 | 4 | 1 | 6 | 0 | 0 |
-| Dietitian portal | 30 | 12 | 7 | 7 | 4 | 0 | 119 |
+| Dietitian portal | 30 | 12 | 8 | 7 | 3 | 0 | 119 |
 | Personal Trainer portal | 32 | 0 | 0 | 9 | 23 | 0 | 0 |
-| **Total** | **279** | **171** | **15** | **40** | **37** | **16** | **1707** |
+| **Total** | **279** | **171** | **16** | **40** | **36** | **16** | **1707** |
 
 The Dietitian and Personal Trainer portals have not been started (by decision). Their screens are listed in the task files but nothing is built yet.
 
@@ -412,6 +412,7 @@ The Dietitian and Personal Trainer portals have not been started (by decision). 
 | Dietitian portal | DIE-022 | Day totals and soft warning |  |
 | Dietitian portal | DIE-024 | Save draft, Publish and versions |  |
 | Dietitian portal | DIE-025 | Diet plan ERPNext and Bon Happetee adapters |  |
+| Dietitian portal | DIE-029 | Dietitian permission matrix and negative tests |  |
 | Hardening and release (all portals) | HRD-003 | Accessibility audit and fixes | Automated axe pass on what was built since 2026-12-17 (jsdom, contrast and region rules off): appointment details dialog (read view with a paired visit and a past visit, Change date or time panel,… |
 | Hardening and release (all portals) | HRD-005 | Visual regression snapshots (shell and component showcase) | Built the showcase half: playwright.visual.config.ts and npm run test:visual (1440x900 and 390x844, light only, animations off, locale en-IN, Asia/Kolkata, clock frozen at 2026-12-08T09:15Z,… |
 | Hardening and release (all portals) | HRD-006 | Monitoring, logging hygiene and operational runbook | Built the part that needs no vendor or decision: src/lib/logging/log.ts (JSON lines with UTC time, level, event; values redacted, only short scalars kept; opaqueId; routePattern), one erp_call line… |
