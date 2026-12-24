@@ -244,6 +244,15 @@ const OVERRIDES: Record<string, Override> = {
   "POST /api/patients/[id]/details/mobile": {
     body: { mobile: "9876543210", expectedModified: null },
   },
+  "POST /api/patients/[id]/macro-targets": {
+    body: {
+      calories: 1600,
+      protein: 90,
+      carbohydrate: 180,
+      fat: 50,
+      fibre: 25,
+    },
+  },
   "POST /api/patients/[id]/health": { body: { kind: "weight", value: 70 } },
   "POST /api/patients/[id]/package/assign": {
     body: { packageId: "PKG-1", startDate: "2026-12-18" },

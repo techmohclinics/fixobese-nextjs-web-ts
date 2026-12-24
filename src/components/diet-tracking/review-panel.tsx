@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import useUiLabels from "@/hooks/use-ui-label";
 import { formatFlagDay } from "@/lib/wellbeing/flags";
 import {
@@ -84,7 +85,15 @@ export default function ReviewPanel({ review }: { review: Review }) {
       data-testid="diet-review"
     >
       <header className="grid gap-1">
-        <h2 className="text-xl font-semibold">{review.patientName}</h2>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="text-xl font-semibold">{review.patientName}</h2>
+          <Link
+            className="inline-flex min-h-8 items-center rounded-full border border-primary px-3 text-sm text-primary hover:border-primary-hover focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+            href={`/macro-targets?patient=${encodeURIComponent(review.patientId)}`}
+          >
+            {getUiLabel("DIET_ADJUST_PLAN")}
+          </Link>
+        </div>
         <p className="text-sm text-muted-foreground">
           {review.setByName
             ? getUiLabel("DIET_REVIEW_SET_BY", { name: review.setByName })

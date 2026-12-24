@@ -480,6 +480,8 @@ describe("TC-SHR-012-11 only the three allowed mutations exist", () => {
         "/patients/[id]/comments/delete/route.ts",
         // Admin marks a patient active or inactive (ADM-010).
         "/patients/[id]/active/route.ts",
+        // Dietitian saves macro targets (DIE-016).
+        "/patients/[id]/macro-targets/route.ts",
         "/patients/[id]/app-link/route.ts",
         "/patients/[id]/assessment/route.ts",
         "/patients/[id]/assessment/submit/route.ts",

@@ -9482,5 +9482,181 @@
   "DIET_VERDICT_NO_TARGET": {
     "type": "STRING",
     "value": "No target"
+  },
+  "DIET_MACRO_TITLE": {
+    "type": "STRING",
+    "value": "Macro targets"
+  },
+  "DIET_MACRO_SUBTITLE": {
+    "type": "STRING",
+    "value": "Pick a patient · targets drive the patient's food-log rings and compliance flags"
+  },
+  "DIET_MACRO_SUBTITLE_PATIENT": {
+    "type": "STRING",
+    "value": "{patient} · targets drive the patient's food-log rings and compliance flags"
+  },
+  "DIET_MACRO_PATIENT_LABEL": {
+    "type": "STRING",
+    "value": "Patient"
+  },
+  "DIET_MACRO_PATIENT_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "Select a patient"
+  },
+  "DIET_MACRO_PATIENT_OPTION": {
+    "type": "STRING",
+    "value": "{name} · {id}"
+  },
+  "DIET_MACRO_NO_PATIENTS": {
+    "type": "STRING",
+    "value": "No patients with a dietitian consult yet."
+  },
+  "DIET_MACRO_NOT_AVAILABLE": {
+    "type": "STRING",
+    "value": "This patient is not available to you."
+  },
+  "DIET_MACRO_NO_CONSULT": {
+    "type": "STRING",
+    "value": "Book a dietitian consult first — this patient uses the general RDA guide."
+  },
+  "DIET_MACRO_DISCARD_TITLE": {
+    "type": "STRING",
+    "value": "Discard unsaved changes?"
+  },
+  "DIET_MACRO_DISCARD_BODY": {
+    "type": "STRING",
+    "value": "The targets you changed for this patient have not been saved."
+  },
+  "DIET_MACRO_DISCARD_CONFIRM": {
+    "type": "STRING",
+    "value": "Discard"
+  },
+  "DIET_MACRO_CALORIES_LABEL": {
+    "type": "STRING",
+    "value": "Calories (kcal)"
+  },
+  "DIET_MACRO_PROTEIN_LABEL": {
+    "type": "STRING",
+    "value": "Protein (g)"
+  },
+  "DIET_MACRO_CARBOHYDRATE_LABEL": {
+    "type": "STRING",
+    "value": "Carbohydrate (g)"
+  },
+  "DIET_MACRO_FAT_LABEL": {
+    "type": "STRING",
+    "value": "Fat (g)"
+  },
+  "DIET_MACRO_FIBRE_LABEL": {
+    "type": "STRING",
+    "value": "Fibre (g)"
+  },
+  "DIET_MACRO_FIELD_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "Whole number"
+  },
+  "DIET_MACRO_REQUIRED_ERROR": {
+    "type": "STRING",
+    "value": "This field is required."
+  },
+  "DIET_MACRO_WHOLE_ERROR": {
+    "type": "STRING",
+    "value": "Enter a whole number, digits only."
+  },
+  "DIET_MACRO_RANGE_ERROR": {
+    "type": "STRING",
+    "value": "Enter a whole number between {low} and {high}."
+  },
+  "DIET_MACRO_WARNING": {
+    "type": "STRING",
+    "value": "Protein, carbohydrate and fat add up to {energy} kcal, which differs from the calorie target by {percent}%."
+  },
+  "DIET_MACRO_TEMPLATE_LABEL": {
+    "type": "STRING",
+    "value": "Template"
+  },
+  "DIET_MACRO_TEMPLATE_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "Choose a template"
+  },
+  "DIET_MACRO_TEMPLATE_NONE": {
+    "type": "STRING",
+    "value": "No diet templates yet."
+  },
+  "DIET_MACRO_TEMPLATE_APPLY": {
+    "type": "STRING",
+    "value": "Apply template"
+  },
+  "DIET_MACRO_TEMPLATE_APPLIED": {
+    "type": "STRING",
+    "value": "Template applied — review, then save."
+  },
+  "DIET_MACRO_SAVE": {
+    "type": "STRING",
+    "value": "Save targets"
+  },
+  "DIET_MACRO_SAVED_TOAST": {
+    "type": "STRING",
+    "value": "Targets saved · patient app updated"
+  },
+  "DIET_MACRO_SAVE_ERROR": {
+    "type": "STRING",
+    "value": "The targets could not be saved. Try again."
+  },
+  "DIET_MACRO_LAST_SAVED": {
+    "type": "STRING",
+    "value": "Last saved by {name} on {date}"
+  },
+  "DIET_MACRO_LAST_SAVED_NO_NAME": {
+    "type": "STRING",
+    "value": "Last saved on {date}"
+  },
+  "DIET_MACRO_NO_TARGETS_YET": {
+    "type": "STRING",
+    "value": "No targets saved yet."
+  },
+  "DIET_MACRO_LOADING": {
+    "type": "STRING",
+    "value": "Loading…"
+  },
+  "DIET_MACRO_LOAD_ERROR": {
+    "type": "STRING",
+    "value": "This patient's targets could not be loaded."
+  },
+  "DIET_MACRO_SEVEN_TITLE": {
+    "type": "STRING",
+    "value": "Last 7 days vs target"
+  },
+  "DIET_MACRO_SEVEN_TARGET": {
+    "type": "STRING",
+    "value": "Target {value} kcal"
+  },
+  "DIET_MACRO_SEVEN_OVER_LEGEND": {
+    "type": "STRING",
+    "value": "Red bar: more than 10% over target"
+  },
+  "DIET_MACRO_SEVEN_SUMMARY": {
+    "type": "STRING",
+    "value": "{day}: {calories} kcal{status}"
+  },
+  "DIET_MACRO_SEVEN_NO_LOG": {
+    "type": "STRING",
+    "value": "no log"
+  },
+  "DIET_MACRO_RECENT_TITLE": {
+    "type": "STRING",
+    "value": "Recent log"
+  },
+  "DIET_MACRO_RECENT_ENTRY": {
+    "type": "STRING",
+    "value": "{food} ({portion}) · {calories} kcal · P {protein} g"
+  },
+  "DIET_MACRO_RECENT_NONE": {
+    "type": "STRING",
+    "value": "No food logged yet."
+  },
+  "DIET_ADJUST_PLAN": {
+    "type": "STRING",
+    "value": "Adjust plan"
   }
 }
