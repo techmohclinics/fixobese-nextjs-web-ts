@@ -2754,6 +2754,13 @@ export const UI_LABEL = {
   DIET_PLAN_COPY_ERROR: "Could not copy. A meal can hold at most 15 foods; check and try again.",
   DIET_PLAN_COPY_SAME_DAY_NOTE: "Turn off Same every day to copy a day.",
   DIET_PLAN_COPY_NEEDS_SAVED: "Save your changes first; copying works on the saved draft.",
+  DIET_DETAILS_PLAN_CARD_TITLE: "Diet plan",
+  DIET_DETAILS_PLAN_STATUS_LABEL: "Plan status",
+  DIET_DETAILS_PLAN_LAST_PUBLISHED_LABEL: "Last published",
+  DIET_DETAILS_PLAN_OPEN_BUTTON: "Open plan",
+  DIET_DETAILS_PLAN_OPEN_DISABLED_HINT: "Book a dietitian consult first to build a diet plan.",
+  DIET_DETAILS_TARGETS_BUTTON: "Adjust plan",
+  DIET_DETAILS_PLAN_LOAD_ERROR: "The diet plan could not be loaded.",
 } as const;
 
 export type UiLabelKey = keyof typeof UI_LABEL;

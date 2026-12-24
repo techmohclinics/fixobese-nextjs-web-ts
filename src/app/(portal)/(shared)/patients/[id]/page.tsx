@@ -37,6 +37,9 @@ export default async function Page({
               can(me, "prescription.issue")
             }
             canViewWellbeing={can(me, "wellbeing.view")}
+            dietPlanCard={
+              portals.includes("dietitian") && can(me, "diet_plan.edit")
+            }
             canRecordMeasurement={can(me, "measurement.record")}
             canEditAssessment={can(me, "assessment.edit")}
             canManageApp={can(me, "app_account.manage")}

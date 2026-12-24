@@ -9,6 +9,7 @@ import SetActiveButton from "@/components/patient/set-active-button";
 import { PATIENT_SECTION_REFUSED } from "@/lib/api/scope-lost";
 import { errorToLabelKey } from "@/lib/errors/app-error";
 import { formatIdentityLine, type PatientOverview } from "@/lib/patient";
+import DietPlanCard from "./diet-plan-card";
 import CareTeamCard from "@/components/patient/care-team-card";
 import AssessmentCard from "@/components/patient/assessment-card";
 import RecordLabs from "@/components/patient/record-labs";
@@ -70,6 +71,8 @@ type Props = {
   canRecordMeasurement?: boolean;
   /** `wellbeing.view`: shows the Wellbeing history card. */
   canViewWellbeing?: boolean;
+  /** Show the Diet plan card (the Dietitian). */
+  dietPlanCard?: boolean;
   /** `patient.set_active`: Mark inactive / Mark active in the header (ADM-010). */
   canSetActive?: boolean;
   /** `appointment.book`: shows "+ Book appointment" for this patient. */
@@ -114,6 +117,7 @@ export default function PatientDetails({
   canEditDemographics = false,
   canRecordMeasurement = false,
   canViewWellbeing = false,
+  dietPlanCard = false,
   canBook = false,
   activitySections = false,
   canSetActive = false,
@@ -256,6 +260,7 @@ export default function PatientDetails({
         />
       ) : null}
       {canManageApp ? <AppAccountCard patientId={patientId} /> : null}
+      {dietPlanCard ? <DietPlanCard patientId={patientId} /> : null}
       {overview.visits ? <UpcomingVisitsCard visits={overview.visits} /> : null}
       <PrescriptionsCard
         onSeeDoseHistory={

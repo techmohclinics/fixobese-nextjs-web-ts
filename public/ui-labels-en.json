@@ -10202,5 +10202,33 @@
   "DIET_PLAN_COPY_NEEDS_SAVED": {
     "type": "STRING",
     "value": "Save your changes first; copying works on the saved draft."
+  },
+  "DIET_DETAILS_PLAN_CARD_TITLE": {
+    "type": "STRING",
+    "value": "Diet plan"
+  },
+  "DIET_DETAILS_PLAN_STATUS_LABEL": {
+    "type": "STRING",
+    "value": "Plan status"
+  },
+  "DIET_DETAILS_PLAN_LAST_PUBLISHED_LABEL": {
+    "type": "STRING",
+    "value": "Last published"
+  },
+  "DIET_DETAILS_PLAN_OPEN_BUTTON": {
+    "type": "STRING",
+    "value": "Open plan"
+  },
+  "DIET_DETAILS_PLAN_OPEN_DISABLED_HINT": {
+    "type": "STRING",
+    "value": "Book a dietitian consult first to build a diet plan."
+  },
+  "DIET_DETAILS_TARGETS_BUTTON": {
+    "type": "STRING",
+    "value": "Adjust plan"
+  },
+  "DIET_DETAILS_PLAN_LOAD_ERROR": {
+    "type": "STRING",
+    "value": "The diet plan could not be loaded."
   }
 }
