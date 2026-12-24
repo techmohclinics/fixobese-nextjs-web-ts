@@ -6,7 +6,7 @@
 | Portal | Personal trainer |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | BACKLOG |
+| Initial status | IN PROGRESS |
 | Blocked by | none |
 | Depends on | TRN-019, TRN-029 |
 | FRD reference | Gym_Trainer.txt 5.5 (End plan, Extend plan); m1.txt 6.2 |
@@ -77,3 +77,6 @@
 | TC-TRN-021-10 | Authz | P0 | Unassigned patient | POST end | 404; denied audit | AC-2 |
 | TC-TRN-021-11 | E2E | P2 | 375 / 768 viewports | Use both dialogs | Usable | AC-9 |
 | TC-TRN-021-LBL | Unit | P1 | none | Label check | Keys exist | all |
+
+## Progress (2026-12-24)
+- Built: End plan and Extend plan on the builder and on the Plan tab of the patient page, using the existing dialogs and the ERP's rules for when they show. Deviation: End plan asks for one of the ERP's four reasons, not free text. Checked with unit, route and component tests only; not checked in a browser or against the real ERP.

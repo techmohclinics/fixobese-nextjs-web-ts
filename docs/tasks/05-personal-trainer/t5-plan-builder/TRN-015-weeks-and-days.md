@@ -6,7 +6,7 @@
 | Portal | Personal trainer |
 | Type | Feature |
 | Priority | P0 |
-| Initial status | WAITING EXTERNAL (OD-8 Workout focus master) |
+| Initial status | IN PROGRESS |
 | Blocked by | OD-8 (focus master list) |
 | Depends on | TRN-014, TRN-030 |
 | FRD reference | Gym_Trainer.txt 5.2; m1.txt 3.1 |
@@ -82,3 +82,6 @@
 | TC-TRN-015-LBL | Unit | P1 | none | Label check | Keys exist | all |
 
 **Open question** — Mid-week start behaviour is not in the FRD (default start is Monday but any future date is allowed): propose OD-new confirm.
+
+## Progress (2026-12-24)
+- Built: week tabs with the date range, seven day cards per week with weekday and date, a collapsible summary ('Legs · 3 exercises', 'Rest day · nothing assigned'), day type, focus from the active Workout focuses, rest-day confirmation when the day has content, Copy day to and Copy week from the card. Checked with unit, route and component tests only; not checked in a browser or against the real ERP.

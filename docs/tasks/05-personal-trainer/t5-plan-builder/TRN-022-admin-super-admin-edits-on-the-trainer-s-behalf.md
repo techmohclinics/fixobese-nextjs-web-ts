@@ -6,7 +6,7 @@
 | Portal | Personal trainer (trainer-facing part); builder access for Admin/Super-admin is in their portals |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | WAITING EXTERNAL (OD-1 contract for editor attribution; Admin Activity & Exercise FRD) |
+| Initial status | IN PROGRESS |
 | Blocked by | OD-1 |
 | Depends on | TRN-020, TRN-005, TRN-029 |
 | FRD reference | Gym_Trainer.txt 5.5 note, 9; DEVELOPMENT_PLAN 5.C.4 |
@@ -60,3 +60,6 @@
 | TC-TRN-022-06 | Component | P2 | 6 edits by mix of users | Open history | Last 5 shown; trainer's own edits show no "Edited by" | AC-6 |
 | TC-TRN-022-07 | API | P1 | Patient without trainer | Admin edit | No trainer alert; push still sent | AC-7 |
 | TC-TRN-022-LBL | Unit | P1 | none | Label check | Keys exist | all |
+
+## Progress (2026-12-24)
+- Built: 'Edited by {name} (Admin)' when the ERP says the last edit was an Admin's; the ERP keeps the edit history and sends the trainer alert, so neither is built here. Checked with unit, route and component tests only; not checked in a browser or against the real ERP.

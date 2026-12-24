@@ -6,7 +6,7 @@
 | Portal | Personal trainer |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | BACKLOG |
+| Initial status | IN PROGRESS |
 | Blocked by | none |
 | Depends on | TRN-017 |
 | FRD reference | Gym_Trainer.txt 5.4 |
@@ -75,3 +75,6 @@
 | TC-TRN-018-10 | E2E | P2 | 375 / 768 viewports | Copy week | Dialog usable | AC-9 |
 | TC-TRN-018-11 | Component | P1 | No target selected | Press Copy | "Choose at least one place to copy to." | AC-1 |
 | TC-TRN-018-LBL | Unit | P1 | none | Label check | Keys exist | all |
+
+## Progress (2026-12-24)
+- Built: Copy day (to chosen days or all weeks) and Copy week (to chosen weeks), past days locked on a published plan, Increase reps by and Increase weight by, the list of what will be replaced, Undo copy. The copy is done by the ERP. Deviation: the ERP refuses an over-range increase with an error instead of capping it, so the dialog caps the entry at 20 and shows an error if the ERP still refuses. Checked with unit, route and component tests only; not checked in a browser or against the real ERP.

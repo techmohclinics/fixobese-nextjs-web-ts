@@ -6,7 +6,7 @@
 | Portal | Personal trainer |
 | Type | Feature |
 | Priority | P0 |
-| Initial status | BACKLOG |
+| Initial status | IN PROGRESS |
 | Blocked by | none (push delivery contract: TRN-029) |
 | Depends on | TRN-017, TRN-029, TRN-030, FND-015, FND-017 |
 | FRD reference | Gym_Trainer.txt 5.5; m1.txt 6.2, 8 |
@@ -84,3 +84,6 @@
 | TC-TRN-019-12 | Authz | P0 | Unassigned patient | POST publish | 404; denied audit | AC-5 |
 | TC-TRN-019-13 | E2E | P1 | 375 / 768 viewports | Preview and publish | Column preview; sheet summary | AC-10 |
 | TC-TRN-019-LBL | Unit | P1 | none | Label check | Keys exist | all |
+
+## Progress (2026-12-24)
+- Built: Save draft (checks only what is entered), Preview (read only, with 'Note from your trainer'), Publish (every workout day needs a focus and an exercise, targets complete: a list of '{count} problems to fix' with links to each day; saves first when needed; confirm dialog; sent with an Idempotency-Key; the success message follows the ERP's answer). The ERP's errors (overlapping plan, no trainer assigned, stale copy, already published) have our own wording. Leaving with unsaved changes asks first. ERP gap: Save has no Idempotency-Key. Checked with unit, route and component tests only; not checked in a browser or against the real ERP.

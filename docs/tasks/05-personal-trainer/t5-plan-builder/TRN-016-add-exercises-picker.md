@@ -6,7 +6,7 @@
 | Portal | Personal trainer |
 | Type | Feature |
 | Priority | P0 |
-| Initial status | BACKLOG |
+| Initial status | IN PROGRESS |
 | Blocked by | none |
 | Depends on | TRN-015, TRN-012, TRN-013 |
 | FRD reference | Gym_Trainer.txt 5.3 |
@@ -68,3 +68,6 @@
 | TC-TRN-016-08 | E2E | P1 | 375 / 768 viewports | Use picker | Full screen / dialog; sticky action | AC-9 |
 | TC-TRN-016-09 | A11y | P2 | Keyboard | Space to tick; Esc | Works; focus returns to "+ Add exercise" | AC-9 |
 | TC-TRN-016-LBL | Unit | P1 | none | Label check | Keys exist | all |
+
+## Progress (2026-12-24)
+- Built: Add exercise opens a dialog with a 300 ms debounced search over name, body part and type, multi-select, active exercises only, 'Already added' for ones on the day, and the 15-per-day limit. Not built: '+ New exercise' (TRN-013 not built). Checked with unit, route and component tests only; not checked in a browser or against the real ERP.

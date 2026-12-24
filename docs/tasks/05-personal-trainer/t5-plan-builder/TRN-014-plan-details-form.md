@@ -6,7 +6,7 @@
 | Portal | Personal trainer |
 | Type | Feature |
 | Priority | P0 |
-| Initial status | WAITING EXTERNAL (OD-8 default plan length; builds with documented default 4) |
+| Initial status | IN PROGRESS |
 | Blocked by | OD-8 (value only) |
 | Depends on | TRN-002, TRN-030, FND-017 |
 | FRD reference | Gym_Trainer.txt 5, 5.1 |
@@ -100,3 +100,6 @@
 | TC-TRN-014-LBL | Unit | P1 | none | Label check | Keys exist | all |
 
 **Status transition notes** — QA with default length 4 and with a changed value once OD-8 delivers the setting.
+
+## Progress (2026-12-24)
+- Built: `/plan-builder` (choose one of your patients) and `/patients/{id}/plan` (the builder); the workout page shows Create plan, Edit plan and Continue draft, and My patients' Create plan opens the builder. Plan name with a 40-character counter, start date (not in the past), weeks 1 to 12 (shrinking over filled weeks asks first), read-only end date = start + weeks × 7 − 1, defaults from the ERP, Start from Blank / patient's last plan / another patient's plan (replacing entered days asks first; inactive exercises are named). Deviation: the patient is fixed once the builder is open (choose another patient from the sidebar picker). Checked with unit, route and component tests only; not checked in a browser or against the real ERP.

@@ -12,8 +12,8 @@ Generated 2026-12-24 from the task files (`python docs/tasks/build-completed.py`
 | Admin / Support portal | 141 | 97 | 4 | 21 | 3 | 16 | 774 |
 | Hardening and release (all portals) | 11 | 0 | 4 | 1 | 6 | 0 | 0 |
 | Dietitian portal | 30 | 12 | 8 | 7 | 3 | 0 | 119 |
-| Personal Trainer portal | 32 | 0 | 11 | 6 | 15 | 0 | 0 |
-| **Total** | **279** | **171** | **27** | **37** | **28** | **16** | **1707** |
+| Personal Trainer portal | 32 | 0 | 20 | 3 | 9 | 0 | 0 |
+| **Total** | **279** | **171** | **36** | **34** | **22** | **16** | **1707** |
 
 The Dietitian and Personal Trainer portals have not been started (by decision). Their screens are listed in the task files but nothing is built yet.
 
@@ -419,6 +419,15 @@ The Dietitian and Personal Trainer portals have not been started (by decision). 
 | Personal Trainer portal | TRN-007 | Patient workout page header |  |
 | Personal Trainer portal | TRN-008 | Today tab (exercises and set log) |  |
 | Personal Trainer portal | TRN-009 | Plan tab and Past plans |  |
+| Personal Trainer portal | TRN-014 | Plan details form |  |
+| Personal Trainer portal | TRN-015 | Weeks and days |  |
+| Personal Trainer portal | TRN-016 | Add exercises picker |  |
+| Personal Trainer portal | TRN-017 | Exercise row fields and tracking rules |  |
+| Personal Trainer portal | TRN-018 | Copy and reuse |  |
+| Personal Trainer portal | TRN-019 | Draft, Preview and Publish |  |
+| Personal Trainer portal | TRN-020 | Edit published plan |  |
+| Personal Trainer portal | TRN-021 | End plan and Extend plan |  |
+| Personal Trainer portal | TRN-022 | Admin/Super-admin edits on the trainer's behalf |  |
 | Personal Trainer portal | TRN-023 | Marking screen layout and set table |  |
 | Personal Trainer portal | TRN-024 | Mark all as planned and Save as marked |  |
 | Personal Trainer portal | TRN-025 | Undo trainer marking |  |

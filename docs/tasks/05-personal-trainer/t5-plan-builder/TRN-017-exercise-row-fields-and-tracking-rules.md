@@ -6,7 +6,7 @@
 | Portal | Personal trainer |
 | Type | Feature |
 | Priority | P0 |
-| Initial status | BACKLOG |
+| Initial status | IN PROGRESS |
 | Blocked by | none |
 | Depends on | TRN-016 |
 | FRD reference | Gym_Trainer.txt 5.3; m1.txt 3.3 |
@@ -96,3 +96,6 @@
 | TC-TRN-017-12 | API | P1 | Library default changed after adding | Open plan | Row keeps original values | AC-10 |
 | TC-TRN-017-13 | E2E | P1 | 375 / 768 viewports | Edit row, reorder by buttons | Numeric keyboard; handle >= 44 px | AC-11 |
 | TC-TRN-017-LBL | Unit | P1 | none | Label check | Keys exist | all |
+
+## Progress (2026-12-24)
+- Built: rows with the fields the exercise's tracking uses (sets 1–10, reps 1–200, weight 0–300 with one decimal, duration up to 5 hours, note up to 300 with counter), prefilled from the library, inline errors, move up/down buttons and Alt+Arrow with a spoken position, remove with a 5-second Undo. Deviation: no drag and drop (buttons and keyboard instead). Checked with unit, route and component tests only; not checked in a browser or against the real ERP.

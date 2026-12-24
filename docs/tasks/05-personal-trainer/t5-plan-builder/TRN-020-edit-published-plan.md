@@ -6,7 +6,7 @@
 | Portal | Personal trainer |
 | Type | Feature |
 | Priority | P0 |
-| Initial status | BACKLOG |
+| Initial status | IN PROGRESS |
 | Blocked by | none |
 | Depends on | TRN-019, TRN-027, TRN-029, TRN-030 |
 | FRD reference | Gym_Trainer.txt 5.5 (Edit a published plan); m1.txt 7 (Plan changes) |
@@ -78,3 +78,6 @@
 | TC-TRN-020-LBL | Unit | P1 | none | Label check | Keys exist | all |
 
 **Status transition notes** — UAT must include the "marked today then edited" scenario with the product owner.
+
+## Progress (2026-12-24)
+- Built: a published plan opens for editing: days before the ERP's editable date are locked ('Past days can't be changed'), start date and weeks are fixed, Save changes sends only days from that date with the row ids, 'Nothing changed' when the ERP changed nothing, stale save keeps the trainer's edits and offers Reload. Checked with unit, route and component tests only; not checked in a browser or against the real ERP.
