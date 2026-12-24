@@ -6,7 +6,7 @@
 | Portal | Personal trainer |
 | Type | Feature |
 | Priority | P2 |
-| Initial status | BACKLOG |
+| Initial status | IN PROGRESS |
 | Blocked by | none (Personal plan on/off defaults to On, OD-8) |
 | Depends on | TRN-007, TRN-015, TRN-017 |
 | FRD reference | Gym_Trainer.txt 4.4; m1.txt 5 |
@@ -74,3 +74,6 @@
 | TC-TRN-010-09 | API | P1 | Published plan; past day via API | Send | Rejected; only today and future accepted | AC-6 |
 | TC-TRN-010-10 | E2E | P2 | 375 and 768 viewports | Use dialog | Usable, full screen on phone | AC-7 |
 | TC-TRN-010-LBL | Unit | P1 | none | Label check | Keys exist | all |
+
+## Progress (2026-12-24)
+- Built: the Personal Plan tab (the ERP's read-only list: exercise, days, targets, duration, note, added and changed dates, 'Removed by patient') now has Copy into plan on each current exercise (trainers with `workout_plan.edit`). The dialog lets you choose the plan (draft or running/queued), week and day; rest days, past days and days with 15 exercises are disabled with the reason. Confirm opens the plan builder with the exercise added to that day as an unsaved row (library tracking, sets, reps kept within 1–200, weight, duration, note cut to 300 characters with a notice); an exercise no longer active in the library is refused with a message. With no open or running plan it opens Create plan with the exercise queued on week 1, day 1. Deviation: the row is added in the builder for review and saved there (draft save or Save changes), not written straight from the dialog; AC-5's hidden tab when Super-admin switched the personal plan off is a note on the tab instead (the ERP still returns what the patient added). Checked with unit, route and component tests only; not checked in a browser or against the real ERP.

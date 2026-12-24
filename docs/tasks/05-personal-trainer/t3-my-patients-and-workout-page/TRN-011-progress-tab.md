@@ -6,7 +6,7 @@
 | Portal | Personal trainer |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | BACKLOG |
+| Initial status | IN PROGRESS |
 | Blocked by | none |
 | Depends on | TRN-007, TRN-027, FND-005 (charts) |
 | FRD reference | Gym_Trainer.txt 4.5 |
@@ -71,3 +71,6 @@
 | TC-TRN-011-09 | E2E | P1 | 375 / 768 | Open | Inner scroll, sticky first column, no page overflow | AC-7 |
 | TC-TRN-011-10 | Authz | P0 | Unassigned patient | GET progress | 404 | AC-1 |
 | TC-TRN-011-LBL | Unit | P1 | none | Label check | Keys exist | all |
+
+## Progress (2026-12-24)
+- Built: Progress tab on the patient page: week grid (exercises by Monday to Sunday: done, not done, not yet, rest, not planned) with Previous/Next week and a sticky exercise column, plan completion overall and per week ('{done} of {total} exercises', counted by the ERP for trainer exercises only), a heaviest-weight line chart per weight exercise with a table alternative and 'No sessions yet.', earlier plans with their percent and a View button that shows that plan's progress, 'No progress to show yet.' for nothing. Not built: a separate mobile layout beyond the scrolling grid. Checked with unit, route and component tests only; not checked in a browser or against the real ERP.

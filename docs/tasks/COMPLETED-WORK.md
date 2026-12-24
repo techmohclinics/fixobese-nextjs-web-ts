@@ -12,8 +12,8 @@ Generated 2026-12-24 from the task files (`python docs/tasks/build-completed.py`
 | Admin / Support portal | 141 | 97 | 4 | 21 | 3 | 16 | 774 |
 | Hardening and release (all portals) | 11 | 0 | 4 | 1 | 6 | 0 | 0 |
 | Dietitian portal | 30 | 12 | 8 | 7 | 3 | 0 | 119 |
-| Personal Trainer portal | 32 | 0 | 22 | 3 | 7 | 0 | 0 |
-| **Total** | **279** | **171** | **38** | **34** | **20** | **16** | **1707** |
+| Personal Trainer portal | 32 | 0 | 24 | 3 | 5 | 0 | 0 |
+| **Total** | **279** | **171** | **40** | **34** | **18** | **16** | **1707** |
 
 The Dietitian and Personal Trainer portals have not been started (by decision). Their screens are listed in the task files but nothing is built yet.
 
@@ -419,6 +419,8 @@ The Dietitian and Personal Trainer portals have not been started (by decision). 
 | Personal Trainer portal | TRN-007 | Patient workout page header |  |
 | Personal Trainer portal | TRN-008 | Today tab (exercises and set log) |  |
 | Personal Trainer portal | TRN-009 | Plan tab and Past plans |  |
+| Personal Trainer portal | TRN-010 | Personal Plan tab and Copy into plan |  |
+| Personal Trainer portal | TRN-011 | Progress tab |  |
 | Personal Trainer portal | TRN-012 | Exercise library list and view |  |
 | Personal Trainer portal | TRN-013 | New exercise |  |
 | Personal Trainer portal | TRN-014 | Plan details form |  |
