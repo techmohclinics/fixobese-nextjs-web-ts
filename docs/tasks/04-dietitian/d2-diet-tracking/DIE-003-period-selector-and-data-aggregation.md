@@ -6,8 +6,8 @@
 | Portal | Dietitian |
 | Type | Feature |
 | Priority | P0 |
-| Initial status | TO DO (against adapter stub) |
-| Blocked by | none (real data: DIE-009 / OD-1; timezone: OD-6) |
+| Initial status | READY FOR REVIEW |
+| Blocked by | none |
 | Depends on | DIE-002, DIE-008, FND-004 |
 | FRD reference | Dietitian.txt 3, 3.1 |
 
@@ -72,3 +72,6 @@
 | TC-DIE-003-09 | Unit | P2 | URL ?period=99 | Open | 15 selected | AC-9 |
 | TC-DIE-003-10 | A11y | P2 | — | Keyboard through control | Arrow keys change, selection announced | AC-2 |
 | TC-DIE-003-LBL | Component | P1 | keys | Label check | Pass | all |
+
+## Completed (2026-12-24)
+- Period selector (7, 15, 30 days; 15 by default) is a segmented control; changing it reloads the table and the open review. The ERP does the aggregation (`portal.diet_tracking.summary`), so there is no portal-side aggregation. The range shown is the ERP's `start` to `end` (the period ends yesterday). Tests TC-DIE-003-01, TC-DIE-009-10 and 11. Not checked in a browser or against the real ERP.

@@ -6,7 +6,7 @@
 | Portal | Dietitian |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | TO DO |
+| Initial status | READY FOR REVIEW |
 | Blocked by | none |
 | Depends on | DIE-005, DIE-008 |
 | FRD reference | Dietitian.txt 3.5 |
@@ -69,3 +69,6 @@ Dates are produced by the shared date formatter ("Ddd DD Mon"), not by hard-code
 | TC-DIE-007-07 | Unit | P1 | Target 1800 to 3 Dec, 1500 from 4 Dec; 4 Dec = 1700 | Render | 4 Dec "Over 200" | AC-7 |
 | TC-DIE-007-08 | Unit | P2 | Today 5 Jan 2027 | Render | Rows Mon 04 Jan ... Mon 21 Dec, contiguous across year end | AC-1 |
 | TC-DIE-007-LBL | Component | P1 | keys | Label check | Pass | all |
+
+## Completed (2026-12-24)
+- Daily log table: every day of the period, newest first, with entries, photos, the five values and a result badge (On target, Over by N, Under, No log, No target). Test TC-DIE-007-01. Not checked in a browser or against the real ERP.

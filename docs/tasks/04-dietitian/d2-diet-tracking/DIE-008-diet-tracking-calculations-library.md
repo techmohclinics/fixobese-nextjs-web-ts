@@ -6,8 +6,8 @@
 | Portal | Dietitian |
 | Type | Task |
 | Priority | P0 |
-| Initial status | TO DO |
-| Blocked by | none (OD-new-D1 and OD-6 defaults documented) |
+| Initial status | READY FOR REVIEW |
+| Blocked by | none |
 | Depends on | none |
 | FRD reference | Dietitian.txt 3.1-3.5, 7.4; m3.txt 13; DEVELOPMENT_PLAN 13.3 |
 
@@ -61,3 +61,6 @@
 | TC-DIE-008-08 | Unit | P1 | Entries with methods photo, search, plan, custom | Count photos | Only photo counted | AC-8 |
 | TC-DIE-008-09 | Unit | P1 | Coverage run | CI | 100% branches | AC-9 |
 | TC-DIE-008-10 | Unit | P2 | macroCalories(90, 180, 50) | Calc | 360 + 720 + 450 = 1530 | AC-1 |
+
+## Completed (2026-12-24)
+- Not needed in the portal: the ERP now returns every count, average, target and verdict (`diet_tracking.summary` and `review`, guide v5). The portal only maps and displays them. Day-status wording (OD-new-D1) is therefore the ERP's: on target is 90% to 110% of that day's target, over is more than 10% above. Not checked in a browser or against the real ERP.

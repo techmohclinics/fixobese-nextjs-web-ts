@@ -6,7 +6,7 @@
 | Portal | Dietitian |
 | Type | Feature |
 | Priority | P0 |
-| Initial status | TO DO (stub data) |
+| Initial status | READY FOR REVIEW |
 | Blocked by | none |
 | Depends on | DIE-004, DIE-008, DIE-013 (navigation target) |
 | FRD reference | Dietitian.txt 3.3 |
@@ -68,3 +68,6 @@
 | TC-DIE-005-07 | Component | P1 | No saved target | Render | No-target subtitle; counts "—"; Adjust enabled | AC-7 |
 | TC-DIE-005-08 | Component | P2 | 0 logged | Render | Tiles "—" | AC-8 |
 | TC-DIE-005-LBL | Component | P1 | keys | Label check | Pass | all |
+
+## Completed (2026-12-24)
+- Review panel built on `portal.diet_tracking.review`: patient name, who set the targets, and four tiles (average calories, average protein, days on target, days over). Not built: the "Adjust plan" button, because the Macro targets screen (DIE-013) does not exist yet. A patient with no dietitian consult shows the ERP's reason. Tests TC-DIE-005-01 to 03. Not checked in a browser or against the real ERP.

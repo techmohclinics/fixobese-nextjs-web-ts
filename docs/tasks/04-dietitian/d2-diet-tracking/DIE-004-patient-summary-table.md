@@ -6,8 +6,8 @@
 | Portal | Dietitian |
 | Type | Feature |
 | Priority | P0 |
-| Initial status | TO DO (stub data) |
-| Blocked by | OD-new-D1, OD-new-D3 (defaults implemented, confirmation pending) |
+| Initial status | READY FOR REVIEW |
+| Blocked by | none |
 | Depends on | DIE-003, DIE-008, FND-004 |
 | FRD reference | Dietitian.txt 3.2; DEVELOPMENT_PLAN 5.A.1, 11 |
 
@@ -84,3 +84,6 @@
 | TC-DIE-004-10 | Component | P1 | 0 logged days | Render | "0/15", avg "—", Not logging, no NaN | AC-10 |
 | TC-DIE-004-11 | A11y | P2 | — | Screen reader | Status read as text; row selected state announced | AC-5 |
 | TC-DIE-004-LBL | Component | P1 | keys | Label check | Pass | all |
+
+## Completed (2026-12-24)
+- Summary table built on `portal.diet_tracking.summary`: days logged, average and target calories, on target, over, photo logs, from plan and a status badge (Committed, Partly logging, Not logging). The first patient is selected on load. Counts and status are the ERP's, not worked out in the portal. Tests TC-DIE-004-01 to 03. Not checked in a browser or against the real ERP.

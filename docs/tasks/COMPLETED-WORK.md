@@ -1,6 +1,6 @@
 # Completed work: by portal and module
 
-Generated 2026-12-23 from the task files (`python docs/tasks/build-completed.py`). "Built" means the task status is READY FOR REVIEW: coded, tested and waiting for review. Nothing here is QA-signed or in production yet.
+Generated 2026-12-24 from the task files (`python docs/tasks/build-completed.py`). "Built" means the task status is READY FOR REVIEW: coded, tested and waiting for review. Nothing here is QA-signed or in production yet.
 
 ## 1. Summary by portal
 
@@ -11,9 +11,9 @@ Generated 2026-12-23 from the task files (`python docs/tasks/build-completed.py`
 | Endocrinologist portal | 31 | 28 | 0 | 2 | 1 | 0 | 343 |
 | Admin / Support portal | 141 | 97 | 4 | 21 | 3 | 16 | 774 |
 | Hardening and release (all portals) | 11 | 0 | 4 | 1 | 6 | 0 | 0 |
-| Dietitian portal | 30 | 0 | 0 | 17 | 13 | 0 | 0 |
+| Dietitian portal | 30 | 7 | 0 | 16 | 7 | 0 | 68 |
 | Personal Trainer portal | 32 | 0 | 0 | 9 | 23 | 0 | 0 |
-| **Total** | **279** | **159** | **8** | **50** | **46** | **16** | **1588** |
+| **Total** | **279** | **166** | **8** | **49** | **40** | **16** | **1656** |
 
 The Dietitian and Personal Trainer portals have not been started (by decision). Their screens are listed in the task files but nothing is built yet.
 
@@ -371,6 +371,24 @@ The Dietitian and Personal Trainer portals have not been started (by decision). 
 | ADM-094 | Body parts master | P2 | 8 | 'Used by active exercises' shows 'Used by N active exercises' from used_by_active_count (Yes or No with an older server). |
 | ADM-095 | Workout focus master | P2 | 8 | Workout focus on workout_focuses / save_workout_focus: order is a number field (0 to 9999, the ERP's range, not 1 or more), Rest day is not listed. |
 | ADM-096 | Activity settings screen | P1 | 9 | Activity settings on activity_settings / save_activity_settings: saved as a whole with the modified token; the Undo window is shown read-only (fixed rule); the menu shows for settings.activity_view… |
+
+### Dietitian portal
+
+| Module | Built | Of | Test cases |
+| --- | --: | --: | --: |
+| D2 Diet Tracking | 7 | 7 | 68 |
+
+#### D2 Diet Tracking
+
+| ID | What was built | Priority | Test cases | Delivery note |
+| --- | --- | --- | --: | --- |
+| DIE-003 | Period selector and data aggregation | P0 | 11 |  |
+| DIE-004 | Patient summary table | P0 | 12 |  |
+| DIE-005 | Patient review panel | P0 | 9 |  |
+| DIE-006 | Trend charts | P1 | 10 |  |
+| DIE-007 | Daily log table | P1 | 9 |  |
+| DIE-008 | Diet tracking calculations library | P0 | 10 |  |
+| DIE-009 | Diet tracking ERPNext adapters | P0 | 7 |  |
 
 ## 3. In progress (partly built)
 

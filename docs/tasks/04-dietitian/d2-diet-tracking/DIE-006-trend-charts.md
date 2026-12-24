@@ -6,7 +6,7 @@
 | Portal | Dietitian |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | TO DO |
+| Initial status | READY FOR REVIEW |
 | Blocked by | none |
 | Depends on | DIE-005, DIE-008, FND-005 (chart components) |
 | FRD reference | Dietitian.txt 3.4 |
@@ -73,3 +73,6 @@
 | TC-DIE-006-08 | Component | P2 | All no-log | Render | Only target line; averages "—" | AC-8 |
 | TC-DIE-006-09 | A11y | P2 | — | Axe and screen reader | Summary and table present, no violations | AC-9 |
 | TC-DIE-006-LBL | Component | P1 | keys | Label check | Pass | all |
+
+## Completed (2026-12-24)
+- Five line charts (Calories, Protein, Carbs, Fat, Fibre) with each day's own target and the average against target below each chart, using the shared `LineChartWithTarget`. Tests TC-DIE-005-02. Not checked in a browser or against the real ERP.

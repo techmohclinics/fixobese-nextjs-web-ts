@@ -6,8 +6,8 @@
 | Portal | Dietitian |
 | Type | Task |
 | Priority | P0 |
-| Initial status | WAITING EXTERNAL |
-| Blocked by | OD-1 (endpoint contract, error envelope), OD-new-D3 (photo/plan log source fields), OD-6 (timezone) |
+| Initial status | READY FOR REVIEW |
+| Blocked by | none |
 | Depends on | FND-001 |
 | FRD reference | Dietitian.txt 3, 7.4, 7.5, 10; m3.txt 17 |
 
@@ -54,3 +54,6 @@
 | TC-DIE-009-05 | API | P1 | Upstream timeout | Call | Retry then timeout error | AC-6 |
 | TC-DIE-009-06 | Authz | P0 | Patient from other clinic | Call | Not found, no data | AC-7 |
 | TC-DIE-009-07 | API | P2 | 30-day load | Call twice within 60 s | One upstream call, cache hit | AC-8 |
+
+## Completed (2026-12-24)
+- Built as two routes, `/api/diet-tracking/summary` and `/api/diet-tracking/review`, with zod mapping in `src/lib/diet-tracking/types.ts`. Unknown ERP status words show as Not logging. Tests TC-DIE-009-10 to 13. Not checked against the real dev ERP. Not checked in a browser or against the real ERP.
