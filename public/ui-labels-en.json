@@ -10238,5 +10238,93 @@
   "DIET_TEMPLATE_DISCARD_BODY": {
     "type": "STRING",
     "value": "The changes you made to this template have not been saved."
+  },
+  "TRAINER_TODAY_TITLE": {
+    "type": "STRING",
+    "value": "Today"
+  },
+  "TRAINER_TODAY_SUBTITLE": {
+    "type": "STRING",
+    "value": "Your patients with exercises planned for {date}."
+  },
+  "TRAINER_TODAY_COLUMN_PATIENT": {
+    "type": "STRING",
+    "value": "Patient"
+  },
+  "TRAINER_TODAY_COLUMN_DAY_FOCUS": {
+    "type": "STRING",
+    "value": "Day focus"
+  },
+  "TRAINER_TODAY_COLUMN_PROGRESS": {
+    "type": "STRING",
+    "value": "Progress"
+  },
+  "TRAINER_TODAY_COLUMN_PLAN": {
+    "type": "STRING",
+    "value": "Plan"
+  },
+  "TRAINER_TODAY_COLUMN_ACTIONS": {
+    "type": "STRING",
+    "value": "Actions"
+  },
+  "TRAINER_TODAY_MARK_BUTTON": {
+    "type": "STRING",
+    "value": "Mark exercises"
+  },
+  "TRAINER_TODAY_OPEN_BUTTON": {
+    "type": "STRING",
+    "value": "Open"
+  },
+  "TRAINER_TODAY_PROGRESS_TEXT": {
+    "type": "STRING",
+    "value": "{done} / {total}"
+  },
+  "TRAINER_TODAY_PROGRESS_ARIA": {
+    "type": "STRING",
+    "value": "{percent} percent, {done} of {total} exercises done"
+  },
+  "TRAINER_TODAY_PATIENT_META": {
+    "type": "STRING",
+    "value": "{name}, {age}, {gender}"
+  },
+  "TRAINER_TODAY_PATIENT_META_NO_AGE": {
+    "type": "STRING",
+    "value": "{name}, {gender}"
+  },
+  "TRAINER_TODAY_PATIENT_NAME_ONLY": {
+    "type": "STRING",
+    "value": "{name}"
+  },
+  "TRAINER_TODAY_NO_NAME": {
+    "type": "STRING",
+    "value": "Patient"
+  },
+  "TRAINER_TODAY_NO_FOCUS": {
+    "type": "STRING",
+    "value": "—"
+  },
+  "TRAINER_TODAY_EMPTY": {
+    "type": "STRING",
+    "value": "Nothing planned for today."
+  },
+  "TRAINER_TODAY_ERROR": {
+    "type": "STRING",
+    "value": "We couldn't load today's patients."
+  },
+  "TRAINER_PLAN_STATUS_ACTIVE": {
+    "type": "STRING",
+    "value": "Active"
+  },
+  "TRAINER_PLAN_STATUS_ENDING_SOON": {
+    "type": "STRING",
+    "value": "Ending soon"
+  },
+  "TRAINER_PLAN_STATUS_FINISHED": {
+    "type": "STRING",
+    "value": "Finished"
+  },
+  "TRAINER_PLAN_STATUS_NONE": {
+    "type": "STRING",
+    "value": "No plan"
   }
 }

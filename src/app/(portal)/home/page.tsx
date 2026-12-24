@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import AdminToday from "@/components/home/admin-today";
 import DietTrackingHome from "@/components/diet-tracking/diet-tracking-home";
+import TrainerToday from "@/components/trainer/trainer-today";
 import RouteGate from "@/components/shell/route-gate";
 import { getUiLabels } from "@/lib/services/ui-labels";
 import { getUiLabelValue } from "@/lib/ui-label-messages";
@@ -17,6 +18,7 @@ async function Start({
 }) {
   if (primary === "endocrinologist") redirect("/patients");
   if (primary === "dietitian") return <DietTrackingHome />;
+  if (primary === "personal_trainer") return <TrainerToday />;
   if (primary === "admin")
     return (
       <AdminToday
