@@ -6,7 +6,7 @@
 | Portal | Personal trainer |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | BACKLOG |
+| Initial status | IN PROGRESS |
 | Blocked by | none |
 | Depends on | TRN-007 |
 | FRD reference | Gym_Trainer.txt 4.3; m1.txt 3.1 |
@@ -71,3 +71,8 @@
 | TC-TRN-009-09 | Authz | P0 | Unassigned patient | GET plan API | 404 | AC-1 |
 | TC-TRN-009-10 | Component | P2 | No past plans | Render | "No past plans." | AC-5 |
 | TC-TRN-009-LBL | Unit | P1 | none | Label check | Keys exist | all |
+
+## Progress (2026-12-24)
+- Built (read only): the Plan tab reuses the shared plan panel (ADM-081/085 view): week tabs with the current week selected, days with focus and exercises, Past plans with completion %, and the Personal Plan tab. End plan and Extend plan are off for the trainer.
+- Not built: **Edit plan**, **Create plan** and **Continue draft** buttons (plan builder, TRN-014 and TRN-020).
+- Not checked in a browser or against the real ERP.

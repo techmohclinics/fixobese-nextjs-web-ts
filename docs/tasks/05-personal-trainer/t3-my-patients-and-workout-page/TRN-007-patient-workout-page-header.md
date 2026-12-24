@@ -6,7 +6,7 @@
 | Portal | Personal trainer |
 | Type | Feature |
 | Priority | P0 |
-| Initial status | BACKLOG |
+| Initial status | IN PROGRESS |
 | Blocked by | none |
 | Depends on | TRN-002, SHR-003 (care team), SHR-008 (prescriptions view-only card), TRN-004 (badges) |
 | FRD reference | Gym_Trainer.txt 4, 4.1 |
@@ -81,3 +81,8 @@
 | TC-TRN-007-10 | A11y | P2 | Keyboard | Arrow across tabs | Roving focus; panel labelled | AC-7 |
 | TC-TRN-007-11 | API | P2 | Header API 500 | Open | Error with Retry | AC-8 |
 | TC-TRN-007-LBL | Unit | P1 | none | Label check | Keys exist | all |
+
+## Progress (2026-12-24)
+- Built: the trainer's patient page at `/patients/{id}` (a Personal trainer gets it; every other role keeps Patient details). Header with name, ID, age, gender and clinic; the care team as names only (trainer variant); Health notes: the prescriptions card in view-only mode with the helper line, so no Add, Edit, Stop or Titrate; the plan badge, last 7 days and days left from the shared summary; tabs Today, Plan and Personal Plan kept in the address (`?tab=plan`, `?tab=personal`); not-found state (no data left on screen) and error with Try again. Tests TC-TRN-007-01, 07, 08, 11, 12.
+- Not built yet: **Create plan / Edit plan** (plan builder, TRN-014 and TRN-020), **Mark exercises** (marking screen, TRN-023), the **Progress** tab (TRN-011), the link to Alert history (the alerts card has no history page yet, ERP question 51), and hiding Personal Plan when the Super-admin setting is off (the setting is not readable yet; the tab shows, the documented default). The tabs use the shared tab component (arrow keys), not a separate widget.
+- Not checked in a browser or against the real ERP.

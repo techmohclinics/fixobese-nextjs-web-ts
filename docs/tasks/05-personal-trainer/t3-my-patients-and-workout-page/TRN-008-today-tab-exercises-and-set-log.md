@@ -6,7 +6,7 @@
 | Portal | Personal trainer |
 | Type | Feature |
 | Priority | P0 |
-| Initial status | BACKLOG |
+| Initial status | IN PROGRESS |
 | Blocked by | none |
 | Depends on | TRN-007, TRN-027 |
 | FRD reference | Gym_Trainer.txt 4.2; m1.txt 2.5, 2.6, 4, 7 |
@@ -96,3 +96,8 @@
 | TC-TRN-008-11 | E2E | P1 | Viewports 375, 768 | Open and open drawer | Cards; full-screen drawer; Esc/back closes | AC-9 |
 | TC-TRN-008-12 | A11y | P2 | Keyboard | Open row, Tab, Esc | Focus trapped then restored to row | AC-6 |
 | TC-TRN-008-LBL | Unit | P1 | none | Label check | Keys exist | all |
+
+## Progress (2026-12-24)
+- Built (read only): the Today tab reuses the shared day view (ADM-083/084): date picker with no future dates, trainer exercises with target, sets done, status and who marked, personal exercises labelled "Set by patient" and left out of the trainer summary, the set-by-set log with extra sets and earlier entries, rest day and nothing-assigned states. It opens on today's date from the ERP. This card's own wording (TRAINER_DAY_*) was not added: the shared Admin labels carry the same text.
+- Not built: the **Mark exercises shortcut** (needs the marking window, TRN-026) and the "Replaced the patient's entry" note unless the shared view already shows it. Card layout on phone follows the shared view.
+- Not checked in a browser or against the real ERP.

@@ -12,8 +12,8 @@ Generated 2026-12-24 from the task files (`python docs/tasks/build-completed.py`
 | Admin / Support portal | 141 | 97 | 4 | 21 | 3 | 16 | 774 |
 | Hardening and release (all portals) | 11 | 0 | 4 | 1 | 6 | 0 | 0 |
 | Dietitian portal | 30 | 12 | 8 | 7 | 3 | 0 | 119 |
-| Personal Trainer portal | 32 | 0 | 3 | 8 | 21 | 0 | 0 |
-| **Total** | **279** | **171** | **19** | **39** | **34** | **16** | **1707** |
+| Personal Trainer portal | 32 | 0 | 6 | 8 | 18 | 0 | 0 |
+| **Total** | **279** | **171** | **22** | **39** | **31** | **16** | **1707** |
 
 The Dietitian and Personal Trainer portals have not been started (by decision). Their screens are listed in the task files but nothing is built yet.
 
@@ -416,6 +416,9 @@ The Dietitian and Personal Trainer portals have not been started (by decision). 
 | Personal Trainer portal | TRN-004 | Today list |  |
 | Personal Trainer portal | TRN-005 | Alerts panel |  |
 | Personal Trainer portal | TRN-006 | My Patients list |  |
+| Personal Trainer portal | TRN-007 | Patient workout page header |  |
+| Personal Trainer portal | TRN-008 | Today tab (exercises and set log) |  |
+| Personal Trainer portal | TRN-009 | Plan tab and Past plans |  |
 | Hardening and release (all portals) | HRD-003 | Accessibility audit and fixes | Automated axe pass on what was built since 2026-12-17 (jsdom, contrast and region rules off): appointment details dialog (read view with a paired visit and a past visit, Change date or time panel,… |
 | Hardening and release (all portals) | HRD-005 | Visual regression snapshots (shell and component showcase) | Built the showcase half: playwright.visual.config.ts and npm run test:visual (1440x900 and 390x844, light only, animations off, locale en-IN, Asia/Kolkata, clock frozen at 2026-12-08T09:15Z,… |
 | Hardening and release (all portals) | HRD-006 | Monitoring, logging hygiene and operational runbook | Built the part that needs no vendor or decision: src/lib/logging/log.ts (JSON lines with UTC time, level, event; values redacted, only short scalars kept; opaqueId; routePattern), one erp_call line… |
