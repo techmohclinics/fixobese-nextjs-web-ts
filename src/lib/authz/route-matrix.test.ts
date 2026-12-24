@@ -343,6 +343,7 @@ const OVERRIDES: Record<string, Override> = {
       tickets: ["t1"],
     },
   },
+  "GET /api/trainer/progress": { q: "patient=FXO-1" },
   "POST /api/trainer/exercises/image": { file: true },
   "GET /api/trainer/day": { q: "patient=FXO-1&date=2026-12-24" },
   "POST /api/trainer/mark": {

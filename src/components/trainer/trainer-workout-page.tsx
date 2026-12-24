@@ -7,8 +7,10 @@ import useUiLabels from "@/hooks/use-ui-label";
 import { apiRequest } from "@/lib/api/client";
 import { errorToLabelKey } from "@/lib/errors/app-error";
 import { formatIdentityLine, type PatientOverview } from "@/lib/patient";
-import type { PlanSummary } from "@/lib/patient/workout-plan";
+import type { PersonalItem, PlanSummary } from "@/lib/patient/workout-plan";
+import PersonalCopyDialog from "@/components/trainer/personal-copy-dialog";
 import { clinicToday } from "@/lib/patient/datetime";
+import TrainerProgress from "@/components/trainer/trainer-progress";
 import ActivityDay from "@/components/patient/activity-day";
 import ActivitySummary from "@/components/patient/activity-summary";
 import CareTeamCard from "@/components/patient/care-team-card";
@@ -20,12 +22,13 @@ import LabelButton from "@/components/ui/label-button";
 import { SkeletonTable } from "@/components/ui/skeleton-variants";
 import Tabs from "@/components/ui/tabs";
 
-const TABS = ["today", "plan", "personal"] as const;
+const TABS = ["today", "plan", "personal", "progress"] as const;
 type TrainerTab = (typeof TABS)[number];
 const TAB_LABEL = {
   today: "TRAINER_WORKOUT_TAB_TODAY",
   plan: "TRAINER_WORKOUT_TAB_PLAN",
   personal: "TRAINER_WORKOUT_TAB_PERSONAL",
+  progress: "TRAINER_WORKOUT_TAB_PROGRESS",
 } as const satisfies Record<TrainerTab, string>;
 
 const initialsOf = (name: string) =>
@@ -66,6 +69,7 @@ export default function TrainerWorkoutPage({
   const [loading, setLoading] = useState(true);
   const [today, setToday] = useState<string | null>(null);
   const [plans, setPlans] = useState<PlanSummary[]>([]);
+  const [copying, setCopying] = useState<PersonalItem | null>(null);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -246,17 +250,29 @@ export default function TrainerWorkoutPage({
               ) : (
                 <Card className="min-h-24" aria-busy="true" />
               )
+            ) : tab === "progress" ? (
+              <TrainerProgress patientId={patientId} />
             ) : (
               <PlanPanel
                 canEnd={canEndPlan}
                 canExtend={canExtendPlan}
                 fixedView={tab === "plan" ? "trainer" : "personal"}
+                onCopyIntoPlan={canExtendPlan ? setCopying : undefined}
                 patientId={patientId}
               />
             ),
         }))}
         value={active}
       />
+      {copying ? (
+        <PersonalCopyDialog
+          exercise={copying.name}
+          exerciseId={copying.id}
+          onClose={() => setCopying(null)}
+          patientId={patientId}
+          plans={plans}
+        />
+      ) : null}
     </div>
   );
 }

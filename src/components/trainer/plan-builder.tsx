@@ -1,14 +1,16 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import useUiLabels from "@/hooks/use-ui-label";
 import { apiRequest } from "@/lib/api/client";
 import { AppError, errorToLabelKey } from "@/lib/errors/app-error";
 import type { ExerciseRow, FocusRow } from "@/lib/masters/activity";
 import { clinicToday } from "@/lib/patient/datetime";
-import type { PlanSummary } from "@/lib/patient/workout-plan";
+import type { PersonalPlan, PlanSummary } from "@/lib/patient/workout-plan";
 import {
+  MAX_DAY_EXERCISES,
+  MAX_NOTE,
   MAX_PLAN_NAME,
   MAX_WEEKS,
   MIN_WEEKS,
@@ -93,6 +95,11 @@ export default function PlanBuilder({
   const confirm = useConfirm();
   const { toast } = useToast();
   const today = clinicToday();
+  const search = useSearchParams();
+  const copyId = search.get("copy");
+  const copyWeek = Number(search.get("week") ?? 1);
+  const copyDay = Number(search.get("day") ?? 1);
+  const copyDone = useRef(false);
 
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<unknown>(null);
@@ -276,6 +283,91 @@ export default function PlanBuilder({
   };
   const setDay = (w: number, d: number, next: DayState) =>
     edit((f) => ({ ...f, days: { ...f.days, [dayKey(w, d)]: next } }));
+
+  // "Copy into plan" from the patient's Personal plan (TRN-010): the exercise arrives as an
+  // unsaved row on the chosen day; the trainer reviews it and saves as usual.
+  useEffect(() => {
+    if (!copyId || copyDone.current || loading || !form) return;
+    copyDone.current = true;
+    void (async () => {
+      let name = "";
+      try {
+        const { data } = await apiRequest<PersonalPlan>(
+          `/api/patients/${encodeURIComponent(patientId)}/personal-plan`,
+        );
+        const item = data.exercises.find((e) => e.id === copyId);
+        if (!item) throw new Error("gone");
+        name = item.name;
+        const lib = library.find((e) => e.id === item.name && e.active);
+        const tracking = lib ? libraryTracking(lib) : null;
+        if (!lib || !tracking) {
+          setBanner({
+            text: t("TRAINER_PERSONAL_COPY_INACTIVE", { exercise: name }),
+            stale: false,
+          });
+          return;
+        }
+        const w = copyWeek >= 1 && copyWeek <= form.weeks ? copyWeek : 1;
+        const d = copyDay >= 1 && copyDay <= 7 ? copyDay : 1;
+        const day = dayOf(form, w, d);
+        if (
+          day.rest ||
+          dayLocked(w, d) ||
+          day.rows.length >= MAX_DAY_EXERCISES ||
+          day.rows.some((r) => r.exercise === lib.id)
+        ) {
+          setBanner({
+            text: t("TRAINER_PERSONAL_COPY_NOT_ADDED", { exercise: name }),
+            stale: false,
+          });
+          return;
+        }
+        const cut = (item.note ?? "").length > MAX_NOTE;
+        const row = rowFrom({
+          row: null,
+          exercise: lib.id,
+          name: lib.name,
+          bodyPart: lib.bodyPart,
+          tracking,
+          sets: item.sets ?? lib.sets,
+          reps:
+            item.reps === null
+              ? lib.reps
+              : Math.min(Math.max(item.reps, 1), 200),
+          weight: item.weight ?? lib.weight,
+          duration: item.duration ?? lib.duration,
+          note: item.note ? item.note.slice(0, MAX_NOTE) : null,
+        });
+        setDay(w, d, { ...day, rows: [...day.rows, row] });
+        setWeek(w);
+        const date = dateOfDay(form.startDate, w, d);
+        setOpenDay(date);
+        toast({
+          message: t("TRAINER_PERSONAL_COPY_ADDED", {
+            exercise: lib.name,
+            week: w,
+            weekday: weekdayName(date),
+          }),
+          tone: "success",
+        });
+        if (cut)
+          toast({ message: t("TRAINER_PERSONAL_COPY_NOTE_CUT"), tone: "info" });
+      } catch {
+        setBanner({
+          text: t("TRAINER_PERSONAL_COPY_NOT_ADDED", {
+            exercise: name || t("TRAINER_PERSONAL_COPY_TITLE"),
+          }),
+          stale: false,
+        });
+      } finally {
+        window.history.replaceState(
+          null,
+          "",
+          `/patients/${encodeURIComponent(patientId)}/plan${planId ? `?plan=${encodeURIComponent(planId)}` : ""}`,
+        );
+      }
+    })();
+  });
 
   const leaveOk = async () =>
     !dirty ||

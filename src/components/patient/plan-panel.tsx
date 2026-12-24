@@ -389,10 +389,13 @@ function TrainerPlan({
 const ALL = 0;
 function PersonalList({
   items,
+  onCopy,
   removed,
   t,
 }: {
   items: PersonalItem[];
+  /** The trainer's "Copy into plan"; never offered for what the patient removed. */
+  onCopy?: (e: PersonalItem) => void;
   removed?: boolean;
   t: T;
 }) {
@@ -416,6 +419,16 @@ function PersonalList({
               ? t("ADMIN_PERSONAL_REMOVED_ON", { date: planDay(e.removedOn) })
               : `${t("ADMIN_PERSONAL_ADDED_ON", { date: planDay(e.addedOn) })} · ${t("ADMIN_PERSONAL_CHANGED_ON", { date: planDay(e.changedOn) })}`}
           </span>
+          {onCopy && !removed ? (
+            <button
+              aria-label={t("TRAINER_PERSONAL_COPY_ARIA", { exercise: e.name })}
+              className="min-h-11 w-fit cursor-pointer text-left text-primary underline md:min-h-8"
+              onClick={() => onCopy(e)}
+              type="button"
+            >
+              {t("TRAINER_PERSONAL_COPY_BUTTON")}
+            </button>
+          ) : null}
         </li>
       ))}
     </ul>
@@ -423,7 +436,13 @@ function PersonalList({
 }
 
 /** Personal plan, read only (ADM-084): staff cannot add, change or remove the patient's own exercises. */
-function PersonalPlanView({ patientId }: { patientId: string }) {
+function PersonalPlanView({
+  onCopy,
+  patientId,
+}: {
+  onCopy?: (e: PersonalItem) => void;
+  patientId: string;
+}) {
   const { getUiLabel: t } = useUiLabels();
   const [plan, setPlan] = useState<PersonalPlan | null>(null);
   const [error, setError] = useState<unknown>(null);
@@ -491,7 +510,7 @@ function PersonalPlanView({ patientId }: { patientId: string }) {
               </button>
             ))}
           </div>
-          <PersonalList items={items} t={t} />
+          <PersonalList items={items} onCopy={onCopy} t={t} />
         </>
       )}
       {plan.removed.length ? (
@@ -509,9 +528,12 @@ export default function PlanPanel({
   canEnd = false,
   canExtend = false,
   fixedView,
+  onCopyIntoPlan,
   patientId,
 }: {
   patientId: string;
+  /** The trainer's "Copy into plan" on the Personal plan; absent for everyone else. */
+  onCopyIntoPlan?: (e: PersonalItem) => void;
   canEnd?: boolean;
   canExtend?: boolean;
   /** The Endocrinologist's Plan and Personal Plan sub-tabs choose the view; the inner tabs are then hidden. */
@@ -551,7 +573,7 @@ export default function PlanPanel({
             patientId={patientId}
           />
         ) : (
-          <PersonalPlanView patientId={patientId} />
+          <PersonalPlanView onCopy={onCopyIntoPlan} patientId={patientId} />
         )}
       </div>
     </div>

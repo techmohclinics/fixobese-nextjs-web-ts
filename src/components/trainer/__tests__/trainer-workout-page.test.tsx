@@ -78,7 +78,7 @@ describe("TRN-007 to TRN-009 trainer's patient page", () => {
     ).toHaveAttribute("href", "/patients/FX-1042/mark");
   });
 
-  it("TC-TRN-007-07 the tabs are Today, Plan and Personal Plan with Today first; Today shows the day view for today's date, read only", async () => {
+  it("TC-TRN-007-07 the tabs are Today, Plan, Personal Plan and Progress with Today first; Today shows the day view for today's date, read only", async () => {
     request.mockImplementation(plansAware);
     show();
     expect(await screen.findByRole("tab", { name: "Today" })).toHaveAttribute(
@@ -87,6 +87,7 @@ describe("TRN-007 to TRN-009 trainer's patient page", () => {
     );
     expect(screen.getByRole("tab", { name: "Plan" })).toBeVisible();
     expect(screen.getByRole("tab", { name: "Personal Plan" })).toBeVisible();
+    expect(screen.getByRole("tab", { name: "Progress" })).toBeVisible();
     expect(await screen.findByText("day day FX-1042 2026-12-24")).toBeVisible();
   });
 

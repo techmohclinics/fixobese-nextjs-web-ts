@@ -977,3 +977,89 @@ describe("TRN-013 new exercise routes", () => {
     expect(seen).toContain("tracking=Duration");
   });
 });
+
+describe("TRN-011 progress route", () => {
+  it("TC-TRN-011-20 the progress is read with the patient, week and plan in the ERP's names and returned in the portal's", async () => {
+    let seen = "";
+    server.use(
+      http.get(`${V1}portal.trainer.trainer_progress`, ({ request }) => {
+        seen = new URL(request.url).search;
+        return HttpResponse.json({
+          data: {
+            grid: {
+              start: "2026-12-14",
+              end: "2026-12-20",
+              days: [{ date: "2026-12-14", rest: false }],
+              rows: [{ exercise: "Squat", cells: ["done"] }],
+            },
+            plan: {
+              plan: "WP-1",
+              plan_name: "Starter",
+              start_date: "2026-12-14",
+              end_date: "2027-01-10",
+              completion: {
+                done: 1,
+                planned: 2,
+                percent: 50,
+                weeks: [{ week: 1, done: 1, planned: 2, percent: 50 }],
+              },
+            },
+            weight: [
+              {
+                exercise: "Squat",
+                points: [{ date: "2026-12-14", weight: 10 }],
+              },
+            ],
+            past_plans: [
+              {
+                plan: "WP-0",
+                plan_name: null,
+                start_date: "2026-10-05",
+                end_date: "2026-11-01",
+                percent: null,
+              },
+            ],
+          },
+        });
+      }),
+    );
+    const { GET } = await import("@/app/api/trainer/progress/route");
+    const res = (await GET(
+      new Request("https://p.test/x?patient=FXO-1&weekOf=2026-12-07&plan=WP-1"),
+    )) as Response;
+    expect(seen).toContain("patient=FXO-1");
+    expect(seen).toContain("week_of=2026-12-07");
+    expect(seen).toContain("plan=WP-1");
+    expect((await res.json()).data).toMatchObject({
+      plan: { id: "WP-1", name: "Starter", completion: { percent: 50 } },
+      pastPlans: [{ id: "WP-0", percent: null }],
+      grid: { rows: [{ exercise: "Squat" }] },
+    });
+    expect(
+      ((await GET(new Request("https://p.test/x"))) as Response).status,
+    ).toBe(422);
+    expect(
+      (
+        (await GET(
+          new Request("https://p.test/x?patient=FXO-1&weekOf=tomorrow"),
+        )) as Response
+      ).status,
+    ).toBe(422);
+  });
+
+  it("TC-TRN-011-21 a patient out of reach is a 404", async () => {
+    server.use(
+      http.get(`${V1}portal.trainer.trainer_progress`, () =>
+        HttpResponse.json(
+          { error: { code: "OUT_OF_SCOPE", message: "x" } },
+          { status: 403 },
+        ),
+      ),
+    );
+    const { GET } = await import("@/app/api/trainer/progress/route");
+    expect(
+      ((await GET(new Request("https://p.test/x?patient=FXO-9"))) as Response)
+        .status,
+    ).toBe(404);
+  });
+});

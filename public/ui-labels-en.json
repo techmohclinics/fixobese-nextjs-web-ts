@@ -11862,5 +11862,229 @@
   "TRAINER_EXERCISE_SAVE_ERROR": {
     "type": "STRING",
     "value": "We couldn't save this exercise. Try again."
+  },
+  "TRAINER_WORKOUT_TAB_PROGRESS": {
+    "type": "STRING",
+    "value": "Progress"
+  },
+  "TRAINER_PROGRESS_WEEK_PREV": {
+    "type": "STRING",
+    "value": "Previous week"
+  },
+  "TRAINER_PROGRESS_WEEK_NEXT": {
+    "type": "STRING",
+    "value": "Next week"
+  },
+  "TRAINER_PROGRESS_WEEK_CAPTION": {
+    "type": "STRING",
+    "value": "Week of {dates}"
+  },
+  "TRAINER_PROGRESS_GRID_ARIA": {
+    "type": "STRING",
+    "value": "Exercises by day for the week of {dates}"
+  },
+  "TRAINER_PROGRESS_COLUMN_EXERCISE": {
+    "type": "STRING",
+    "value": "Exercise"
+  },
+  "TRAINER_PROGRESS_GRID_EMPTY": {
+    "type": "STRING",
+    "value": "No exercises are planned this week."
+  },
+  "TRAINER_PROGRESS_CELL_DONE": {
+    "type": "STRING",
+    "value": "Done"
+  },
+  "TRAINER_PROGRESS_CELL_NOT_DONE": {
+    "type": "STRING",
+    "value": "Not done"
+  },
+  "TRAINER_PROGRESS_CELL_PENDING": {
+    "type": "STRING",
+    "value": "Not yet"
+  },
+  "TRAINER_PROGRESS_CELL_REST": {
+    "type": "STRING",
+    "value": "Rest"
+  },
+  "TRAINER_PROGRESS_CELL_NOT_PLANNED": {
+    "type": "STRING",
+    "value": "Not planned"
+  },
+  "TRAINER_PROGRESS_COMPLETION_TITLE": {
+    "type": "STRING",
+    "value": "Plan completion"
+  },
+  "TRAINER_PROGRESS_PLAN_LINE": {
+    "type": "STRING",
+    "value": "{plan} · {dates}"
+  },
+  "TRAINER_PROGRESS_OVERALL": {
+    "type": "STRING",
+    "value": "Overall: {percent}%"
+  },
+  "TRAINER_PROGRESS_OVERALL_NONE": {
+    "type": "STRING",
+    "value": "Overall: nothing planned yet"
+  },
+  "TRAINER_PROGRESS_COUNT": {
+    "type": "STRING",
+    "value": "{done} of {total} exercises"
+  },
+  "TRAINER_PROGRESS_WEEK_ROW": {
+    "type": "STRING",
+    "value": "Week {week}"
+  },
+  "TRAINER_PROGRESS_WEEK_PERCENT": {
+    "type": "STRING",
+    "value": "{percent}%"
+  },
+  "TRAINER_PROGRESS_WEEK_NOT_STARTED": {
+    "type": "STRING",
+    "value": "Not started"
+  },
+  "TRAINER_PROGRESS_WEIGHT_TITLE": {
+    "type": "STRING",
+    "value": "Weight progress"
+  },
+  "TRAINER_PROGRESS_CHART_TITLE": {
+    "type": "STRING",
+    "value": "{exercise}: heaviest weight each session (kg)"
+  },
+  "TRAINER_PROGRESS_CHART_NONE": {
+    "type": "STRING",
+    "value": "No sessions yet."
+  },
+  "TRAINER_PROGRESS_TABLE_SHOW": {
+    "type": "STRING",
+    "value": "Show as table"
+  },
+  "TRAINER_PROGRESS_TABLE_DATE": {
+    "type": "STRING",
+    "value": "Date"
+  },
+  "TRAINER_PROGRESS_TABLE_WEIGHT": {
+    "type": "STRING",
+    "value": "Weight (kg)"
+  },
+  "TRAINER_PROGRESS_PAST_TITLE": {
+    "type": "STRING",
+    "value": "Earlier plans"
+  },
+  "TRAINER_PROGRESS_PAST_ROW": {
+    "type": "STRING",
+    "value": "{plan} · {dates}"
+  },
+  "TRAINER_PROGRESS_PAST_PERCENT": {
+    "type": "STRING",
+    "value": "{percent}% completed"
+  },
+  "TRAINER_PROGRESS_PAST_NONE": {
+    "type": "STRING",
+    "value": "Nothing was planned"
+  },
+  "TRAINER_PROGRESS_PAST_VIEW": {
+    "type": "STRING",
+    "value": "View"
+  },
+  "TRAINER_PROGRESS_PAST_VIEW_ARIA": {
+    "type": "STRING",
+    "value": "View progress for {plan}"
+  },
+  "TRAINER_PROGRESS_PAST_BACK": {
+    "type": "STRING",
+    "value": "Back to the current plan"
+  },
+  "TRAINER_PROGRESS_EMPTY": {
+    "type": "STRING",
+    "value": "No progress to show yet."
+  },
+  "TRAINER_PROGRESS_ERROR": {
+    "type": "STRING",
+    "value": "We couldn't load progress."
+  },
+  "TRAINER_PROGRESS_NO_NAME": {
+    "type": "STRING",
+    "value": "Workout plan"
+  },
+  "TRAINER_PERSONAL_COPY_BUTTON": {
+    "type": "STRING",
+    "value": "Copy into plan"
+  },
+  "TRAINER_PERSONAL_COPY_ARIA": {
+    "type": "STRING",
+    "value": "Copy {exercise} into the plan"
+  },
+  "TRAINER_PERSONAL_COPY_TITLE": {
+    "type": "STRING",
+    "value": "Copy into plan"
+  },
+  "TRAINER_PERSONAL_COPY_INTRO": {
+    "type": "STRING",
+    "value": "Add {exercise} to a day of the plan. You will see it in the plan builder and keep it when you save."
+  },
+  "TRAINER_PERSONAL_COPY_PLAN_LABEL": {
+    "type": "STRING",
+    "value": "Plan"
+  },
+  "TRAINER_PERSONAL_COPY_WEEK_LABEL": {
+    "type": "STRING",
+    "value": "Week"
+  },
+  "TRAINER_PERSONAL_COPY_DAY_LABEL": {
+    "type": "STRING",
+    "value": "Day"
+  },
+  "TRAINER_PERSONAL_COPY_CONFIRM": {
+    "type": "STRING",
+    "value": "Copy"
+  },
+  "TRAINER_PERSONAL_COPY_PLAN_OPTION": {
+    "type": "STRING",
+    "value": "{name} ({status})"
+  },
+  "TRAINER_PERSONAL_COPY_NO_PLAN": {
+    "type": "STRING",
+    "value": "This patient has no open or running plan yet. You can create one with this exercise added."
+  },
+  "TRAINER_PERSONAL_COPY_NO_PLAN_CONFIRM": {
+    "type": "STRING",
+    "value": "Create plan"
+  },
+  "TRAINER_PERSONAL_COPY_REASON_REST": {
+    "type": "STRING",
+    "value": "rest day"
+  },
+  "TRAINER_PERSONAL_COPY_REASON_PAST": {
+    "type": "STRING",
+    "value": "past day"
+  },
+  "TRAINER_PERSONAL_COPY_REASON_FULL": {
+    "type": "STRING",
+    "value": "already has 15 exercises"
+  },
+  "TRAINER_PERSONAL_COPY_LOAD_ERROR": {
+    "type": "STRING",
+    "value": "We couldn't load the plan. Try again."
+  },
+  "TRAINER_PERSONAL_COPY_NO_DAY": {
+    "type": "STRING",
+    "value": "No day of this plan can take another exercise."
+  },
+  "TRAINER_PERSONAL_COPY_ADDED": {
+    "type": "STRING",
+    "value": "{exercise} added to week {week}, {weekday}. Save the plan to keep it."
+  },
+  "TRAINER_PERSONAL_COPY_INACTIVE": {
+    "type": "STRING",
+    "value": "{exercise} is no longer in the exercise library, so it can't be added to the plan."
+  },
+  "TRAINER_PERSONAL_COPY_NOT_ADDED": {
+    "type": "STRING",
+    "value": "{exercise} could not be added to that day."
+  },
+  "TRAINER_PERSONAL_COPY_NOTE_CUT": {
+    "type": "STRING",
+    "value": "The patient's note was longer than 300 characters and was shortened."
   }
 }
