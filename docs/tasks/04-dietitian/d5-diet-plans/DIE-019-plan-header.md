@@ -6,8 +6,8 @@
 | Portal | Dietitian |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | BLOCKED (DIE-016 for saved targets, DIE-025) |
-| Blocked by | DIE-016, DIE-025 |
+| Initial status | IN PROGRESS |
+| Blocked by | none |
 | Depends on | DIE-018, DIE-016, DIE-002 |
 | FRD reference | Dietitian.txt 8.2 |
 
@@ -67,3 +67,6 @@
 | TC-DIE-019-07 | E2E | P2 | Dirty form | Change patient | Discard prompt | AC-7 |
 | TC-DIE-019-08 | Unit | P1 | Published plan start 01 Dec; today 08 Dec | New draft with start 08 Dec | Saves OK | AC-4 |
 | TC-DIE-019-LBL | Component | P1 | keys | Label check | Pass | all |
+
+## Progress (2026-12-24, step 1 of the diet plan work)
+- Read-only header built on `portal.diet_plans.plan`: patient name, plan name, start date, status line (draft saved, or version published and by whom), today's daily targets with an Edit targets link to Macro targets, the blocked message for a patient without a consult, and a Draft / Published switch when both exist. Not built yet: editing the plan name and start date, the patient picker, and the 60-character and start-date rules (they come with the builder, step 2). Tests TC-DIE-019-01 to 05. Not checked in a browser or against the real ERP.

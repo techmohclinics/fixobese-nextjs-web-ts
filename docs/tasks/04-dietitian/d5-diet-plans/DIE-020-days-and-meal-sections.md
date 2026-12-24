@@ -6,8 +6,8 @@
 | Portal | Dietitian |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | BLOCKED (DIE-019; Meal slots master read - OD-new-D4) |
-| Blocked by | DIE-019, OD-new-D4 |
+| Initial status | IN PROGRESS |
+| Blocked by | none |
 | Depends on | DIE-019, DIE-025 (meal slots read) |
 | FRD reference | Dietitian.txt 8.3; m3.txt 1 (meal slots), 13 |
 
@@ -80,3 +80,6 @@ Meal names (Early morning, Breakfast, ...) come from the master data, not label 
 | TC-DIE-020-08 | E2E | P1 | Edits on Wed | Switch tabs; leave page | Edits kept; discard prompt on leave | AC-8 |
 | TC-DIE-020-09 | A11y | P2 | — | Keyboard tabs | Arrow keys switch day tabs; time fields labelled | AC-2 |
 | TC-DIE-020-LBL | Component | P1 | keys | Label check | Pass | all |
+
+## Progress (2026-12-24, step 1 of the diet plan work)
+- Read-only body built: one section per meal slot in the ERP's order with its time and `planned of target Cal`, foods with their macros, No items yet. for an empty slot, the day total, and the over/under warning when a day is more than 10% from today's calorie target (exactly 10% gives none); one plan for every day, or Mon to Sun tabs. Not built yet: the Same every day toggle, editing slot times and the discard prompt (step 2). Tests TC-DIE-020-01 to 03. Not checked in a browser or against the real ERP.

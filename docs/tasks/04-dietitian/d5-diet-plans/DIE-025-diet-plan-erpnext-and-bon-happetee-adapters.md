@@ -6,8 +6,8 @@
 | Portal | Dietitian |
 | Type | Task |
 | Priority | P0 |
-| Initial status | TO DO |
-| Blocked by | OD-1 (ERPNext contract), Bon Happetee API access/contract, OD-new-D4 (meal slot master read) |
+| Initial status | IN PROGRESS |
+| Blocked by | none |
 | Depends on | FND-001 |
 | FRD reference | Dietitian.txt 8, 8.1-8.8; m3.txt 1, 12, 13 |
 
@@ -55,3 +55,6 @@
 | TC-DIE-025-06 | API | P1 | Stale expectedVersion | saveDraft | Conflict | AC-6 |
 | TC-DIE-025-07 | API | P0 | Publish with notification endpoint failing | Publish | No partial state: plan not Published, error returned | AC-7 |
 | TC-DIE-025-08 | API | P1 | Unknown error code | Call | Generic mapped label | AC-8 |
+
+## Progress (2026-12-24, step 1 of the diet plan work)
+- Read side built as three routes: `/api/diet-plans`, `/api/diet-plans/<patient>` and `/api/diet-plans/<patient>/versions/<id>`, with zod mapping in `src/lib/diet-plans/types.ts`. Version list shows the live one and opens an old version read only. Still to build: save draft, copy day, copy meal, portion, publish, and the food search (the Bon Happetee side is the ERP's foods endpoints, a console provider with test foods for now). Tests TC-DIE-025-10 to 13. Not checked in a browser or against the real ERP.

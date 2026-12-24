@@ -6,8 +6,8 @@
 | Portal | Dietitian |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | BLOCKED (DIE-025 plan status contract; buildable on mock) |
-| Blocked by | DIE-025 |
+| Initial status | IN PROGRESS |
+| Blocked by | none |
 | Depends on | DIE-002, DIE-013 (route), FND-013 (list component) |
 | FRD reference | Dietitian.txt 8, 8.1; DEVELOPMENT_PLAN 5.A.5 |
 
@@ -73,3 +73,6 @@
 | TC-DIE-018-08 | Component | P2 | 25 plans | Pager 20 then 100 | "20 of 25"; "25 of 25" | AC-8 |
 | TC-DIE-018-09 | Component | P2 | Published + newer draft | Render | Status Draft; Last Published = live date | AC-9 |
 | TC-DIE-018-LBL | Component | P1 | keys | Label check | Pass | all |
+
+## Progress (2026-12-24, step 1 of the diet plan work)
+- Diet plans list built on `portal.diet_plans.plans`: Patient (name and ID), Plan status badge, Last published, Daily calories (planned / target kcal, with the dash forms), Open. The All / Not set / Draft / Published chips and the search box work together and the ERP filters, searches and pages (20 a page, Previous and Next). A published plan with a newer draft waiting shows a Draft waiting badge beside Published (OD-new-D7 default; confirm with BA). Not built: the 20/100/500/2500 page-size buttons (the ERP allows at most 50 a page). Tests TC-DIE-018-01 to 05, TC-DIE-025-10, 11. Not checked in a browser or against the real ERP.
