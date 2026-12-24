@@ -4,10 +4,7 @@ import { z } from "zod";
 import { apiFailure, apiSuccess } from "@/lib/api/response";
 import { staffCall } from "@/lib/auth/staff-call";
 import { failFromError } from "@/lib/auth/route-helpers";
-import {
-  IMAGE_MIME,
-  MAX_IMAGE_BYTES,
-} from "@/lib/trainer/exercise-library";
+import { IMAGE_MIME, MAX_IMAGE_BYTES } from "@/lib/trainer/exercise-library";
 
 const upload = z.object({
   upload_url: z.string().url(),

@@ -12086,5 +12086,145 @@
   "TRAINER_PERSONAL_COPY_NOTE_CUT": {
     "type": "STRING",
     "value": "The patient's note was longer than 300 characters and was shortened."
+  },
+  "TRAINER_AVAIL_TITLE": {
+    "type": "STRING",
+    "value": "Weekly availability"
+  },
+  "TRAINER_AVAIL_HELPER": {
+    "type": "STRING",
+    "value": "Add the times you are free at each clinic, one week at a time. Days before today can't be changed."
+  },
+  "TRAINER_AVAIL_PREV": {
+    "type": "STRING",
+    "value": "Previous week"
+  },
+  "TRAINER_AVAIL_NEXT": {
+    "type": "STRING",
+    "value": "Next week"
+  },
+  "TRAINER_AVAIL_THIS_WEEK": {
+    "type": "STRING",
+    "value": "This week"
+  },
+  "TRAINER_AVAIL_WEEK_CAPTION": {
+    "type": "STRING",
+    "value": "Week of {dates}"
+  },
+  "TRAINER_AVAIL_DAY_PAST": {
+    "type": "STRING",
+    "value": "Past day, can't be changed"
+  },
+  "TRAINER_AVAIL_DAY_EMPTY": {
+    "type": "STRING",
+    "value": "No times added"
+  },
+  "TRAINER_AVAIL_ADD": {
+    "type": "STRING",
+    "value": "+ Add time"
+  },
+  "TRAINER_AVAIL_REMOVE_ARIA": {
+    "type": "STRING",
+    "value": "Remove time {number} on {day}"
+  },
+  "TRAINER_AVAIL_PERIOD_ARIA": {
+    "type": "STRING",
+    "value": "Time {number} on {day}"
+  },
+  "TRAINER_AVAIL_CLINIC_LABEL": {
+    "type": "STRING",
+    "value": "Clinic"
+  },
+  "TRAINER_AVAIL_CLINIC_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "Choose a clinic"
+  },
+  "TRAINER_AVAIL_FROM_LABEL": {
+    "type": "STRING",
+    "value": "From"
+  },
+  "TRAINER_AVAIL_FROM_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "09:00"
+  },
+  "TRAINER_AVAIL_TO_LABEL": {
+    "type": "STRING",
+    "value": "To"
+  },
+  "TRAINER_AVAIL_TO_PLACEHOLDER": {
+    "type": "STRING",
+    "value": "12:00"
+  },
+  "TRAINER_AVAIL_ERROR_CLINIC": {
+    "type": "STRING",
+    "value": "Choose a clinic."
+  },
+  "TRAINER_AVAIL_ERROR_TIME": {
+    "type": "STRING",
+    "value": "Enter a time."
+  },
+  "TRAINER_AVAIL_ERROR_END": {
+    "type": "STRING",
+    "value": "The end must be after the start."
+  },
+  "TRAINER_AVAIL_ERROR_OVERLAP": {
+    "type": "STRING",
+    "value": "Times on one day can't overlap."
+  },
+  "TRAINER_AVAIL_MAX": {
+    "type": "STRING",
+    "value": "You can add up to 10 times a day."
+  },
+  "TRAINER_AVAIL_SAVE": {
+    "type": "STRING",
+    "value": "Save availability"
+  },
+  "TRAINER_AVAIL_TOAST_SAVED": {
+    "type": "STRING",
+    "value": "Availability saved"
+  },
+  "TRAINER_AVAIL_ERROR_SAVE": {
+    "type": "STRING",
+    "value": "We couldn't save your availability. Try again."
+  },
+  "TRAINER_AVAIL_ERROR_STALE": {
+    "type": "STRING",
+    "value": "Your availability was changed somewhere else. Reload to see the latest version."
+  },
+  "TRAINER_AVAIL_ERROR_CLINIC_LINK": {
+    "type": "STRING",
+    "value": "You are not linked to that clinic any more. Reload and choose again."
+  },
+  "TRAINER_AVAIL_ERROR_PAST": {
+    "type": "STRING",
+    "value": "Days before today can't be changed."
+  },
+  "TRAINER_AVAIL_RELOAD": {
+    "type": "STRING",
+    "value": "Reload"
+  },
+  "TRAINER_AVAIL_LOAD_ERROR": {
+    "type": "STRING",
+    "value": "We couldn't load your availability."
+  },
+  "TRAINER_AVAIL_NO_CLINICS": {
+    "type": "STRING",
+    "value": "You are not linked to any clinic yet. Ask your clinic admin to link you."
+  },
+  "TRAINER_SESSION_DATES_TITLE": {
+    "type": "STRING",
+    "value": "Session dates"
+  },
+  "TRAINER_SESSION_DATES_UNAVAILABLE": {
+    "type": "STRING",
+    "value": "This screen isn't available yet."
+  },
+  "TRAINER_ALERT_ADD_SESSION_DATE": {
+    "type": "STRING",
+    "value": "Add session date"
+  },
+  "TRAINER_SCOPE_REVOKED": {
+    "type": "STRING",
+    "value": "This patient is no longer assigned to you."
   }
 }

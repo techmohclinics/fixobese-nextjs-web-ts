@@ -118,6 +118,14 @@ export default function TrainerAlerts() {
                 >
                   {getUiLabel(TEXT[a.kind], { patient: name(a) })}
                 </Link>
+                {a.kind === "session_request" ? (
+                  <Link
+                    className="inline-flex min-h-11 items-center text-sm text-primary underline md:min-h-8"
+                    href="/session-dates"
+                  >
+                    {getUiLabel("TRAINER_ALERT_ADD_SESSION_DATE")}
+                  </Link>
+                ) : null}
                 <LabelButton
                   aria-label={getUiLabel("TRAINER_ALERT_DISMISS_ARIA", {
                     patient: name(a),

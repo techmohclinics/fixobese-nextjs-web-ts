@@ -216,6 +216,22 @@ describe("TRN-023 to TRN-027 marking screen", () => {
     expect(posts()).toHaveLength(0);
   });
 
+  it("TC-TRN-002-05 when the assignment has ended, Save says 'This patient is no longer assigned to you.' and returns to My patients without keeping the values", async () => {
+    show();
+    await open("Squat");
+    await userEvent.click(screen.getByLabelText("Set 1 done"));
+    request.mockImplementationOnce(async () => {
+      throw new AppError({ kind: "not_found", code: "not_found", status: 404 });
+    });
+    await userEvent.click(
+      screen.getByRole("button", { name: "Save Squat as marked" }),
+    );
+    expect(
+      await screen.findByText("This patient is no longer assigned to you."),
+    ).toBeVisible();
+    expect(navigation.url).toBe("/patients");
+  });
+
   it("TC-TRN-024-03 Save as marked sends the ticked sets with their values, then the row shows Marked by You with Undo, and a toast says it was saved", async () => {
     show();
     await open("Squat");

@@ -78,6 +78,19 @@ describe("TRN-005 Alerts", () => {
     ).toHaveAttribute("href", "/patients/FXO-1");
   });
 
+  it("TC-TRN-028-21 a session request alert also offers Add session date, which opens Session dates; other alerts do not", async () => {
+    serve([
+      alert({ kind: "session_request", key: "S-1" }),
+      alert({ key: "N-1" }),
+    ]);
+    renderWithProviders(<TrainerAlerts />);
+    const links = await screen.findAllByRole("link", {
+      name: "Add session date",
+    });
+    expect(links).toHaveLength(1);
+    expect(links[0]).toHaveAttribute("href", "/session-dates");
+  });
+
   it("TC-TRN-005-09 Dismiss sends the patient, kind and key with an Idempotency-Key, and the alert leaves only after the ERP answers", async () => {
     let release: (v: unknown) => void = () => {};
     serve(

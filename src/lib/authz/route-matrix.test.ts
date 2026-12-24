@@ -344,6 +344,13 @@ const OVERRIDES: Record<string, Override> = {
     },
   },
   "GET /api/trainer/progress": { q: "patient=FXO-1" },
+  "POST /api/trainer/availability": {
+    body: {
+      weekOf: "2026-12-14",
+      version: "v1",
+      days: [{ date: "2026-12-17", periods: [] }],
+    },
+  },
   "POST /api/trainer/exercises/image": { file: true },
   "GET /api/trainer/day": { q: "patient=FXO-1&date=2026-12-24" },
   "POST /api/trainer/mark": {

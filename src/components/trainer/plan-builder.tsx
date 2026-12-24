@@ -514,6 +514,12 @@ export default function PlanBuilder({
   };
   const failure = (error: unknown) => {
     const code = error instanceof AppError ? error.code : "";
+    if (code === "not_found") {
+      // The assignment ended while the builder was open (TRN-002).
+      toast({ message: t("TRAINER_SCOPE_REVOKED"), tone: "error" });
+      router.push("/patients");
+      return { text: t("TRAINER_SCOPE_REVOKED"), stale: false };
+    }
     const fields = (error as AppError).details as
       { fields?: Record<string, string> } | undefined;
     const f = fields?.fields ?? {};

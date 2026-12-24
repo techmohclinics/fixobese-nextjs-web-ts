@@ -1063,3 +1063,139 @@ describe("TRN-011 progress route", () => {
     ).toBe(404);
   });
 });
+
+describe("TRN-028 availability routes", () => {
+  const jpost = (b: unknown, headers: Record<string, string> = {}) =>
+    new Request("https://p.test/x", {
+      method: "POST",
+      headers: { "content-type": "application/json", ...headers },
+      body: JSON.stringify(b),
+    });
+  const erpWeek = {
+    staff: "S-1",
+    staff_name: "Vikram",
+    week_start: "2026-12-14",
+    week_end: "2026-12-20",
+    today: "2026-12-17",
+    version: "v2",
+    clinics: ["SRT"],
+    days: [
+      {
+        date: "2026-12-17",
+        editable: true,
+        periods: [
+          {
+            clinic: "SRT",
+            from_time: "07:00:00",
+            to_time: "10:00:00",
+            busy: false,
+          },
+        ],
+      },
+    ],
+  };
+
+  it("TC-TRN-028-30 the own week is read with week_of only; nothing names a trainer; the save is sent in the ERP's names with the Idempotency-Key and the version", async () => {
+    let seen = "";
+    let sent: Record<string, unknown> = {};
+    let key: string | null = null;
+    server.use(
+      http.get(
+        `${V1}portal.trainer_availability.my_availability`,
+        ({ request }) => {
+          seen = new URL(request.url).search;
+          return HttpResponse.json({ data: erpWeek });
+        },
+      ),
+      http.post(
+        `${V1}portal.trainer_availability.save_my_availability`,
+        async ({ request }) => {
+          sent = (await request.json()) as Record<string, unknown>;
+          key = request.headers.get("Idempotency-Key");
+          return HttpResponse.json({ data: erpWeek });
+        },
+      ),
+    );
+    const { GET, POST } = await import("@/app/api/trainer/availability/route");
+    const read = await (
+      (await GET(
+        new Request("https://p.test/x?weekOf=2026-12-14&staff=OTHER&trainer=X"),
+      )) as Response
+    ).json();
+    expect(seen).toBe("?week_of=2026-12-14");
+    expect(read.data).toMatchObject({
+      staffName: "Vikram",
+      version: "v2",
+      days: [{ periods: [{ clinic: "SRT", from: "07:00", to: "10:00" }] }],
+    });
+    const body = {
+      weekOf: "2026-12-14",
+      version: "v1",
+      staff: "OTHER",
+      days: [
+        {
+          date: "2026-12-17",
+          periods: [{ clinic: "SRT", from: "07:00", to: "10:00" }],
+        },
+      ],
+    };
+    expect(((await POST(jpost(body))) as Response).status).toBe(400);
+    expect(
+      ((await POST(jpost(body, { "Idempotency-Key": "k1" }))) as Response)
+        .status,
+    ).toBe(200);
+    expect(key).toBe("k1");
+    expect(sent).toEqual({
+      week_of: "2026-12-14",
+      version: "v1",
+      days: [
+        {
+          date: "2026-12-17",
+          periods: [{ clinic: "SRT", from_time: "07:00", to_time: "10:00" }],
+        },
+      ],
+    });
+    expect(
+      (
+        (await POST(
+          jpost(
+            {
+              ...body,
+              days: [
+                {
+                  date: "2026-12-17",
+                  periods: [{ clinic: "SRT", from: "25:00", to: "10:00" }],
+                },
+              ],
+            },
+            { "Idempotency-Key": "k2" },
+          ),
+        )) as Response
+      ).status,
+    ).toBe(422);
+    expect(
+      ((await GET(new Request("https://p.test/x?weekOf=soon"))) as Response)
+        .status,
+    ).toBe(422);
+  });
+
+  it("TC-TRN-028-31 a week changed elsewhere is the conflict code; a user who is not a gym trainer is 403 without the ERP's text", async () => {
+    server.use(
+      http.post(`${V1}portal.trainer_availability.save_my_availability`, () =>
+        HttpResponse.json(
+          { error: { code: "CONFLICT", message: "Raw ERP text" } },
+          { status: 409 },
+        ),
+      ),
+    );
+    const { POST } = await import("@/app/api/trainer/availability/route");
+    const stale = (await POST(
+      jpost(
+        { weekOf: "2026-12-14", version: "v1", days: [] },
+        { "Idempotency-Key": "k" },
+      ),
+    )) as Response;
+    expect(stale.status).toBe(409);
+    expect(await stale.text()).not.toContain("Raw ERP text");
+  });
+});

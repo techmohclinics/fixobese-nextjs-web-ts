@@ -296,6 +296,12 @@ export default function TrainerMarking({
       });
     } catch (failure) {
       const code = failure instanceof AppError ? failure.code : "";
+      if (code === "not_found") {
+        // The assignment ended while the page was open: nothing is kept for anyone else.
+        toast({ message: t("TRAINER_SCOPE_REVOKED"), tone: "error" });
+        router.push("/patients");
+        return;
+      }
       const fields = (failure as AppError).details as
         { fields?: Record<string, string> } | undefined;
       const key =
