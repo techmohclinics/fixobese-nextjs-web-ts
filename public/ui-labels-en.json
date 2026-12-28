@@ -6645,11 +6645,11 @@
   },
   "ADMIN_DIETTEMPLATES_SUBTITLE": {
     "type": "STRING",
-    "value": "Starting macro targets a dietitian can apply to a patient. Shared with the Dietitian portal."
+    "value": "Starting macro targets the dietitian can copy and adjust"
   },
   "ADMIN_DIETTEMPLATES_USED_IN": {
     "type": "STRING",
-    "value": "Used when a dietitian sets macro targets"
+    "value": "Used in the dietitian's macro targets"
   },
   "ADMIN_DIETTEMPLATES_ADD_BUTTON": {
     "type": "STRING",
@@ -6665,15 +6665,15 @@
   },
   "ADMIN_DIETTEMPLATES_EMPTY": {
     "type": "STRING",
-    "value": "No diet templates yet"
+    "value": "No diet templates yet."
   },
   "ADMIN_DIETTEMPLATES_COLUMN_NAME": {
     "type": "STRING",
-    "value": "Template"
+    "value": "ID"
   },
   "ADMIN_DIETTEMPLATES_COLUMN_CALORIES": {
     "type": "STRING",
-    "value": "Calories"
+    "value": "Calories (kcal)"
   },
   "ADMIN_DIETTEMPLATES_COLUMN_PROTEIN": {
     "type": "STRING",

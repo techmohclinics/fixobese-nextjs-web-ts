@@ -141,8 +141,63 @@ describe("ADM-135 diet templates master", () => {
   it("TC-ADM-135-07 no templates says so and keeps Add template", async () => {
     serve([]);
     renderWithProviders(<DietTemplatesMaster />);
-    expect(await screen.findByText("No diet templates yet")).toBeVisible();
+    expect(await screen.findByText("No diet templates yet.")).toBeVisible();
     expect(screen.getByRole("button", { name: "Add template" })).toBeVisible();
+  });
+});
+
+describe("DIE-026 diet templates list (Dietitian)", () => {
+  it("TC-DIE-026-01 shows the subtitle and the six columns with their values", async () => {
+    serve([
+      row(),
+      row({ id: "T2", name: "High protein 2000", calories: 2000 }),
+    ]);
+    renderWithProviders(<DietTemplatesMaster />);
+    expect(
+      await screen.findByText(
+        "Starting macro targets the dietitian can copy and adjust",
+      ),
+    ).toBeVisible();
+    for (const h of [
+      "ID",
+      "Calories (kcal)",
+      "Protein (g)",
+      "Carbohydrate (g)",
+      "Fat (g)",
+      "Fibre (g)",
+    ])
+      expect(
+        screen.getByRole("columnheader", {
+          name: new RegExp("^" + h.replace(/[()]/g, "\\$&")),
+        }),
+      ).toBeVisible();
+    expect(
+      screen.getByText("High protein 2000").closest("tr"),
+    ).toHaveTextContent("2000");
+  });
+
+  it("TC-DIE-026-02 the search matches the name case-insensitively as the user types, with 'N of M' in the footer", async () => {
+    serve([
+      row(),
+      row({ id: "T2", name: "High protein 2000" }),
+      row({ id: "T3", name: "Low carb 1400" }),
+    ]);
+    const u = userEvent.setup();
+    renderWithProviders(<DietTemplatesMaster />);
+    await screen.findByText("Low carb 1400");
+    await u.type(screen.getByRole("searchbox"), "HIGH");
+    await screen.findByText(/1 of 1/);
+    expect(screen.queryByText("Low carb 1400")).toBeNull();
+    expect(screen.getByText("High protein 2000")).toBeVisible();
+    expect(screen.getByText(/1 of 1 /)).toBeVisible();
+  });
+
+  it("TC-DIE-026-03 the footer carries the dietitian's note", async () => {
+    serve([row(), row({ id: "T2", name: "B" }), row({ id: "T3", name: "C" })]);
+    renderWithProviders(<DietTemplatesMaster />);
+    expect(
+      await screen.findByText("3 of 3 · Used in the dietitian's macro targets"),
+    ).toBeVisible();
   });
 });
 

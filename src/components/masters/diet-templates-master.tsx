@@ -66,6 +66,7 @@ export default function DietTemplatesMaster() {
     <MasterPage<DietTemplateRow, Draft, null>
       base="/api/masters/diet-templates"
       confirmDiscard
+      hideIdColumn
       deleteMessageKey="DIET_TEMPLATE_DELETE_CONFIRM_BODY"
       columns={() => [
         {
