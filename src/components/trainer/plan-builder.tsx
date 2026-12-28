@@ -224,11 +224,11 @@ export default function PlanBuilder({
           apiRequest<PlanDefaults>("/api/trainer/plans/defaults", {
             params: { patient: patientId },
           }),
-          apiRequest<PlanSummary[]>(
+          apiRequest<{ plans: PlanSummary[] }>(
             `/api/patients/${encodeURIComponent(patientId)}/workout-plans`,
           )
-            .then((r) => r.data)
-            .catch(() => []),
+            .then((r) => (Array.isArray(r.data?.plans) ? r.data.plans : []))
+            .catch((): PlanSummary[] => []),
         ]);
         const state: PlanState = {
           planName: "",
@@ -486,10 +486,14 @@ export default function PlanBuilder({
     setOtherPlans([]);
     if (!id) return;
     try {
-      const { data } = await apiRequest<PlanSummary[]>(
+      const { data } = await apiRequest<{ plans: PlanSummary[] }>(
         `/api/patients/${encodeURIComponent(id)}/workout-plans`,
       );
-      setOtherPlans(data.filter((p) => p.status === "Published"));
+      setOtherPlans(
+        (Array.isArray(data?.plans) ? data.plans : []).filter(
+          (p) => p.status === "Published",
+        ),
+      );
     } catch {
       setBanner({ text: t("TRAINER_PLAN_BUILDER_START_ERROR"), stale: false });
     }

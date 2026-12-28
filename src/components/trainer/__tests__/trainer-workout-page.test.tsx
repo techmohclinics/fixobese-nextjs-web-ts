@@ -54,7 +54,7 @@ const overview = {
   careTeam: { endocrinologist: ["Dr Shah"], dietitian: [] },
 };
 const plansAware = async (url: string) =>
-  url.endsWith("/workout-plans") ? { data: [] } : { data: overview };
+  url.endsWith("/workout-plans") ? { data: { plans: [] } } : { data: overview };
 const show = (url = "/patients/FX-1042") => {
   navigation.reset(url);
   return renderWithProviders(<TrainerWorkoutPage patientId="FX-1042" />);

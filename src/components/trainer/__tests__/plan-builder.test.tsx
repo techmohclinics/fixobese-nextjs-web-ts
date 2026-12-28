@@ -88,7 +88,8 @@ const answers =
       return { data: { header: { name: "Anita Rao" } } };
     if (url === "/api/trainer/plans/defaults")
       return { data: { startDate: start, weeks: 4, trainerName: "Rohan" } };
-    if (url === "/api/patients/FX-1/workout-plans") return { data: [] };
+    if (url === "/api/patients/FX-1/workout-plans")
+      return { data: { plans: [] } };
     throw new Error("unexpected " + url);
   };
 const show = (planId: string | null = null) => {
@@ -469,6 +470,35 @@ describe("TRN-020 to TRN-022 published plan", () => {
     expect(
       screen.queryByRole("button", { name: "End plan" }),
     ).not.toBeInTheDocument();
+  });
+
+  it("TC-TRN-018-30 a patient with a published plan opens the builder without an error and can copy the last plan (the plans answer is { plans: [...] })", async () => {
+    request.mockImplementation(
+      answers({
+        "/api/patients/FX-1/workout-plans": {
+          data: {
+            plans: [
+              {
+                id: "WP-0",
+                name: "Old",
+                status: "Published",
+                startDate: "2026-11-01",
+                endDate: "2026-11-28",
+                weeks: 4,
+                trainer: "Rohan",
+                publishedOn: "2026-10-30",
+                endedOn: null,
+              },
+            ],
+          },
+        },
+      }),
+    );
+    show();
+    const last = await screen.findByRole("radio", {
+      name: "Copy patient's last plan",
+    });
+    expect(last).toBeEnabled();
   });
 
   it("TC-TRN-014-09 a plan of another patient shows the not-found text and nothing else", async () => {

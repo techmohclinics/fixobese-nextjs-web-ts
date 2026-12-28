@@ -92,10 +92,10 @@ export default function TrainerWorkoutPage({
     const start = setTimeout(() => {
       void load();
       // The plan buttons need the plans; a failure only hides them.
-      apiRequest<PlanSummary[]>(
+      apiRequest<{ plans: PlanSummary[] }>(
         `/api/patients/${encodeURIComponent(patientId)}/workout-plans`,
       )
-        .then((r) => setPlans(Array.isArray(r.data) ? r.data : []))
+        .then((r) => setPlans(Array.isArray(r.data?.plans) ? r.data.plans : []))
         .catch(() => setPlans([]));
     }, 0);
     return () => clearTimeout(start);
