@@ -96,3 +96,7 @@
 - Kinds the ERP gives: new session request, plan edited by Admin, newly assigned (this one is not in the FRD's six), plan ending soon, plan finished with no next plan, no plan.
 - Not built, and why: **inactivity alerts** (ERP Phase 3), so the inactivity count setting is not needed yet; the **days and date in the ending-soon text** ("ends on {date}"), because the ERP gives only a sentence with the days in it, which we do not show; **Add session date** on a session request (Session dates, TRN-028, is not built and waits on the ERP's trainer sessions, E2); **Alert history** on the patient page (the ERP keeps dismissals but has no read endpoint for them yet; added as ERP question 51).
 - Not checked in a browser or against the real ERP.
+
+## Update (2026-12-28)
+- The ERP now raises an `inactive` alert (answer 64). The portal rejected a list that contained a kind it did not know, so one inactive patient would have hidden every alert behind an error. Fixed: `inactive` is shown ("{patient} has marked no exercise on the last planned days") and a kind we do not know is skipped. Tests TC-TRN-005-23 and the alert wording test. The ERP also asked whether we want `days_left` and `end_date` on `ending_soon` and a dismissal history (see ERP-ANSWERS-2026-12-28-WEB-NOTES.md). Checked with unit, route and component tests only; not checked in a browser or against the real ERP.
+
