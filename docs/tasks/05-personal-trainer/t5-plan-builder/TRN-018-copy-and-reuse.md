@@ -78,3 +78,7 @@
 
 ## Progress (2026-12-24)
 - Built: Copy day (to chosen days or all weeks) and Copy week (to chosen weeks), past days locked on a published plan, Increase reps by and Increase weight by, the list of what will be replaced, Undo copy. The copy is done by the ERP. Deviation: the ERP refuses an over-range increase with an error instead of capping it, so the dialog caps the entry at 20 and shows an error if the ERP still refuses. Checked with unit, route and component tests only; not checked in a browser or against the real ERP.
+
+## Fix (2026-12-28)
+- A browser error report from `/patients/:id/plan` ("TypeError") was traced to the builder reading the patient's plans as a plain list while the route answers `{ plans: [...] }`, so `plans.some` failed as soon as the page loaded. The test mocks used the wrong shape and hid it. Fixed in the builder (also the "start from another patient's plan" list) and in the trainer's patient page (where the same mistake silently left the plan buttons without plans); mocks now use the real shape, and TC-TRN-018-30 fails on the old code with the exact error. The other trainer screens' answers were checked against their routes and match. Not checked in a browser.
+
