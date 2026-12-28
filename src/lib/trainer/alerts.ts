@@ -7,6 +7,7 @@ export const ALERT_KINDS = [
   "ending_soon",
   "finished",
   "no_plan",
+  "inactive",
 ] as const;
 export type AlertKind = (typeof ALERT_KINDS)[number];
 
@@ -14,7 +15,8 @@ const erpAlerts = z.object({
   alerts: z.array(
     z.object({
       key: z.string(),
-      kind: z.enum(ALERT_KINDS),
+      // A kind this version does not know is skipped, not a failure of the whole list.
+      kind: z.string(),
       message: z.string(),
       patient: z.string(),
       patient_name: z.string().nullable(),
@@ -36,12 +38,15 @@ export type TrainerAlert = {
  * itself from the label catalogue. `patientId`, `kind` and `key` go back unchanged to dismiss.
  */
 export function mapAlerts(input: unknown): TrainerAlert[] {
-  return erpAlerts.parse(input).alerts.map((a) => ({
-    key: a.key,
-    kind: a.kind,
-    patientId: a.patient,
-    patientName: a.patient_name,
-  }));
+  return erpAlerts
+    .parse(input)
+    .alerts.filter((a) => (ALERT_KINDS as readonly string[]).includes(a.kind))
+    .map((a) => ({
+      key: a.key,
+      kind: a.kind as AlertKind,
+      patientId: a.patient,
+      patientName: a.patient_name,
+    }));
 }
 
 export const dismissInput = z.object({

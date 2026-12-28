@@ -16,6 +16,7 @@ const TEXT = {
   session_request: "TRAINER_ALERT_SESSION_REQUEST",
   plan_edited_by_admin: "TRAINER_ALERT_ADMIN_EDIT",
   assigned: "TRAINER_ALERT_ASSIGNED",
+  inactive: "TRAINER_ALERT_INACTIVE",
 } as const satisfies Record<AlertKind, string>;
 
 /**

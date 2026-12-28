@@ -54,6 +54,7 @@ describe("TRN-005 Alerts", () => {
       alert({ kind: "session_request", key: "d" }),
       alert({ kind: "plan_edited_by_admin", key: "e" }),
       alert({ kind: "assigned", key: "f" }),
+      alert({ kind: "inactive", key: "g" }),
     ]);
     renderWithProviders(<TrainerAlerts />);
     expect(
@@ -65,9 +66,10 @@ describe("TRN-005 Alerts", () => {
       "Ravi Shah requested a personal trainer session",
       "Ravi Shah: plan edited by Admin",
       "Ravi Shah was assigned to you",
+      "Ravi Shah has marked no exercise on the last planned days",
     ])
       expect(screen.getByText(t)).toBeVisible();
-    expect(screen.getByRole("region", { name: "Alerts, 6" })).toBeVisible();
+    expect(screen.getByRole("region", { name: "Alerts, 7" })).toBeVisible();
   });
 
   it("TC-TRN-005-08 an alert links to the patient", async () => {

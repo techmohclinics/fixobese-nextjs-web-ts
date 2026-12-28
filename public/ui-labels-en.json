@@ -12174,5 +12174,9 @@
   "TRAINER_SCOPE_REVOKED": {
     "type": "STRING",
     "value": "This patient is no longer assigned to you."
+  },
+  "TRAINER_ALERT_INACTIVE": {
+    "type": "STRING",
+    "value": "{patient} has marked no exercise on the last planned days"
   }
 }

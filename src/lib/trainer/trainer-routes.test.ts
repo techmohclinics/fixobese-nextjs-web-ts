@@ -159,6 +159,47 @@ describe("TRN-005 trainer alert routes", () => {
     expect(text).not.toContain("workout plan");
   });
 
+  it("TC-TRN-005-23 an inactive-patient alert is kept, and a kind this version does not know is skipped without failing the list", async () => {
+    server.use(
+      http.get(`${V1}portal.trainer.trainer_alerts`, () =>
+        HttpResponse.json({
+          data: {
+            alerts: [
+              {
+                kind: "inactive",
+                patient: "FXO-2",
+                patient_name: "Asha Patel",
+                key: "2026-12-20",
+                message:
+                  "Asha Patel has marked no exercise for 5 planned days.",
+                since: null,
+              },
+              {
+                kind: "something_new",
+                patient: "FXO-3",
+                patient_name: "Zed",
+                key: "k",
+                message: "new",
+                since: null,
+              },
+            ],
+          },
+        }),
+      ),
+    );
+    const { GET } = await import("@/app/api/trainer/alerts/route");
+    const res = (await GET()) as Response;
+    expect(res.status).toBe(200);
+    expect(JSON.parse(await res.text()).data).toEqual([
+      {
+        key: "2026-12-20",
+        kind: "inactive",
+        patientId: "FXO-2",
+        patientName: "Asha Patel",
+      },
+    ]);
+  });
+
   it("TC-TRN-005-22 dismiss forwards the three fields with the key; no key is 400; an unknown kind is 422; a patient or alert that is not theirs is 404", async () => {
     let sent: unknown = null;
     let key: string | null = null;
@@ -190,7 +231,7 @@ describe("TRN-005 trainer alert routes", () => {
     expect(key).toBe("k-1");
     expect(((await POST(post(body, null))) as Response).status).toBe(400);
     expect(
-      ((await POST(post({ ...body, kind: "inactive" }))) as Response).status,
+      ((await POST(post({ ...body, kind: "birthday" }))) as Response).status,
     ).toBe(422);
     expect(
       ((await POST(post({ ...body, patient: "FXO-9" }))) as Response).status,

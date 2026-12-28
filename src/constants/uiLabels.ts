@@ -3247,6 +3247,7 @@ export const UI_LABEL = {
   TRAINER_SESSION_DATES_UNAVAILABLE: "This screen isn't available yet.",
   TRAINER_ALERT_ADD_SESSION_DATE: "Add session date",
   TRAINER_SCOPE_REVOKED: "This patient is no longer assigned to you.",
+  TRAINER_ALERT_INACTIVE: "{patient} has marked no exercise on the last planned days",
 } as const;
 
 export type UiLabelKey = keyof typeof UI_LABEL;
