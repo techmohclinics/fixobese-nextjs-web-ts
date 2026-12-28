@@ -84,3 +84,64 @@ Proposed: remove the page-template keys (`META_*`, `COMMON_HOME_*`, `COMMON_FIEL
 - The Admin notification titles (ADM-048) are in the catalogue with the ERP's English text.
 - Still open: the full FRD exact-message list (only the messages named in the task are pinned; the rest of the FRD text is not in the repo), AC-7 (pseudo-localisation sweep in a browser), and the decision on the 460 task-table names.
 
+## Re-run 2026-12-28
+
+`npm run labels:audit` on the current code, with `labels:check` also passing:
+
+| Check | Result |
+| --- | --- |
+| Keys in the catalogue (both files identical) | 3,044 |
+| Used in code | 3,002 |
+| Not used in code | 42 (listed below) |
+| Banned words in values | 0 (two trainer labels said "gym trainer"; now "personal trainer". The audit unit test TC-HRD-011-05 caught it, because the trainer work was only checked with the `src` tests) |
+| Raw `.message` shown in a component | 0 |
+| Task-table keys not in the catalogue by that name | 1,588 (same reasons as above: unbuilt and cancelled tasks, and names the build chose differently) |
+
+Removed 13 trainer keys no screen uses (patient list error and search placeholder, workout page error, marking reload, load error and "by other", plan builder move up/down, inactive tag, start-too-far, note, name and start problems). The ones left belong to earlier tasks (shell home, sign-in, admin booking and OASIS, diet plans, patient list) and are not removed here without their owners' say.
+
+Not done: the pseudo-localisation sweep in a browser (AC-7) and attaching the report to HRD-010 gate G11 (AC-8).
+
+Unused keys, 2026-12-28:
+
+- `META_DEFAULT_TITLE`
+- `META_DEFAULT_DESCRIPTION`
+- `COMMON_HOME_TITLE`
+- `COMMON_HOME_DESCRIPTION`
+- `COMMON_HOME_ERP_SETUP`
+- `COMMON_HOME_ERP_CONNECTED`
+- `COMMON_HOME_ERP_NOT_CONFIGURED`
+- `COMMON_HOME_CONFIGURATION_HINT`
+- `COMMON_BUTTON_SUBMIT`
+- `COMMON_FIELD_EMAIL_LABEL`
+- `COMMON_FIELD_EMAIL_PLACEHOLDER`
+- `AUTH_SHOW_PASSWORD`
+- `AUTH_HIDE_PASSWORD`
+- `AUTH_VERIFICATION_REQUIRED`
+- `COMMON_SORT_LAST_UPDATED`
+- `SHELL_CLINICS_ARIA`
+- `COMMON_SAVING_STATUS`
+- `PATIENT_LIST_TABLE_ARIA`
+- `PATIENT_LABS_SPARKLINE_ARIA`
+- `CONSULT_JOIN_RECORD_ERROR`
+- `ENDO_PRESCRIBE_UNKNOWN_FIELD_ERROR`
+- `ENDO_MASTER_DUPLICATE_ERROR`
+- `ADMIN_OASIS_REVIEW_SCORE_LABEL`
+- `ADMIN_OASIS_REVIEW_SCORE_VALUE`
+- `ADMIN_OASIS_REVIEW_NO_SCORE`
+- `ADMIN_OASIS_SAVE_CONFLICT_ERROR`
+- `ADMIN_PACKAGE_SAVED_TOAST`
+- `ADMIN_BOOK_CLINIC_NOT_ASSIGNED_HELPER`
+- `ADMIN_CALLBACKS_BOOK_SESSION_BUTTON`
+- `ADMIN_RECORDS_LOAD_ERROR`
+- `ADMIN_BOOK_DOCTOR_EXPERIENCE`
+- `ADMIN_BOOK_DOCTOR_NO_FREE_TIME`
+- `ADMIN_BOOK_DOCTOR_FRONT_DESK_BADGE`
+- `DIET_REVIEW_SET_TARGETS`
+- `DIET_MACRO_LOADING`
+- `DIET_MACRO_SEVEN_SUMMARY`
+- `DIET_MACRO_SEVEN_NO_LOG`
+- `DIET_PLAN_LOAD_ERROR`
+- `DIET_PLAN_VERSION_VIEWING`
+- `DIET_PLAN_PUBLISH_UNSAVED`
+- `DIET_PLAN_COPY_SAME_DAY_NOTE`
+- `DIET_PLAN_COPY_NEEDS_SAVED`
