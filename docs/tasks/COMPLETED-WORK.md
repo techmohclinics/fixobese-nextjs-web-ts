@@ -11,9 +11,9 @@ Generated 2026-12-28 from the task files (`python docs/tasks/build-completed.py`
 | Endocrinologist portal | 31 | 28 | 0 | 2 | 1 | 0 | 343 |
 | Admin / Support portal | 141 | 97 | 4 | 21 | 3 | 16 | 774 |
 | Hardening and release (all portals) | 11 | 0 | 4 | 1 | 6 | 0 | 0 |
-| Dietitian portal | 30 | 12 | 10 | 7 | 1 | 0 | 119 |
+| Dietitian portal | 30 | 12 | 11 | 6 | 1 | 0 | 119 |
 | Personal Trainer portal | 32 | 0 | 30 | 1 | 1 | 0 | 0 |
-| **Total** | **279** | **171** | **48** | **32** | **12** | **16** | **1707** |
+| **Total** | **279** | **171** | **49** | **31** | **12** | **16** | **1707** |
 
 The Dietitian and Personal Trainer portals have not been started (by decision). Their screens are listed in the task files but nothing is built yet.
 
@@ -414,6 +414,7 @@ The Dietitian and Personal Trainer portals have not been started (by decision). 
 | Dietitian portal | DIE-024 | Save draft, Publish and versions |  |
 | Dietitian portal | DIE-025 | Diet plan ERPNext and Bon Happetee adapters |  |
 | Dietitian portal | DIE-026 | Diet templates master list |  |
+| Dietitian portal | DIE-027 | Add/edit template dialog |  |
 | Dietitian portal | DIE-029 | Dietitian permission matrix and negative tests |  |
 | Personal Trainer portal | TRN-001 | Personal trainer portal configuration |  |
 | Personal Trainer portal | TRN-002 | Trainer scope service |  |

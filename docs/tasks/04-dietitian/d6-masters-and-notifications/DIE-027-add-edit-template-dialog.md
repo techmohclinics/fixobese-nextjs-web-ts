@@ -6,7 +6,7 @@
 | Portal | Dietitian (shared with Admin / Super-admin) |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | BLOCKED (DIE-026) |
+| Initial status | IN PROGRESS |
 | Blocked by | DIE-026 |
 | Depends on | DIE-026, DIE-014 (shared validation schema), FND-013, FND-015 |
 | FRD reference | Dietitian.txt 9.2, 2.4 |
@@ -76,3 +76,8 @@
 - ERP confirmed (guide v5): `masters.diet_templates`, `save_diet_template` and `delete_diet_template` exist for the Dietitian, with the FRD's own messages (name required, 60 characters, duplicate ignoring case, the five ranges, whole numbers) and a `modified` check that gives 409 on a stale edit. A template is never "in use", so delete is always allowed and saved targets are never changed. No ERP question is left for this task.
 - The add/edit dialog already existed as the shared Diet templates master (ADM-135) on the same `/diet-templates` page the Dietitian's menu opens. What this task added: closing with unsaved edits (Cancel, the close icon or Esc) now asks "Discard unsaved changes?" (opt-in for this master only), and Delete says "Targets already saved for patients will not change." Tests TC-DIE-027-06, 07, 09. The ADM-135 tests cover the fields, ranges, whole numbers, save body and conflict message.
 - Not tested here (ERP side): the audit row under the dietitian's name, parallel creates (TC-DIE-027-09 API part), the Personal Trainer refusal (TC-DIE-027-10). Not checked in a browser or against the real ERP.
+
+## Progress (2026-12-28)
+- Checked the existing dialog against the card and added the missing tests (TC-DIE-027-01, 02, 03, 05, 08): Add shows the name and five values, all required, with no Delete (Edit shows Delete); the name is required and stops at 60 characters (the field's own limit, so a 61st character cannot be typed); the ends of every range are accepted and one step outside each is refused inline with nothing sent; macros that do not add up to the calories save without any warning; a double click on Save sends one request. The conflict message, discard confirmation, delete wording and the ERP's duplicate refusal were already tested (TC-ADM-135-05, TC-DIE-027-06, 07, 09).
+- Deviations: the name field is labelled "Template name", the title is "Add diet template" / "Edit diet template" and the success toasts follow the shared master wording, not the DIET_TEMPLATE_* keys on the card; a case-insensitive duplicate is decided by the ERP, so the "A record with this name already exists." text shows whatever the ERP's field message says through the shared mapping, not a portal-side check.
+- Not tested here (ERP or other pages): the audit row under the dietitian's name, the new template appearing in the Macro targets dropdown (same list, not separately checked), parallel creates, and the Personal trainer refusal (covered for every route by the route matrix tests). Checked with unit and component tests only; not checked in a browser or against the real ERP.
