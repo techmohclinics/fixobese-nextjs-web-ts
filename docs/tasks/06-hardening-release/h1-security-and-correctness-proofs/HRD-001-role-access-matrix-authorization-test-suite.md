@@ -90,3 +90,9 @@ Still open:
 - The ERP's own decisions (care team, clinic, trainer assignment, the real matrix of D cells) and AC-3 timing, AC-7 denied-write audit entries, AC-10, AC-11 on real data. They need the sandbox (OD-1).
 - AC-9 (run in CI on PRs): CI/CD is done by DevOps, not in this codebase. The suite is plain `npm test` (`src/lib/authz`, about 4 s), ready for them to run. No pipeline files are added here.
 - TC-HRD-001-15: product owner review of the matrix table (including the Trainer comment cell).
+
+## Progress notes (2026-12-28)
+- Added TC-HRD-001-09 to `route-matrix.test.ts` (AC-7): for every write route that answers a refusal (over 40 of them), the ERP's FORBIDDEN gives exactly one audit entry with the actor, role, endpoint, record id, outcome `denied` and a UTC ISO time, and none of the ERP's text; the request body is never written (the shared `auditDenied`, called once from the staff-call helper, covers every route).
+- Since the last note, the Personal trainer slice has its own matrix test (`trainer-matrix.test.ts`: every trainer route has a row, the ten write routes are the only ones, refused-write audit without the body) and a role-versus-route test (`src/nav/trainer-access.test.ts`); the Dietitian menu has `src/nav/dietitian.test.ts`. TC-HRD-001-14 (trainer assignment removed while the marking page is open) is covered on the screen by TC-TRN-002-05.
+- Still open, as before: the real D-cell matrix, AC-3 timing, AC-8 list totals, AC-10 and AC-11 on real data (ERP sandbox, OD-1); AC-9 CI (DevOps); TC-HRD-001-15 product review. Checked with unit and route tests only; not checked in a browser or against the real ERP.
+
