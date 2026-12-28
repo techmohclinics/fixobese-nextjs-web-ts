@@ -62,7 +62,7 @@ describe("TRN-005 Alerts", () => {
     for (const t of [
       "Ravi Shah: plan finished, no new plan",
       "Ravi Shah has no plan yet",
-      "Ravi Shah requested a gym trainer session",
+      "Ravi Shah requested a personal trainer session",
       "Ravi Shah: plan edited by Admin",
       "Ravi Shah was assigned to you",
     ])

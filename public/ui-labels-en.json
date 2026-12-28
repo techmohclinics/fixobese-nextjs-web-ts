@@ -10357,7 +10357,7 @@
   },
   "TRAINER_ALERT_SESSION_REQUEST": {
     "type": "STRING",
-    "value": "{patient} requested a gym trainer session"
+    "value": "{patient} requested a personal trainer session"
   },
   "TRAINER_ALERT_ADMIN_EDIT": {
     "type": "STRING",
@@ -10475,10 +10475,6 @@
     "type": "STRING",
     "value": "{date}, {time}"
   },
-  "TRAINER_PATIENTS_SEARCH_PLACEHOLDER": {
-    "type": "STRING",
-    "value": "Search patients..."
-  },
   "TRAINER_PATIENTS_FILTER_PLAN_STATUS_LABEL": {
     "type": "STRING",
     "value": "Plan status"
@@ -10523,10 +10519,6 @@
     "type": "STRING",
     "value": "Clear filters"
   },
-  "TRAINER_PATIENTS_ERROR": {
-    "type": "STRING",
-    "value": "We couldn't load your patients."
-  },
   "TRAINER_WORKOUT_TAB_TODAY": {
     "type": "STRING",
     "value": "Today"
@@ -10546,10 +10538,6 @@
   "TRAINER_WORKOUT_HEALTH_NOTES_HELPER": {
     "type": "STRING",
     "value": "Current prescriptions, shown so you can see medicines that affect training. You can't change them."
-  },
-  "TRAINER_WORKOUT_ERROR": {
-    "type": "STRING",
-    "value": "We couldn't load this patient's workout page."
   },
   "TRAINER_MARK_TITLE": {
     "type": "STRING",
@@ -10606,10 +10594,6 @@
   "TRAINER_MARK_STATUS_BY_PATIENT": {
     "type": "STRING",
     "value": "Marked by Patient"
-  },
-  "TRAINER_MARK_STATUS_BY_OTHER": {
-    "type": "STRING",
-    "value": "Marked by {name}"
   },
   "TRAINER_MARK_MARKED_META": {
     "type": "STRING",
@@ -10787,10 +10771,6 @@
     "type": "STRING",
     "value": "Future dates can't be marked."
   },
-  "TRAINER_MARK_RELOAD": {
-    "type": "STRING",
-    "value": "Reload"
-  },
   "TRAINER_MARK_UNDO": {
     "type": "STRING",
     "value": "Undo"
@@ -10842,10 +10822,6 @@
   "TRAINER_MARK_LEAVE_CONFIRM": {
     "type": "STRING",
     "value": "Leave"
-  },
-  "TRAINER_MARK_ERROR_LOAD": {
-    "type": "STRING",
-    "value": "We couldn't load this day."
   },
   "TRAINER_MARK_REPS_PLACEHOLDER": {
     "type": "STRING",
@@ -10943,10 +10919,6 @@
     "type": "STRING",
     "value": "Start date can't be in the past."
   },
-  "TRAINER_PLAN_BUILDER_ERROR_START_FAR": {
-    "type": "STRING",
-    "value": "Start date can be at most a year from today."
-  },
   "TRAINER_PLAN_BUILDER_ERROR_START_OVERLAP": {
     "type": "STRING",
     "value": "These dates overlap another published plan of this patient. Choose another start date."
@@ -10957,7 +10929,7 @@
   },
   "TRAINER_PLAN_BUILDER_ERROR_NO_TRAINER": {
     "type": "STRING",
-    "value": "Assign a gym trainer to this patient before publishing."
+    "value": "Assign a personal trainer to this patient before publishing."
   },
   "TRAINER_PLAN_BUILDER_START_FROM": {
     "type": "STRING",
@@ -11195,21 +11167,9 @@
     "type": "STRING",
     "value": "Enter a duration from 1 minute to 5 hours."
   },
-  "TRAINER_PLAN_BUILDER_ERROR_NOTE": {
-    "type": "STRING",
-    "value": "Keep the note to 300 characters."
-  },
   "TRAINER_PLAN_BUILDER_ROW_ARIA": {
     "type": "STRING",
     "value": "{exercise}, exercise {position} of {total}"
-  },
-  "TRAINER_PLAN_BUILDER_MOVE_UP": {
-    "type": "STRING",
-    "value": "Move up"
-  },
-  "TRAINER_PLAN_BUILDER_MOVE_DOWN": {
-    "type": "STRING",
-    "value": "Move down"
   },
   "TRAINER_PLAN_BUILDER_MOVE_UP_ARIA": {
     "type": "STRING",
@@ -11234,10 +11194,6 @@
   "TRAINER_PLAN_BUILDER_UNDO": {
     "type": "STRING",
     "value": "Undo"
-  },
-  "TRAINER_PLAN_BUILDER_INACTIVE_TAG": {
-    "type": "STRING",
-    "value": "No longer active"
   },
   "TRAINER_PLAN_BUILDER_PICKER_TITLE": {
     "type": "STRING",
@@ -11458,14 +11414,6 @@
   "TRAINER_PLAN_BUILDER_PROBLEM_ROW": {
     "type": "STRING",
     "value": "Week {week}, {weekday}, exercise {position}: complete the targets"
-  },
-  "TRAINER_PLAN_BUILDER_PROBLEM_NAME": {
-    "type": "STRING",
-    "value": "Enter a plan name"
-  },
-  "TRAINER_PLAN_BUILDER_PROBLEM_START": {
-    "type": "STRING",
-    "value": "Check the start date"
   },
   "TRAINER_PLAN_BUILDER_STATUS_DRAFT": {
     "type": "STRING",
