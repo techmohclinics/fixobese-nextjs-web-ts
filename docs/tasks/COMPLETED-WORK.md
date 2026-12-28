@@ -11,9 +11,9 @@ Generated 2026-12-28 from the task files (`python docs/tasks/build-completed.py`
 | Endocrinologist portal | 31 | 28 | 0 | 2 | 1 | 0 | 343 |
 | Admin / Support portal | 141 | 97 | 4 | 21 | 3 | 16 | 774 |
 | Hardening and release (all portals) | 11 | 0 | 4 | 1 | 6 | 0 | 0 |
-| Dietitian portal | 30 | 12 | 9 | 7 | 2 | 0 | 119 |
+| Dietitian portal | 30 | 12 | 10 | 7 | 1 | 0 | 119 |
 | Personal Trainer portal | 32 | 0 | 30 | 1 | 1 | 0 | 0 |
-| **Total** | **279** | **171** | **47** | **32** | **13** | **16** | **1707** |
+| **Total** | **279** | **171** | **48** | **32** | **12** | **16** | **1707** |
 
 The Dietitian and Personal Trainer portals have not been started (by decision). Their screens are listed in the task files but nothing is built yet.
 
@@ -405,6 +405,7 @@ The Dietitian and Personal Trainer portals have not been started (by decision). 
 
 | Portal | ID | Task | Why it is not finished |
 | --- | --- | --- | --- |
+| Dietitian portal | DIE-001 | Dietitian portal configuration |  |
 | Dietitian portal | DIE-018 | Diet plans list |  |
 | Dietitian portal | DIE-019 | Plan header |  |
 | Dietitian portal | DIE-020 | Days and meal sections |  |

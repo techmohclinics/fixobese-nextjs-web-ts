@@ -6,7 +6,7 @@
 | Portal | Dietitian |
 | Type | Feature |
 | Priority | P0 |
-| Initial status | TO DO |
+| Initial status | IN PROGRESS |
 | Blocked by | none |
 | Depends on | FND-003 (labels), FND-006 (shell), FND-007 (sign-in), FND-008 (OTP), FND-011 (session), FND-012 (route guards) |
 | FRD reference | Dietitian.txt 1, 1.1, 2.1, 2.2 |
@@ -84,3 +84,9 @@
 | TC-DIE-001-09 | Component | P2 | User "Raj Chauhan"; user "Madonna" | Render avatar | "RC"; "M" | AC-8 |
 | TC-DIE-001-10 | Component | P2 | Each of 7 routes | Read document title | Matches META_DIET_* values, with app name | AC-9 |
 | TC-DIE-001-LBL | Component | P1 | All keys above | Replace labels with key names; render shell and sign-in | Every key exists in both files; no hard-coded English visible | all |
+
+## Progress (2026-12-28)
+- The dietitian menu already existed on the shared shell; this adds tests for it (TC-DIE-001-02, 03, 08, 11): the order Diet tracking, My patients, Nutrition (Consultations, Macro targets, Diet plans), Masters (Diet templates); My patients stays active on patient details; the breadcrumb for Macro targets is "Nutrition / Macro targets"; the dietitian's screens are refused to the Personal trainer and the Endocrinologist; no prescribing, wellbeing, referral, schedule, staff, finance or other master items. Log out, the role chip, avatar initials and the profile card are the shared shell's and have their own tests.
+- Deviations: URLs are flat and the landing is `/home` (not `/diet-tracking`); there is one shared sign-in for all staff, so there is no per-portal subtitle ("Signing in to the Dietitian portal") and no per-portal wrong-role message or audit (AC-5, AC-6; the shared "This account doesn't have portal access." applies); labels are the existing SHELL_NAV_* keys, not DIET_NAV_*; document titles are not per-screen META_DIET_* labels (AC-9).
+- Not checked: the profile card's clinic open/closed and assigned-clinic lines for a dietitian (AC-4), and the sign-in with a real dietitian account.
+- Checked with unit, route and component tests only; not checked in a browser or against the real ERP.
