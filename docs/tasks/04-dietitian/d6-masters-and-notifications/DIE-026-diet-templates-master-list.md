@@ -6,7 +6,7 @@
 | Portal | Dietitian (shared with Admin / Super-admin) |
 | Type | Feature |
 | Priority | P1 |
-| Initial status | TO DO |
+| Initial status | IN PROGRESS |
 | Blocked by | none (data: OD-1 adapter; mock allowed) |
 | Depends on | FND-013 (list/dialog), DIE-001 |
 | FRD reference | Dietitian.txt 9, 9.1, 2.4 |
@@ -68,3 +68,8 @@
 | TC-DIE-026-07 | Authz | P0 | Personal trainer session | GET list API | 403 | AC-7 |
 | TC-DIE-026-08 | Authz | P1 | Dietitian | Open /medicines or other master route | Forbidden | AC-8 |
 | TC-DIE-026-LBL | Component | P1 | keys | Label check | Pass | all |
+
+## Progress (2026-12-28)
+- Built on the master list the Admin portal already has (ADM-135), so the Dietitian and Admin see the same page and records at `/diet-templates` (flat URL). The wording now follows this card: subtitle "Starting macro targets the dietitian can copy and adjust", first column "ID" showing the template name (the separate record-ID column is hidden), "Calories (kcal)", and the empty text "No diet templates yet." Search (name, case-insensitive, as the user types), sort by Last updated (newest first), page sizes 20/100/500/2500 and the "N of M" footer come from the shared list. Refusal for the Personal trainer and the other masters for the Dietitian is already covered by the permission tests (`dietitian-permissions.test.ts`, route matrix). Tests TC-DIE-026-01 to 03.
+- Deviations: the footer reads "3 of 3 · Used in the dietitian's macro targets" (the shared list footer with a note) rather than "... · 3 records"; the add button stays "Add template" (not "+ Add Diet Template") and the search placeholder is the shared "Search by ID or name". Admin sees the same wording now. Not built: browser check of AC-6 (a template added in Admin shows for the dietitian), which is the same data, not separately tested here.
+- Checked with unit, route and component tests only; not checked in a browser or against the real ERP.
