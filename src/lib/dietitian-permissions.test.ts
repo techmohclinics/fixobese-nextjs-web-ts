@@ -43,10 +43,19 @@ vi.mock("next/headers", () => ({
   }),
 }));
 vi.mock("server-only", () => ({}));
+const written: Record<string, unknown>[] = [];
+vi.mock("@/lib/audit/record", async (orig) => {
+  const real = await orig<typeof import("@/lib/audit/record")>();
+  const sink = {
+    write: async (e: Record<string, unknown>) => void written.push(e),
+  };
+  return { ...real, audit: real.createAudit(sink as never) };
+});
 const server = setupServer();
 beforeEach(() => {
   server.listen();
   vi.resetModules();
+  written.length = 0;
   vi.stubEnv("ERPNEXT_BASE_URL", BASE);
   jar.set("fixobese_access", "fxa_1");
   jar.set("fixobese_refresh", "fxr_1");
@@ -259,6 +268,71 @@ describe("DIE-029 Dietitian permission matrix", () => {
       const text = await res.text();
       expect(text, path).not.toMatch(/secret\.code/);
       expect(text, path).toContain('"success":false');
+    }
+  });
+
+  it("TC-DIE-029-07 a refused write is audited with the user, role, endpoint, record and a UTC time, and never the request's contents", async () => {
+    const me = {
+      user: {
+        id: "raj@clinic.test",
+        email: "raj@clinic.test",
+        full_name: "Raj",
+      },
+      roles: [{ id: "FX Dietitian", label: "Dietitian" }],
+      clinics: [],
+      capabilities: DIET,
+    };
+    const cases: [string, string, Record<string, unknown>][] = [
+      [
+        "/src/app/api/patients/[id]/prescriptions/issue/route.ts",
+        "portal.prescriptions.issue",
+        { rows: [{ medication: "SECRET-DRUG" }] },
+      ],
+      ["/src/app/api/patients/route.ts", "portal.patient.create", NEW_PATIENT],
+      [
+        "/src/app/api/masters/medications/route.ts",
+        "portal.masters.save_medication",
+        {
+          name: "SECRET-DRUG",
+          dosageForm: "Tablet",
+          strengths: "500 mg",
+          whenToTake: "After food",
+          active: true,
+        },
+      ],
+      [
+        "/src/app/api/referrals/route.ts",
+        "portal.referrals.save",
+        { patient: "FXO-1", referTo: ["dietitian"] },
+      ],
+    ];
+    for (const [path, method, body] of cases) {
+      written.length = 0;
+      server.use(
+        http.all(`${V1}portal.me.get`, () => HttpResponse.json({ data: me })),
+        http.all(`${V1}${method}`, () =>
+          HttpResponse.json(
+            { error: { code: "FORBIDDEN", message: "ERP raw text" } },
+            { status: 403 },
+          ),
+        ),
+      );
+      const res = await (await load(path)).POST(json(body), ctx);
+      expect(res.status, path).toBe(403);
+      const denied = written.filter((e) => e.outcome === "denied");
+      expect(denied, path).toHaveLength(1);
+      expect(denied[0], path).toMatchObject({
+        actor: "raj@clinic.test",
+        action: method,
+        outcome: "denied",
+      });
+      expect(String(denied[0].role), path).toContain("FX Dietitian");
+      expect(String(denied[0].timestamp), path).toMatch(
+        /^\d{4}-\d\d-\d\dT[\d:.]+Z$/,
+      );
+      expect(JSON.stringify(denied), path).not.toMatch(
+        /SECRET-DRUG|ERP raw text|Asha/,
+      );
     }
   });
 
