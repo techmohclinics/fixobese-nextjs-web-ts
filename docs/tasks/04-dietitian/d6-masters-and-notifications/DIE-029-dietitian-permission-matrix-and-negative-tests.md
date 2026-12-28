@@ -69,3 +69,8 @@
 ## Progress (2026-12-24)
 - Built: `src/lib/dietitian-permissions.test.ts` (TC-DIE-029-01 to 06, 08, 09) and the matrix document [dietitian_permission_matrix.md](dietitian_permission_matrix.md). It proves 15 'No' writes come back as a generic 403 with none of the ERP's wording, the nine 'Yes' writes reach the ERP and succeed, an out-of-scope patient looks the same as an unknown one (on reads and on the plan and target writes), other roles' screens are closed and absent from the menu, no finance or package item exists in the menu, there is no undo or delete route for an attended visit or a diet plan, and a missing session gives 401 with no data.
 - Not covered here: TC-DIE-029-03 for a deactivated dietitian and TC-DIE-029-07 (audit rows for denied writes) are the ERP's. They need the real ERP.
+
+## Progress (2026-12-28)
+- Added TC-DIE-029-07 (AC-7) to `dietitian-permissions.test.ts`: a Dietitian's refused write (issue a prescription, add a patient, save a medication, save a referral) answers 403 and writes exactly one audit entry with the user, role, endpoint, outcome `denied` and a UTC time, and none of the request's contents or the ERP's text. The portal audit is written from one place for every route (and `route-matrix.test.ts` TC-HRD-001-09 proves it for every write route), so this is no longer an ERP-only item for the portal's own record; the ERP's own audit is still its own.
+- Still not covered: TC-DIE-029-03 for a deactivated dietitian on real data and the ERP's decisions on scope and the consult rule (real ERP needed). Checked with unit and route tests only; not checked in a browser or against the real ERP.
+
