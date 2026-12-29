@@ -135,7 +135,7 @@ describe("ADM-067 add request", () => {
 
   it("TC-ADM-067-02 a mobile that is not 10 digits starting 6-9 shows the error and keeps Save disabled", async () => {
     const { u, dialog } = await open();
-    await u.type(within(dialog).getByLabelText("Mobile number"), "5123456789");
+    await u.type(within(dialog).getByLabelText(/^Mobile number/), "5123456789");
     expect(
       within(dialog).getByText(
         "Enter a 10-digit mobile number starting with 6, 7, 8 or 9.",
@@ -146,7 +146,7 @@ describe("ADM-067 add request", () => {
 
   it("TC-ADM-067-03 a name with other characters shows the error", async () => {
     const { u, dialog } = await open();
-    await u.type(within(dialog).getByLabelText("Name"), "12@");
+    await u.type(within(dialog).getByLabelText(/^Name/), "12@");
     expect(
       within(dialog).getByText("Enter a name of up to 50 letters."),
     ).toBeVisible();
@@ -154,8 +154,8 @@ describe("ADM-067 add request", () => {
 
   it("TC-ADM-067-04 a note over 300 characters shows the error and disables Save", async () => {
     const { u, dialog } = await open();
-    await u.type(within(dialog).getByLabelText("Name"), "Asha Mehta");
-    await u.type(within(dialog).getByLabelText("Mobile number"), "9876543210");
+    await u.type(within(dialog).getByLabelText(/^Name/), "Asha Mehta");
+    await u.type(within(dialog).getByLabelText(/^Mobile number/), "9876543210");
     await u.click(within(dialog).getByLabelText("Anything else? (Optional)"));
     await u.paste("x".repeat(301));
     expect(
@@ -166,8 +166,8 @@ describe("ADM-067 add request", () => {
 
   it("TC-ADM-067-01 Save sends the request with a key and reloads the list", async () => {
     const { u, dialog } = await open();
-    await u.type(within(dialog).getByLabelText("Name"), "Asha Mehta");
-    await u.type(within(dialog).getByLabelText("Mobile number"), "9876543210");
+    await u.type(within(dialog).getByLabelText(/^Name/), "Asha Mehta");
+    await u.type(within(dialog).getByLabelText(/^Mobile number/), "9876543210");
     await u.selectOptions(
       within(dialog).getByLabelText("Source"),
       "Phone call",
@@ -207,8 +207,8 @@ describe("ADM-067 add request", () => {
     const u = userEvent.setup();
     await u.click(await screen.findByRole("button", { name: "Add request" }));
     const dialog = await screen.findByRole("dialog");
-    await u.type(within(dialog).getByLabelText("Name"), "Asha Mehta");
-    await u.type(within(dialog).getByLabelText("Mobile number"), "9876543210");
+    await u.type(within(dialog).getByLabelText(/^Name/), "Asha Mehta");
+    await u.type(within(dialog).getByLabelText(/^Mobile number/), "9876543210");
     await u.click(within(dialog).getByRole("button", { name: "Save" }));
     expect(
       await within(dialog).findByText(

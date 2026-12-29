@@ -155,6 +155,9 @@ export default function AddCallbackDialog({
           <label className="grid gap-1">
             <span className="font-medium">
               {t("ADMIN_CALLBACKS_COLUMN_CLINIC")}
+              <span aria-hidden="true" className="ml-0.5 text-destructive">
+                *
+              </span>
             </span>
             <Select
               onChange={(e) => edit(setClinic)(e.target.value)}
@@ -171,9 +174,13 @@ export default function AddCallbackDialog({
         <label className="grid gap-1">
           <span className="font-medium">
             {t("ADMIN_CALLBACK_ADD_NAME_LABEL")}
+            <span aria-hidden="true" className="ml-0.5 text-destructive">
+              *
+            </span>
           </span>
           <Input
             aria-invalid={show("name", nameBad, name !== "")}
+            aria-required="true"
             onBlur={blur("name")}
             placeholder={t("ADMIN_CALLBACK_NAME_PLACEHOLDER")}
             onChange={(e) => edit(setName, "name")(e.target.value)}
@@ -188,9 +195,13 @@ export default function AddCallbackDialog({
         <label className="grid gap-1">
           <span className="font-medium">
             {t("ADMIN_CALLBACK_ADD_MOBILE_LABEL")}
+            <span aria-hidden="true" className="ml-0.5 text-destructive">
+              *
+            </span>
           </span>
           <Input
             aria-invalid={show("mobile", mobileBad, mobile !== "")}
+            aria-required="true"
             inputMode="numeric"
             onBlur={blur("mobile")}
             placeholder={t("ADMIN_CALLBACK_MOBILE_PLACEHOLDER")}
@@ -275,6 +286,9 @@ export default function AddCallbackDialog({
             {error}
           </p>
         ) : null}
+        <p className="text-xs text-muted-foreground">
+          {t("COMMON_DIALOG_REQUIRED_NOTE")}
+        </p>
       </div>
     </Dialog>
   );
