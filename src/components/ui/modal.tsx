@@ -97,7 +97,7 @@ export default function Modal({
         role={role}
         tabIndex={-1}
       >
-        <div className="flex items-start justify-between gap-4 border-b p-5">
+        <div className="flex items-center justify-between gap-4 border-b p-5">
           <div>
             <h2 className="text-lg font-semibold" id={`${id}-title`}>
               {title}
