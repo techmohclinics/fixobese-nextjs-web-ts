@@ -81,6 +81,46 @@ describe("SHR-001 patient list", () => {
     expect(screen.queryByText(/add patient/i)).toBeNull();
   });
 
+  it("TC-SHR-001-35 the score shows for a complete record even when the ERP counts 4 sections, stays a dash while awaiting the patient, and next visit mode reads online or in person", async () => {
+    navigation.reset("/patients");
+    request.mockResolvedValue(
+      result([
+        row({
+          id: "FXO-26663",
+          name: "Shivam K Lad",
+          onboarding: { status: "COMPLETE", done: 4 },
+          score: { percent: 25, band: "LOW" },
+          nextVisit: null,
+        }),
+        row({
+          id: "FXO-2240",
+          name: "Deepak Chauhan",
+          onboarding: { status: "AWAITING_PATIENT", done: 0 },
+          score: null,
+          nextVisit: { startsAt: "2027-01-02T04:30:00.000Z", mode: "online" },
+        }),
+        row({
+          id: "FXO-3524",
+          name: "Shivam Lad",
+          onboarding: { status: "PENDING_CLINIC", done: 5 },
+          score: { percent: 22, band: "LOW" },
+          nextVisit: {
+            startsAt: "2026-12-30T04:30:00.000Z",
+            mode: "in_person",
+          },
+        }),
+      ]),
+    );
+    show();
+    await screen.findByRole("link", { name: /Open details for Shivam K Lad/ });
+    const rows = screen.getAllByRole("row");
+    expect(within(rows[1]).getByText("25% Low")).toBeVisible();
+    expect(within(rows[2]).queryByText(/%/)).toBeNull();
+    expect(within(rows[2]).getByText(/10:00 · Online/)).toBeVisible();
+    expect(within(rows[3]).getByText("22% Low")).toBeVisible();
+    expect(within(rows[3]).getByText(/10:00 · In-person/)).toBeVisible();
+  });
+
   it("TC-SHR-001-11 subtitle carries the clinic and the whole-scope pending count", async () => {
     navigation.reset("/patients");
     request.mockResolvedValue(result([row()], 9));

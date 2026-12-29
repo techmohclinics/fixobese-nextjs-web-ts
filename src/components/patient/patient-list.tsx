@@ -320,7 +320,9 @@ export default function PatientList({
       id: "score",
       header: "PATIENT_LIST_COLUMN_SCORE",
       cell: (row) =>
-        row.score && row.onboarding.done === 5 ? (
+        // Shown once the patient has finished their steps (pending clinic or complete). The ERP's
+        // `sections_done` can read 4 for a complete record, so the status decides, not the count.
+        row.score && row.onboarding.status !== "AWAITING_PATIENT" ? (
           <Badge variant={BAND_VARIANT[BAND_TONE[row.score.band]]}>
             {formatScore(row.score.percent, true, getUiLabel)}
           </Badge>
@@ -348,7 +350,9 @@ export default function PatientList({
         formatNextVisit(
           row.nextVisit && {
             at: row.nextVisit.startsAt,
-            mode: row.nextVisit.mode === "Online" ? "online" : "in_person",
+            mode: /^online$/i.test(row.nextVisit.mode ?? "")
+              ? "online"
+              : "in_person",
           },
           getUiLabel,
         ),
