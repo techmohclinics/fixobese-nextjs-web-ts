@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/ui/app-link";
 import useUnsavedGuard from "@/hooks/use-unsaved-guard";
 import UnsavedChangesDialog from "@/components/ui/unsaved-changes-dialog";
 import { focusFirstInvalid } from "@/lib/focus-invalid";

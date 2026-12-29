@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/ui/app-link";
 import useUiLabels from "@/hooks/use-ui-label";
 import useUnsavedGuard from "@/hooks/use-unsaved-guard";
 import { apiRequest } from "@/lib/api/client";

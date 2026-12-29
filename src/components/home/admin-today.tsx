@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/ui/app-link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import useUiLabels from "@/hooks/use-ui-label";

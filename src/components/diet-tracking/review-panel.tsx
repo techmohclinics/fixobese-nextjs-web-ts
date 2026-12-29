@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/ui/app-link";
 import useUiLabels from "@/hooks/use-ui-label";
 import { formatFlagDay } from "@/lib/wellbeing/flags";
 import {

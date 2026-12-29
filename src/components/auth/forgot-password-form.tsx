@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/ui/app-link";
 import { useRef, useState, type FormEvent } from "react";
 import LabelButton from "@/components/ui/label-button";
 import TextField from "@/components/ui/text-field";

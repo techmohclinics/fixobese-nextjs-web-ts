@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/ui/app-link";
 import useUiLabels from "@/hooks/use-ui-label";
 import { findActiveItem, toSections, type NavItem } from "@/lib/portal-nav";
 import NavIcon from "@/components/shell/nav-icons";
