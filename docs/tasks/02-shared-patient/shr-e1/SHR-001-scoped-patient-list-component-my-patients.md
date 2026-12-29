@@ -98,3 +98,5 @@
 | TC-SHR-001-LBL | Unit | P1 | none | Label check | All keys exist in uiLabels.ts and ui-labels-en.json; no hard-coded English with keys swapped to key names | all |
 
 Status transition notes: none.
+
+**Progress note (2026-12-29, found on the dev ERP)** — Two list bugs fixed from real rows: (1) the Score cell was hidden unless `sections_done` was exactly 5, but the ERP reports 4 for a complete record, so a finished patient (25% Low) showed a dash; it now shows the score whenever the record is not "Awaiting patient" and the ERP sent one; (2) Next visit always read "In-person" because the code compared the mode to "Online" while the ERP sends `online` / `in_person`; the check is now case-insensitive. Test TC-SHR-001-35 (fails on the old code). Checked with unit tests only; not checked in a browser. Open question for the ERP: why a complete record has `sections_done` 4.
