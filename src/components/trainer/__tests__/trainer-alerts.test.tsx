@@ -72,6 +72,30 @@ describe("TRN-005 Alerts", () => {
     expect(screen.getByRole("region", { name: "Alerts, 7" })).toBeVisible();
   });
 
+  it("TC-TRN-005-24 ending soon says how many days are left and the end date, or that the plan ends today", async () => {
+    serve([
+      alert({
+        kind: "ending_soon",
+        key: "a",
+        patientName: "Ravi Shah",
+        daysLeft: 3,
+        endDate: "2026-12-30",
+      }),
+      alert({
+        kind: "ending_soon",
+        key: "b",
+        patientName: "Asha Patel",
+        daysLeft: 1,
+        endDate: "2026-12-28",
+      }),
+    ]);
+    renderWithProviders(<TrainerAlerts />);
+    expect(
+      await screen.findByText("Ravi Shah: plan ends in 3 days, on 30 Dec"),
+    ).toBeVisible();
+    expect(screen.getByText("Asha Patel: plan ends today")).toBeVisible();
+  });
+
   it("TC-TRN-005-08 an alert links to the patient", async () => {
     serve([alert()]);
     renderWithProviders(<TrainerAlerts />);

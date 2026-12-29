@@ -12182,5 +12182,13 @@
   "NOTIF_LOADING_MORE": {
     "type": "STRING",
     "value": "Loading more notifications…"
+  },
+  "TRAINER_ALERT_ENDING_SOON_TODAY": {
+    "type": "STRING",
+    "value": "{patient}: plan ends today"
+  },
+  "TRAINER_ALERT_ENDING_SOON_DAYS": {
+    "type": "STRING",
+    "value": "{patient}: plan ends in {days} days, on {date}"
   }
 }

@@ -12,6 +12,7 @@ import { usePathname } from "next/navigation";
 import BrandMark from "@/components/brand/brand-mark";
 import { Bell, LogOut, Menu, ShieldCheck, User } from "lucide-react";
 import useUiLabels from "@/hooks/use-ui-label";
+import useClinicOpen from "@/hooks/use-clinic-open";
 import { getNavigation } from "@/nav";
 import { buildBreadcrumb, initialsOf } from "@/lib/portal-nav";
 import { PORTAL_ROLE_LABEL_KEY, type PortalRole } from "@/lib/portal-role";
@@ -250,6 +251,9 @@ export default function PortalShell({
     mainRef.current?.focus();
   }, [pathname]);
 
+  const clinicOpen = useClinicOpen(user.clinicOpen, menuOpen);
+  const sidebarUser = { ...user, clinicOpen };
+
   const sidebar = (onNavigate?: () => void) => (
     <SidebarContent
       activeClinic={activeClinic}
@@ -259,7 +263,7 @@ export default function PortalShell({
       onLogout={onLogout}
       onNavigate={onNavigate}
       pathname={pathname}
-      user={user}
+      user={sidebarUser}
     />
   );
 

@@ -124,6 +124,7 @@ export default function TrainerExerciseForm({
     try {
       const { data } = await apiRequest<ExerciseRow>("/api/trainer/exercises", {
         method: "POST",
+        headers: { "Idempotency-Key": crypto.randomUUID() },
         body: newExerciseBody(d),
       });
       // The toast only after the ERP confirmed.

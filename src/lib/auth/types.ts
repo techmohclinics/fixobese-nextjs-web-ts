@@ -32,6 +32,8 @@ export const meSchema = z.object({
       code: z.string().nullish(),
       city: z.string().nullish(),
       is_live: z.boolean().nullish(),
+      /** Live, open today and between opening and closing time, in clinic time, when `me` was made. */
+      open_now: z.boolean().nullish(),
     }),
   ),
   capabilities: z.array(z.string()),

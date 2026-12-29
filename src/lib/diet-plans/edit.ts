@@ -29,7 +29,13 @@ export type EditItem = {
   fibre: number;
   note: string;
 };
-export type Slot = { key: string; name: string; target: number | null };
+export type Slot = {
+  key: string;
+  name: string;
+  target: number | null;
+  /** HH:MM the meal starts at when the plan has no time of its own yet. */
+  time?: string | null;
+};
 /** day key ("all" or mon..sun) -> meal key -> items */
 export type EditDays = Record<string, Record<string, EditItem[]>>;
 export type EditPlan = {
@@ -57,7 +63,9 @@ export function fromPlan(
         name: "",
         startDate: today,
         sameEveryDay: true,
-        times: {},
+        times: Object.fromEntries(
+          slots.filter((s) => s.time).map((s) => [s.key, s.time as string]),
+        ),
         days: { all: Object.fromEntries(slots.map((s) => [s.key, []])) },
       },
     };

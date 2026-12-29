@@ -11,6 +11,7 @@ import { formatClinicDateTime } from "@/lib/patient/datetime";
 import { formatFlagDay } from "@/lib/wellbeing/flags";
 import type { Builder, Plan, PlanList } from "@/lib/diet-plans/types";
 import type { Slot } from "@/lib/diet-plans/edit";
+import { slotsForBuilder, type MealSlot } from "@/lib/diet-plans/meal-slots";
 import Badge from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import Dialog from "@/components/ui/dialog";
@@ -112,7 +113,7 @@ export default function DietPlanScreen({
     return () => window.removeEventListener("beforeunload", warn);
   }, [dirty]);
 
-  /** Start editing. With no draft or published plan there are no meal slots in the plan, so the day's food log gives them. */
+  /** Start editing. With no draft or published plan there are no meal slots in the plan, so the ERP's meal slots give them. */
   const startEdit = async () => {
     setSlotsError(false);
     if (builder?.draft || builder?.published) {
@@ -120,16 +121,8 @@ export default function DietPlanScreen({
       return;
     }
     try {
-      const { data } = await apiRequest<{
-        day: { meals: { key: string; name: string; target: number | null }[] };
-      }>(`/api/patients/${encodeURIComponent(patientId)}/food-log`);
-      setEditing({
-        slots: data.day.meals.map((m) => ({
-          key: m.key,
-          name: m.name,
-          target: m.target,
-        })),
-      });
+      const { data } = await apiRequest<MealSlot[]>("/api/diet-plan-slots");
+      setEditing({ slots: slotsForBuilder(data, builder?.targets?.calories) });
     } catch {
       setSlotsError(true);
     }

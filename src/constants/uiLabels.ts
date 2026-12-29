@@ -3249,6 +3249,8 @@ export const UI_LABEL = {
   TRAINER_SCOPE_REVOKED: "This patient is no longer assigned to you.",
   TRAINER_ALERT_INACTIVE: "{patient} has marked no exercise on the last planned days",
   NOTIF_LOADING_MORE: "Loading more notifications…",
+  TRAINER_ALERT_ENDING_SOON_TODAY: "{patient}: plan ends today",
+  TRAINER_ALERT_ENDING_SOON_DAYS: "{patient}: plan ends in {days} days, on {date}",
 } as const;
 
 export type UiLabelKey = keyof typeof UI_LABEL;

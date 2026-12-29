@@ -7,17 +7,21 @@ import { mapMarkedRow, undoInput } from "@/lib/trainer/marking";
 
 /**
  * POST /api/trainer/undo (`portal.exercise_logs.undo_marking`, `exercise.mark_done`): remove the
- * signed-in trainer's own marking, until the end of the day it was made (the ERP decides). There
- * is no Idempotency-Key: a retry after a lost answer gets `not_marked`, which the screen treats
- * as done. The answer is the row with `marking` empty.
+ * signed-in trainer's own marking, until the end of the day it was made (the ERP decides). Needs
+ * an Idempotency-Key, a new one for each tap (undo toggles too). A retry with a new key after a
+ * lost answer gets `not_marked`, which the screen treats as done. The answer is the row with
+ * `marking` empty.
  */
 export async function POST(request: Request) {
+  const key = request.headers.get("Idempotency-Key");
+  if (!key) return apiFailure("idempotency_key_required", 400);
   const parsed = undoInput.safeParse(await request.json().catch(() => null));
   if (!parsed.success) return apiFailure("validation_error", 422);
   try {
     const { data, finish } = await staffCall<unknown>(
       "portal.exercise_logs.undo_marking",
       parsed.data,
+      { idempotencyKey: key },
     );
     return finish(apiSuccess(mapMarkedRow(data)));
   } catch (error) {

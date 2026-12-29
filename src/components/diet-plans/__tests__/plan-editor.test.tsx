@@ -138,16 +138,22 @@ const wire = ({ b = builder(), save }: Opts = {}) =>
         if (save) return save();
         return { data: savedDraft };
       }
-      if (url.endsWith("/food-log"))
+      if (url === "/api/diet-plan-slots")
         return {
-          data: {
-            day: {
-              meals: [
-                { key: "breakfast", name: "Breakfast", target: 450 },
-                { key: "lunch", name: "Lunch", target: 600 },
-              ],
+          data: [
+            {
+              key: "breakfast",
+              name: "Breakfast",
+              defaultTime: "08:00",
+              calorieShare: 25,
             },
-          },
+            {
+              key: "lunch",
+              name: "Lunch",
+              defaultTime: "13:30",
+              calorieShare: 100 / 3,
+            },
+          ],
         };
       if (url === "/api/foods/search")
         return {
@@ -453,7 +459,7 @@ describe("DIE-019 to DIE-024 plan builder", () => {
     expect(screen.queryByText("Dal · 1 plate")).not.toBeInTheDocument();
   });
 
-  it("TC-DIE-020-22 with no plan yet Create plan takes the meal slots from the food log and starts empty", async () => {
+  it("TC-DIE-020-22 with no plan yet Create plan takes the meal slots from the ERP's slots call, each target its share of the day's calories, and starts empty", async () => {
     wire({ b: builder({ draft: null, published: null }) });
     renderWithProviders(<DietPlanScreen canEdit patientId="FXO-1" />);
     await userEvent.click(
@@ -464,10 +470,23 @@ describe("DIE-019 to DIE-024 plan builder", () => {
     expect(screen.getAllByText("No items yet.")).toHaveLength(2);
   });
 
+  it("TC-DIE-020-24 with no plan yet each meal's time starts at the slot's default time", async () => {
+    wire({ b: builder({ draft: null, published: null }) });
+    renderWithProviders(<DietPlanScreen canEdit patientId="FXO-1" />);
+    await userEvent.click(
+      await screen.findByRole("button", { name: "Create plan" }),
+    );
+    const times = await screen.findAllByLabelText(/time/i);
+    expect(times.map((t) => (t as HTMLInputElement).value)).toEqual([
+      "08:00",
+      "13:30",
+    ]);
+  });
+
   it("TC-DIE-020-23 when the slots can't be loaded Create plan says so instead of opening an empty builder", async () => {
     request.mockImplementation(async (url: string) => {
       if (url === "/api/diet-plans") return { data: { rows: [] } };
-      if (url.endsWith("/food-log"))
+      if (url === "/api/diet-plan-slots")
         throw new AppError({ kind: "network", code: "network_error" });
       return { data: builder({ draft: null, published: null }) };
     });

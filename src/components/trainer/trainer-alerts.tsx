@@ -6,6 +6,7 @@ import useUiLabels from "@/hooks/use-ui-label";
 import { apiRequest } from "@/lib/api/client";
 import type { AlertKind, TrainerAlert } from "@/lib/trainer/alerts";
 import { useToast } from "@/providers/toast-provider";
+import { formatFlagDay } from "@/lib/wellbeing/flags";
 import { Card } from "@/components/ui/card";
 import LabelButton from "@/components/ui/label-button";
 
@@ -54,6 +55,20 @@ export default function TrainerAlerts() {
   const idOf = (a: TrainerAlert) => `${a.patientId}|${a.kind}|${a.key}`;
   const name = (a: TrainerAlert) =>
     a.patientName ?? getUiLabel("TRAINER_TODAY_NO_NAME");
+
+  /** Ending soon says when, from the ERP's days left and end date; the other kinds are one fixed sentence. */
+  const wording = (a: TrainerAlert) => {
+    if (a.kind === "ending_soon" && a.daysLeft !== null && a.endDate) {
+      return a.daysLeft <= 1
+        ? getUiLabel("TRAINER_ALERT_ENDING_SOON_TODAY", { patient: name(a) })
+        : getUiLabel("TRAINER_ALERT_ENDING_SOON_DAYS", {
+            patient: name(a),
+            days: a.daysLeft,
+            date: formatFlagDay(a.endDate),
+          });
+    }
+    return getUiLabel(TEXT[a.kind], { patient: name(a) });
+  };
 
   const dismiss = async (a: TrainerAlert) => {
     if (busy) return;
@@ -117,7 +132,7 @@ export default function TrainerAlerts() {
                   className="min-h-11 flex-1 cursor-pointer py-2 text-sm hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none md:min-h-0 md:py-0"
                   href={`/patients/${encodeURIComponent(a.patientId)}`}
                 >
-                  {getUiLabel(TEXT[a.kind], { patient: name(a) })}
+                  {wording(a)}
                 </Link>
                 {a.kind === "session_request" ? (
                   <Link

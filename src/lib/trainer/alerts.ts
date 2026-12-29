@@ -21,6 +21,10 @@ const erpAlerts = z.object({
       patient: z.string(),
       patient_name: z.string().nullable(),
       since: z.string().nullable(),
+      // Only on "ending soon" (null on every other kind). `days_left` counts today, so 1 is the
+      // plan's last day; `end_date` is YYYY-MM-DD. Both always match the ERP's own sentence.
+      days_left: z.number().int().nullable().optional(),
+      end_date: z.string().nullable().optional(),
     }),
   ),
 });
@@ -30,6 +34,10 @@ export type TrainerAlert = {
   kind: AlertKind;
   patientId: string;
   patientName: string | null;
+  /** "Ending soon" only: days left counting today (1 = the last day). */
+  daysLeft: number | null;
+  /** "Ending soon" only: YYYY-MM-DD. */
+  endDate: string | null;
 };
 
 /**
@@ -46,6 +54,8 @@ export function mapAlerts(input: unknown): TrainerAlert[] {
       kind: a.kind as AlertKind,
       patientId: a.patient,
       patientName: a.patient_name,
+      daysLeft: a.kind === "ending_soon" ? (a.days_left ?? null) : null,
+      endDate: a.kind === "ending_soon" ? (a.end_date ?? null) : null,
     }));
 }
 

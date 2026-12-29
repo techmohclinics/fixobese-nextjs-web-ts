@@ -154,9 +154,48 @@ describe("TRN-005 trainer alert routes", () => {
         kind: "no_plan",
         patientId: "FXO-1",
         patientName: "Ravi Shah",
+        daysLeft: null,
+        endDate: null,
       },
     ]);
     expect(text).not.toContain("workout plan");
+  });
+
+  it("TC-TRN-005-24 an ending-soon alert keeps days_left and end_date, and any other kind gets null for both", async () => {
+    server.use(
+      http.get(`${V1}portal.trainer.trainer_alerts`, () =>
+        HttpResponse.json({
+          data: {
+            alerts: [
+              {
+                kind: "ending_soon",
+                patient: "FXO-1",
+                patient_name: "Ravi Shah",
+                key: "2026-12-30",
+                message: "Ravi Shah's plan ends on 30 Dec.",
+                since: null,
+                days_left: 2,
+                end_date: "2026-12-30",
+              },
+              {
+                kind: "no_plan",
+                patient: "FXO-2",
+                patient_name: "Asha Patel",
+                key: "B",
+                message: "x",
+                since: null,
+                days_left: null,
+                end_date: null,
+              },
+            ],
+          },
+        }),
+      ),
+    );
+    const { GET } = await import("@/app/api/trainer/alerts/route");
+    const rows = JSON.parse(await ((await GET()) as Response).text()).data;
+    expect(rows[0]).toMatchObject({ daysLeft: 2, endDate: "2026-12-30" });
+    expect(rows[1]).toMatchObject({ daysLeft: null, endDate: null });
   });
 
   it("TC-TRN-005-23 an inactive-patient alert is kept, and a kind this version does not know is skipped without failing the list", async () => {
@@ -196,6 +235,8 @@ describe("TRN-005 trainer alert routes", () => {
         kind: "inactive",
         patientId: "FXO-2",
         patientName: "Asha Patel",
+        daysLeft: null,
+        endDate: null,
       },
     ]);
   });
@@ -409,7 +450,10 @@ describe("TRN-023 to TRN-026 marking routes", () => {
       POST(
         new Request("https://p.test/x", {
           method: "POST",
-          headers: { "content-type": "application/json" },
+          headers: {
+            "content-type": "application/json",
+            "Idempotency-Key": "k-1",
+          },
           body: JSON.stringify(b),
         }),
       ) as Promise<Response>;
@@ -461,6 +505,44 @@ describe("TRN-023 to TRN-026 marking routes", () => {
     expect((await bad.json()).error.code).toBe("validation_error");
   });
 
+  it("TC-TRN-024-31 mark and undo pass the Idempotency-Key to the ERP and refuse a call without one", async () => {
+    const keys: Record<string, string | null> = {};
+    server.use(
+      http.post(`${V1}portal.exercise_logs.mark_exercise`, ({ request }) => {
+        keys.mark = request.headers.get("Idempotency-Key");
+        return HttpResponse.json({ data: markRow });
+      }),
+      http.post(`${V1}portal.exercise_logs.undo_marking`, ({ request }) => {
+        keys.undo = request.headers.get("Idempotency-Key");
+        return HttpResponse.json({ data: markRow });
+      }),
+    );
+    const { POST: mark } = await import("@/app/api/trainer/mark/route");
+    const { POST: undo } = await import("@/app/api/trainer/undo/route");
+    const req = (b: unknown, key?: string) =>
+      new Request("https://p.test/x", {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          ...(key ? { "Idempotency-Key": key } : {}),
+        },
+        body: JSON.stringify(b),
+      });
+    const markBody = {
+      patient: "FXO-1",
+      date: "2026-12-24",
+      slot: "plan:P:1:1:1",
+      exercise: "Squat",
+      asPlanned: true,
+    };
+    expect(((await mark(req(markBody))) as Response).status).toBe(400);
+    expect(((await undo(req({ log: "L1" }))) as Response).status).toBe(400);
+    expect(keys).toEqual({});
+    await mark(req(markBody, "tap-1"));
+    await undo(req({ log: "L1" }, "tap-2"));
+    expect(keys).toEqual({ mark: "tap-1", undo: "tap-2" });
+  });
+
   it("TC-TRN-025-30 undo sends the log; the ERP's closed-window and not-yours answers come through as codes, not ERP text", async () => {
     server.use(
       http.post(`${V1}portal.exercise_logs.undo_marking`, () =>
@@ -472,7 +554,10 @@ describe("TRN-023 to TRN-026 marking routes", () => {
       POST(
         new Request("https://p.test/x", {
           method: "POST",
-          headers: { "content-type": "application/json" },
+          headers: {
+            "content-type": "application/json",
+            "Idempotency-Key": "k-1",
+          },
           body: JSON.stringify(b),
         }),
       ) as Promise<Response>;
@@ -822,7 +907,10 @@ describe("TRN-013 new exercise routes", () => {
   const jpost = (b: unknown) =>
     new Request("https://p.test/x", {
       method: "POST",
-      headers: { "content-type": "application/json" },
+      headers: {
+        "content-type": "application/json",
+        "Idempotency-Key": "k-1",
+      },
       body: JSON.stringify(b),
     });
   const exerciseRow = {
@@ -915,6 +1003,47 @@ describe("TRN-013 new exercise routes", () => {
         )) as Response
       ).status,
     ).toBe(400);
+  });
+
+  it("TC-TRN-013-23 add_exercise passes the Idempotency-Key to the ERP and refuses a call without one", async () => {
+    let key: string | null = null;
+    server.use(
+      http.post(`${V1}portal.activity_masters.add_exercise`, ({ request }) => {
+        key = request.headers.get("Idempotency-Key");
+        return HttpResponse.json({ data: exerciseRow });
+      }),
+    );
+    const { POST } = await import("@/app/api/trainer/exercises/route");
+    const body = {
+      name: "Step-ups",
+      bodyPart: "Legs",
+      type: "Strength",
+      tracking: "Sets × reps",
+      sets: 3,
+      reps: 12,
+      tickets: ["T1"],
+    };
+    const none = (await POST(
+      new Request("https://p.test/x", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(body),
+      }),
+    )) as Response;
+    expect(none.status).toBe(400);
+    expect(key).toBeNull();
+    const ok = (await POST(
+      new Request("https://p.test/x", {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          "Idempotency-Key": "save-tap-1",
+        },
+        body: JSON.stringify(body),
+      }),
+    )) as Response;
+    expect(ok.status).toBe(200);
+    expect(key).toBe("save-tap-1");
   });
 
   it("TC-TRN-013-21 a duplicate or a bad field comes back as the ERP's field names without its text", async () => {

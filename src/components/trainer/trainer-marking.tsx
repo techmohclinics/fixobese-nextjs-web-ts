@@ -255,6 +255,7 @@ export default function TrainerMarking({
     try {
       const { data } = await apiRequest<MarkRow>("/api/trainer/mark", {
         method: "POST",
+        headers: { "Idempotency-Key": crypto.randomUUID() },
         body: {
           patient: patientId,
           date,
@@ -342,6 +343,7 @@ export default function TrainerMarking({
     try {
       const { data } = await apiRequest<MarkRow>("/api/trainer/undo", {
         method: "POST",
+        headers: { "Idempotency-Key": crypto.randomUUID() },
         body: { log: r.marking.log },
       });
       replaceRow(data);
