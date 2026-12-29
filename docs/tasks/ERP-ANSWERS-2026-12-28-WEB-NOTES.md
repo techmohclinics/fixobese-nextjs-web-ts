@@ -38,3 +38,16 @@ Source: `2026-12-28-answers-for-web.md` (the ERP team's file, unchanged). This i
 - **65: a "push failed" warning on the trainer's screen.** **Decided 2026-12-29: dropped.** Nothing to build.
 - **16, 62: session dates (E2).** The ERP says "Add session date" should open the session request until the screens exist. Today it opens the "isn't available yet" page. Where exactly should it go (the patient's page, or a request screen)? Not changed yet. **Decided 2026-12-29: keep the "isn't available yet" page as it is. No change.**
 - **71: the ERP audits every refused call; keeping a second copy in the portal is a duplicate.** The portal writes its own record of each refusal (ADM-049, HRD-001 AC-7, and the tests TC-HRD-001-09, TC-DIE-029-07, TC-TRN-031-10 I added). **Decided 2026-12-29: remove ours and rely on the ERP's. Done** (denied.ts, its call and TC-ADM-049-01, TC-HRD-001-09, TC-DIE-029-07, TC-TRN-031-10 removed).
+
+## ERP reply on the picks, 2026-12-29 (49, 51, 53, 54, 58, 60, 72, 15)
+
+Built on the ERP (common-dev commit 3df31af, MR !252); not confirmed against the live ERP from here.
+
+- **49** `portal.diet_plans.meal_slots`, no input, `food_log.view`: done on the web (DIE-020).
+- **51** `days_left` and `end_date` on `ending_soon`: done (TRN-005). No dismissal history.
+- **72** `open_now` on each clinic in `me.get`: done (FND-006).
+- **53, 58** Idempotency-Key on `mark_exercise`, `undo_marking`, `add_exercise`: the web did not send it; now sends a new key for each tap or Save (TRN-024, 025, 013).
+- **54** `window_days`, `can_mark`, 422 on `fields.date`: `can_mark` and the 422 were handled already; `window_days` not read (not needed yet).
+- **60** no paging: nothing to do.
+- **15** bucket CORS: the ERP still waits for the portal's dev and staging web addresses (not sent; we need them).
+

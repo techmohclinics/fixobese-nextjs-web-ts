@@ -86,3 +86,6 @@ Meal names (Early morning, Breakfast, ...) come from the master data, not label 
 
 ## Progress (2026-12-24, step 2: the builder)
 - Builder body built: Same every day toggle (off gives a copy for Mon to Sun; on again with different days asks "Use Monday's plan for every day?"), a section per meal slot with an editable time, planned of target Cal, No items yet, day total and the over/under warning, leave prompt (Cancel or Back with unsaved changes, and the browser's own prompt). With no plan yet the meal slots come from the patient's food log, which may leave out a slot hidden from Today (question 49 to the ERP). Tests TC-DIE-020-10 to 13, 20 to 23. Not checked in a browser or against the real ERP.
+
+## Update (2026-12-29)
+- A patient with no plan now gets the builder's meal rows from the ERP's own call `portal.diet_plans.meal_slots` (answer 49; `GET /api/diet-plan-slots`), not from the day's food log. Each row starts at the slot's `default_time`, and its target is its `calorie_share` percent of the patient's daily calorie target (none when the patient has no macro targets). The slots come in the ERP's display order. Tests TC-DIE-020-22, 24, 25, 26. Checked with unit, route and component tests only; not checked in a browser or against the real ERP.
