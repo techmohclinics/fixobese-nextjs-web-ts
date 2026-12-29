@@ -177,12 +177,14 @@ export default function SignInForm({ portal }: { portal?: PortalRole }) {
         >
           {getUiLabel("AUTH_FORGOT_PASSWORD")}
         </Link>
+        {/* Hidden for now: "Activate an Invite Link". Restore by uncommenting.
         <Link
           className="font-medium text-primary hover:underline"
           href="/activate"
         >
           {getUiLabel("AUTH_ACTIVATE_INVITE")}
         </Link>
+        */}
       </div>
     </form>
   );
