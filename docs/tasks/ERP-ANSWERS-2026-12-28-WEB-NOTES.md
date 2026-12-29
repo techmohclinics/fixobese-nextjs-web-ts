@@ -34,7 +34,7 @@ Source: `2026-12-28-answers-for-web.md` (the ERP team's file, unchanged). This i
 
 ## Decisions that are not ours alone
 
-- **56 (Dhruv): may a trainer edit or deactivate their own exercise?** Today no. The library screen has no edit or deactivate, as built.
-- **65 (Dhruv): a "push failed" warning on the trainer's screen.** The ERP suggests dropping it; we agree.
-- **16, 62: session dates (E2).** The ERP says "Add session date" should open the session request until the screens exist. Today it opens the "isn't available yet" page. Where exactly should it go (the patient's page, or a request screen)? Not changed yet.
-- **71: the ERP audits every refused call; keeping a second copy in the portal is a duplicate.** The portal writes its own record of each refusal (ADM-049, HRD-001 AC-7, and the tests TC-HRD-001-09, TC-DIE-029-07, TC-TRN-031-10 I added). Decision needed: keep ours (two records), or remove ours and rely on the ERP's. Not changed yet.
+- **56: may a trainer edit or deactivate their own exercise?** **Decided 2026-12-29: yes.** Needs the ERP to add an author check and an "is mine" flag; then the library screen gets Edit and Deactivate. Not built until the ERP confirms.
+- **65: a "push failed" warning on the trainer's screen.** **Decided 2026-12-29: dropped.** Nothing to build.
+- **16, 62: session dates (E2).** The ERP says "Add session date" should open the session request until the screens exist. Today it opens the "isn't available yet" page. Where exactly should it go (the patient's page, or a request screen)? Not changed yet. **Decided 2026-12-29: keep the "isn't available yet" page as it is. No change.**
+- **71: the ERP audits every refused call; keeping a second copy in the portal is a duplicate.** The portal writes its own record of each refusal (ADM-049, HRD-001 AC-7, and the tests TC-HRD-001-09, TC-DIE-029-07, TC-TRN-031-10 I added). **Decided 2026-12-29: remove ours and rely on the ERP's. Done** (denied.ts, its call and TC-ADM-049-01, TC-HRD-001-09, TC-DIE-029-07, TC-TRN-031-10 removed).

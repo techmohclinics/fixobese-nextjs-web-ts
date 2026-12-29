@@ -1,6 +1,6 @@
 # Completed work: by portal and module
 
-Generated 2026-12-28 from the task files (`python docs/tasks/build-completed.py`). "Built" means the task status is READY FOR REVIEW: coded, tested and waiting for review. Nothing here is QA-signed or in production yet.
+Generated 2026-12-29 from the task files (`python docs/tasks/build-completed.py`). "Built" means the task status is READY FOR REVIEW: coded, tested and waiting for review. Nothing here is QA-signed or in production yet.
 
 ## 1. Summary by portal
 
