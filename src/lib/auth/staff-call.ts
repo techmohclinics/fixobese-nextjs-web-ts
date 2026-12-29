@@ -6,7 +6,6 @@ import { erpV1 } from "@/lib/erp";
 import { isV1Error } from "@/lib/erp/v1-client";
 import { tokensSchema, type Tokens } from "@/lib/auth/types";
 import { clearTokens, readTokens, setTokens } from "@/lib/auth/session-cookies";
-import { auditDenied } from "@/lib/audit/denied";
 
 const SESSION_ENDED = [
   "SESSION_IDLE",
@@ -68,8 +67,7 @@ export async function staffCall<T>(
       if (error.code !== "REFRESH_INVALID") clearTokens(res);
       throw res;
     }
-    // A refusal (no capability, patient out of scope) is audited here, once, for every route.
-    await auditDenied(error, method, body, options.query);
+    // Refusals (no capability, patient out of scope) are audited by the ERP; the portal keeps no copy.
     throw error;
   }
 }

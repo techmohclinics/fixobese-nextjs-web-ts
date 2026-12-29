@@ -87,37 +87,6 @@ describe("TRN-031 trainer permission matrix", () => {
     ]);
   });
 
-  it("TC-TRN-031-10 a refused write is audited with the endpoint, the code and one record id, and never the request body", async () => {
-    const { auditDenied } = await import("@/lib/audit/denied");
-    const { V1Error } = await import("@/lib/erp/v1-client");
-    await auditDenied(
-      new V1Error({ status: 403, code: "OUT_OF_SCOPE", message: "ERP text" }),
-      "portal.exercise_logs.mark_exercise",
-      {
-        patient: "FXO-9",
-        date: "2026-12-24",
-        slot: "plan:P:1:1:1",
-        sets: [{ reps: 12, weight: 40, done: true }],
-        note: "health detail",
-      },
-    );
-    expect(record).toHaveBeenCalledTimes(1);
-    const entry = (record.mock.calls[0] as unknown[])[0] as Record<
-      string,
-      unknown
-    >;
-    expect(entry).toMatchObject({
-      actor: "trainer@clinic.test",
-      role: "FX Gym Trainer",
-      action: "portal.exercise_logs.mark_exercise",
-      recordId: "patient:FXO-9",
-      outcome: "denied",
-      meta: { code: "OUT_OF_SCOPE", status: 403 },
-    });
-    const text = JSON.stringify(entry);
-    expect(text).not.toMatch(/health detail|reps|weight|ERP text/);
-  });
-
   it("TC-TRN-029-01 the portal creates no alert and sends no push for a trainer event: those are the ERP's, and no trainer route reaches the notification endpoints", () => {
     for (const f of files(ROOT)) {
       const source = readFileSync(f, "utf8");

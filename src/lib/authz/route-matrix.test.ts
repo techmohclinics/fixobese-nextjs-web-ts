@@ -529,49 +529,6 @@ describe("HRD-001 every session route", () => {
     expect(wrong).toEqual([]);
   });
 
-  it("TC-HRD-001-09 every refused write is audited once, with the actor, role, endpoint, record, outcome 'denied' and UTC time, and none of the request's contents", async () => {
-    const me = {
-      user: {
-        id: "raj@clinic.test",
-        email: "raj@clinic.test",
-        full_name: "Raj",
-      },
-      roles: [{ id: "FX Dietitian", label: "Dietitian" }],
-      clinics: [],
-      capabilities: [],
-    };
-    const wrong: string[] = [];
-    let checked = 0;
-    for (const key of sessionRoutes.filter((k) => !k.startsWith("GET "))) {
-      written.length = 0;
-      server.use(
-        http.all(`${V1}*`, ({ request }) =>
-          request.url.includes("portal.me.get")
-            ? HttpResponse.json({ data: me })
-            : refuse("FORBIDDEN", 403),
-        ),
-      );
-      const res = await call(key);
-      const denied = written.filter((e) => e.outcome === "denied");
-      const text = JSON.stringify(denied);
-      if (res.status !== 403) continue;
-      checked++; // routes that answer without asking the ERP are not refused writes
-      if (
-        denied.length !== 1 ||
-        denied[0].actor !== "raj@clinic.test" ||
-        !String(denied[0].role).includes("FX Dietitian") ||
-        !denied[0].action ||
-        !denied[0].timestamp ||
-        !/^\d{4}-\d\d-\d\dT[\d:.]+Z$/.test(String(denied[0].timestamp)) ||
-        text.includes("ERP raw text")
-      )
-        wrong.push(`${key} -> ${denied.length} ${text.slice(0, 120)}`);
-      server.resetHandlers();
-    }
-    expect(checked).toBeGreaterThan(40);
-    expect(wrong).toEqual([]);
-  });
-
   it("TC-HRD-001-05 a record outside the user's scope answers exactly like one that does not exist", async () => {
     const wrong: string[] = [];
     for (const key of sessionRoutes) {
