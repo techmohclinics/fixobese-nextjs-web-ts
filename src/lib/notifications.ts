@@ -14,7 +14,12 @@ export type AppNotification = {
   target?: { id: string };
 };
 
-export type NotificationPage = { items: AppNotification[]; hasMore: boolean };
+export type NotificationPage = {
+  items: AppNotification[];
+  hasMore: boolean;
+  /** All unread for the user, as the ERP counts them (not just the loaded page). */
+  unreadCount?: number;
+};
 
 /** What the panel needs from the backend. `markRead` must be idempotent. */
 export type NotificationsApi = {

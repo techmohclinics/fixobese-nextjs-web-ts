@@ -9,7 +9,11 @@ export const notificationsApi: NotificationsApi = {
     const { data } = await apiRequest<Page>("/api/notifications", {
       params: { limit, before },
     });
-    return { items: data.items, hasMore: data.hasMore };
+    return {
+      items: data.items,
+      hasMore: data.hasMore,
+      unreadCount: data.unreadCount,
+    };
   },
   async markRead(id) {
     await apiRequest("/api/notifications/read", {

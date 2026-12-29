@@ -22,6 +22,8 @@ export default function useNotifications(
   const [hasMore, setHasMore] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<unknown>(null);
+  /** The ERP's count of all unread; the loaded rows can be fewer than that. */
+  const [serverUnread, setServerUnread] = useState<number | null>(null);
   const itemsRef = useRef(items);
   useEffect(() => {
     itemsRef.current = items;
@@ -34,6 +36,8 @@ export default function useNotifications(
       setHasMore((previous) =>
         itemsRef.current.length === 0 ? page.hasMore : previous || page.hasMore,
       );
+      if (typeof page.unreadCount === "number")
+        setServerUnread(page.unreadCount);
       setError(null);
     } catch (failure) {
       // Keep what we have; the bell state is unchanged by a failed poll.
@@ -84,9 +88,11 @@ export default function useNotifications(
           item.id === id ? { ...item, read: true } : item,
         ),
       );
+      setServerUnread((n) => (n === null ? n : Math.max(0, n - 1)));
       try {
         await api.markRead(id);
       } catch {
+        setServerUnread((n) => (n === null ? n : n + 1));
         setItems((current) =>
           current.map((item) =>
             item.id === id ? { ...item, read: false } : item,
@@ -102,7 +108,7 @@ export default function useNotifications(
     hasMore,
     loading,
     error,
-    unreadCount: unreadCountOf(items),
+    unreadCount: serverUnread ?? unreadCountOf(items),
     refresh,
     loadMore,
     markRead,
