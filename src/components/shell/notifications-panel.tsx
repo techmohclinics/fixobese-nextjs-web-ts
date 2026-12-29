@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import useUiLabels from "@/hooks/use-ui-label";
 import type { NotificationsState } from "@/hooks/use-notifications";
 import { errorToLabelKey } from "@/lib/errors/app-error";
@@ -49,6 +49,23 @@ export default function NotificationsPanel({
 }: NotificationsPanelProps) {
   const { getUiLabel } = useUiLabels();
   const [unavailable, setUnavailable] = useState(false);
+  const sentinel = useRef<HTMLLIElement | null>(null);
+  const { hasMore, loadMore, loadingMore, error, items } = state;
+  const canObserve =
+    typeof window !== "undefined" && "IntersectionObserver" in window;
+  // A failed page stops the automatic loading; the button below is then the way to retry.
+  const autoLoad = open && hasMore && !loadingMore && !error;
+
+  // Infinite scroll: the last row of the list asks for the next page when it comes into view.
+  useEffect(() => {
+    const node = sentinel.current;
+    if (!autoLoad || !node || !canObserve) return;
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) void loadMore();
+    });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [autoLoad, canObserve, loadMore, items.length]);
 
   async function handleClick(item: AppNotification) {
     const href = resolveNotificationTarget(item, role);
@@ -133,8 +150,19 @@ export default function NotificationsPanel({
               </button>
             </li>
           ))}
+          {hasMore && canObserve ? (
+            <li aria-hidden="true" className="h-px" ref={sentinel} />
+          ) : null}
         </ul>
-        {state.hasMore ? (
+        {loadingMore ? (
+          <p
+            className="text-center text-xs text-muted-foreground"
+            role="status"
+          >
+            {getUiLabel("NOTIF_LOADING_MORE")}
+          </p>
+        ) : null}
+        {hasMore && !loadingMore && (!canObserve || error) ? (
           <LabelButton
             className="w-fit"
             labelKey="NOTIF_LOAD_MORE_BUTTON"

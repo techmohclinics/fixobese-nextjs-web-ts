@@ -21,6 +21,8 @@ export default function useNotifications(
   const [items, setItems] = useState<AppNotification[]>([]);
   const [hasMore, setHasMore] = useState(false);
   const [loading, setLoading] = useState(true);
+  const [loadingMore, setLoadingMore] = useState(false);
+  const loadingMoreRef = useRef(false);
   const [error, setError] = useState<unknown>(null);
   /** The ERP's count of all unread; the loaded rows can be fewer than that. */
   const [serverUnread, setServerUnread] = useState<number | null>(null);
@@ -64,6 +66,10 @@ export default function useNotifications(
   }, [refresh, pollMs]);
 
   const loadMore = useCallback(async () => {
+    // One page at a time: scrolling can ask again before the last answer arrives.
+    if (loadingMoreRef.current) return;
+    loadingMoreRef.current = true;
+    setLoadingMore(true);
     const oldest = itemsRef.current[itemsRef.current.length - 1];
     try {
       const page = await api.list({
@@ -75,6 +81,9 @@ export default function useNotifications(
       setError(null);
     } catch (failure) {
       setError(failure);
+    } finally {
+      loadingMoreRef.current = false;
+      setLoadingMore(false);
     }
   }, [api]);
 
@@ -107,6 +116,7 @@ export default function useNotifications(
     items,
     hasMore,
     loading,
+    loadingMore,
     error,
     unreadCount: serverUnread ?? unreadCountOf(items),
     refresh,
