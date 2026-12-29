@@ -65,3 +65,5 @@
 | TC-END-028-07 | Component | P2 | Unread / all read | Render bell | Red dot shown / hidden | AC-7 |
 | TC-END-028-08 | API | P2 | User marks flag actioned | Check feed | No self notification | AC-8 |
 | TC-END-028-LBL | Component | P1 | Labels | Label check | Pass | all |
+
+**Progress note (2026-12-29)** — Checked the panel against FRD 2.3 and a real feed of 13 rows from the dev ERP: row text, time format, newest-first, read-on-click, close and empty state match. Fixed the bell: it now uses the ERP's `unread_count` (all unread, not just loaded rows) and lowers it at once when a row is marked read, rolling back if the call fails; test TC-END-028-09 (3 cases). Still open: flag notifications open the patient page (the ERP's link is `/patients/<id>`), visit rows open the Consultations list, the "target no longer available" check is not passed to the panel (AC-4), the ERP has no "patient assigned" event for an endocrinologist, and no flag, assigned or prescription rows were in the sample. Checked with unit tests only; not checked in a browser.
