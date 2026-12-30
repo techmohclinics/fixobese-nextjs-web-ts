@@ -56,3 +56,6 @@ UI wording: the FRD (copied from the app) says Nutritionist and Gym trainer; the
 | TC-ADM-062-LBL | Component | P1 | Task finished | Check every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; render the screen with each label replaced by its key | No hard-coded English text is shown; a missing key fails the label check | all label keys |
 
 **Progress notes (2026-12-18)** — Paired preview built in Step 4: `GET /api/scheduling/nutritionist-after`, asked again whenever the time or a type changes and stale answers are dropped. A null dietitian shows 'No dietitian free right after' and Continue stays disabled. A doctor-only booking never asks. NO_NUTRITIONIST at confirm returns to Step 4 with the message. Open point: the ERP has no link between a visit type and a service (open question 15), so the dietitian's visit type uses a second select when there are several types. Tests: TC-ADM-062-01 to 04.
+
+## Update (2026-12-30)
+- The dietitian preview calls `portal.scheduling.dietitian_after` with `dietitian_type` (route `/api/scheduling/dietitian-after`), reads `dietitian` or `nutritionist`; `book` sends `dietitian_type`; the practitioner and type lookups ask for the service `dietitian`. Test TC-ADM-062-05. Checked with unit, route and component tests only; not checked in a browser or against the real ERP.
