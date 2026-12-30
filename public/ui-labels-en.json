@@ -12190,5 +12190,33 @@
   "TRAINER_ALERT_ENDING_SOON_DAYS": {
     "type": "STRING",
     "value": "{patient}: plan ends in {days} days, on {date}"
+  },
+  "ENDO_PAST_PLANS_TITLE": {
+    "type": "STRING",
+    "value": "Past plans"
+  },
+  "ENDO_PAST_PLANS_COL_PLAN": {
+    "type": "STRING",
+    "value": "Plan"
+  },
+  "ENDO_PAST_PLANS_COL_DATES": {
+    "type": "STRING",
+    "value": "Dates"
+  },
+  "ENDO_PAST_PLANS_COL_TRAINER": {
+    "type": "STRING",
+    "value": "Trainer"
+  },
+  "ENDO_PAST_PLANS_COL_COMPLETION": {
+    "type": "STRING",
+    "value": "Completion"
+  },
+  "ENDO_PAST_PLANS_COL_ACTION": {
+    "type": "STRING",
+    "value": "Action"
+  },
+  "ENDO_PAST_PLANS_EMPTY": {
+    "type": "STRING",
+    "value": "No past plans yet."
   }
 }

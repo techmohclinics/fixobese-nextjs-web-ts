@@ -3251,6 +3251,13 @@ export const UI_LABEL = {
   NOTIF_LOADING_MORE: "Loading more notifications…",
   TRAINER_ALERT_ENDING_SOON_TODAY: "{patient}: plan ends today",
   TRAINER_ALERT_ENDING_SOON_DAYS: "{patient}: plan ends in {days} days, on {date}",
+  ENDO_PAST_PLANS_TITLE: "Past plans",
+  ENDO_PAST_PLANS_COL_PLAN: "Plan",
+  ENDO_PAST_PLANS_COL_DATES: "Dates",
+  ENDO_PAST_PLANS_COL_TRAINER: "Trainer",
+  ENDO_PAST_PLANS_COL_COMPLETION: "Completion",
+  ENDO_PAST_PLANS_COL_ACTION: "Action",
+  ENDO_PAST_PLANS_EMPTY: "No past plans yet.",
 } as const;
 
 export type UiLabelKey = keyof typeof UI_LABEL;

@@ -26,6 +26,14 @@ import Badge from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import LabelButton from "@/components/ui/label-button";
 import { SkeletonBlock } from "@/components/ui/skeleton-variants";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 
 type T = LabelTranslator;
 
@@ -270,6 +278,72 @@ function PlanView({
   );
 }
 
+/** FRD 4.12 "Past plans": one row per ended plan with its dates, trainer and how much was done. */
+function PastPlansTable({
+  plans,
+  completion,
+  onOpen,
+}: {
+  plans: PlanSummary[];
+  completion: Record<string, number | null>;
+  onOpen: (id: string) => void;
+}) {
+  const { getUiLabel: t } = useUiLabels();
+  const dash = t("PATIENT_VALUE_NONE_LABEL");
+  return (
+    <section className="grid gap-2">
+      <h3 className="font-medium">{t("ENDO_PAST_PLANS_TITLE")}</h3>
+      {plans.length === 0 ? (
+        <p className="text-sm text-muted-foreground">
+          {t("ENDO_PAST_PLANS_EMPTY")}
+        </p>
+      ) : (
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead>{t("ENDO_PAST_PLANS_COL_PLAN")}</TableHead>
+              <TableHead>{t("ENDO_PAST_PLANS_COL_DATES")}</TableHead>
+              <TableHead>{t("ENDO_PAST_PLANS_COL_TRAINER")}</TableHead>
+              <TableHead>{t("ENDO_PAST_PLANS_COL_COMPLETION")}</TableHead>
+              <TableHead>
+                <span className="sr-only">
+                  {t("ENDO_PAST_PLANS_COL_ACTION")}
+                </span>
+              </TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {plans.map((p) => (
+              <TableRow key={p.id}>
+                <TableCell className="font-medium">{p.name}</TableCell>
+                <TableCell>
+                  {planDay(p.startDate)} – {planDay(p.endDate)}
+                </TableCell>
+                <TableCell>{p.trainer ?? dash}</TableCell>
+                <TableCell>
+                  {typeof completion[p.id] === "number"
+                    ? `${completion[p.id]}%`
+                    : dash}
+                </TableCell>
+                <TableCell>
+                  <LabelButton
+                    aria-label={`${t("ADMIN_PLAN_OPEN_BUTTON")} ${p.name}`}
+                    labelKey="ADMIN_PLAN_OPEN_BUTTON"
+                    onClick={() => onOpen(p.id)}
+                    size="sm"
+                    type="button"
+                    variant="outline"
+                  />
+                </TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      )}
+    </section>
+  );
+}
+
 const PHASE: Record<string, PlainUiLabelKey> = {
   queued: "ADMIN_PLAN_PHASE_QUEUED",
   running: "ADMIN_PLAN_PHASE_RUNNING",
@@ -281,11 +355,14 @@ const PHASE: Record<string, PlainUiLabelKey> = {
 function TrainerPlan({
   canEnd,
   canExtend,
+  pastTable = false,
   patientId,
 }: {
   patientId: string;
   canEnd: boolean;
   canExtend: boolean;
+  /** Endocrinologist (FRD 4.12): ended plans in a "Past plans" table (plan, dates, trainer, completion). */
+  pastTable?: boolean;
 }) {
   const { getUiLabel: t } = useUiLabels();
   const [plans, setPlans] = useState<PlanSummary[] | null>(null);
@@ -350,7 +427,17 @@ function TrainerPlan({
           void load();
         }}
       />
-      {others.length ? (
+      {pastTable ? (
+        <PastPlansTable
+          completion={completion}
+          onOpen={setChosen}
+          plans={others.filter(
+            (p) =>
+              p.status === "Published" &&
+              ["finished", "ended_early"].includes(planPhase(p, today)),
+          )}
+        />
+      ) : others.length ? (
         <section className="grid gap-2">
           <h3 className="font-medium">{t("ADMIN_PLAN_PAST_TITLE")}</h3>
           <ul className="grid gap-2">
@@ -571,6 +658,7 @@ export default function PlanPanel({
           <TrainerPlan
             canEnd={canEnd}
             canExtend={canExtend}
+            pastTable={Boolean(fixedView)}
             patientId={patientId}
           />
         ) : (

@@ -304,3 +304,38 @@ describe("ADM-084 past plans completion (guide v4)", () => {
     expect(screen.queryByText(/% completed/)).toBeNull();
   });
 });
+
+describe("FRD 4.12 Past plans table (Endocrinologist)", () => {
+  it("TC-END-011-30 with the Plan view fixed, ended plans are a table of plan, dates, trainer and completion; a running plan, a draft and an upcoming plan are not in it; Open shows that plan", async () => {
+    serve([
+      summary("P2"),
+      summary("P1", { startDate: "2019-01-01", endDate: "2019-01-28" }),
+      summary("D1", { status: "Draft", endDate: "2019-02-28" }),
+      summary("Q1", { startDate: "2098-01-01" }),
+    ]);
+    renderWithProviders(<PlanPanel fixedView="trainer" patientId="FXO-1" />);
+    const table = await screen.findByRole("table");
+    expect(screen.getByRole("heading", { name: "Past plans" })).toBeVisible();
+    for (const h of ["Plan", "Dates", "Trainer", "Completion"])
+      expect(
+        within(table).getByRole("columnheader", { name: h }),
+      ).toBeVisible();
+    const rows = within(table).getAllByRole("row").slice(1);
+    expect(rows).toHaveLength(1);
+    expect(rows[0]).toHaveTextContent("Plan P1");
+    expect(rows[0]).toHaveTextContent("Rohan Mehta");
+    expect(rows[0]).toHaveTextContent("83%");
+    await userEvent.click(
+      within(rows[0]).getByRole("button", { name: /Plan P1/ }),
+    );
+    // P1 is now the plan shown in full, so it leaves the table.
+    expect(await screen.findByText("No past plans yet.")).toBeVisible();
+  });
+
+  it("TC-END-011-31 with no ended plan the table says there are no past plans", async () => {
+    serve([summary("P2")]);
+    renderWithProviders(<PlanPanel fixedView="trainer" patientId="FXO-1" />);
+    expect(await screen.findByText("No past plans yet.")).toBeVisible();
+    expect(screen.queryByRole("table")).toBeNull();
+  });
+});
