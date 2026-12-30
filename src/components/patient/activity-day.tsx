@@ -22,6 +22,7 @@ import { Card } from "@/components/ui/card";
 import Drawer from "@/components/ui/drawer";
 import Input from "@/components/ui/input";
 import LabelButton from "@/components/ui/label-button";
+import { SkeletonBlock } from "@/components/ui/skeleton-variants";
 
 type T = LabelTranslator;
 const STATUS: Record<
@@ -88,7 +89,7 @@ function LogPanel({ log, onClose }: { log: string; onClose: () => void }) {
       {error ? (
         <Failure error={error} onRetry={() => void load()} />
       ) : !data || !e ? (
-        <div aria-busy="true" className="min-h-24" />
+        <SkeletonBlock lines={5} />
       ) : (
         <div className="grid gap-4 text-sm">
           <section className="grid gap-1">
@@ -302,7 +303,7 @@ function DayView({
     return () => clearTimeout(go);
   }, [load]);
   if (error) return <Failure error={error} onRetry={() => void load()} />;
-  if (!day) return <div aria-busy="true" className="min-h-24" />;
+  if (!day) return <SkeletonBlock lines={5} />;
   const future = date > today;
   const nothing = !day.trainer.length && !day.personal.length;
   return (
@@ -391,7 +392,7 @@ function WeekView({ date, patientId }: { patientId: string; date: string }) {
     return () => clearTimeout(go);
   }, [load]);
   if (error) return <Failure error={error} onRetry={() => void load()} />;
-  if (!grid) return <div aria-busy="true" className="min-h-24" />;
+  if (!grid) return <SkeletonBlock lines={5} />;
   const dash = t("PATIENT_VALUE_NONE_LABEL");
   return (
     <div className="grid gap-2">

@@ -18,6 +18,7 @@ import Input from "@/components/ui/input";
 import LabelButton from "@/components/ui/label-button";
 import DoseHistory from "@/components/patient/dose-history";
 import PdfViewer from "@/components/ui/pdf-viewer";
+import { SkeletonBlock } from "@/components/ui/skeleton-variants";
 
 const MONTHS = [
   "Jan",
@@ -229,7 +230,9 @@ export default function MedicinesTab({
               )}
             </dl>
           )
-        ) : null}
+        ) : (
+          <SkeletonBlock lines={4} />
+        )}
         {pdf && s?.lastPrescription?.fileName ? (
           <PdfViewer
             fileName={s.lastPrescription.fileName}
@@ -318,7 +321,9 @@ export default function MedicinesTab({
                 ))}
               </div>
             )
-          ) : null}
+          ) : (
+            <SkeletonBlock lines={3} />
+          )}
         </Card>
       )}
       {noMedicines ? null : <DoseHistory patientId={patientId} />}

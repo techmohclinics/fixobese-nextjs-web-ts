@@ -20,6 +20,7 @@ import FormDialog from "@/components/ui/form-dialog";
 import LabelButton from "@/components/ui/label-button";
 import Select from "@/components/ui/select";
 import TextField from "@/components/ui/text-field";
+import { SkeletonCard } from "@/components/ui/skeleton-variants";
 
 const TABLE_TITLE: Partial<Record<HealthKind, PlainUiLabelKey>> = {
   weight: "ADMIN_HEALTH_WEIGHT_TITLE",
@@ -109,7 +110,7 @@ export default function HealthCard({
         </div>
       </Card>
     );
-  if (!items) return <Card aria-busy="true" className="min-h-24 p-4" />;
+  if (!items) return <SkeletonCard lines={4} />;
 
   const height = items.find((i) => i.kind === "height");
   const latestHeight = height?.recent[0];

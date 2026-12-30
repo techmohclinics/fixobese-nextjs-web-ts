@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import useUiLabels from "@/hooks/use-ui-label";
 import { apiRequest } from "@/lib/api/client";
 import { errorToLabelKey } from "@/lib/errors/app-error";
@@ -10,6 +10,7 @@ import Badge from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import LabelButton from "@/components/ui/label-button";
 import PdfViewer from "@/components/ui/pdf-viewer";
+import { SkeletonBlock } from "@/components/ui/skeleton-variants";
 
 const CHIPS = [
   { id: undefined, key: "MEDICINE_HISTORY_FILTER_ALL_CHIP" },
@@ -61,7 +62,7 @@ export default function DoseHistory({ patientId }: { patientId: string }) {
   const current = state?.key === key ? state : null;
   const data = current?.data;
 
-  let body = null;
+  let body: ReactNode = <SkeletonBlock lines={5} />;
   if (current?.error) {
     body = (
       <div className="grid justify-items-start gap-2" role="alert">

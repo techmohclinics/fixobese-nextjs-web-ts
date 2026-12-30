@@ -18,6 +18,7 @@ import Badge from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import LabelButton from "@/components/ui/label-button";
 import Switch from "@/components/ui/switch";
+import { SkeletonCard } from "@/components/ui/skeleton-variants";
 
 /**
  * Package card of a patient (ADM-031, ADM-078, END-012): the current package, its usage, the
@@ -63,7 +64,7 @@ export default function PackageCard({ patientId }: { patientId: string }) {
         </div>
       </Card>
     );
-  if (!view) return <Card aria-busy="true" className="min-h-24 p-4" />;
+  if (!view) return <SkeletonCard lines={5} />;
 
   const { actions, current } = view;
   const saved = (next: PackageView) => {

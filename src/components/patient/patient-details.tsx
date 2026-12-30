@@ -34,7 +34,7 @@ import Badge from "@/components/ui/badge";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import LabelButton from "@/components/ui/label-button";
 import Tabs from "@/components/ui/tabs";
-import { SkeletonTable } from "@/components/ui/skeleton-variants";
+import { SkeletonDetailsPage } from "@/components/ui/skeleton-variants";
 
 export type DetailsTab =
   "overview" | "activity" | "medicines" | "profile" | "foodlog" | "records";
@@ -219,7 +219,7 @@ export default function PatientDetails({
     return (
       <div className="grid gap-4">
         {back}
-        <SkeletonTable columns={3} />
+        <SkeletonDetailsPage />
       </div>
     );
   }

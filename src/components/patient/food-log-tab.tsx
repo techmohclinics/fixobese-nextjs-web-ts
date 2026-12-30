@@ -21,6 +21,7 @@ import Badge from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import Input from "@/components/ui/input";
 import LabelButton from "@/components/ui/label-button";
+import { SkeletonCard } from "@/components/ui/skeleton-variants";
 
 type Answer = { day: FoodDay; loggedDays: string[] };
 
@@ -90,7 +91,7 @@ function WeekSummary({ date, patientId }: { date: string; patientId: string }) {
         </div>
       </Card>
     );
-  if (!week) return <Card aria-busy="true" className="min-h-20 p-4" />;
+  if (!week) return <SkeletonCard lines={3} />;
   const dash = t("ADMIN_FOODLOG_WEEK_NONE");
   const average = (m: Macro, unit: "kcal" | "g") => {
     const v = week.averages?.[m];
@@ -194,7 +195,7 @@ export default function FoodLogTab({
         </div>
       </Card>
     );
-  if (!answer) return <Card aria-busy="true" className="min-h-24 p-4" />;
+  if (!answer) return <SkeletonCard lines={5} />;
 
   const { day, loggedDays } = answer;
   const week = weekOf(day.date);

@@ -26,6 +26,7 @@ import Input from "@/components/ui/input";
 import LabelButton from "@/components/ui/label-button";
 import Radio from "@/components/ui/radio";
 import TextField from "@/components/ui/text-field";
+import { SkeletonCard } from "@/components/ui/skeleton-variants";
 
 const MONTHS = [
   "Jan",
@@ -125,7 +126,7 @@ function PersonalDetailsCard({
         </div>
       </Card>
     );
-  if (!details) return <Card aria-busy="true" className="min-h-32 p-4" />;
+  if (!details) return <SkeletonCard lines={6} />;
 
   const startEdit = () => {
     setDraft({

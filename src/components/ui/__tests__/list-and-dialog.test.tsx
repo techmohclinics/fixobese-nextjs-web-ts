@@ -352,9 +352,15 @@ describe("TC-FND-013-12 loading and error", () => {
   it("TC-FND-013-12 shows a skeleton while loading and a retry panel on error", async () => {
     const user = userEvent.setup();
     const onRetry = vi.fn();
-    const view = renderWithProviders(<List loading />);
+    const view = renderWithProviders(<List loading rows={[]} total={0} />);
     expect(screen.getByRole("status", { name: "Loading" })).toBeInTheDocument();
     view.unmount();
+    // A reload with rows already on screen keeps them (dimmed) instead of a skeleton.
+    const reload = renderWithProviders(<List loading />);
+    expect(screen.queryByRole("status", { name: "Loading" })).toBeNull();
+    expect(screen.getAllByRole("row").length).toBeGreaterThan(1);
+    expect(document.querySelector('[aria-busy="true"]')).not.toBeNull();
+    reload.unmount();
     renderWithProviders(
       <List error={new AppError({ kind: "network" })} onRetry={onRetry} />,
     );

@@ -8,6 +8,7 @@ import { formatFlagDay } from "@/lib/wellbeing/flags";
 import Badge from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import LabelButton from "@/components/ui/label-button";
+import { SkeletonCard } from "@/components/ui/skeleton-variants";
 
 const dateOf = (iso: string) =>
   `${formatFlagDay(iso.slice(0, 10))} ${iso.slice(0, 4)}`;
@@ -48,7 +49,7 @@ export default function CustomFoodsCard({ patientId }: { patientId: string }) {
         </div>
       </Card>
     );
-  if (!foods) return <Card aria-busy="true" className="min-h-20 p-4" />;
+  if (!foods) return <SkeletonCard lines={3} />;
 
   const heads = [
     "ADMIN_CUSTOMFOODS_NAME_COLUMN",

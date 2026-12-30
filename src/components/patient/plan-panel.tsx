@@ -25,6 +25,7 @@ import {
 import Badge from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import LabelButton from "@/components/ui/label-button";
+import { SkeletonBlock } from "@/components/ui/skeleton-variants";
 
 type T = LabelTranslator;
 
@@ -135,7 +136,7 @@ function PlanView({
     return () => clearTimeout(go);
   }, [load]);
   if (error) return <Failure error={error} onRetry={() => void load()} />;
-  if (!plan) return <div aria-busy="true" className="min-h-24" />;
+  if (!plan) return <SkeletonBlock lines={6} />;
   const current =
     plan.weekList.find((w) => w.week === week) ?? plan.weekList[0];
   // Only a plan in force (Active or Ending soon) can be ended or extended.
@@ -323,7 +324,7 @@ function TrainerPlan({
     return () => clearTimeout(go);
   }, [load]);
   if (error) return <Failure error={error} onRetry={() => void load()} />;
-  if (!plans) return <div aria-busy="true" className="min-h-24" />;
+  if (!plans) return <SkeletonBlock lines={6} />;
   if (!plans.length)
     return (
       <p className="text-sm text-muted-foreground">{t("ADMIN_PLAN_NONE")}</p>
@@ -463,7 +464,7 @@ function PersonalPlanView({
     return () => clearTimeout(go);
   }, [load]);
   if (error) return <Failure error={error} onRetry={() => void load()} />;
-  if (!plan) return <div aria-busy="true" className="min-h-24" />;
+  if (!plan) return <SkeletonBlock lines={6} />;
   const WEEKDAYS: [number, string][] = [
     [1, "Mon"],
     [2, "Tue"],

@@ -167,7 +167,7 @@ describe("DIE-026 diet templates list (Dietitian)", () => {
       "Fibre (g)",
     ])
       expect(
-        screen.getByRole("columnheader", {
+        await screen.findByRole("columnheader", {
           name: new RegExp("^" + h.replace(/[()]/g, "\\$&")),
         }),
       ).toBeVisible();

@@ -15,6 +15,7 @@ import Badge from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import LabelButton from "@/components/ui/label-button";
 import PdfViewer from "@/components/ui/pdf-viewer";
+import { SkeletonBlock } from "@/components/ui/skeleton-variants";
 
 const STATUS = {
   ONGOING: { key: "MEDICINE_STATUS_ONGOING_BADGE", variant: "info" },
@@ -84,7 +85,7 @@ export default function PrescriptionsCard({
       (b.issuedOn ?? "").localeCompare(a.issuedOn ?? ""),
     )[0]?.name;
 
-  let body: ReactNode = null;
+  let body: ReactNode = <SkeletonBlock lines={3} />;
   if (error) {
     body = (
       <div className="grid justify-items-start gap-2" role="alert">

@@ -113,9 +113,20 @@ function ListScreenInner<T>(props: ListScreenProps<T>) {
     };
   }, [serverMode, props, params]);
 
+  // A reload (next page, a search) keeps the rows on screen, dimmed, instead of swapping them for
+  // a short skeleton and back: only the first load has nothing to show.
+  const refreshing = Boolean(
+    props.loading && !props.error && view.items.length,
+  );
   let body: ReactNode;
-  if (props.loading) {
-    body = <SkeletonTable className="p-4" columns={props.columns.length} />;
+  if (props.loading && !refreshing) {
+    body = (
+      <SkeletonTable
+        className="p-4"
+        columns={props.columns.length}
+        rows={Math.min(params.size, 10)}
+      />
+    );
   } else if (props.error) {
     body = (
       <div
@@ -197,15 +208,24 @@ function ListScreenInner<T>(props: ListScreenProps<T>) {
         {props.toolbar}
       </div>
       <div className="rounded-xl border bg-card">
-        {body}
+        <div
+          aria-busy={refreshing || undefined}
+          className={refreshing ? "opacity-60 transition-opacity" : undefined}
+        >
+          {body}
+        </div>
         <Pager
           context={props.footerContext}
-          count={props.loading || props.error ? 0 : view.items.length}
+          count={
+            props.error || (props.loading && !refreshing)
+              ? 0
+              : view.items.length
+          }
           onChange={state.setSize}
           onPageChange={state.setPage}
           page={view.page}
           pages={view.pages}
-          total={props.loading || props.error ? 0 : view.total}
+          total={props.error || (props.loading && !refreshing) ? 0 : view.total}
           value={params.size}
         />
       </div>

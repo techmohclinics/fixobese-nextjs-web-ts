@@ -13,6 +13,7 @@ import { planDay } from "@/lib/patient/workout-plan";
 import Badge from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import LabelButton from "@/components/ui/label-button";
+import { SkeletonBlock } from "@/components/ui/skeleton-variants";
 
 const BADGE = {
   Active: ["ADMIN_ACTIVITY_PLAN_BADGE_ACTIVE", "success"],
@@ -70,7 +71,7 @@ export default function ActivitySummary({
         </div>
       </Card>
     );
-  if (!data) return <div aria-busy="true" className="min-h-16" />;
+  if (!data) return <SkeletonBlock lines={2} />;
   const [badgeKey, tone] = BADGE[data.status];
   const dash = t("PATIENT_VALUE_NONE_LABEL");
   return (

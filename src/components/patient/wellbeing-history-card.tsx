@@ -9,6 +9,7 @@ import type { WellbeingLog } from "@/lib/patient/wellbeing-history";
 import type { PlainUiLabelKey } from "@/types";
 import { Card } from "@/components/ui/card";
 import LabelButton from "@/components/ui/label-button";
+import { SkeletonCard } from "@/components/ui/skeleton-variants";
 
 const MOOD: Record<
   NonNullable<WellbeingLog["mood"]>,
@@ -66,7 +67,7 @@ export default function WellbeingHistoryCard({
         </div>
       </Card>
     );
-  if (!logs) return <Card aria-busy="true" className="min-h-24 p-4" />;
+  if (!logs) return <SkeletonCard lines={4} />;
 
   return (
     <Card className="grid gap-3 p-4">

@@ -12,6 +12,7 @@ import ActivitySummary from "@/components/patient/activity-summary";
 import PlanPanel from "@/components/patient/plan-panel";
 import { Card } from "@/components/ui/card";
 import LabelButton from "@/components/ui/label-button";
+import { SkeletonBlock } from "@/components/ui/skeleton-variants";
 
 type Props = {
   patientId: string;
@@ -88,7 +89,7 @@ export default function ActivityTab({
         </div>
       </Card>
     );
-  if (loading || !trainer) return <div aria-busy="true" className="min-h-24" />;
+  if (loading || !trainer) return <SkeletonBlock lines={5} />;
 
   const { current, upcoming } = trainer;
   return (
@@ -187,7 +188,7 @@ export default function ActivityTab({
                   today={today}
                 />
               ) : (
-                <div aria-busy="true" className="min-h-24" />
+                <SkeletonBlock lines={5} />
               )
             ) : section === "plan" || section === "personal" ? (
               <PlanPanel

@@ -13,6 +13,7 @@ import {
 import { Card } from "@/components/ui/card";
 import LabelButton from "@/components/ui/label-button";
 import Textarea from "@/components/ui/textarea";
+import { SkeletonCard } from "@/components/ui/skeleton-variants";
 
 type Props = {
   patientId: string;
@@ -173,7 +174,9 @@ export default function CommentsActivity({
           variant="outline"
         />
       </Card>
-    ) : null;
+    ) : (
+      <SkeletonCard className="md:col-span-2" lines={4} />
+    );
   }
   const today = now();
   return (

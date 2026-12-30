@@ -13,6 +13,7 @@ import type { PlainUiLabelKey } from "@/types";
 import Badge from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import LabelButton from "@/components/ui/label-button";
+import { SkeletonCard } from "@/components/ui/skeleton-variants";
 
 const DAY_LABEL: Record<string, PlainUiLabelKey> = {
   all: "ADMIN_DIETPLAN_DAY_ALL",
@@ -77,7 +78,7 @@ export default function DietPlanPanel({ patientId }: { patientId: string }) {
         </div>
       </Card>
     );
-  if (!view) return <Card aria-busy="true" className="min-h-12 p-4" />;
+  if (!view) return <SkeletonCard lines={2} />;
 
   const plan = view.published;
   if (!plan)
