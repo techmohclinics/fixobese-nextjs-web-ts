@@ -133,3 +133,6 @@ Not built, and not buildable from the current data:
 - Still open: AC-7 (Progress data), AC-12 (OD-6, clinic time zone). Not checked in a browser.
 - Tests TC-END-011-01 to 05 in `activity-tab.test.tsx` (the card's TC-END-011-02 to 15 descriptions were written for a separate build; the Admin components keep their own tests ADM-080 to 084).
 
+## Update (2026-12-30)
+- **Past plans is a table** on the Endocrinologist's Activity > Plan (FRD 4.12): columns Plan, Dates, Trainer, Completion and an Open button; it lists only ended published plans (finished or ended early), so a draft, an upcoming plan and the plan in force are not in it; with none it says "No past plans yet." Completion is the ERP's past-plans percent (a dash when it has none). Admin's Activity tab keeps its "Other plans" list. New labels `ENDO_PAST_PLANS_*`. Tests TC-END-011-30, 31. Not checked in a browser or against the real ERP.
+
