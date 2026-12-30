@@ -32,7 +32,7 @@ export const adminNav: NavItem[] = [
   },
   {
     id: "diet-gaps",
-    capability: ["food_log.view"],
+    capability: ["diet_gaps.view"],
     labelKey: "SHELL_NAV_DIET_GAPS",
     href: "/diet-gaps",
     groupKey: "SHELL_NAV_GROUP_PATIENTS",

@@ -234,3 +234,42 @@ describe("DIE-004 / DIE-005 diet tracking home", () => {
     expect(screen.queryByTestId("diet-review")).not.toBeInTheDocument();
   });
 });
+
+describe("Diet gaps (decision 0134)", () => {
+  it("TC-DIE-004-20 the gaps screen asks the gaps routes with no period, has no period switch and no Adjust plan link, and says why a patient is not in it", async () => {
+    wire([row("FXO-0012", "Asha Patel", { periodDays: 30 })]);
+    renderWithProviders(<DietTrackingHome gaps />);
+    expect(
+      await screen.findByRole("heading", {
+        level: 1,
+        name: "Diet gaps · monthly",
+      }),
+    ).toBeInTheDocument();
+    expect(await screen.findByText("12 of 30")).toBeInTheDocument();
+    expect(
+      await screen.findByRole("heading", { level: 2, name: "Asha Patel" }),
+    ).toBeInTheDocument();
+    expect(request).toHaveBeenCalledWith(
+      "/api/diet-gaps/summary",
+      expect.objectContaining({ params: { page: 1, pageSize: 20 } }),
+    );
+    expect(request).toHaveBeenCalledWith(
+      "/api/diet-gaps/review",
+      expect.objectContaining({ params: { patient: "FXO-0012" } }),
+    );
+    expect(screen.queryByRole("radio", { name: "7 days" })).toBeNull();
+    expect(screen.queryByRole("link", { name: "Adjust plan" })).toBeNull();
+  });
+
+  it("TC-DIE-004-21 a patient the ERP says is not in Diet gaps shows the gaps message, not the dietitian one", async () => {
+    request.mockImplementation(async (url: string) => {
+      if (url.endsWith("/summary"))
+        return summary([row("FXO-0012", "Asha Patel", { periodDays: 30 })]);
+      throw new AppError({ kind: "not_found", code: "not_found", status: 404 });
+    });
+    renderWithProviders(<DietTrackingHome gaps />);
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "This patient isn't in Diet gaps",
+    );
+  });
+});

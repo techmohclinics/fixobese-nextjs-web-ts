@@ -90,6 +90,31 @@ describe("SHR-009 medicines tab", () => {
     expect(screen.getByText("Semaglutide · ends 15 Dec")).toBeVisible();
   });
 
+  it("TC-SHR-009-20 the next dose lists its slot with each dose's strength when the ERP sends groups, and still works without them", async () => {
+    serve(() => day("2026-12-30"), {
+      ...summary,
+      next_dose: {
+        ...summary.next_dose,
+        groups: [
+          {
+            slot: "dinner",
+            heading: "After dinner",
+            window: "8 to 9 pm",
+            doses: [
+              { name: "Metformin", strength: "500 mg" },
+              { name: "Vitamin D", strength: null },
+            ],
+          },
+        ],
+      },
+    });
+    show();
+    expect(await screen.findByText("After dinner · Metformin")).toBeVisible();
+    expect(
+      screen.getByText("After dinner: Metformin 500 mg, Vitamin D"),
+    ).toBeVisible();
+  });
+
   it("TC-SHR-009-04 the portal's own Prescribe slot is shown when it passes one", async () => {
     navigation.reset("/p");
     serve(() => day("2026-12-08", [morning]), {

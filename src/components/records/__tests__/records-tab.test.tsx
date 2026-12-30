@@ -53,7 +53,7 @@ const answer = (
     page: 1,
     pageSize: 20,
     total,
-    tiles: { prescriptions: 4, reports: 7, newFromPatient: 2 },
+    tiles: { prescriptions: 4, reports: 7, bills: 3, newFromPatient: 2 },
   },
 });
 const serve = (rows: RecordDoc[]) =>
@@ -95,6 +95,8 @@ describe("ADM-111 records list", () => {
       pageSize: 20,
     });
     expect(screen.getByText("7").nextSibling).toHaveTextContent("Reports");
+    expect(screen.getByText("3").nextSibling).toHaveTextContent("Bills");
+    expect(screen.getByRole("option", { name: "Bills" })).toBeTruthy();
     expect(screen.getByText("4").nextSibling).toHaveTextContent(
       "Prescriptions",
     );
@@ -388,7 +390,7 @@ describe("upload entry (ADM-122)", () => {
         rows: [],
         total: 0,
         page: 1,
-        tiles: { prescriptions: 0, reports: 0, newFromPatient: 0 },
+        tiles: { prescriptions: 0, reports: 0, bills: 0, newFromPatient: 0 },
       },
     });
   it("TC-ADM-122-02 the Upload button is drawn only with document.upload", async () => {

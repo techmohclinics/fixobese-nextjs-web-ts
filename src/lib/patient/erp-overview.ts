@@ -54,6 +54,7 @@ const overviewSchema = z.object({
         )
         .nullable(),
       next_retake_due: z.string().nullish(),
+      retake_requested_at: z.string().nullish(),
       history: z
         .array(
           z.object({
@@ -174,6 +175,8 @@ export type AssessmentCard = {
   /** Oldest first; rounds without a score are left out. */
   history: AssessmentHistoryEntry[];
   nextRetakeAt: string | null;
+  /** "Trigger re-take" was used and no re-take submitted since (UTC ISO). */
+  retakeRequestedAt: string | null;
   status: OnboardingStatus;
   done: number;
   submittedAt: string | null;
@@ -261,6 +264,7 @@ export function mapPatientOverview(input: unknown): PatientOverview {
           }))
           .reverse(),
         nextRetakeAt: a.next_retake_due ?? null,
+        retakeRequestedAt: a.retake_requested_at ?? null,
         status: ONBOARDING[a.status] ?? "AWAITING_PATIENT",
         done: a.sections_done,
         submittedAt: a.submitted_at,

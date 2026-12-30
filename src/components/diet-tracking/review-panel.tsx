@@ -65,7 +65,14 @@ function Tile({
  * against its target, and the daily log. Every number comes from the ERP; nothing is worked
  * out here except how it is laid out.
  */
-export default function ReviewPanel({ review }: { review: Review }) {
+export default function ReviewPanel({
+  review,
+  adjustPlan = true,
+}: {
+  review: Review;
+  /** The "Adjust plan" link to the macro targets; off in Diet gaps (the Counsellor sets none). */
+  adjustPlan?: boolean;
+}) {
   const { getUiLabel } = useUiLabels();
   const none = getUiLabel("DIET_VALUE_NONE");
   const unitOf = (n: Nutrient) =>
@@ -87,12 +94,14 @@ export default function ReviewPanel({ review }: { review: Review }) {
       <header className="grid gap-1">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-xl font-semibold">{review.patientName}</h2>
-          <Link
-            className="inline-flex min-h-8 items-center rounded-full border border-primary px-3 text-sm text-primary hover:border-primary-hover focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
-            href={`/macro-targets?patient=${encodeURIComponent(review.patientId)}`}
-          >
-            {getUiLabel("DIET_ADJUST_PLAN")}
-          </Link>
+          {adjustPlan ? (
+            <Link
+              className="inline-flex min-h-8 items-center rounded-full border border-primary px-3 text-sm text-primary hover:border-primary-hover focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+              href={`/macro-targets?patient=${encodeURIComponent(review.patientId)}`}
+            >
+              {getUiLabel("DIET_ADJUST_PLAN")}
+            </Link>
+          ) : null}
         </div>
         <p className="text-sm text-muted-foreground">
           {review.setByName

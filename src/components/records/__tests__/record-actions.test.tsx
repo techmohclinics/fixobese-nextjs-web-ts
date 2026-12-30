@@ -47,7 +47,7 @@ const list = (rows: RecordDoc[]): { data: RecordList } => ({
     page: 1,
     pageSize: 20,
     total: rows.length,
-    tiles: { prescriptions: 1, reports: 2, newFromPatient: 0 },
+    tiles: { prescriptions: 1, reports: 2, bills: 0, newFromPatient: 0 },
   },
 });
 const options = {
@@ -147,7 +147,9 @@ describe("ADM-116 to ADM-119 row actions", () => {
     expect(field).toHaveValue("Doc A");
     await u.clear(field);
     await u.click(within(dialog).getByRole("button", { name: "Save name" }));
-    expect(within(dialog).getByText("Please enter Document name")).toBeVisible();
+    expect(
+      within(dialog).getByText("Please enter Document name"),
+    ).toBeVisible();
     await u.type(field, "x".repeat(61));
     await u.click(within(dialog).getByRole("button", { name: "Save name" }));
     expect(

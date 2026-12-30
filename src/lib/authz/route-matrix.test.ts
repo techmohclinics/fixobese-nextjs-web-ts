@@ -275,6 +275,13 @@ const OVERRIDES: Record<string, Override> = {
     body: { endDate: "2026-12-31", expectedModified: "m" },
   },
   "POST /api/patients/[id]/package/trial": { body: { selected: true } },
+  "POST /api/patients/[id]/assessment/retake": { body: {} },
+  "POST /api/patients/[id]/package/complete": {
+    body: { expectedModified: "m" },
+  },
+  "POST /api/patients/[id]/package/undo-completion": {
+    body: { expectedModified: "m" },
+  },
   "POST /api/patients/[id]/prescriptions/issue": { body: { rows: [] } },
   "POST /api/patients/[id]/readings": { body: { kind: "body_fat", value: 20 } },
   "POST /api/patients/[id]/trainer/assign": {
@@ -403,6 +410,8 @@ const OVERRIDES: Record<string, Override> = {
   "GET /api/foods/search": { q: "q=poha&page=1" },
   "GET /api/diet-tracking/review": { q: "patient=FXO-1&days=15" },
   "GET /api/diet-tracking/summary": { q: "days=15&page=1&pageSize=20" },
+  "GET /api/diet-gaps/review": { q: "patient=FXO-1" },
+  "GET /api/diet-gaps/summary": { q: "page=1&pageSize=20" },
   "GET /api/scheduling/appointment-types": { q: "service=dietitian" },
   "GET /api/scheduling/free-days": { q: SCHED_Q },
   "GET /api/scheduling/free-slots": { q: `${SCHED_Q}&day=2026-12-21` },

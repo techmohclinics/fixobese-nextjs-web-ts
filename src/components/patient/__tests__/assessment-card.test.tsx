@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { apiRequest } from "@/lib/api/client";
 import userEvent from "@testing-library/user-event";
 import { cleanup, screen, within } from "@testing-library/react";
 import { renderWithProviders } from "@/test/render";
@@ -7,11 +8,16 @@ import AssessmentCard, {
 } from "@/components/patient/assessment-card";
 import { mapPatientOverview, type AssessmentCard as Data } from "@/lib/patient";
 
+vi.mock("@/lib/api/client", async (orig) => ({
+  ...(await orig<typeof import("@/lib/api/client")>()),
+  apiRequest: vi.fn(),
+}));
 afterEach(cleanup);
 
 const data = (over: Partial<Data> = {}): Data => ({
   history: [],
   nextRetakeAt: null,
+  retakeRequestedAt: null,
   status: "PENDING_CLINIC",
   done: 5,
   submittedAt: "2026-07-14T05:00:00.000Z",
@@ -182,5 +188,76 @@ describe("ADM-018 admin card actions", () => {
       screen.queryByRole("button", { name: "Open & edit all 7 steps" }),
     ).toBeNull();
     expect(screen.queryByRole("button", { name: /re-take/i })).toBeNull();
+  });
+
+  it("TC-ADM-018-10 Trigger re-take shows only with the capability and a submitted assessment, sends a new Idempotency-Key, then says who asked and hides the button", async () => {
+    renderWithProviders(<AssessmentCard data={data()} patientId="FXO-1" />);
+    expect(
+      screen.queryByRole("button", { name: "Trigger re-take" }),
+    ).toBeNull();
+    cleanup();
+    renderWithProviders(
+      <AssessmentCard
+        canRequestRetake
+        data={data({ submittedAt: null, score: null })}
+        patientId="FXO-1"
+      />,
+    );
+    expect(
+      screen.queryByRole("button", { name: "Trigger re-take" }),
+    ).toBeNull();
+    cleanup();
+    vi.mocked(apiRequest).mockResolvedValue({
+      data: {
+        requestedAt: "2026-12-30T05:00:00.000Z",
+        requestedBy: "Saumil Shah",
+      },
+    } as never);
+    renderWithProviders(
+      <AssessmentCard canRequestRetake data={data()} patientId="FXO-1" />,
+    );
+    await userEvent.click(
+      screen.getByRole("button", { name: "Trigger re-take" }),
+    );
+    const [path, init] = vi.mocked(apiRequest).mock.calls[0] as [
+      string,
+      { method: string; headers: Record<string, string> },
+    ];
+    expect(path).toBe("/api/patients/FXO-1/assessment/retake");
+    expect(init.method).toBe("POST");
+    expect(init.headers["Idempotency-Key"]).toBeTruthy();
+    expect(
+      await screen.findByText("Re-take requested by Saumil Shah · 30 Dec"),
+    ).toBeVisible();
+    expect(
+      screen.queryByRole("button", { name: "Trigger re-take" }),
+    ).toBeNull();
+  });
+
+  it("TC-ADM-018-11 an open request from the overview shows its date without the button; a refusal before submission says so", async () => {
+    renderWithProviders(
+      <AssessmentCard
+        canRequestRetake
+        data={data({ retakeRequestedAt: "2026-12-29T05:00:00.000Z" })}
+        patientId="FXO-1"
+      />,
+    );
+    expect(screen.getByText("Re-take requested · 29 Dec")).toBeVisible();
+    expect(
+      screen.queryByRole("button", { name: "Trigger re-take" }),
+    ).toBeNull();
+    cleanup();
+    vi.mocked(apiRequest).mockRejectedValue(
+      Object.assign(new Error("x"), { code: "not_submitted" }),
+    );
+    renderWithProviders(
+      <AssessmentCard canRequestRetake data={data()} patientId="FXO-1" />,
+    );
+    await userEvent.click(
+      screen.getByRole("button", { name: "Trigger re-take" }),
+    );
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "The patient hasn't submitted the assessment yet.",
+    );
   });
 });

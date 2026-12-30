@@ -473,4 +473,94 @@ describe("END-012 dietitian trial", () => {
       screen.getByText("The dietitian trial is already used."),
     ).toBeVisible();
   });
+
+  it("TC-ADM-031-50 Mark package completed asks first, sends the card's modified with a new Idempotency-Key, and shows Completed only after the ERP answers; Undo completion does the same the other way", async () => {
+    const completed = erp(
+      { can_undo: true, can_complete: false } as never,
+      card({
+        status: "Completed",
+        ends_in_days: null,
+        completed_at: "2027-02-10T05:30:00.000Z",
+        completed_by_name: "Meera Shah",
+      }),
+    );
+    serve(erp({ can_complete: true } as never), () => ({
+      data: mapPackageView(completed),
+    }));
+    show();
+    await userEvent.click(
+      await screen.findByRole("button", { name: "Mark package completed" }),
+    );
+    // Cancel: nothing is sent.
+    await userEvent.click(
+      await screen.findByRole("button", { name: "Cancel" }),
+    );
+    expect(posts()).toHaveLength(0);
+    await userEvent.click(
+      screen.getByRole("button", { name: "Mark package completed" }),
+    );
+    await userEvent.click(
+      await screen.findByRole("button", { name: "Mark completed" }),
+    );
+    await waitFor(() => expect(posts()).toHaveLength(1));
+    const [path, init] = posts()[0];
+    expect(path).toBe("/api/patients/FXO-1/package/complete");
+    expect(init.body).toEqual({
+      expectedModified: "2026-12-01T10:42:40.118203",
+    });
+    expect(init.headers["Idempotency-Key"]).toBeTruthy();
+    expect(
+      await screen.findByText("Marked completed on 10 Feb by Meera Shah"),
+    ).toBeVisible();
+    expect(
+      screen.queryByRole("button", { name: "Mark package completed" }),
+    ).toBeNull();
+  });
+
+  it("TC-ADM-031-52 Undo completion asks first, sends the card's modified to undo-completion and shows the package Active again", async () => {
+    const done = card({
+      status: "Completed",
+      ends_in_days: null,
+      completed_at: "2027-02-10T05:30:00.000Z",
+      completed_by_name: "Meera Shah",
+    });
+    serve(erp({ can_undo: true } as never, done), () => ({
+      data: mapPackageView(erp({ can_complete: true } as never)),
+    }));
+    show();
+    await userEvent.click(
+      await screen.findByRole("button", { name: "Undo completion" }),
+    );
+    await userEvent.click(
+      within(await screen.findByRole("alertdialog")).getByRole("button", {
+        name: "Undo completion",
+      }),
+    );
+    await waitFor(() => expect(posts()).toHaveLength(1));
+    expect(posts()[0][0]).toBe("/api/patients/FXO-1/package/undo-completion");
+    expect(await screen.findByText("Ends in 74 days")).toBeVisible();
+  });
+
+  it("TC-ADM-031-51 without can_complete and can_undo there is no completion button; a refused completion says so and reloads the card", async () => {
+    serve(erp());
+    const first = show();
+    await screen.findByText("Weight Loss 3 Months · 3 months");
+    expect(
+      screen.queryByRole("button", { name: /completed|Undo completion/ }),
+    ).toBeNull();
+    first.unmount();
+    serve(erp({ can_complete: true } as never), () => {
+      throw new AppError({ kind: "conflict", code: "conflict", status: 409 });
+    });
+    show();
+    await userEvent.click(
+      await screen.findByRole("button", { name: "Mark package completed" }),
+    );
+    await userEvent.click(
+      await screen.findByRole("button", { name: "Mark completed" }),
+    );
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "This package can't be changed now",
+    );
+  });
 });

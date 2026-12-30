@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export const RECORD_CATEGORIES = ["Prescriptions", "Reports"] as const;
+export const RECORD_CATEGORIES = ["Prescriptions", "Reports", "Bills"] as const;
 export const RECORD_FORMATS = ["Document", "Image"] as const;
 export const RECORD_UPLOADERS = ["clinic", "patient"] as const;
 
@@ -32,6 +32,8 @@ const documents = z.object({
   tiles: z.object({
     prescriptions: z.number(),
     reports: z.number(),
+    // Decision 0127; 0 until the ERP sends it.
+    bills: z.number().default(0),
     new_from_patient: z.number(),
   }),
 });
@@ -59,7 +61,12 @@ export type RecordList = {
   page: number;
   pageSize: number;
   total: number;
-  tiles: { prescriptions: number; reports: number; newFromPatient: number };
+  tiles: {
+    prescriptions: number;
+    reports: number;
+    bills: number;
+    newFromPatient: number;
+  };
 };
 
 export const mapRecord = (d: z.infer<typeof recordSchema>): RecordDoc => ({
@@ -89,6 +96,7 @@ export const mapRecords = (data: unknown): RecordList => {
     tiles: {
       prescriptions: d.tiles.prescriptions,
       reports: d.tiles.reports,
+      bills: d.tiles.bills,
       newFromPatient: d.tiles.new_from_patient,
     },
   };

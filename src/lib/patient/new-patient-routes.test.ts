@@ -2175,6 +2175,7 @@ describe("ADM-111/113 records routes", () => {
     expect(body.data.tiles).toEqual({
       prescriptions: 1,
       reports: 2,
+      bills: 0,
       newFromPatient: 3,
     });
     expect(body.data.rows[0]).toMatchObject({

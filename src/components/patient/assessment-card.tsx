@@ -1,4 +1,7 @@
+import { useState } from "react";
 import useUiLabels from "@/hooks/use-ui-label";
+import { apiRequest } from "@/lib/api/client";
+import { useToast } from "@/providers/toast-provider";
 import {
   BAND_LABEL_KEY,
   BAND_TONE,
@@ -8,6 +11,7 @@ import {
   bandFor,
   type AssessmentCard as AssessmentData,
 } from "@/lib/patient";
+import { errorToLabelKey } from "@/lib/errors/app-error";
 import { LineChartWithTarget } from "@/components/ui/chart-wrappers";
 import Badge from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
@@ -49,12 +53,52 @@ const BAR_COLOUR = {
 export default function AssessmentCard({
   data,
   onOpenRecord,
+  patientId,
+  canRequestRetake = false,
 }: {
   data: AssessmentData;
   /** Given to users with `assessment.edit` (ADM-018): the admin title, note and the Open button. */
   onOpenRecord?: () => void;
+  /** With `canRequestRetake`: the patient the "Trigger re-take" button is for. */
+  patientId?: string;
+  /** `assessment.request_retake`: shows "Trigger re-take" once the assessment is submitted. */
+  canRequestRetake?: boolean;
 }) {
   const { getUiLabel } = useUiLabels();
+  const { toast } = useToast();
+  const [asked, setAsked] = useState<{ at: string; by: string } | null>(null);
+  const [retakeBusy, setRetakeBusy] = useState(false);
+  const [retakeError, setRetakeError] = useState<string | null>(null);
+  const requestRetake = async () => {
+    if (retakeBusy || !patientId) return;
+    setRetakeBusy(true);
+    setRetakeError(null);
+    try {
+      const { data: answer } = await apiRequest<{
+        requestedAt: string;
+        requestedBy: string;
+      }>(`/api/patients/${encodeURIComponent(patientId)}/assessment/retake`, {
+        method: "POST",
+        headers: { "Idempotency-Key": crypto.randomUUID() },
+      });
+      setAsked({ at: answer.requestedAt, by: answer.requestedBy });
+      toast({
+        message: getUiLabel("ADMIN_OASIS_RETAKE_TOAST"),
+        tone: "success",
+      });
+    } catch (failure) {
+      setRetakeError(
+        getUiLabel(
+          (failure as { code?: string }).code === "not_submitted"
+            ? "ADMIN_OASIS_RETAKE_NOT_SUBMITTED"
+            : errorToLabelKey(failure),
+        ),
+      );
+    } finally {
+      setRetakeBusy(false);
+    }
+  };
+  const requestedAt = asked?.at ?? data.retakeRequestedAt;
   const status = {
     ...deriveOnboardingStatus(
       data.status === "AWAITING_PATIENT" || data.status === "SKIPPED_BY_PATIENT"
@@ -107,6 +151,35 @@ export default function AssessmentCard({
             onClick={onOpenRecord}
             variant="outline"
           />
+        </div>
+      ) : null}
+      {data.submittedAt && (canRequestRetake || requestedAt) ? (
+        <div className="flex flex-wrap items-center gap-3 text-sm">
+          {requestedAt ? (
+            <p>
+              {asked
+                ? getUiLabel("ADMIN_OASIS_RETAKE_REQUESTED_BY", {
+                    name: asked.by,
+                    date: formatClinicDate(requestedAt),
+                  })
+                : getUiLabel("ADMIN_OASIS_RETAKE_REQUESTED", {
+                    date: formatClinicDate(requestedAt),
+                  })}
+            </p>
+          ) : null}
+          {canRequestRetake && patientId && !requestedAt ? (
+            <LabelButton
+              disabled={retakeBusy}
+              labelKey="ADMIN_OASIS_RETAKE_BUTTON"
+              onClick={() => void requestRetake()}
+              variant="outline"
+            />
+          ) : null}
+          {retakeError ? (
+            <p className="text-destructive" role="alert">
+              {retakeError}
+            </p>
+          ) : null}
         </div>
       ) : null}
       {data.submittedAt === null && !data.score ? (

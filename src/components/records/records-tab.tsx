@@ -302,6 +302,7 @@ export default function RecordsTab({
   const tileList = [
     ["ADMIN_RECORDS_TILE_PRESCRIPTIONS", tiles?.prescriptions],
     ["ADMIN_RECORDS_TILE_REPORTS", tiles?.reports],
+    ["ADMIN_RECORDS_TILE_BILLS", tiles?.bills],
     ["ADMIN_RECORDS_TILE_NEW_FROM_PATIENT", tiles?.newFromPatient],
   ] as const;
 
@@ -371,6 +372,7 @@ export default function RecordsTab({
               {t("ADMIN_RECORDS_TILE_PRESCRIPTIONS")}
             </option>
             <option value="Reports">{t("ADMIN_RECORDS_TILE_REPORTS")}</option>
+            <option value="Bills">{t("ADMIN_RECORDS_TILE_BILLS")}</option>
           </Select>
         </label>
         <label className="grid gap-1 text-sm">

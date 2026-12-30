@@ -31,10 +31,14 @@ const STATUS = {
  * Diet tracking, the Dietitian's home (DIE-003 to DIE-007): the patients with a dietitian
  * consult over the last 7, 15 or 30 days, and the review of the one selected. The first
  * patient is selected on load. The ERP does all the counting.
+ *
+ * With `gaps` it is the Counsellor's Diet gaps · monthly (decision 0134): the Active patients
+ * without a dietitian consult, a fixed 30 days, no period switch and no "Adjust plan" link.
  */
-export default function DietTrackingHome() {
+export default function DietTrackingHome({ gaps = false }: { gaps?: boolean }) {
   const { getUiLabel } = useUiLabels();
-  const [period, setPeriod] = useState<Period>(DEFAULT_PERIOD);
+  const [period, setPeriod] = useState<Period>(gaps ? 30 : DEFAULT_PERIOD);
+  const base = gaps ? "/api/diet-gaps" : "/api/diet-tracking";
   const [page, setPage] = useState(1);
   const [summary, setSummary] = useState<Summary | null>(null);
   const [summaryError, setSummaryError] = useState<unknown>(null);
@@ -47,8 +51,10 @@ export default function DietTrackingHome() {
   const loadSummary = useCallback(async () => {
     const ticket = ++summaryTicket.current;
     try {
-      const { data } = await apiRequest<Summary>("/api/diet-tracking/summary", {
-        params: { days: period, page, pageSize: PAGE_SIZE },
+      const { data } = await apiRequest<Summary>(`${base}/summary`, {
+        params: gaps
+          ? { page, pageSize: PAGE_SIZE }
+          : { days: period, page, pageSize: PAGE_SIZE },
       });
       if (ticket !== summaryTicket.current) return;
       setSummary(data);
@@ -61,7 +67,7 @@ export default function DietTrackingHome() {
     } catch (failure) {
       if (ticket === summaryTicket.current) setSummaryError(failure);
     }
-  }, [period, page]);
+  }, [period, page, base, gaps]);
 
   useEffect(() => {
     const start = setTimeout(() => void loadSummary(), 0);
@@ -75,8 +81,10 @@ export default function DietTrackingHome() {
       setReview(null);
       setReviewError(null);
       try {
-        const { data } = await apiRequest<Review>("/api/diet-tracking/review", {
-          params: { patient: selected, days: period },
+        const { data } = await apiRequest<Review>(`${base}/review`, {
+          params: gaps
+            ? { patient: selected }
+            : { patient: selected, days: period },
         });
         if (ticket === reviewTicket.current) setReview(data);
       } catch (failure) {
@@ -84,7 +92,7 @@ export default function DietTrackingHome() {
       }
     }, 0);
     return () => clearTimeout(start);
-  }, [selected, period]);
+  }, [selected, period, base, gaps]);
 
   const pages = summary ? Math.max(1, Math.ceil(summary.total / PAGE_SIZE)) : 1;
   const none = getUiLabel("DIET_VALUE_NONE");
@@ -93,25 +101,27 @@ export default function DietTrackingHome() {
     <div className="grid gap-4">
       <header className="grid gap-1">
         <h1 className="text-2xl font-semibold">
-          {getUiLabel("DIET_HOME_TITLE")}
+          {getUiLabel(gaps ? "DIET_GAPS_TITLE" : "DIET_HOME_TITLE")}
         </h1>
         <p className="text-sm text-muted-foreground">
-          {getUiLabel("DIET_HOME_SUBTITLE")}
+          {getUiLabel(gaps ? "DIET_GAPS_SUBTITLE" : "DIET_HOME_SUBTITLE")}
         </p>
       </header>
       <div className="flex flex-wrap items-center gap-3">
-        <SegmentedControl
-          ariaLabel={getUiLabel("DIET_PERIOD_ARIA")}
-          onChange={(value) => {
-            setPeriod(value);
-            setPage(1);
-          }}
-          options={PERIODS.map((p) => ({
-            value: p,
-            label: getUiLabel(`DIET_PERIOD_${p}` as const),
-          }))}
-          value={period}
-        />
+        {gaps ? null : (
+          <SegmentedControl
+            ariaLabel={getUiLabel("DIET_PERIOD_ARIA")}
+            onChange={(value) => {
+              setPeriod(value);
+              setPage(1);
+            }}
+            options={PERIODS.map((p) => ({
+              value: p,
+              label: getUiLabel(`DIET_PERIOD_${p}` as const),
+            }))}
+            value={period}
+          />
+        )}
         {summary ? (
           <span className="text-sm text-muted-foreground">
             {getUiLabel("DIET_PERIOD_RANGE", {
@@ -137,7 +147,7 @@ export default function DietTrackingHome() {
         <Card className="grid gap-3 p-4">
           {summary.rows.length === 0 ? (
             <p className="text-sm text-muted-foreground">
-              {getUiLabel("DIET_EMPTY")}
+              {getUiLabel(gaps ? "DIET_GAPS_EMPTY" : "DIET_EMPTY")}
             </p>
           ) : (
             <div className="overflow-x-auto">
@@ -250,11 +260,15 @@ export default function DietTrackingHome() {
       {reviewError ? (
         <p className="text-sm text-destructive" role="alert">
           {(reviewError as { code?: string }).code === "not_found"
-            ? getUiLabel("DIET_REVIEW_NO_CONSULT_ERROR")
+            ? getUiLabel(
+                gaps
+                  ? "DIET_GAPS_REVIEW_NOT_ELIGIBLE"
+                  : "DIET_REVIEW_NO_CONSULT_ERROR",
+              )
             : getUiLabel(errorToLabelKey(reviewError))}
         </p>
       ) : null}
-      {review ? <ReviewPanel review={review} /> : null}
+      {review ? <ReviewPanel adjustPlan={!gaps} review={review} /> : null}
     </div>
   );
 }

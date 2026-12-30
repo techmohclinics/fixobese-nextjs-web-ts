@@ -1,5 +1,15 @@
 import { z } from "zod";
 
+const nextGroups = z.array(
+  z.object({
+    heading: z.string(),
+    window: z.string(),
+    doses: z.array(
+      z.object({ name: z.string(), strength: z.string().nullish() }),
+    ),
+  }),
+);
+
 const summarySchema = z.object({
   can_prescribe: z.boolean(),
   ongoing: z.array(z.string()),
@@ -13,7 +23,14 @@ const summarySchema = z.object({
       prescriber: z.string().nullable(),
     })
     .nullable(),
-  next_dose: z.object({ summary: z.string(), text: z.string() }).nullable(),
+  next_dose: z
+    .object({
+      summary: z.string(),
+      text: z.string(),
+      // 2026-12-30: the slot as in the day schedule, with strengths. Older answers have none.
+      groups: nextGroups.optional(),
+    })
+    .nullable(),
 });
 
 export type MedicineSummary = {
@@ -29,6 +46,12 @@ export type MedicineSummary = {
   } | null;
   /** The ERP's own text, without the "Next dose" prefix. */
   nextDose: string | null;
+  /** The next dose's slot, with each dose's strength (empty until the ERP sends it). */
+  nextDoseGroups: {
+    heading: string;
+    window: string;
+    doses: { name: string; strength: string | null }[];
+  }[];
 };
 
 export function mapMedicineSummary(input: unknown): MedicineSummary {
@@ -45,6 +68,15 @@ export function mapMedicineSummary(input: unknown): MedicineSummary {
       prescriber: s.last_prescription.prescriber,
     },
     nextDose: s.next_dose?.summary ?? null,
+    nextDoseGroups: (s.next_dose?.groups ?? [])
+      .filter((g) => g.doses.length > 0)
+      .map((g) => ({
+        ...g,
+        doses: g.doses.map((d) => ({
+          name: d.name,
+          strength: d.strength ?? null,
+        })),
+      })),
   };
 }
 

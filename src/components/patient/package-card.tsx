@@ -13,6 +13,7 @@ import {
   type PackageView,
 } from "@/lib/patient/package";
 import { useToast } from "@/providers/toast-provider";
+import { useConfirm } from "@/providers/confirm-provider";
 import AssignPackageDialog from "@/components/patient/assign-package-dialog";
 import ChangeEndDateDialog from "@/components/patient/change-end-date-dialog";
 import Badge from "@/components/ui/badge";
@@ -33,6 +34,9 @@ export default function PackageCard({ patientId }: { patientId: string }) {
   const [view, setView] = useState<PackageView | null>(null);
   const [failed, setFailed] = useState(false);
   const [dialog, setDialog] = useState<"assign" | "end" | null>(null);
+  const confirm = useConfirm();
+  const [completeBusy, setCompleteBusy] = useState(false);
+  const [completeError, setCompleteError] = useState<string | null>(null);
   const [trialBusy, setTrialBusy] = useState(false);
   const [trialError, setTrialError] = useState<string | null>(null);
 
@@ -72,6 +76,57 @@ export default function PackageCard({ patientId }: { patientId: string }) {
     setView(next);
     setDialog(null);
     toast({ message: t("ADMIN_PATIENT_PACKAGE_SAVED_TOAST"), tone: "success" });
+  };
+
+  /** Mark completed or undo it (decision 0135): asks first, then waits for the ERP; a stale card reloads. */
+  const completion = async (kind: "complete" | "undo") => {
+    if (!current || completeBusy) return;
+    const go =
+      kind === "complete"
+        ? ({
+            titleKey: "ADMIN_PACKAGE_COMPLETE_CONFIRM_TITLE",
+            messageKey: "ADMIN_PACKAGE_COMPLETE_CONFIRM_BODY",
+            confirmKey: "ADMIN_PACKAGE_COMPLETE_CONFIRM_BUTTON",
+          } as const)
+        : ({
+            titleKey: "ADMIN_PACKAGE_UNDO_CONFIRM_TITLE",
+            messageKey: "ADMIN_PACKAGE_UNDO_CONFIRM_BODY",
+            confirmKey: "ADMIN_PACKAGE_UNDO_CONFIRM_BUTTON",
+          } as const);
+    if ((await confirm(go)) !== "confirmed") return;
+    setCompleteBusy(true);
+    setCompleteError(null);
+    try {
+      const { data } = await apiRequest<PackageView>(
+        `${base}/${kind === "complete" ? "complete" : "undo-completion"}`,
+        {
+          method: "POST",
+          headers: { "Idempotency-Key": crypto.randomUUID() },
+          body: { expectedModified: current.modified },
+        },
+      );
+      setView(data);
+      toast({
+        message: t(
+          kind === "complete"
+            ? "ADMIN_PACKAGE_COMPLETED_TOAST"
+            : "ADMIN_PACKAGE_UNDONE_TOAST",
+        ),
+        tone: "success",
+      });
+    } catch (failure) {
+      const code = (failure as { code?: string }).code;
+      setCompleteError(
+        t(
+          code === "conflict" || code === "validation_error"
+            ? "ADMIN_PACKAGE_COMPLETE_REFUSED"
+            : errorToLabelKey(failure),
+        ),
+      );
+      void load();
+    } finally {
+      setCompleteBusy(false);
+    }
   };
 
   const setTrial = async (selected: boolean) => {
@@ -147,6 +202,22 @@ export default function PackageCard({ patientId }: { patientId: string }) {
               variant="outline"
             />
           ) : null}
+          {current && actions.canComplete ? (
+            <LabelButton
+              disabled={completeBusy}
+              labelKey="ADMIN_PACKAGE_COMPLETE_BUTTON"
+              onClick={() => void completion("complete")}
+              variant="outline"
+            />
+          ) : null}
+          {current && actions.canUndo ? (
+            <LabelButton
+              disabled={completeBusy}
+              labelKey="ADMIN_PACKAGE_UNDO_COMPLETION_BUTTON"
+              onClick={() => void completion("undo")}
+              variant="outline"
+            />
+          ) : null}
           {actions.canAssign ? (
             <LabelButton
               labelKey="ADMIN_PATIENT_PACKAGE_ASSIGN_BUTTON"
@@ -156,6 +227,11 @@ export default function PackageCard({ patientId }: { patientId: string }) {
           ) : null}
         </div>
       </div>
+      {completeError ? (
+        <p className="text-sm text-destructive" role="alert">
+          {completeError}
+        </p>
+      ) : null}
       {current ? (
         <div className="grid gap-3 text-sm">
           <p className="flex flex-wrap items-center gap-2">

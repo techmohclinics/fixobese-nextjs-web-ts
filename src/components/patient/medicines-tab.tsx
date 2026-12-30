@@ -177,7 +177,26 @@ export default function MedicinesTab({
               )}
               {row(
                 getUiLabel("MEDICINE_SUMMARY_NEXT_DOSE_LABEL"),
-                s.nextDose ?? dash,
+                s.nextDose ? (
+                  <span className="grid gap-0.5 text-right">
+                    <span>{s.nextDose}</span>
+                    {s.nextDoseGroups.map((g) => (
+                      <span
+                        className="text-xs font-normal text-muted-foreground"
+                        key={g.heading}
+                      >
+                        {g.heading}:{" "}
+                        {g.doses
+                          .map((d) =>
+                            [d.name, d.strength].filter(Boolean).join(" "),
+                          )
+                          .join(", ")}
+                      </span>
+                    ))}
+                  </span>
+                ) : (
+                  dash
+                ),
               )}
               {row(
                 getUiLabel("MEDICINE_SUMMARY_LAST_RX_LABEL"),

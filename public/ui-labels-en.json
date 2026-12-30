@@ -12238,5 +12238,93 @@
   "ADMIN_SCHED_ERROR_PACKAGE_COMPLETED": {
     "type": "STRING",
     "value": "The package is completed. Assign a new package first."
+  },
+  "ADMIN_PACKAGE_COMPLETE_BUTTON": {
+    "type": "STRING",
+    "value": "Mark package completed"
+  },
+  "ADMIN_PACKAGE_UNDO_COMPLETION_BUTTON": {
+    "type": "STRING",
+    "value": "Undo completion"
+  },
+  "ADMIN_PACKAGE_COMPLETE_CONFIRM_TITLE": {
+    "type": "STRING",
+    "value": "Mark this package completed?"
+  },
+  "ADMIN_PACKAGE_COMPLETE_CONFIRM_BODY": {
+    "type": "STRING",
+    "value": "Once completed, the patient's diet plan, trainer workouts and package booking are locked in the app. Visits that are already booked stay. You can undo this until a newer package starts."
+  },
+  "ADMIN_PACKAGE_COMPLETE_CONFIRM_BUTTON": {
+    "type": "STRING",
+    "value": "Mark completed"
+  },
+  "ADMIN_PACKAGE_UNDO_CONFIRM_TITLE": {
+    "type": "STRING",
+    "value": "Undo completion?"
+  },
+  "ADMIN_PACKAGE_UNDO_CONFIRM_BODY": {
+    "type": "STRING",
+    "value": "The package becomes active again and the patient's plans and booking unlock in the app."
+  },
+  "ADMIN_PACKAGE_UNDO_CONFIRM_BUTTON": {
+    "type": "STRING",
+    "value": "Undo completion"
+  },
+  "ADMIN_PACKAGE_COMPLETED_TOAST": {
+    "type": "STRING",
+    "value": "Package marked completed"
+  },
+  "ADMIN_PACKAGE_UNDONE_TOAST": {
+    "type": "STRING",
+    "value": "Completion undone"
+  },
+  "ADMIN_PACKAGE_COMPLETE_REFUSED": {
+    "type": "STRING",
+    "value": "This package can't be changed now. Reload and check its status."
+  },
+  "ADMIN_OASIS_RETAKE_BUTTON": {
+    "type": "STRING",
+    "value": "Trigger re-take"
+  },
+  "ADMIN_OASIS_RETAKE_REQUESTED_BY": {
+    "type": "STRING",
+    "value": "Re-take requested by {name} · {date}"
+  },
+  "ADMIN_OASIS_RETAKE_REQUESTED": {
+    "type": "STRING",
+    "value": "Re-take requested · {date}"
+  },
+  "ADMIN_OASIS_RETAKE_TOAST": {
+    "type": "STRING",
+    "value": "Re-take requested. The patient sees it in the app."
+  },
+  "ADMIN_OASIS_RETAKE_NOT_SUBMITTED": {
+    "type": "STRING",
+    "value": "The patient hasn't submitted the assessment yet."
+  },
+  "ADMIN_RECORDS_TILE_BILLS": {
+    "type": "STRING",
+    "value": "Bills"
+  },
+  "ADMIN_RECORDS_CATEGORY_BILL_OPTION": {
+    "type": "STRING",
+    "value": "Bill"
+  },
+  "DIET_GAPS_TITLE": {
+    "type": "STRING",
+    "value": "Diet gaps · monthly"
+  },
+  "DIET_GAPS_SUBTITLE": {
+    "type": "STRING",
+    "value": "Active patients without a dietitian consult: how they logged their food over the last 30 days against the general guide for their sex. The period ends yesterday."
+  },
+  "DIET_GAPS_EMPTY": {
+    "type": "STRING",
+    "value": "No patients without a dietitian consult right now."
+  },
+  "DIET_GAPS_REVIEW_NOT_ELIGIBLE": {
+    "type": "STRING",
+    "value": "This patient isn't in Diet gaps: they aren't active, or they have had a dietitian consult."
   }
 }

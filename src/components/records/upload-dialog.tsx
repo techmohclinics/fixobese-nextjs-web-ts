@@ -35,6 +35,7 @@ type Errors = Partial<
 const CATEGORY_LABEL = {
   Prescriptions: "ADMIN_RECORDS_CATEGORY_PRESCRIPTION_OPTION",
   Reports: "ADMIN_RECORDS_CATEGORY_REPORT_OPTION",
+  Bills: "ADMIN_RECORDS_CATEGORY_BILL_OPTION",
 } as const;
 const extensionOf = (name: string) =>
   name.includes(".") ? name.split(".").pop()!.toLowerCase() : "";
@@ -394,4 +395,8 @@ export default function UploadDialog({
   );
 }
 
-const UPLOAD_CATEGORY_OPTIONS: UploadCategory[] = ["Prescriptions", "Reports"];
+const UPLOAD_CATEGORY_OPTIONS: UploadCategory[] = [
+  "Prescriptions",
+  "Reports",
+  "Bills",
+];

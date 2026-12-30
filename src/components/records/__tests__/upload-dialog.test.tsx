@@ -20,6 +20,10 @@ const options = {
   categories: [
     { category: "Prescriptions", types: ["Prescription"] },
     { category: "Reports", types: ["Lab report", "Other"] },
+    {
+      category: "Bills",
+      types: ["Consultation", "Lab tests bill", "Programme fee"],
+    },
   ],
   formats: ["heic", "jpg", "pdf", "png"],
   maxMb: 10,
@@ -57,6 +61,16 @@ describe("upload dialog (ADM-114)", () => {
         })
       ).violations.map((v) => v.id),
     ).toEqual([]);
+  });
+
+  it("TC-ADM-114-12 Bills is offered as a third category with its own types (decision 0127)", async () => {
+    await open();
+    await userEvent.selectOptions(
+      screen.getByLabelText(/What are you uploading/),
+      "Bills",
+    );
+    expect(screen.getByRole("option", { name: "Programme fee" })).toBeTruthy();
+    expect(screen.queryByRole("option", { name: "Lab report" })).toBeNull();
   });
 
   it("TC-ADM-114-02 only the chosen category's types are offered and the type clears on change", async () => {

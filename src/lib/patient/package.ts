@@ -38,6 +38,9 @@ const view = z.object({
     can_assign: z.boolean(),
     can_change_end_date: z.boolean(),
     can_set_trial: z.boolean(),
+    // Decision 0135: Admin / Support (`package.complete`) only.
+    can_complete: z.boolean().optional(),
+    can_undo: z.boolean().optional(),
   }),
   current: card.nullable(),
   history: z.array(card),
@@ -83,6 +86,10 @@ export type PackageView = {
     canAssign: boolean;
     canChangeEndDate: boolean;
     canSetTrial: boolean;
+    /** "Mark package completed": a package is open today and the caller holds `package.complete`. */
+    canComplete: boolean;
+    /** "Undo completion": the latest package is completed and no newer one exists. */
+    canUndo: boolean;
   };
   current: PackageCardData | null;
   history: PackageCardData[];
@@ -127,6 +134,8 @@ export const mapPackageView = (data: unknown): PackageView => {
       canAssign: d.actions.can_assign,
       canChangeEndDate: d.actions.can_change_end_date,
       canSetTrial: d.actions.can_set_trial,
+      canComplete: d.actions.can_complete ?? false,
+      canUndo: d.actions.can_undo ?? false,
     },
     current: d.current ? toCard(d.current) : null,
     history: d.history.map(toCard),

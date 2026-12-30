@@ -116,6 +116,8 @@ describe("packages routes (B16 to B18)", () => {
       canAssign: true,
       canChangeEndDate: false,
       canSetTrial: true,
+      canComplete: false,
+      canUndo: false,
     });
     expect(data.current).toMatchObject({
       name: "Weight Loss 3 Months",
@@ -396,6 +398,67 @@ describe("ERP 'Dietitian' rename and package completion (guide v6)", () => {
       service: "dietitian",
       reason: "completed",
       withDietitian: true,
+    });
+  });
+});
+
+describe("package completion routes (guide v6, decision 0135)", () => {
+  it("TC-ADM-031-41 complete and undo-completion send patient and expected_modified with the Idempotency-Key, refuse a call without a key or a modified token, and the actions map can_complete and can_undo", async () => {
+    const seen: Record<string, { body: unknown; key: string | null }> = {};
+    for (const ep of ["mark_package_completed", "undo_package_completion"])
+      server.use(
+        http.post(`${V1}portal.patient_packages.${ep}`, async ({ request }) => {
+          seen[ep] = {
+            body: await request.json(),
+            key: request.headers.get("Idempotency-Key"),
+          };
+          const v = view();
+          return HttpResponse.json({
+            data: {
+              ...v.data,
+              actions: {
+                ...v.data.actions,
+                can_complete: true,
+                can_undo: false,
+              },
+            },
+          });
+        }),
+      );
+    const call = (key: string | null, b: unknown) =>
+      new Request("https://p.test/x", {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          ...(key ? { "Idempotency-Key": key } : {}),
+        },
+        body: JSON.stringify(b),
+      });
+    const complete =
+      await import("@/app/api/patients/[id]/package/complete/route");
+    const undo =
+      await import("@/app/api/patients/[id]/package/undo-completion/route");
+    expect(
+      (await complete.POST(call(null, { expectedModified: "m" }), ctx)).status,
+    ).toBe(400);
+    expect((await complete.POST(call("k-1", {}), ctx)).status).toBe(422);
+    const res = await complete.POST(
+      call("k-1", { expectedModified: "m1" }),
+      ctx,
+    );
+    expect(res.status).toBe(200);
+    expect((await res.json()).data.actions).toMatchObject({
+      canComplete: true,
+      canUndo: false,
+    });
+    await undo.POST(call("k-2", { expectedModified: "m2" }), ctx);
+    expect(seen.mark_package_completed).toEqual({
+      body: { patient: "FXO-1", expected_modified: "m1" },
+      key: "k-1",
+    });
+    expect(seen.undo_package_completion).toEqual({
+      body: { patient: "FXO-1", expected_modified: "m2" },
+      key: "k-2",
     });
   });
 });

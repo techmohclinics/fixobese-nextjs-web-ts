@@ -501,6 +501,10 @@ describe("TC-SHR-012-11 only the three allowed mutations exist", () => {
         "/patients/[id]/package/assign/route.ts",
         "/patients/[id]/package/end-date/route.ts",
         "/patients/[id]/package/trial/route.ts",
+        "/patients/[id]/package/complete/route.ts",
+        "/patients/[id]/package/undo-completion/route.ts",
+        // Assessment: Trigger re-take (ADM-018).
+        "/patients/[id]/assessment/retake/route.ts",
         // Admin adds a walk-in patient (ADM-013).
         "/patients/route.ts",
       ].sort(),

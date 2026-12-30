@@ -14,6 +14,7 @@ export async function packageCall(
   http: "GET" | "POST",
   payload: Record<string, unknown>,
   map: (data: unknown) => unknown = mapPackageView,
+  idempotencyKey?: string,
 ) {
   try {
     const { data, finish } = await staffCall<unknown>(
@@ -24,7 +25,9 @@ export async function packageCall(
             http,
             query: payload as Record<string, string | number | undefined>,
           }
-        : undefined,
+        : idempotencyKey
+          ? { idempotencyKey }
+          : undefined,
     );
     const res = apiSuccess(map(data));
     res.headers.set("Cache-Control", "no-store");

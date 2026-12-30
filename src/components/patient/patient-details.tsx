@@ -65,6 +65,8 @@ type Props = {
   canManageApp?: boolean;
   /** Shows the admin card title and "Open & edit all 7 steps" (`assessment.edit`). */
   canEditAssessment?: boolean;
+  /** `assessment.request_retake`: "Trigger re-take" on the assessment card. */
+  canRequestRetake?: boolean;
   /** Shows Edit on the Personal details card (`patient.edit_demographics`). */
   canEditDemographics?: boolean;
   /** Weight, waist and height readings (`measurement.record`). */
@@ -114,6 +116,7 @@ export default function PatientDetails({
   canRecordLabs = false,
   canManageApp = false,
   canEditAssessment = false,
+  canRequestRetake = false,
   canEditDemographics = false,
   canRecordMeasurement = false,
   canViewWellbeing = false,
@@ -278,7 +281,9 @@ export default function PatientDetails({
       />
       {overview.assessment ? (
         <AssessmentCard
+          canRequestRetake={canRequestRetake}
           data={overview.assessment}
+          patientId={patientId}
           onOpenRecord={
             canEditAssessment
               ? () =>

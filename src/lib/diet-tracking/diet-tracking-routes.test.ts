@@ -196,4 +196,52 @@ describe("DIE-009 diet tracking routes", () => {
     )) as Response;
     expect(res.status).toBe(404);
   });
+
+  it("TC-DIE-009-14 Diet gaps: the summary calls gaps with paging only, the review calls gaps_review with the patient only, both mapped like Diet tracking", async () => {
+    let seenSummary = "";
+    let seenReview = "";
+    server.use(
+      http.get(`${V1}portal.diet_tracking.gaps`, ({ request }) => {
+        seenSummary = new URL(request.url).search;
+        return HttpResponse.json({
+          data: {
+            start: "2026-11-30",
+            end: "2026-12-29",
+            days: 30,
+            total: 1,
+            page: 1,
+            page_size: 20,
+            patients: [{ ...row, period_days: 30, target_calories: null }],
+          },
+        });
+      }),
+      http.get(`${V1}portal.diet_tracking.gaps_review`, ({ request }) => {
+        seenReview = new URL(request.url).search;
+        return HttpResponse.json({ data: { ...erpReview, days: 30 } });
+      }),
+    );
+    const summary = await import("@/app/api/diet-gaps/summary/route");
+    const review = await import("@/app/api/diet-gaps/review/route");
+    const res = (await summary.GET(
+      new Request("https://p.test/x?page=1&pageSize=20"),
+    )) as Response;
+    expect(res.status).toBe(200);
+    expect(res.headers.get("Cache-Control")).toBe("no-store");
+    expect(seenSummary).toContain("page_size=20");
+    expect(seenSummary).not.toContain("days=");
+    const body = (await res.json()).data;
+    expect(body.days).toBe(30);
+    expect(body.rows[0]).toMatchObject({
+      patientId: "FXO-0012",
+      targetCalories: null,
+    });
+    expect(
+      ((await review.GET(new Request("https://p.test/x"))) as Response).status,
+    ).toBe(422);
+    const r = (await review.GET(
+      new Request("https://p.test/x?patient=FXO-0012&days=7"),
+    )) as Response;
+    expect(r.status).toBe(200);
+    expect(seenReview).toBe("?patient=FXO-0012");
+  });
 });
