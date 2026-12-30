@@ -54,7 +54,7 @@ type Props = {
 
 const TILE_NAME: Record<TileService, PlainUiLabelKey> = {
   endocrinologist: "ADMIN_BOOK_TILE_ENDOCRINOLOGIST",
-  nutritionist: "ADMIN_BOOK_TILE_NUTRITIONIST",
+  dietitian: "ADMIN_BOOK_TILE_NUTRITIONIST",
   gym_trainer: "ADMIN_BOOK_TILE_TRAINER",
   endocrinologist_nutritionist: "ADMIN_BOOK_TILE_COMBINED",
 };
@@ -167,7 +167,7 @@ export default function BookAppointmentDialog({
     };
     try {
       const main = await fetchTypes(doctor.service ?? undefined);
-      const diet = wantDietitian ? await fetchTypes("nutritionist") : main;
+      const diet = wantDietitian ? await fetchTypes("dietitian") : main;
       setTypes({ main, diet });
     } catch {
       setTypesFailed(true);
@@ -209,7 +209,7 @@ export default function BookAppointmentDialog({
           ? doctor !== null
           : time !== null;
   const doctorService: BookService =
-    choice?.service === "nutritionist" ? "nutritionist" : "endocrinologist";
+    choice?.service === "dietitian" ? "dietitian" : "endocrinologist";
   const chosenTile =
     tiles?.tiles.find((x) => x.service === choice?.service) ?? null;
   const serviceName = choice ? t(TILE_NAME[choice.service]) : "";

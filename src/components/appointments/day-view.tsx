@@ -19,7 +19,7 @@ import Select from "@/components/ui/select";
 type Clinic = { id: string; name: string };
 const SERVICE_LABEL: Record<string, PlainUiLabelKey> = {
   endocrinologist: "COMMON_ROLE_ENDOCRINOLOGIST",
-  nutritionist: "ADMIN_APPOINTMENTS_SERVICE_NUTRITIONIST",
+  dietitian: "ADMIN_APPOINTMENTS_SERVICE_NUTRITIONIST",
   gym_trainer: "ADMIN_APPOINTMENTS_SERVICE_TRAINER",
   counselling: "ADMIN_APPOINTMENTS_SERVICE_COUNSELLING",
 };

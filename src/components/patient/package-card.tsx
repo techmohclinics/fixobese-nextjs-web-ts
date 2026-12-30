@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import useUiLabels from "@/hooks/use-ui-label";
+import { formatClinicDate } from "@/lib/patient/datetime";
 import { apiRequest } from "@/lib/api/client";
 import { errorToLabelKey } from "@/lib/errors/app-error";
 import {
@@ -96,9 +97,14 @@ export default function PackageCard({ patientId }: { patientId: string }) {
   };
 
   const endChip = (c: PackageCardData) =>
-    c.status === "Ended" ? (
+    c.status === "Completed" ? (
       <Badge variant="neutral">
-        {t("ADMIN_PROFILE_PACKAGE_ENDED_ON", { date: packageDay(c.endDate) })}
+        {c.completedAt
+          ? t("ADMIN_PROFILE_PACKAGE_COMPLETED_ON", {
+              date: formatClinicDate(c.completedAt),
+              name: c.completedByName ?? t("PATIENT_VALUE_NONE_LABEL"),
+            })
+          : t("ADMIN_PROFILE_PACKAGE_COMPLETED_BADGE")}
       </Badge>
     ) : c.status === "Not started" ? (
       <Badge variant="info">
@@ -106,6 +112,9 @@ export default function PackageCard({ patientId }: { patientId: string }) {
           date: packageDay(c.startDate),
         })}
       </Badge>
+    ) : c.endDate < view.today ? (
+      // The end date passing does not complete a package: it stays Active (decision 0135).
+      <Badge variant="warning">{t("ADMIN_PROFILE_PACKAGE_DATE_PASSED")}</Badge>
     ) : c.endsInDays === 0 ? (
       <Badge variant="warning">{t("ADMIN_PROFILE_PACKAGE_ENDS_TODAY")}</Badge>
     ) : c.endsInDays !== null ? (
@@ -118,10 +127,10 @@ export default function PackageCard({ patientId }: { patientId: string }) {
 
   const hasTrialRow =
     !!current &&
-    (current.nutritionistTrial ||
-      current.usage.some((u) => u.service === "nutritionist" && u.trial));
+    (current.dietitianTrial ||
+      current.usage.some((u) => u.service === "dietitian" && u.trial));
   const reason = current ? trialReasonKey(current.trialUnavailable) : null;
-  const trialOn = !!current?.nutritionistTrial;
+  const trialOn = !!current?.dietitianTrial;
   const trialEnabled = !!current && (trialOn || current.trialSelectable);
 
   return (

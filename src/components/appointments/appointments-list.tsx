@@ -1,5 +1,6 @@
 "use client";
 
+import { serviceKey } from "@/lib/service-key";
 import { useCallback, useRef, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import useUiLabels from "@/hooks/use-ui-label";
@@ -37,7 +38,7 @@ const TAB_LABEL: Record<ApptTab, PlainUiLabelKey> = {
 const SERVICE_LABEL: Record<ApptService, PlainUiLabelKey> = {
   all: "ADMIN_APPOINTMENTS_SERVICE_ALL",
   endocrinologist: "COMMON_ROLE_ENDOCRINOLOGIST",
-  nutritionist: "ADMIN_APPOINTMENTS_SERVICE_NUTRITIONIST",
+  dietitian: "ADMIN_APPOINTMENTS_SERVICE_NUTRITIONIST",
   gym_trainer: "ADMIN_APPOINTMENTS_SERVICE_TRAINER",
   counselling: "ADMIN_APPOINTMENTS_SERVICE_COUNSELLING",
 };
@@ -80,7 +81,8 @@ export default function AppointmentsList({ canBook }: { canBook: boolean }) {
   const tabParam = search.get("tab") as ApptTab | null;
   const tab: ApptTab =
     tabParam && APPT_TABS.includes(tabParam) ? tabParam : "upcoming";
-  const serviceParam = search.get("service") as ApptService | null;
+  // A saved link may still say "nutritionist".
+  const serviceParam = serviceKey(search.get("service")) as ApptService | null;
   const service: ApptService =
     serviceParam && APPT_SERVICES.includes(serviceParam) ? serviceParam : "all";
 

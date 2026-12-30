@@ -16,19 +16,20 @@ import type { PlainUiLabelKey } from "@/types";
 
 const NAME: Record<TileService, PlainUiLabelKey> = {
   endocrinologist: "ADMIN_BOOK_TILE_ENDOCRINOLOGIST",
-  nutritionist: "ADMIN_BOOK_TILE_NUTRITIONIST",
+  dietitian: "ADMIN_BOOK_TILE_NUTRITIONIST",
   gym_trainer: "ADMIN_BOOK_TILE_TRAINER",
   endocrinologist_nutritionist: "ADMIN_BOOK_TILE_COMBINED",
 };
 const REASON: Record<TileReason, PlainUiLabelKey> = {
   ended: "ADMIN_BOOK_PACKAGE_ENDED_HELPER",
+  completed: "ADMIN_BOOK_PACKAGE_COMPLETED_HELPER",
   not_included: "ADMIN_BOOK_TILE_NOT_INCLUDED",
   no_visits: "ADMIN_BOOK_TILE_NO_VISITS",
 };
 
 export type ServiceChoice = {
   service: TileService;
-  /** The visit is booked with the dietitian right after the doctor (`nutritionist_type` in step 3). */
+  /** The visit is booked with the dietitian right after the doctor (`dietitian_type` in step 3). */
   withDietitian: boolean;
 };
 
@@ -130,7 +131,13 @@ export default function BookStepService({
           const on = value?.service === x.service;
           const sub = subtitle(x);
           const why = !x.enabled
-            ? t(tiles.ended ? REASON.ended : REASON[x.reason ?? "no_visits"])
+            ? t(
+                x.reason === "completed"
+                  ? REASON.completed
+                  : tiles.ended
+                    ? REASON.ended
+                    : REASON[x.reason ?? "no_visits"],
+              )
             : null;
           return (
             <button

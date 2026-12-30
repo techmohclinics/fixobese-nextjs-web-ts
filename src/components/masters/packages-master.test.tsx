@@ -34,8 +34,8 @@ const pkg = (over: object = {}) => ({
       freeTrials: 1,
     },
     {
-      service: "nutritionist",
-      label: "Nutritionist",
+      service: "dietitian",
+      label: "Dietitian",
       sessions: 4,
       freeTrials: 0,
     },
@@ -49,12 +49,12 @@ const options = {
     {
       id: "T1",
       name: "Fixobese Surat",
-      services: ["endocrinologist", "nutritionist"],
+      services: ["endocrinologist", "dietitian"],
     },
     {
       id: "T2",
       name: "Fixobese Pune",
-      services: ["endocrinologist", "nutritionist", "gym_trainer"],
+      services: ["endocrinologist", "dietitian", "gym_trainer"],
     },
   ],
   services: [],
@@ -90,7 +90,7 @@ describe("ADM-076 packages list", () => {
     expect(row).toHaveTextContent("Fixobese Surat · +2 other clinics");
     expect(row).toHaveTextContent("3 months");
     expect(row).toHaveTextContent("Endocrinologist × 2 · 1 free trial");
-    expect(row).toHaveTextContent("Nutritionist × 4");
+    expect(row).toHaveTextContent("Dietitian × 4");
     expect(row).toHaveTextContent("Active");
   });
 
@@ -212,7 +212,7 @@ describe("ADM-077 package builder", () => {
       active: true,
       services: [
         { service: "endocrinologist", sessions: 4, freeTrials: 0 },
-        { service: "nutritionist", sessions: 0, freeTrials: 0 },
+        { service: "dietitian", sessions: 0, freeTrials: 0 },
         { service: "gym_trainer", sessions: 0, freeTrials: 0 },
       ],
     });

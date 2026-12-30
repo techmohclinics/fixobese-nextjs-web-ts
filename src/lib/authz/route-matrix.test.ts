@@ -236,7 +236,7 @@ const OVERRIDES: Record<string, Override> = {
       name: "Gold",
       months: 3,
       clinics: ["T1"],
-      services: [{ service: "nutritionist", sessions: 4, freeTrials: 1 }],
+      services: [{ service: "dietitian", sessions: 4, freeTrials: 1 }],
       active: true,
     },
   },
@@ -403,11 +403,11 @@ const OVERRIDES: Record<string, Override> = {
   "GET /api/foods/search": { q: "q=poha&page=1" },
   "GET /api/diet-tracking/review": { q: "patient=FXO-1&days=15" },
   "GET /api/diet-tracking/summary": { q: "days=15&page=1&pageSize=20" },
-  "GET /api/scheduling/appointment-types": { q: "service=nutritionist" },
+  "GET /api/scheduling/appointment-types": { q: "service=dietitian" },
   "GET /api/scheduling/free-days": { q: SCHED_Q },
   "GET /api/scheduling/free-slots": { q: `${SCHED_Q}&day=2026-12-21` },
-  "GET /api/scheduling/nutritionist-after": {
-    q: `${SCHED_Q}&nutritionistType=DIET&startsAt=${SLOT}`,
+  "GET /api/scheduling/dietitian-after": {
+    q: `${SCHED_Q}&dietitianType=DIET&startsAt=${SLOT}`,
   },
   "GET /api/scheduling/practitioners": {
     q: "clinic=T1&service=endocrinologist",

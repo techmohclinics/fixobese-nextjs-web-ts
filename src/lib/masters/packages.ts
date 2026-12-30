@@ -1,8 +1,9 @@
 import { z } from "zod";
+import { serviceKey } from "@/lib/service-key";
 
 export const PACKAGE_SERVICES = [
   "endocrinologist",
-  "nutritionist",
+  "dietitian",
   "gym_trainer",
 ] as const;
 export type PackageService = (typeof PACKAGE_SERVICES)[number];
@@ -69,7 +70,7 @@ const mapOne = (p: z.infer<typeof packageSchema>): PackageRow => ({
   clinics: p.clinics,
   otherClinics: p.other_clinics,
   services: p.services.map((s) => ({
-    service: s.service,
+    service: serviceKey(s.service),
     label: s.label,
     sessions: s.sessions,
     freeTrials: s.free_trials,
@@ -85,8 +86,16 @@ export const mapPackages = (data: unknown): PackageRow[] =>
     .packages.map(mapOne);
 export const mapPackage = (data: unknown): PackageRow =>
   mapOne(packageSchema.parse(data));
-export const mapPackageOptions = (data: unknown): PackageOptions =>
-  optionsSchema.parse(data);
+export const mapPackageOptions = (data: unknown): PackageOptions => {
+  const o = optionsSchema.parse(data);
+  return {
+    clinics: o.clinics.map((c) => ({
+      ...c,
+      services: c.services.map(serviceKey),
+    })),
+    services: o.services.map((s) => ({ ...s, service: serviceKey(s.service) })),
+  };
+};
 
 export const packageInput = z.object({
   id: z.string().min(1).max(140).nullish(),

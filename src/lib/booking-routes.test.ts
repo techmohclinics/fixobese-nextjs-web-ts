@@ -71,7 +71,7 @@ describe("ADM-059 to ADM-063 booking routes", () => {
       }),
     );
     const { POST } = await import("@/app/api/scheduling/book/route");
-    const res = await POST(post({ ...BOOK, nutritionistType: "DIET" }, "k-1"));
+    const res = await POST(post({ ...BOOK, dietitianType: "DIET" }, "k-1"));
     expect(res.status).toBe(200);
     expect(key).toBe("k-1");
     expect(sent).toMatchObject({
@@ -81,7 +81,7 @@ describe("ADM-059 to ADM-063 booking routes", () => {
       appointment_type: "FIRST",
       mode: "in_person",
       starts_at: BOOK.startsAt,
-      nutritionist_type: "DIET",
+      dietitian_type: "DIET",
     });
     const { data } = await res.json();
     expect(data).toMatchObject({
@@ -164,37 +164,74 @@ describe("ADM-059 to ADM-063 booking routes", () => {
       ),
     );
     expect(
-      (await GET(new Request("http://x/a?clinic=T1&service=nutritionist")))
-        .status,
+      (await GET(new Request("http://x/a?clinic=T1&service=dietitian"))).status,
     ).toBeGreaterThanOrEqual(400);
   });
 
   it("TC-ADM-062-04 the dietitian preview passes the types and time and maps a null dietitian", async () => {
     let asked = "";
     server.use(
-      http.get(`${V1}scheduling.nutritionist_after`, ({ request }) => {
+      http.get(`${V1}scheduling.dietitian_after`, ({ request }) => {
         asked = new URL(request.url).search;
         return HttpResponse.json({
-          data: { nutritionist: null, starts_at: null },
+          data: { dietitian: null, nutritionist: null, starts_at: null },
         });
       }),
     );
-    const { GET } =
-      await import("@/app/api/scheduling/nutritionist-after/route");
+    const { GET } = await import("@/app/api/scheduling/dietitian-after/route");
     const q = new URLSearchParams({
       clinic: "T1",
       practitioner: "DR-1",
       type: "FIRST",
-      nutritionistType: "DIET",
+      dietitianType: "DIET",
       mode: "online",
       startsAt: BOOK.startsAt,
     });
     const res = await GET(new Request(`http://x/a?${q}`));
     expect(res.status).toBe(200);
-    expect(asked).toContain("nutritionist_type=DIET");
+    expect(asked).toContain("dietitian_type=DIET");
     expect(asked).toContain("appointment_type=FIRST");
     expect((await res.json()).data).toEqual({ name: null, startsAt: null });
     expect((await GET(new Request("http://x/a?clinic=T1"))).status).toBe(422);
+  });
+
+  it("TC-ADM-062-05 the preview names the dietitian from dietitian, or from nutritionist while the ERP still sends only that", async () => {
+    const q = new URLSearchParams({
+      clinic: "T1",
+      practitioner: "DR-1",
+      type: "FIRST",
+      dietitianType: "DIET",
+      mode: "online",
+      startsAt: BOOK.startsAt,
+    });
+    const { GET } = await import("@/app/api/scheduling/dietitian-after/route");
+    server.use(
+      http.get(`${V1}scheduling.dietitian_after`, () =>
+        HttpResponse.json({
+          data: {
+            dietitian: { id: "D1", name: "Hetal" },
+            nutritionist: { id: "D1", name: "Hetal" },
+            starts_at: "2026-12-21T05:00:00.000Z",
+          },
+        }),
+      ),
+    );
+    expect(
+      (await (await GET(new Request(`http://x/a?${q}`))).json()).data.name,
+    ).toBe("Hetal");
+    server.use(
+      http.get(`${V1}scheduling.dietitian_after`, () =>
+        HttpResponse.json({
+          data: {
+            nutritionist: { id: "D2", name: "Asha" },
+            starts_at: "2026-12-21T05:00:00.000Z",
+          },
+        }),
+      ),
+    );
+    expect(
+      (await (await GET(new Request(`http://x/a?${q}`))).json()).data.name,
+    ).toBe("Asha");
   });
 });
 
@@ -238,8 +275,8 @@ describe("guide v5 W1 booking lists", () => {
     expect(asked).toContain("patient=FXO-1");
 
     const t = await import("@/app/api/scheduling/appointment-types/route");
-    const res = await t.GET(new Request("http://x/a?service=nutritionist"));
-    expect(askedTypes).toContain("service=nutritionist");
+    const res = await t.GET(new Request("http://x/a?service=dietitian"));
+    expect(askedTypes).toContain("service=dietitian");
     expect((await res.json()).data.appointmentTypes).toEqual([
       {
         id: "FIRST",

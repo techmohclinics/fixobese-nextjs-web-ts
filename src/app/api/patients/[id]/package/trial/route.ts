@@ -5,7 +5,7 @@ import { packageCall, validId } from "@/lib/patient/package-route";
 const body = z.object({ selected: z.boolean() });
 
 /**
- * POST /api/patients/<id>/package/trial (`portal.patient_packages.set_nutritionist_trial`,
+ * POST /api/patients/<id>/package/trial (`portal.patient_packages.set_dietitian_trial`,
  * `package.nutritionist_trial`): select or take back the dietitian trial. The request carries
  * the wanted state, so a repeat is harmless.
  */
@@ -17,7 +17,7 @@ export async function POST(
   if (!validId(id)) return apiFailure("not_found", 404);
   const parsed = body.safeParse(await request.json().catch(() => null));
   if (!parsed.success) return apiFailure("validation_error", 422);
-  return packageCall("portal.patient_packages.set_nutritionist_trial", "POST", {
+  return packageCall("portal.patient_packages.set_dietitian_trial", "POST", {
     patient: id,
     selected: parsed.data.selected,
   });

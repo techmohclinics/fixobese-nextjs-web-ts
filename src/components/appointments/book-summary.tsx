@@ -65,7 +65,7 @@ export function BookSummary({
             mode: time.mode,
             startsAt: time.startsAt,
             ...(time.dietitianTypeId
-              ? { nutritionistType: time.dietitianTypeId }
+              ? { dietitianType: time.dietitianTypeId }
               : {}),
           },
         },

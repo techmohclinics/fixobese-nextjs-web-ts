@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { serviceKey } from "@/lib/service-key";
 
 const usage = z.object({
   service: z.string(),
@@ -16,7 +17,11 @@ const card = z.object({
   end_date: z.string(),
   status: z.string(),
   ends_in_days: z.number().nullable(),
-  nutritionist_trial: z.boolean(),
+  // `dietitian_trial` is the new name; `nutritionist_trial` is sent beside it for one release.
+  dietitian_trial: z.boolean().optional(),
+  nutritionist_trial: z.boolean().optional(),
+  completed_at: z.string().nullish(),
+  completed_by_name: z.string().nullish(),
   trial_selectable: z.boolean(),
   trial_unavailable: z.string().nullable(),
   modified: z.string(),
@@ -39,8 +44,9 @@ const view = z.object({
   offered: z.array(offered),
 });
 
-export type PackageStatus = "Not started" | "Running" | "Ended";
-export type PackageService = "endocrinologist" | "nutritionist" | "gym_trainer";
+/** Decision 0135: a package stays Active until it is marked completed or a newer one starts. */
+export type PackageStatus = "Not started" | "Active" | "Completed";
+export type PackageService = "endocrinologist" | "dietitian" | "gym_trainer";
 export type PackageUsage = {
   service: PackageService | string;
   trial: boolean;
@@ -59,7 +65,10 @@ export type PackageCardData = {
   status: PackageStatus;
   /** Set only while Running; 0 on the last day. */
   endsInDays: number | null;
-  nutritionistTrial: boolean;
+  dietitianTrial: boolean;
+  /** UTC ISO; set once the package is Completed. */
+  completedAt: string | null;
+  completedByName: string | null;
   trialSelectable: boolean;
   /** The ERP's reason the trial can't be switched on; mapped to our own words in the card. */
   trialUnavailable: string | null;
@@ -80,7 +89,14 @@ export type PackageView = {
   offered: { id: string; name: string; months: number }[];
 };
 
-const STATUS: PackageStatus[] = ["Not started", "Running", "Ended"];
+// "Running" and "Ended" are the names before decision 0135.
+const STATUS: Record<string, PackageStatus> = {
+  "Not started": "Not started",
+  Active: "Active",
+  Running: "Active",
+  Completed: "Completed",
+  Ended: "Completed",
+};
 const toCard = (c: z.infer<typeof card>): PackageCardData => ({
   id: c.id,
   packageId: c.package,
@@ -88,14 +104,18 @@ const toCard = (c: z.infer<typeof card>): PackageCardData => ({
   months: c.months,
   startDate: c.start_date,
   endDate: c.end_date,
-  status: STATUS.find((s) => s === c.status) ?? "Running",
+  status: STATUS[c.status] ?? "Active",
   endsInDays: c.ends_in_days,
-  nutritionistTrial: c.nutritionist_trial,
+  dietitianTrial: c.dietitian_trial ?? c.nutritionist_trial ?? false,
+  completedAt: c.completed_at ?? null,
+  completedByName: c.completed_by_name ?? null,
   trialSelectable: c.trial_selectable,
   trialUnavailable: c.trial_unavailable,
   modified: c.modified,
   // A row with nothing included is never listed (it could only show "0 of 0").
-  usage: c.usage.filter((u) => u.included > 0),
+  usage: c.usage
+    .filter((u) => u.included > 0)
+    .map((u) => ({ ...u, service: serviceKey(u.service) })),
 });
 
 /** `portal.patient_packages.*`: the refreshed card, the history and what may be assigned. */
@@ -125,7 +145,7 @@ export const mapEndDate = (data: unknown): string =>
 export const usageLabelKey = (u: Pick<PackageUsage, "service" | "trial">) =>
   u.service === "endocrinologist"
     ? ("ADMIN_PROFILE_PACKAGE_USAGE_ENDO" as const)
-    : u.service === "nutritionist"
+    : u.service === "dietitian"
       ? u.trial
         ? ("ADMIN_PROFILE_PACKAGE_USAGE_DIETITIAN_TRIAL" as const)
         : ("ADMIN_PROFILE_PACKAGE_USAGE_DIETITIAN" as const)
@@ -137,7 +157,7 @@ export const usageLabelKey = (u: Pick<PackageUsage, "service" | "trial">) =>
 export const trialReasonKey = (reason: string | null) =>
   !reason
     ? null
-    : /ended/i.test(reason)
+    : /ended|completed/i.test(reason)
       ? ("ADMIN_PACKAGE_TRIAL_REASON_ENDED" as const)
       : /already used/i.test(reason)
         ? ("ADMIN_PACKAGE_TRIAL_REASON_USED" as const)

@@ -152,7 +152,7 @@ const fakeErp = () =>
       const b = (await request.json()) as {
         mode: string;
         starts_at: string;
-        nutritionist_type?: string;
+        dietitian_type?: string;
       };
       const online = b.mode === "online";
       const n = visits.length;
@@ -170,7 +170,7 @@ const fakeErp = () =>
       log(doc, "Booked", null as never, b.starts_at);
       visits.push(doc);
       let paired: unknown = null;
-      if (b.nutritionist_type) {
+      if (b.dietitian_type) {
         const d: Visit = {
           ...doc,
           appointment: `APT-${n + 2}`,
@@ -398,7 +398,7 @@ describe("ADM-098 call-back to counselling, booking, change and outcome", () => 
           appointmentType: "FIRST",
           mode: "online",
           startsAt: T_DOC,
-          nutritionistType: "DIET",
+          dietitianType: "DIET",
         }),
       ),
     );

@@ -1931,7 +1931,7 @@ export const UI_LABEL = {
   ADMIN_PATIENT_PACKAGE_END_LABEL: "End date",
   ADMIN_PATIENT_PACKAGE_END_HELPER: "Calculated from the package length.",
   ADMIN_PATIENT_PACKAGE_REPLACE_NOTE:
-    "This patient already has {package} until {date}. The new package replaces it from its start date.",
+    "This patient already has {package} until {date}. The new package completes it from its start date.",
   ADMIN_PATIENT_PACKAGE_PACKAGE_REQUIRED: "Choose a package.",
   ADMIN_PATIENT_PACKAGE_PACKAGE_ERROR:
     "Choose an active package of the patient's clinic.",
@@ -3258,6 +3258,11 @@ export const UI_LABEL = {
   ENDO_PAST_PLANS_COL_COMPLETION: "Completion",
   ENDO_PAST_PLANS_COL_ACTION: "Action",
   ENDO_PAST_PLANS_EMPTY: "No past plans yet.",
+  ADMIN_BOOK_PACKAGE_COMPLETED_HELPER: "The package is completed — assign a new package first",
+  ADMIN_PROFILE_PACKAGE_COMPLETED_ON: "Marked completed on {date} by {name}",
+  ADMIN_PROFILE_PACKAGE_COMPLETED_BADGE: "Completed",
+  ADMIN_PROFILE_PACKAGE_DATE_PASSED: "Date passed",
+  ADMIN_SCHED_ERROR_PACKAGE_COMPLETED: "The package is completed. Assign a new package first.",
 } as const;
 
 export type UiLabelKey = keyof typeof UI_LABEL;

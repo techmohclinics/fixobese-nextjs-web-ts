@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import useUiLabels from "@/hooks/use-ui-label";
 import { apiRequest } from "@/lib/api/client";
 import { clockTime, type FreeDays, type FreeSlots } from "@/lib/appointments";
-import type { NutritionistAfter, Practitioner } from "@/lib/booking";
+import type { DietitianAfter, Practitioner } from "@/lib/booking";
 import type { AppointmentType } from "@/lib/package-tiles";
 import { cn } from "@/lib/utils";
 import LabelButton from "@/components/ui/label-button";
@@ -155,12 +155,12 @@ export default function BookStepTime({
     let live = true;
     const go = setTimeout(() => {
       setPaired({ state: "loading" });
-      apiRequest<NutritionistAfter>("/api/scheduling/nutritionist-after", {
+      apiRequest<DietitianAfter>("/api/scheduling/dietitian-after", {
         params: {
           clinic: clinicId,
           practitioner: practitioner.id,
           type: typeId,
-          nutritionistType: dietTypeId,
+          dietitianType: dietTypeId,
           mode,
           startsAt,
         },

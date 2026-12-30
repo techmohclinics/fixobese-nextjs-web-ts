@@ -206,15 +206,37 @@ describe("ADM-031 package card", () => {
     expect(await screen.findByText("No package assigned.")).toBeVisible();
   });
 
-  it("TC-ADM-031-12 the chips: Ends today, Ended on, Starts on", async () => {
+  it("TC-ADM-031-12 the chips: Ends today, Marked completed on, Date passed, Starts on", async () => {
     serve(erp({}, card({ ends_in_days: 0 })));
     const first = show();
     expect(await screen.findByText("Ends today")).toBeVisible();
     first.unmount();
-    serve(erp({}, card({ status: "Ended", ends_in_days: null })));
+    serve(
+      erp(
+        {},
+        card({
+          status: "Completed",
+          ends_in_days: null,
+          completed_at: "2027-02-10T05:30:00.000Z",
+          completed_by_name: "Meera Shah",
+        }),
+      ),
+    );
     const second = show();
-    expect(await screen.findByText("Ended on 28 Feb 2027")).toBeVisible();
+    expect(
+      await screen.findByText("Marked completed on 10 Feb by Meera Shah"),
+    ).toBeVisible();
     second.unmount();
+    // The end date passing does not complete a package.
+    serve(
+      erp(
+        {},
+        card({ status: "Active", ends_in_days: 0, end_date: "2026-12-10" }),
+      ),
+    );
+    const passed = show();
+    expect(await screen.findByText("Date passed")).toBeVisible();
+    passed.unmount();
     serve(
       erp(
         {},

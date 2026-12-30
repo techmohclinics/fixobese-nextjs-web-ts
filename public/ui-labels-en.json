@@ -7045,7 +7045,7 @@
   },
   "ADMIN_PATIENT_PACKAGE_REPLACE_NOTE": {
     "type": "STRING",
-    "value": "This patient already has {package} until {date}. The new package replaces it from its start date."
+    "value": "This patient already has {package} until {date}. The new package completes it from its start date."
   },
   "ADMIN_PATIENT_PACKAGE_PACKAGE_REQUIRED": {
     "type": "STRING",
@@ -12218,5 +12218,25 @@
   "ENDO_PAST_PLANS_EMPTY": {
     "type": "STRING",
     "value": "No past plans yet."
+  },
+  "ADMIN_BOOK_PACKAGE_COMPLETED_HELPER": {
+    "type": "STRING",
+    "value": "The package is completed — assign a new package first"
+  },
+  "ADMIN_PROFILE_PACKAGE_COMPLETED_ON": {
+    "type": "STRING",
+    "value": "Marked completed on {date} by {name}"
+  },
+  "ADMIN_PROFILE_PACKAGE_COMPLETED_BADGE": {
+    "type": "STRING",
+    "value": "Completed"
+  },
+  "ADMIN_PROFILE_PACKAGE_DATE_PASSED": {
+    "type": "STRING",
+    "value": "Date passed"
+  },
+  "ADMIN_SCHED_ERROR_PACKAGE_COMPLETED": {
+    "type": "STRING",
+    "value": "The package is completed. Assign a new package first."
   }
 }

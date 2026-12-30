@@ -14,7 +14,7 @@ const body = z.object({
   /** Exactly as `free_slots` gave it (UTC, `Z`). */
   startsAt: z.string().datetime(),
   /** The dietitian's appointment type: books the dietitian right after an endocrinologist. */
-  nutritionistType: id.optional(),
+  dietitianType: id.optional(),
 });
 
 /**
@@ -37,9 +37,7 @@ export async function POST(request: Request) {
         appointment_type: b.appointmentType,
         mode: b.mode,
         starts_at: b.startsAt,
-        ...(b.nutritionistType
-          ? { nutritionist_type: b.nutritionistType }
-          : {}),
+        ...(b.dietitianType ? { dietitian_type: b.dietitianType } : {}),
       },
       { idempotencyKey: key },
     );

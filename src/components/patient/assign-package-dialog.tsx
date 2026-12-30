@@ -55,7 +55,7 @@ export default function AssignPackageDialog({
     };
   }, [base, packageId, start]);
 
-  const running = view.current && view.current.status !== "Ended";
+  const running = view.current && view.current.status === "Active";
   const missingPackage = tried && !packageId;
   const missingStart = tried && !start;
 

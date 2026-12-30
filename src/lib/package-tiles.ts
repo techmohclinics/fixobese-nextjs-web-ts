@@ -1,15 +1,19 @@
 import { z } from "zod";
+import { serviceKey } from "@/lib/service-key";
 
 export const TILE_SERVICES = [
   "endocrinologist",
-  "nutritionist",
+  "dietitian",
   "gym_trainer",
   "endocrinologist_nutritionist",
 ] as const;
 export type TileService = (typeof TILE_SERVICES)[number];
 
 const tile = z.object({
-  service: z.enum(TILE_SERVICES),
+  service: z.preprocess(
+    (v) => (typeof v === "string" ? serviceKey(v) : v),
+    z.enum(TILE_SERVICES),
+  ),
   included: z.boolean().nullable(),
   left: z.number().nullable(),
   total: z.number().nullable(),
@@ -17,7 +21,9 @@ const tile = z.object({
   enabled: z.boolean(),
   reason: z.string().nullable(),
   action: z.string(),
-  with_nutritionist: z.boolean(),
+  // `with_dietitian` is the new name; `with_nutritionist` is sent beside it for one release.
+  with_dietitian: z.boolean().optional(),
+  with_nutritionist: z.boolean().optional(),
 });
 const answer = z.object({
   package: z
@@ -41,7 +47,7 @@ const answer = z.object({
     .default([]),
 });
 
-export type TileReason = "ended" | "not_included" | "no_visits";
+export type TileReason = "ended" | "completed" | "not_included" | "no_visits";
 export type PackageTile = {
   service: TileService;
   /** Counts the ERP gives for "what a booking would use now"; null with no package. */
@@ -72,11 +78,13 @@ export type PackageTiles = {
 const reasonOf = (text: string | null): TileReason | null =>
   !text
     ? null
-    : /ended/i.test(text)
-      ? "ended"
-      : /not in this package/i.test(text)
-        ? "not_included"
-        : "no_visits";
+    : /completed/i.test(text)
+      ? "completed"
+      : /ended/i.test(text)
+        ? "ended"
+        : /not in this package/i.test(text)
+          ? "not_included"
+          : "no_visits";
 
 /** `portal.scheduling.package_tiles`: a forecast only; `book` still decides (NO_VISITS_LEFT, PAIR_REQUIRED). */
 export const mapPackageTiles = (data: unknown): PackageTiles => {
@@ -92,7 +100,7 @@ export const mapPackageTiles = (data: unknown): PackageTiles => {
       enabled: t.enabled,
       reason: reasonOf(t.reason),
       opensTrainers: t.action === "open_gym_coaches",
-      withDietitian: t.with_nutritionist,
+      withDietitian: t.with_dietitian ?? t.with_nutritionist ?? false,
     })),
     appointmentTypes: d.appointment_types.map((a) => ({
       id: a.id,

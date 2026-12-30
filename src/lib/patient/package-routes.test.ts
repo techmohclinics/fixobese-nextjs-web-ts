@@ -121,7 +121,7 @@ describe("packages routes (B16 to B18)", () => {
       name: "Weight Loss 3 Months",
       endDate: "2027-02-28",
       endsInDays: 74,
-      status: "Running",
+      status: "Active",
       modified: "2026-12-01T10:42:40.118203",
     });
     expect(
@@ -131,7 +131,7 @@ describe("packages routes (B16 to B18)", () => {
       ]),
     ).toEqual([
       ["endocrinologist", false],
-      ["nutritionist", true],
+      ["dietitian", true],
     ]);
     expect(data.offered).toEqual([
       { id: "FXP-3", name: "Weight Loss 3 Months", months: 3 },
@@ -292,7 +292,7 @@ describe("packages routes (B16 to B18)", () => {
     let sent: Record<string, unknown> = {};
     server.use(
       http.post(
-        `${V1}portal.patient_packages.set_nutritionist_trial`,
+        `${V1}portal.patient_packages.set_dietitian_trial`,
         async ({ request }) => {
           sent = (await request.json()) as Record<string, unknown>;
           return HttpResponse.json(view());
@@ -304,6 +304,99 @@ describe("packages routes (B16 to B18)", () => {
     expect((await POST(post({ selected: true }), ctx)).status).toBe(200);
     expect(sent).toEqual({ patient: "FXO-1", selected: true });
     expect((await POST(post({ selected: "yes" }), ctx)).status).toBe(422);
+  });
+});
+
+describe("ERP 'Dietitian' rename and package completion (guide v6)", () => {
+  it("TC-ADM-031-40 the card reads the new names (dietitian_trial, status Active or Completed with who and when) and still reads the old ones; the old service key becomes dietitian", async () => {
+    const answer = (c: object) =>
+      server.use(
+        http.get(`${V1}portal.patient_packages.patient_package`, () =>
+          HttpResponse.json(view({ current: c })),
+        ),
+      );
+    const { GET } = await import("@/app/api/patients/[id]/package/route");
+    const read = async () =>
+      (await (await GET(new Request("https://p.test/x"), ctx)).json()).data
+        .current;
+    const { nutritionist_trial: _drop, ...rest } = card;
+    void _drop;
+    answer({ ...rest, status: "Active", dietitian_trial: true });
+    expect(await read()).toMatchObject({
+      status: "Active",
+      dietitianTrial: true,
+    });
+    answer({
+      ...rest,
+      status: "Completed",
+      ends_in_days: null,
+      completed_at: "2027-02-10T05:30:00.000Z",
+      completed_by_name: "Meera Shah",
+      dietitian_trial: false,
+      nutritionist_trial: true,
+    });
+    const done = await read();
+    expect(done).toMatchObject({
+      status: "Completed",
+      completedAt: "2027-02-10T05:30:00.000Z",
+      completedByName: "Meera Shah",
+      dietitianTrial: false,
+    });
+    expect(done.usage.map((u: { service: string }) => u.service)).toEqual([
+      "endocrinologist",
+      "dietitian",
+    ]);
+    // The names before decision 0135 are still understood.
+    answer({ ...card, status: "Ended" });
+    expect((await read()).status).toBe("Completed");
+    answer({ ...card, status: "Running" });
+    expect((await read()).status).toBe("Active");
+  });
+
+  it("TC-ADM-058-12 tiles read with_dietitian (and with_nutritionist when it is the only one); the dietitian tile arrives under either service key; a completed package is its own reason", async () => {
+    const tile = (service: string, over: object = {}) => ({
+      service,
+      label: service,
+      included: true,
+      left: 1,
+      total: 1,
+      trial: false,
+      subtitle: null,
+      enabled: true,
+      reason: null,
+      action: "book",
+      ...over,
+    });
+    server.use(
+      http.get(`${V1}portal.scheduling.package_tiles`, () =>
+        HttpResponse.json({
+          data: {
+            package: { name: "Gold", state: "running", ended: false },
+            tiles: [
+              tile("endocrinologist", { with_dietitian: true }),
+              tile("nutritionist", {
+                enabled: false,
+                reason: "Package completed — assign a new package first",
+                with_nutritionist: true,
+              }),
+            ],
+          },
+        }),
+      ),
+    );
+    const { GET } = await import("@/app/api/appointments/package-tiles/route");
+    const { data } = await (
+      await GET(new Request("https://p.test/x?patient=FXO-1"))
+    ).json();
+    expect(data.tiles[0]).toMatchObject({
+      service: "endocrinologist",
+      withDietitian: true,
+    });
+    expect(data.tiles[1]).toMatchObject({
+      service: "dietitian",
+      reason: "completed",
+      withDietitian: true,
+    });
   });
 });
 

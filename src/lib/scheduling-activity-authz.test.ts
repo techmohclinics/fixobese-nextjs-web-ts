@@ -203,13 +203,13 @@ const ROWS: Row[] = [
       ),
   },
   {
-    route: "scheduling/nutritionist-after",
+    route: "scheduling/dietitian-after",
     method: "GET",
-    erp: "portal.scheduling.nutritionist_after",
+    erp: "portal.scheduling.dietitian_after",
     scoped: true,
     req: () =>
       get(
-        "?clinic=T1&practitioner=DR-1&type=FIRST&nutritionistType=DIET&mode=online&startsAt=2026-12-21T04:30:00.000Z",
+        "?clinic=T1&practitioner=DR-1&type=FIRST&dietitianType=DIET&mode=online&startsAt=2026-12-21T04:30:00.000Z",
       ),
   },
   {
@@ -217,7 +217,7 @@ const ROWS: Row[] = [
     method: "GET",
     erp: "portal.scheduling.appointment_types",
     scoped: false,
-    req: () => get("?service=nutritionist"),
+    req: () => get("?service=dietitian"),
   },
   {
     route: "scheduling/practitioners",

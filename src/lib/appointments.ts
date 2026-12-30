@@ -1,11 +1,12 @@
 import { z } from "zod";
+import { serviceKey } from "@/lib/service-key";
 
 export const APPT_TABS = ["upcoming", "today", "past", "cancelled"] as const;
 export type ApptTab = (typeof APPT_TABS)[number];
 export const APPT_SERVICES = [
   "all",
   "endocrinologist",
-  "nutritionist",
+  "dietitian",
   "gym_trainer",
   "counselling",
 ] as const;
@@ -105,7 +106,7 @@ export const mapAppointments = (data: unknown): ApptList => {
     rows: d.rows.map((r) => ({
       id: r.appointment,
       patient: r.patient,
-      service: r.practitioner.service ?? null,
+      service: serviceKey(r.practitioner.service ?? null),
       practitionerName: r.practitioner.name ?? r.practitioner.id,
       startsAt: r.starts_at,
       minutes: r.minutes,
@@ -122,7 +123,7 @@ export const mapAppointments = (data: unknown): ApptList => {
       status: r.status,
       canChange: r.patient_can_change,
       sameVisit: r.same_visit && {
-        service: r.same_visit.practitioner.service ?? null,
+        service: serviceKey(r.same_visit.practitioner.service ?? null),
         startsAt: r.same_visit.starts_at,
       },
       uses: r.uses ?? null,
@@ -252,7 +253,7 @@ export const mapAppointmentDetail = (data: unknown): ApptDetail => {
       name: d.patient.name,
       mobile: d.patient.mobile ?? null,
     },
-    service: d.practitioner.service ?? null,
+    service: serviceKey(d.practitioner.service ?? null),
     appointmentType: d.service ?? "",
     practitionerId: d.practitioner.id,
     practitionerName: d.practitioner.name ?? d.practitioner.id,
@@ -273,7 +274,7 @@ export const mapAppointmentDetail = (data: unknown): ApptDetail => {
     status: d.status,
     canChange: d.patient_can_change,
     sameVisit: d.same_visit && {
-      service: d.same_visit.practitioner.service ?? null,
+      service: serviceKey(d.same_visit.practitioner.service ?? null),
       practitionerName:
         d.same_visit.practitioner.name ?? d.same_visit.practitioner.id,
       startsAt: d.same_visit.starts_at,
@@ -407,7 +408,7 @@ export const mapDayView = (data: unknown): DayView => {
     columns: d.columns.map((c) => ({
       practitionerId: c.practitioner.id,
       practitionerName: c.practitioner.name ?? c.practitioner.id,
-      service: c.practitioner.service ?? null,
+      service: serviceKey(c.practitioner.service ?? null),
       visits: [...c.visits]
         .sort((a, b) => a.starts_at.localeCompare(b.starts_at))
         .map((v) => ({

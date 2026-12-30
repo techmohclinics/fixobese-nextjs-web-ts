@@ -41,7 +41,7 @@ const TILES = {
   ended: false,
   tiles: [
     tile("endocrinologist"),
-    tile("nutritionist"),
+    tile("dietitian"),
     tile("gym_trainer", { opensTrainers: true }),
     tile("endocrinologist_nutritionist", { left: 1, total: 1 }),
   ],
@@ -124,7 +124,7 @@ const serve = (plan: Plan = {}) =>
           },
         };
       }
-      if (path === "/api/scheduling/nutritionist-after") {
+      if (path === "/api/scheduling/dietitian-after") {
         if (plan.after === "fail")
           throw new AppError({ kind: "server", status: 503 });
         return {
@@ -329,11 +329,11 @@ describe("ADM-060, ADM-061 and ADM-062 Step 4 date and time", () => {
       ),
     ).toBeVisible();
     const asked = request.mock.calls.find(
-      (c) => c[0] === "/api/scheduling/nutritionist-after",
+      (c) => c[0] === "/api/scheduling/dietitian-after",
     );
     expect(asked?.[1].params).toMatchObject({
       practitioner: "DR-1",
-      nutritionistType: "FIRST",
+      dietitianType: "FIRST",
       startsAt: T1,
     });
   });
@@ -362,7 +362,7 @@ describe("ADM-060, ADM-061 and ADM-062 Step 4 date and time", () => {
     );
     expect(
       request.mock.calls.some(
-        (c) => c[0] === "/api/scheduling/nutritionist-after",
+        (c) => c[0] === "/api/scheduling/dietitian-after",
       ),
     ).toBe(false);
   });
@@ -454,7 +454,7 @@ describe("ADM-063 summary, confirm and booked", () => {
       await within(dialog).findByText("Two appointments, back to back."),
     ).toBeVisible();
     expect(within(dialog).getByText("10:30 AM · Riya Dietitian")).toBeVisible();
-    expect(bookCall()?.[1].body.nutritionistType).toBe("FIRST");
+    expect(bookCall()?.[1].body.dietitianType).toBe("FIRST");
   });
 
   it("TC-ADM-063-05 an online booking shows the meeting-link note and Add meeting link", async () => {

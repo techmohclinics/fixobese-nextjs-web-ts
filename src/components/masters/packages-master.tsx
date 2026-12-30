@@ -40,7 +40,7 @@ const select = (data: { rows: PackageRow[]; options: PackageOptions }) => data;
 
 const SERVICE_LABEL: Record<PackageService, PlainUiLabelKey> = {
   endocrinologist: "COMMON_ROLE_ENDOCRINOLOGIST",
-  nutritionist: "ADMIN_PACKAGE_SERVICE_NUTRITIONIST",
+  dietitian: "ADMIN_PACKAGE_SERVICE_NUTRITIONIST",
   gym_trainer: "ADMIN_PACKAGE_SERVICE_GYM_TRAINER",
 };
 

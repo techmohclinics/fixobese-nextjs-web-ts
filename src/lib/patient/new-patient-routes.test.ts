@@ -1335,7 +1335,7 @@ describe("ADM-051 appointments route", () => {
     const ok = await (
       await GET(
         new Request(
-          "https://p.test/x?tab=past&service=nutritionist&clinic=T1&page=2&pageSize=500",
+          "https://p.test/x?tab=past&service=dietitian&clinic=T1&page=2&pageSize=500",
         ),
       )
     ).json();
@@ -1345,7 +1345,7 @@ describe("ADM-051 appointments route", () => {
       total: 2,
     });
     expect(asked).toContain("tab=past");
-    expect(asked).toContain("service=nutritionist");
+    expect(asked).toContain("service=dietitian");
     expect(asked).toContain("clinic=T1");
     expect(asked).toContain("page_size=100");
     expect(
@@ -1587,6 +1587,7 @@ describe("ADM-064/065 move, cancel and free-time routes", () => {
       ["NO_NUTRITIONIST", "no_nutritionist"],
       ["VISIT_NOT_OPEN", "visit_not_open"],
       ["NO_VISITS_LEFT", "no_visits_left"],
+      ["PACKAGE_COMPLETED", "package_completed"],
       ["PAIR_REQUIRED", "pair_required"],
     ] as const) {
       server.use(

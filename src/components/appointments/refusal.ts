@@ -27,6 +27,8 @@ export function refusalText(
         default:
           return t("ADMIN_SCHED_ERROR_SLOT_TAKEN");
       }
+    case "package_completed":
+      return t("ADMIN_SCHED_ERROR_PACKAGE_COMPLETED");
     case "no_nutritionist":
       return t("ADMIN_SCHED_ERROR_NO_NUTRITIONIST");
     case "visit_not_open":

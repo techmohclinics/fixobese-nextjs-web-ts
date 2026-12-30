@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { serviceKey } from "@/lib/service-key";
 
 /**
  * Booking wizard data (ADM-059 to ADM-063), shapes from guide v5 (W1):
@@ -6,10 +7,9 @@ import { z } from "zod";
  */
 export const BOOK_SERVICES = [
   "endocrinologist",
-  "nutritionist",
+  "dietitian",
   "gym_trainer",
   "counselling",
-  "psychologist",
 ] as const;
 export type BookService = (typeof BOOK_SERVICES)[number];
 
@@ -39,7 +39,7 @@ export const mapPractitioners = (data: unknown): Practitioner[] =>
   practitioners.parse(data).practitioners.map((p) => ({
     id: p.id,
     name: p.name,
-    service: p.service ?? null,
+    service: serviceKey(p.service ?? null),
     serviceLabel: p.service_label ?? null,
     inPerson: p.sees.includes("in_person"),
     online: p.sees.includes("online"),
@@ -70,21 +70,27 @@ export const mapAppointmentTypes = (data: unknown): BookAppointmentType[] =>
       name: a.name,
       minutes: a.minutes,
       onlineAllowed: a.online_allowed,
-      service: a.service ?? null,
+      service: serviceKey(a.service ?? null),
     }));
 
+const afterPerson = z.object({ id: z.string(), name: z.string() }).nullable();
+// `dietitian` is the new name; `nutritionist` is still sent beside it for one release.
 const after = z.object({
-  nutritionist: z.object({ id: z.string(), name: z.string() }).nullable(),
+  dietitian: afterPerson.optional(),
+  nutritionist: afterPerson.optional(),
   starts_at: z.string().nullable(),
 });
-export type NutritionistAfter = {
+export type DietitianAfter = {
   name: string | null;
   startsAt: string | null;
 };
-/** `scheduling.nutritionist_after`: a preview only; `book` may choose differently. */
-export const mapNutritionistAfter = (data: unknown): NutritionistAfter => {
+/** `scheduling.dietitian_after`: a preview only; `book` may choose differently. */
+export const mapDietitianAfter = (data: unknown): DietitianAfter => {
   const d = after.parse(data);
-  return { name: d.nutritionist?.name ?? null, startsAt: d.starts_at };
+  return {
+    name: (d.dietitian ?? d.nutritionist)?.name ?? null,
+    startsAt: d.starts_at,
+  };
 };
 
 const named = z.union([
