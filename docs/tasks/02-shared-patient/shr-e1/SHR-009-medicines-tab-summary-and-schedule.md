@@ -90,3 +90,6 @@
 | TC-SHR-009-LBL | Unit | P1 | none | Label check | Keys exist; no hard-coded text | all |
 
 Status transition notes: clinical sign-off required (Summary and Schedule are the doctor's view of the patient's doses).
+
+## Update (2026-12-30)
+- The summary's next dose lists the slot with each strength when the ERP sends `next_dose.groups`. Test TC-SHR-009-20. Checked with unit, route and component tests only; not checked in a browser or against the real ERP.

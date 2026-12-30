@@ -62,3 +62,6 @@
 
 ## Update (2026-12-30)
 - Guide v6: the card reads status Not started / Active / Completed (and the old Running / Ended) with `completed_at` and `completed_by_name`; Completed shows "Marked completed on DD MMM by <name>", an Active package past its end date shows "Date passed". The trial switch is `dietitian_trial` (the old `nutritionist_trial` is read as a fallback) and posts to `set_dietitian_trial`. Tests TC-ADM-031-12, 40. Mark completed / Undo completion are not built (see ERP-API-V6-IMPACT.md). Checked with unit, route and component tests only; not checked in a browser or against the real ERP.
+
+## Update (2026-12-30, completion)
+- Mark package completed and Undo completion buttons (guide v6, decision 0135) on the package card, shown by `can_complete` / `can_undo`; confirm first, Idempotency-Key per tap, `expected_modified` guard, result shown after the ERP answers. Tests TC-ADM-031-41, 50, 51, 52. Checked with unit, route and component tests only; not checked in a browser or against the real ERP.

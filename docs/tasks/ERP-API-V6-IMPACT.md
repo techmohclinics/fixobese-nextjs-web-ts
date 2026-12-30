@@ -17,12 +17,14 @@ Source: `ERP API Docs/web-portal-api-guide-v6.md` (changes since v5, from its ch
 The portal keeps reading: the service key `nutritionist` in answers (turned into `dietitian`), the pair `endocrinologist_nutritionist` (our internal name for the combined tile), the error code `NO_NUTRITIONIST`, and the capability `package.nutritionist_trial`. When the ERP announces step 2, check these four.
 The ERP asked to be told when the portal uses the new names so it can schedule step 2: **not sent** (waiting for the go-ahead).
 
-## Not built (new features, need a pick)
+## Built later the same day (2026-12-30, after the owner's pick)
 
-| ERP change | What it needs |
+| ERP change | What the portal does now |
 |---|---|
-| Mark package completed / Undo completion (`mark_package_completed`, `undo_package_completion`, `actions.can_complete`, `can_undo`, capability `package.complete`: Admin and Support, Super-admin; not the Endocrinologist) | Two buttons with a confirm on the Admin's package card, each with an Idempotency-Key and `expected_modified`. |
-| "Trigger re-take" (`portal.assessment.request_retake`, capability `assessment.request_retake`: Business Admin, Clinic Admin, Endocrinologist, Counsellor; `retake_requested` on the assessment and `retake_requested_at` on the overview) | A button on the Overview's assessment card and a "requested by ... on ..." line. |
-| Diet gaps (`portal.diet_tracking.gaps`, `gaps_review`) | A Counsellor screen: list of patients without a dietitian consult and a 30-day panel. |
-| Records: a third category, Bills | Bills in upload, list filter, move, tiles and the default document types; today the portal knows Prescriptions and Reports only. |
-| `portal.medicines.summary`: `next_dose.groups` | Optional: show the next dose by slot as the day view does. |
+| Mark package completed / Undo completion | Two buttons on the Admin's package card, shown by `actions.can_complete` / `can_undo` (the ERP gives them to Admin and Support, not the Endocrinologist). Each asks first, sends the card's `modified` and a new Idempotency-Key per tap, and shows the result only after the ERP answers; a stale card says so and reloads. Routes `/api/patients/[id]/package/complete` and `.../undo-completion`. |
+| Trigger re-take | A button on the assessment card once the assessment is submitted, shown by `assessment.request_retake`; route `/api/patients/[id]/assessment/retake` (Idempotency-Key). Afterwards "Re-take requested by <name> · date"; from the overview only the date is known ("Re-take requested · date"). |
+| Diet gaps | New screen `/diet-gaps` (menu item now needs `diet_gaps.view`): the Dietitian's Diet tracking screen reused with a fixed 30 days, no period switch and no "Adjust plan" link. Routes `/api/diet-gaps/summary` and `/api/diet-gaps/review`. |
+| Records: Bills | Third category in the list filter, tiles (`bills`, 0 until sent), upload and move. Document types per category come from the ERP. |
+| `next_dose.groups` | The Medicines summary lists the next dose's slot with each strength under the ERP's text. |
+
+All checked with unit, route and component tests only; not in a browser or against the real ERP.

@@ -39,3 +39,6 @@
 | TC-ADM-140-03 | Manual | P3 | BA specification received | Review this task | Task cancelled and replaced | AC-3 |
 | TC-ADM-140-04 | Component | P2 | Page open | Inspect text | Title from label key | AC-4 |
 | TC-ADM-140-LBL | Component | P2 | Label catalogue | Every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; render the screen with each label replaced by its key | No hard-coded English text is shown; a missing key fails the label check | none (labels) |
+
+## Update (2026-12-30, built)
+- Built from guide v6 (decision 0134): `/diet-gaps` shows the Active patients without a dietitian consult over 30 days with the 30-day panel (`portal.diet_tracking.gaps`, `gaps_review`, `diet_gaps.view`); it reuses the Diet tracking screen without the period switch and the Adjust plan link. Tests TC-DIE-004-20, 21, TC-DIE-009-14. The FRD for this page is still missing, so the layout follows Diet tracking. Checked with unit, route and component tests only; not checked in a browser or against the real ERP.

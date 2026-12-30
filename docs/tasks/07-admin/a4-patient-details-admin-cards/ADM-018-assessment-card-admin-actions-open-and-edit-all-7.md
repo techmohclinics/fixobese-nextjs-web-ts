@@ -49,3 +49,6 @@
 | TC-ADM-018-LBL | Unit | P2 | none | Label check | Every key in the UI labels table exists in uiLabels.ts and ui-labels-en.json; rendering the screen with each label replaced by its key shows no hard-coded English text; a missing key fails the label check | all |
 
 **Progress notes (2026-12-15)** — With `assessment.edit` the card (SHR-004) gets the FRD title 'Onboarding assessment (OASIS · 7 steps)', the FRD note and 'Open & edit all 7 steps', which opens `/onboarding/<id>` (tab 1). Without it the card is unchanged and has no button. 'Trigger re-take' is not drawn and no request is made: the ERP has no re-take trigger (AC-4); AC-5 waits for B35. The next re-take date still shows only when the ERP gives one. Not checked in a browser.
+
+## Update (2026-12-30, re-take)
+- Trigger re-take on the assessment card (`assessment.request_retake`, route `/api/patients/[id]/assessment/retake`): hidden until submitted, "Re-take requested by <name> · date" afterwards, the overview's `retake_requested_at` shows an open request. Tests TC-ADM-018-10, 11. Checked with unit, route and component tests only; not checked in a browser or against the real ERP.
