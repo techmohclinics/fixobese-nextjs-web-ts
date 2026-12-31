@@ -1,0 +1,11 @@
+name: triggering vercel webhook - main
+on:
+  push:
+    branches: [main]
+jobs:
+  vercel-trigger:
+    runs-on: ubuntu-latest
+    steps:
+      - name: curl
+        run: |
+          curl --location ${{secrets.VERCEL_URL_MAIN}}

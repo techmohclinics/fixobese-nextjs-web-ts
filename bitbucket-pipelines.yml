@@ -1,0 +1,26 @@
+clone:
+  depth: full
+
+pipelines:
+  branches:
+    dev:
+      - step:
+          script:
+            - git --version
+            - git remote add sync $GIT_URL
+            - git remote -v
+            - git fetch --all
+            - git checkout dev
+            - git pull origin dev
+            - git push sync dev
+
+    main:
+      - step:
+          script:
+            - git --version
+            - git remote add sync $GIT_URL
+            - git remote -v
+            - git fetch --all
+            - git checkout main
+            - git pull origin main
+            - git push sync main
