@@ -189,6 +189,20 @@ describe("END-013 page and patient", () => {
     expect(await screen.findByText("Drug prescription")).toBeVisible();
   });
 
+  it("TC-END-013-03 the search asks for a page size the ERP accepts (20) and shows at most 8 matches", async () => {
+    const rows = Array.from({ length: 12 }, (_, i) => ({
+      id: `FXO-${100 + i}`,
+      name: `Dhruv ${i}`,
+    }));
+    request.mockResolvedValue({ data: { rows, total: 12 } });
+    const u = userEvent.setup();
+    show(null);
+    await u.type(screen.getByLabelText("Patient"), "dhruv");
+    expect(await screen.findAllByRole("option")).toHaveLength(8);
+    const call = request.mock.calls.find((c) => c[0] === "/api/patients");
+    expect(call?.[1]).toMatchObject({ params: { pageSize: 20 } });
+  });
+
   it("TC-END-013-02 no match says so", async () => {
     request.mockResolvedValue({ data: { rows: [], total: 0 } });
     const u = userEvent.setup();

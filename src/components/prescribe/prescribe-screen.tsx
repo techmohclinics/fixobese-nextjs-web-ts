@@ -156,10 +156,13 @@ export default function PrescribeScreen({
     if (!term) return;
     const timer = setTimeout(() => {
       void apiRequest<PatientList>("/api/patients", {
-        params: { search: term, pageSize: 8 },
+        // The ERP accepts only 20, 100, 500 or 2500 a page; show the first 8.
+        params: { search: term, pageSize: 20 },
       })
         .then(({ data }) =>
-          setMatches(data.rows.map((r) => ({ id: r.id, name: r.name }))),
+          setMatches(
+            data.rows.slice(0, 8).map((r) => ({ id: r.id, name: r.name })),
+          ),
         )
         .catch(() => setMatches([]));
     }, 250);
