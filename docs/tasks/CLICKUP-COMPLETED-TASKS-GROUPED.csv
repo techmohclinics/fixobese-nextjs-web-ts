@@ -1,0 +1,17 @@
+﻿Task name,List (module),Includes (task IDs),Dev effort (hours),Actual tracked hours,Status,Notes
+"Foundation: API client, environment, labels and quality setup",Foundation & Auth,"FND-001, FND-002, FND-003, FND-018, FND-019",52,,Ready for review,
+"Foundation: design system, charts, list/dialog behaviour, file and PDF primitives, submit safety",Foundation & Auth,"FND-004, FND-005, FND-013, FND-016, FND-017",96,,Ready for review,Upload endpoint waits on the ERP
+"Foundation: portal shell, notifications and audit trail",Foundation & Auth,"FND-006, FND-014, FND-015",44,,Ready for review,Audit persistence waits on the ERP
+"Foundation: staff sign-in, two-step OTP, password reset and invite activation",Foundation & Auth,"FND-007, FND-008, FND-009, FND-010",42,,Ready for review,
+"Foundation: session lifecycle, route guards and access control",Foundation & Auth,"FND-011, FND-012",30,,In progress,Session lifecycle partly done
+"Shared: My Patients list, Patient Details shell, care team and visits",Shared Patient Surfaces,"SHR-001, SHR-002, SHR-003",36,,Ready for review,
+"Shared: assessment card, lab values, records and comments",Shared Patient Surfaces,"SHR-004, SHR-005, SHR-007",42,,In progress,Assessment history and Comments/Activity on dummy data until the ERP delivers
+"Shared: prescriptions card and Medicines tab (summary, schedule, dose history, status library)",Shared Patient Surfaces,"SHR-008, SHR-009, SHR-009b, SHR-009c",44,,Ready for review,
+"Shared: consultations list, join and mark attended",Shared Patient Surfaces,SHR-010,14,,Ready for review,
+Shared: patient helpers and scope-isolation tests,Shared Patient Surfaces,"SHR-012, SHR-013",20,,In progress,"Scope tests: browser, timing and CI parts open"
+"Endocrinologist: portal configuration and master list framework (dosage forms, durations)",Endocrinologist Portal,"END-001, END-002, END-003, END-004",30,,Ready for review,Archive and shared-cache questions open with the ERP team
+"Endocrinologist: dosage, medications and lab tests masters",Endocrinologist Portal,"END-005, END-006, END-007",36,,Ready for review,
+"Endocrinologist: Prescribe screen, medicine rows, change type and dates",Endocrinologist Portal,"END-013, END-014, END-015, END-016",40,,In progress,Back link has no discard confirmation yet
+"Endocrinologist: prescription validations, note/attachment and issue",Endocrinologist Portal,"END-017, END-018, END-019",32,,In progress,ERP rule messages shown; client copies of rules and focus on first error not built
+"Endocrinologist: PDF viewer, history below the form and ERP adapters",Endocrinologist Portal,"END-020, END-022, END-029",22,,In progress,"Flags, referrals, readings and packages have no ERP endpoint"
+TOTAL,,,580,,,

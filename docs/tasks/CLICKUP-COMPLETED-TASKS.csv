@@ -1,0 +1,55 @@
+﻿Task ID,Task name,List (module),Epic,Status,Priority,Dev effort (hours),Actual tracked hours,Notes
+FND-001,"FND-001 Typed API client, error envelope and ERPNext adapter layer",Foundation & Auth,A Platform foundation,Ready for review,P0,16,,
+FND-002,"FND-002 Environment mapping, session propagation and secret hygiene",Foundation & Auth,A Platform foundation,Ready for review,P0,8,,
+FND-003,FND-003 UI label catalogue enforcement,Foundation & Auth,A Platform foundation,Ready for review,P0,8,,
+FND-018,FND-018 Staff identity data contract (ERPNext adapters),Foundation & Auth,A Platform foundation,Ready for review,P0,8,,
+FND-019,FND-019 CI quality pipeline and test foundations,Foundation & Auth,A Platform foundation,Ready for review,P0,12,,CI is skipped for now
+FND-004,FND-004 Design-system component library,Foundation & Auth,B Design system and charts,Ready for review,P0,40,,
+FND-005,FND-005 Chart wrappers,Foundation & Auth,B Design system and charts,Ready for review,P1,16,,
+FND-013,FND-013 Standard list and dialog behaviour,Foundation & Auth,B Design system and charts,Ready for review,P0,16,,
+FND-016,"FND-016 Safe external meeting link opener, PDF viewer and file upload primitive",Foundation & Auth,B Design system and charts,Ready for review,P1,16,,Upload endpoint waits on the ERP
+FND-006,"FND-006 Portal shell (sidebar, top bar, route states, per-role navigation)",Foundation & Auth,C Portal shell and notifications,Ready for review,P0,24,,
+FND-014,FND-014 Notifications panel and bell,Foundation & Auth,C Portal shell and notifications,Ready for review,P1,12,,
+FND-015,FND-015 Audit trail primitives,Foundation & Auth,C Portal shell and notifications,Ready for review,P1,8,,Persistence waits on the ERP
+FND-007,FND-007 Staff sign-in screen,Foundation & Auth,"D Authentication, session and authorization",Ready for review,P0,12,,
+FND-008,FND-008 Two-step verification via WhatsApp OTP,Foundation & Auth,"D Authentication, session and authorization",Ready for review,P0,12,,
+FND-009,FND-009 Forgot password and reset password,Foundation & Auth,"D Authentication, session and authorization",Ready for review,P0,10,,
+FND-010,FND-010 Invite activation,Foundation & Auth,"D Authentication, session and authorization",Ready for review,P0,8,,
+FND-011,"FND-011 Session lifecycle (idle timeout, keep-signed-in, logout, revocation)",Foundation & Auth,"D Authentication, session and authorization",In progress,P0,14,,Part done
+FND-012,"FND-012 Route guards, RBAC and server-side scope enforcement",Foundation & Auth,"D Authentication, session and authorization",Ready for review,P0,16,,
+FND-017,FND-017 Submit safety,Foundation & Auth,E Submit safety,Ready for review,P0,8,,
+SHR-001,SHR-001 Scoped patient list (My Patients),Shared Patient Surfaces,SHR-E1,Ready for review,P0,16,,
+SHR-002,"SHR-002 Patient Details page shell, header and tab framework",Shared Patient Surfaces,SHR-E1,Ready for review,P0,12,,
+SHR-003,SHR-003 Care team and Upcoming visits,Shared Patient Surfaces,SHR-E1,Ready for review,P1,8,,
+SHR-004,SHR-004 OASIS onboarding assessment card,Shared Patient Surfaces,SHR-E1,In progress,P0,20,,"History, re-take dates and chart are on dummy data until the ERP delivers"
+SHR-005,SHR-005 Lab and body-composition values table,Shared Patient Surfaces,SHR-E1,Ready for review,P1,8,,
+SHR-007,SHR-007 Records list and Comments & Activity,Shared Patient Surfaces,SHR-E1,In progress,P1,14,,Records real; Comments and Activity on dummy data
+SHR-008,SHR-008 Prescriptions card (view only),Shared Patient Surfaces,SHR-E1,Ready for review,P0,10,,
+SHR-009,SHR-009 Medicines tab: Summary and Schedule,Shared Patient Surfaces,SHR-E1,Ready for review,P0,12,,
+SHR-009b,SHR-009b Medicines tab: Dose history,Shared Patient Surfaces,SHR-E1,Ready for review,P0,10,,
+SHR-009c,"SHR-009c Medicine status, step and schedule calculation library",Shared Patient Surfaces,SHR-E1,Ready for review,P0,12,,
+SHR-010,"SHR-010 Consultations list and actions (join, mark attended)",Shared Patient Surfaces,SHR-E1,Ready for review,P0,14,,
+SHR-012,SHR-012 Shared-surface authorization and scope isolation tests,Shared Patient Surfaces,SHR-E1,In progress,P0,14,,"API-level suite done; browser, timing and CI parts open"
+SHR-013,SHR-013 Shared patient domain helpers and formatters,Shared Patient Surfaces,SHR-E1,Ready for review,P0,6,,
+END-001,END-001 Endocrinologist portal configuration,Endocrinologist Portal,E1 Shell and masters,Ready for review,P0,6,,
+END-002,END-002 Master list screen framework,Endocrinologist Portal,E1 Shell and masters,Ready for review,P0,14,,Archive and shared-cache questions open with the ERP team
+END-003,END-003 Dosage Forms master,Endocrinologist Portal,E1 Shell and masters,Ready for review,P1,4,,
+END-004,END-004 Prescription Duration master,Endocrinologist Portal,E1 Shell and masters,Ready for review,P1,6,,
+END-005,END-005 Prescription Dosage master,Endocrinologist Portal,E1 Shell and masters,Ready for review,P0,12,,
+END-006,END-006 Medications master,Endocrinologist Portal,E1 Shell and masters,Ready for review,P0,14,,
+END-007,END-007 Lab Tests master,Endocrinologist Portal,E1 Shell and masters,Ready for review,P1,10,,
+END-013,END-013 Prescribe screen shell and patient selection,Endocrinologist Portal,E3 Prescribe & Titrate,In progress,P0,10,,No discard confirmation on the back link yet
+END-014,END-014 Drug prescription table rows and master-driven dropdowns,Endocrinologist Portal,E3 Prescribe & Titrate,Ready for review,P0,16,,
+END-015,END-015 Change type logic,Endocrinologist Portal,E3 Prescribe & Titrate,Ready for review,P0,8,,
+END-016,END-016 Start date and end-date calculation,Endocrinologist Portal,E3 Prescribe & Titrate,Ready for review,P0,6,,
+END-017,END-017 Prescription validations and exact error messages,Endocrinologist Portal,E3 Prescribe & Titrate,In progress,P0,8,,ERP rules are shown; client copies of the rules and focus on first error not built
+END-018,END-018 Note and attachment,Endocrinologist Portal,E3 Prescribe & Titrate,Ready for review,P1,10,,
+END-019,END-019 Issue prescription transaction,Endocrinologist Portal,E3 Prescribe & Titrate,Ready for review,P0,14,,
+END-020,END-020 Prescription PDF viewer,Endocrinologist Portal,E3 Prescribe & Titrate,Ready for review,P0,6,,PDF content is produced by the ERP
+END-022,END-022 Current prescriptions and dose history below the form,Endocrinologist Portal,E3 Prescribe & Titrate,Ready for review,P1,6,,
+END-029,END-029 Endocrinologist ERPNext adapters (prescribing),Endocrinologist Portal,E4 Clinical workflows,In progress,P0,10,,"Prescribing adapters done; flags, referrals, readings, packages have no ERP endpoint"
+
+,Subtotal Foundation & Auth,,,,,264,,
+,Subtotal Shared Patient Surfaces,,,,,156,,
+,Subtotal Endocrinologist Portal,,,,,160,,
+,TOTAL,,,,,580,,

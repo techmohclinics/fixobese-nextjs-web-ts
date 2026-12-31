@@ -1,0 +1,56 @@
+import { z } from "zod";
+import { apiFailure, apiSuccess } from "@/lib/api/response";
+import { staffCall } from "@/lib/auth/staff-call";
+import { failFromError } from "@/lib/auth/route-helpers";
+import { isV1Error } from "@/lib/erp/v1-client";
+import { failMasterSave } from "@/lib/masters/route-helpers";
+import {
+  mapBodyParts,
+  mapBodyPart1,
+  bodyPartInput,
+  toBodyPartBody,
+} from "@/lib/masters/activity";
+
+/** GET /api/masters/body-parts: the body parts, every record including inactive ones, no paging. */
+export async function GET() {
+  try {
+    // One after another so a token refresh happens once.
+    const list = await staffCall<unknown>(
+      "portal.activity_masters.body_parts",
+      undefined,
+      { http: "GET" },
+    );
+    const res = apiSuccess({ rows: mapBodyParts(list.data), options: {} });
+    res.headers.set("Cache-Control", "no-store");
+    return list.finish(res);
+  } catch (error) {
+    if (error instanceof Response) return error;
+    if (error instanceof z.ZodError) return apiFailure("unavailable", 503);
+    return failFromError(error);
+  }
+}
+
+/**
+ * POST /api/masters/body-parts: add (no id) or save (id + modified) through `save_body_part`
+ * (`masters.exercises`). The ERP checks every rule and names the field; a stale `modified`
+ * is a 409. Nothing is deleted, only made inactive. No Idempotency-Key exists for it.
+ */
+export async function POST(request: Request) {
+  const parsed = bodyPartInput.safeParse(
+    await request.json().catch(() => null),
+  );
+  if (!parsed.success) return apiFailure("invalid_request", 400);
+  try {
+    const { data, finish } = await staffCall<unknown>(
+      "portal.activity_masters.save_body_part",
+      toBodyPartBody(parsed.data),
+    );
+    return finish(apiSuccess(mapBodyPart1(data)));
+  } catch (error) {
+    if (error instanceof Response) return error;
+    if (error instanceof z.ZodError) return apiFailure("unavailable", 503);
+    if (isV1Error(error) && error.code === "OUT_OF_SCOPE")
+      return apiFailure("forbidden", 403);
+    return failMasterSave(error, { body_part: "name" });
+  }
+}

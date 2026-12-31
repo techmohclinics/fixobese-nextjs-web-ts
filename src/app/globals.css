@@ -1,0 +1,315 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  /* FIXOBESE web component library (Figma). Primary = green/g-shade-5. */
+  --background: #f5f5f5;
+  --foreground: #171717;
+  --card: #ffffff;
+  --card-foreground: #171717;
+  --popover: #ffffff;
+  --popover-foreground: #171717;
+  --primary: #055391;
+  --primary-hover: #044274;
+  --primary-disabled: #90b5d2;
+  --primary-foreground: #ffffff;
+  --secondary: #f5f5f5;
+  --secondary-foreground: #262626;
+  --muted: #f5f5f5;
+  --muted-foreground: #525252;
+  --disabled-foreground: #a3a3a3;
+  --accent: #edf7fe;
+  --accent-foreground: #055391;
+  /* Figma red #f6494c is 3.6:1 on white, too light for text; this is the AA shade.
+     The Figma red is kept for borders as --danger-border. */
+  --destructive: #c6282b;
+  --destructive-foreground: #ffffff;
+  --danger-border: #f6494c;
+  --danger-soft: #fbe6e6;
+  --border: #e5e5e5;
+  --input: #d4d4d4;
+  --ring: #055391;
+  --success: #055391;
+  --success-soft: #e8f9da;
+  --success-border: #a8d384;
+  /* Figma orange #ee7b3c is 2.9:1 on white; --warning is the AA shade for text. */
+  --warning: #9a4a12;
+  --warning-soft: #fef2ec;
+  --warning-border: #f8cab1;
+  --info: #055391;
+  --info-soft: #edf7fe;
+  --info-border: #bfd6e8;
+  --highlight: #e0651f;
+  --highlight-soft: #fef2ec;
+  --chart-neutral: #737373;
+  --chart-progress: #e0651f;
+  --chart-complete: #055391;
+  --chart-alert: #c6282b;
+  --sidebar: #163100;
+  --sidebar-foreground: #e8f9da;
+  --sidebar-accent: #325d0e;
+  --sidebar-accent-foreground: #ffffff;
+  /* Shell tokens, overridden per role in the [data-portal-theme] blocks below. */
+  --shell-bg: #f4fcec;
+  --topbar-fg: #171717;
+  --topbar-muted: #737373;
+  --topbar-mark-bg: #507b2c;
+  --topbar-mark-fg: #ffffff;
+  --chip-bg: #ffffff;
+  --chip-border: #e5f9d5;
+  --chip-fg: #525252;
+  --chip-dot: #6d9849;
+  --avatar-bg: #507b2c;
+  --avatar-fg: #ffffff;
+  --sidebar-border: #e5f9d5;
+  --sidebar-rule: #f5f5f5;
+  --sidebar-heading: #a3a3a3;
+  --sidebar-item: #525252;
+  --sidebar-hover: #f4fcec;
+  --profile-bg: #f4fcec;
+  --profile-border: #6d9849;
+  --profile-fg: #171717;
+  --logout-fg: #c6282b;
+  --radius: 0.75rem;
+  --font-family-sans:
+    var(--font-figtree), "Segoe UI", ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, sans-serif;
+  --font-family-heading:
+    var(--font-geist), var(--font-figtree), "Segoe UI", ui-sans-serif,
+    system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-family-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-disabled: var(--primary-disabled);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-disabled-foreground: var(--disabled-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-danger-border: var(--danger-border);
+  --color-danger-soft: var(--danger-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-success-border: var(--success-border);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-warning-border: var(--warning-border);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --color-info-border: var(--info-border);
+  --color-highlight: var(--highlight);
+  --color-highlight-soft: var(--highlight-soft);
+  --color-chart-neutral: var(--chart-neutral);
+  --color-chart-progress: var(--chart-progress);
+  --color-chart-complete: var(--chart-complete);
+  --color-chart-alert: var(--chart-alert);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --font-sans: var(--font-family-sans);
+  --font-heading: var(--font-family-heading);
+  --font-mono: var(--font-family-mono);
+  --text-display: clamp(2.75rem, 5vw, 4rem);
+  --text-display--line-height: 1.04;
+  --text-display--letter-spacing: -0.05em;
+  --text-page-title: 2.5rem;
+  --text-page-title--line-height: 1.15;
+  --text-page-title--letter-spacing: -0.04em;
+  --text-section-title: 1.375rem;
+  --text-section-title--line-height: 1.4;
+  --text-section-title--letter-spacing: -0.02em;
+  --text-sm: 0.9375rem;
+  --text-xs: 0.8125rem;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+/* Role themes (Figma Dashboard UI Samples). The role is set on the shell root. */
+[data-portal-theme="dietitian"] {
+  /* Green. The defaults above are the navy/admin palette (also used before sign-in). */
+  --primary: #325d0e;
+  --primary-hover: #163100;
+  --primary-disabled: #abbc9d;
+  --ring: #325d0e;
+  --accent: #e8f9da;
+  --accent-foreground: #325d0e;
+  --success: #325d0e;
+  --chart-complete: #325d0e;
+  --shell-bg: linear-gradient(180deg, #f4fcec 0%, #ffffff 100%);
+  --sidebar: #ffffff;
+  --sidebar-foreground: #525252;
+}
+
+[data-portal-theme="personal_trainer"] {
+  --primary: #055391;
+  --primary-hover: #044274;
+  --primary-disabled: #90b5d2;
+  --ring: #055391;
+  --accent: #edf7fe;
+  --accent-foreground: #055391;
+  --success: #055391;
+  --chart-complete: #055391;
+  --shell-bg: linear-gradient(180deg, #edf7fe 0%, #ffffff 100%);
+  --sidebar: #ffffff;
+  --sidebar-foreground: #525252;
+  --topbar-mark-bg: #055391;
+  --chip-border: #bfd6e8;
+  --chip-dot: #055391;
+  --avatar-bg: #055391;
+  --sidebar-border: #bfd6e8;
+  --sidebar-accent: #055391;
+  --sidebar-hover: #edf7fe;
+  --profile-bg: #edf7fe;
+  --profile-border: #6295bd;
+}
+
+[data-portal-theme="endocrinologist"],
+[data-portal-theme="admin"] {
+  --primary: #055391;
+  --primary-hover: #044274;
+  --primary-disabled: #90b5d2;
+  --ring: #055391;
+  --accent: #edf7fe;
+  --accent-foreground: #055391;
+  --success: #055391;
+  --chart-complete: #055391;
+  /* Dark navy frame: the sidebar and top bar sit on it, content is a white panel. */
+  --shell-bg: #02213a;
+  --sidebar: transparent;
+  --topbar-fg: #ffffff;
+  --topbar-muted: #90b5d2;
+  --topbar-mark-bg: #ffffff;
+  --topbar-mark-fg: #02213a;
+  --chip-bg: #033257;
+  --chip-border: #033257;
+  --chip-fg: #ffffff;
+  --chip-dot: #90b5d2;
+  --avatar-bg: #044274;
+  --sidebar-border: transparent;
+  --sidebar-rule: #033257;
+  --sidebar-heading: #6295bd;
+  --sidebar-item: #ffffff;
+  --sidebar-hover: #033257;
+  --sidebar-accent: #ffffff;
+  --sidebar-accent-foreground: #02213a;
+  --sidebar-foreground: #ffffff;
+  --profile-bg: #02213a;
+  --profile-border: #6295bd;
+  --profile-fg: #ffffff;
+  --logout-fg: #ffffff;
+}
+
+* {
+  border-color: var(--border);
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-family-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-family-heading);
+}
+
+code,
+kbd,
+samp {
+  font-family: var(--font-family-mono);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Figma checkbox: white tick on the primary fill (SVG kept in CSS so it needs no escaping). */
+.fx-checkbox:checked {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8.5l3 3 7-7'/%3E%3C/svg%3E");
+  background-size: 16px 16px;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/*
+ * Pointer cursor on everything that can be clicked, system-wide. Tailwind 4 resets buttons to
+ * the default arrow. In the base layer so a component can still override it with a utility
+ * (for example `cursor-not-allowed`). Disabled controls show the "not allowed" cursor.
+ */
+@layer base {
+  button:not(:disabled),
+  select:not(:disabled),
+  summary,
+  label[for],
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"]:not([aria-disabled="true"]),
+  [role="menuitem"]:not([aria-disabled="true"]),
+  [role="option"]:not([aria-disabled="true"]),
+  [role="switch"]:not([aria-disabled="true"]),
+  [role="checkbox"]:not([aria-disabled="true"]),
+  [role="radio"]:not([aria-disabled="true"]),
+  input:is(
+      [type="checkbox"],
+      [type="radio"],
+      [type="range"],
+      [type="button"],
+      [type="submit"],
+      [type="reset"],
+      [type="file"],
+      [type="date"],
+      [type="time"],
+      [type="month"]
+    ):not(:disabled) {
+    cursor: pointer;
+  }
+  button:disabled,
+  select:disabled,
+  input:disabled,
+  textarea:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+}
