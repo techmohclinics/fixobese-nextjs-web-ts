@@ -656,6 +656,7 @@ export default function PrescribeScreen({
                     htmlFor="prescribe-start"
                   >
                     {getUiLabel("ENDO_PRESCRIBE_START_DATE_LABEL")}
+                    <span aria-hidden="true"> *</span>
                   </label>
                   <Input
                     aria-invalid={errors.startDate ? true : undefined}

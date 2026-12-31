@@ -115,7 +115,12 @@ const pick = async (
   label: string,
   value: string,
   n = 0,
-) => u.selectOptions(within(row(n)).getByLabelText(label), value);
+) =>
+  u.selectOptions(
+    // Mandatory labels end with a hidden " *".
+    within(row(n)).getByLabelText(new RegExp(`^${label}( \\*)?$`)),
+    value,
+  );
 
 describe("END-022 history under the form", () => {
   it("TC-END-022-05 no patient shows the placeholder; a patient shows the card, history and the no-suggestion note", async () => {
@@ -298,12 +303,18 @@ describe("END-014 and END-015 rows", () => {
     expect(within(row()).getByLabelText("Dosage form")).toHaveValue(
       "Injection",
     );
-    expect(within(row()).getByLabelText("Dosage")).toHaveValue("Once weekly");
-    expect(within(row()).getByLabelText("Duration")).toHaveValue("4 Week");
-    expect(within(row()).getByLabelText("When to take")).toHaveValue(
+    expect(within(row()).getByLabelText(/^Dosage( \*)?$/)).toHaveValue(
+      "Once weekly",
+    );
+    expect(within(row()).getByLabelText(/^Duration( \*)?$/)).toHaveValue(
+      "4 Week",
+    );
+    expect(within(row()).getByLabelText(/^When to take( \*)?$/)).toHaveValue(
       "Any time",
     );
-    expect(within(row()).getByLabelText("Weekly day")).toHaveValue("Monday");
+    expect(within(row()).getByLabelText(/^Weekly day( \*)?$/)).toHaveValue(
+      "Monday",
+    );
     // FRD 6.2: the medication's defaults include the strength; the ERP's first is the default.
     expect(within(row()).getByLabelText("Strength")).toHaveValue("0.25 mg");
   });
@@ -315,7 +326,7 @@ describe("END-014 and END-015 rows", () => {
     await screen.findByText("Drug prescription");
     await pick(u, "Medication", "Metformin");
     expect(within(row()).getByLabelText("Strength")).toHaveValue("500 mg");
-    expect(within(row()).queryByLabelText("Weekly day")).toBeNull();
+    expect(within(row()).queryByLabelText(/^Weekly day( \*)?$/)).toBeNull();
     await pick(u, "Medication", "Semaglutide");
     expect(within(row()).getByLabelText("Strength")).toHaveValue("0.25 mg");
   });
@@ -345,7 +356,7 @@ describe("END-014 and END-015 rows", () => {
     await screen.findByText("Drug prescription");
     await pick(u, "Medication", "Semaglutide");
     await pick(u, "Strength", "0.25 mg");
-    expect(within(row()).getByLabelText("Change")).toHaveValue("Start");
+    expect(within(row()).getByLabelText(/^Change( \*)?$/)).toHaveValue("Start");
     expect(
       within(row()).getByText(
         "No ongoing course of Semaglutide — this starts one.",
@@ -391,17 +402,23 @@ describe("END-014 and END-015 rows", () => {
     await screen.findByText("Drug prescription");
     await pick(u, "Medication", "Semaglutide");
     await pick(u, "Strength", "1.0 mg");
-    expect(within(row()).getByLabelText("Change")).toHaveValue("Step-up");
+    expect(within(row()).getByLabelText(/^Change( \*)?$/)).toHaveValue(
+      "Step-up",
+    );
     expect(
       within(row()).getByText(
         /Current: 0\.5 mg · once a week — suggested change: Step-up/,
       ),
     ).toBeVisible();
     await pick(u, "Strength", "0.25 mg");
-    expect(within(row()).getByLabelText("Change")).toHaveValue("Step-down");
+    expect(within(row()).getByLabelText(/^Change( \*)?$/)).toHaveValue(
+      "Step-down",
+    );
     await pick(u, "Change", "Maintain");
     await pick(u, "Strength", "1.0 mg");
-    expect(within(row()).getByLabelText("Change")).toHaveValue("Maintain");
+    expect(within(row()).getByLabelText(/^Change( \*)?$/)).toHaveValue(
+      "Maintain",
+    );
     expect(within(row()).getByText(/suggested change: Step-up/)).toBeVisible();
   });
 
@@ -425,7 +442,7 @@ describe("END-016 start date", () => {
     const u = userEvent.setup();
     show();
     await screen.findByText("Drug prescription");
-    const date = screen.getByLabelText("Start date");
+    const date = screen.getByLabelText(/^Start date/);
     expect(date).toHaveValue("2026-12-14");
     expect(date).toHaveAttribute("min", "2026-12-07");
     expect(date).toHaveAttribute("max", "2027-02-12");
@@ -438,7 +455,7 @@ describe("END-016 start date", () => {
     const u = userEvent.setup();
     show();
     await screen.findByText("Drug prescription");
-    const date = screen.getByLabelText("Start date");
+    const date = screen.getByLabelText(/^Start date/);
     await u.clear(date);
     await u.type(date, "2027-03-01");
     await u.click(screen.getByRole("button", { name: "Issue Prescription" }));
@@ -508,7 +525,7 @@ describe("END-019 issue", () => {
     expect(
       await screen.findByText(/Anita Shah · \d{2} \w{3} \d{4}/),
     ).toBeVisible();
-    expect(within(row()).getByLabelText("Medication")).toHaveValue("");
+    expect(within(row()).getByLabelText(/^Medication( \*)?$/)).toHaveValue("");
     expect(screen.getByLabelText("Note for the patient")).toHaveValue("");
   });
 
@@ -535,7 +552,7 @@ describe("END-019 issue", () => {
       await within(row()).findByText("Choose a dosage from the list."),
     ).toBeVisible();
     expect(screen.getByText("1 problems to fix")).toBeVisible();
-    expect(within(row()).getByLabelText("Medication")).toHaveValue(
+    expect(within(row()).getByLabelText(/^Medication( \*)?$/)).toHaveValue(
       "Semaglutide",
     );
     expect(
@@ -574,7 +591,7 @@ describe("END-019 issue", () => {
       ),
     ).toBeVisible();
     await waitFor(() => expect(cardLoads).toBeGreaterThan(before));
-    expect(within(row()).getByLabelText("Medication")).toHaveValue(
+    expect(within(row()).getByLabelText(/^Medication( \*)?$/)).toHaveValue(
       "Semaglutide",
     );
   });
@@ -655,7 +672,7 @@ describe("END-013 and END-017 leaving, locking and checking before sending", () 
         "Each row needs a medication, dosage and duration",
       ),
     ).toBeVisible();
-    expect(within(row()).getByLabelText("Medication")).toBeInvalid();
+    expect(within(row()).getByLabelText(/^Medication( \*)?$/)).toBeInvalid();
     expect(issued()).toBe(false);
   });
 
@@ -673,7 +690,7 @@ describe("END-013 and END-017 leaving, locking and checking before sending", () 
       "alert",
     );
     await waitFor(() =>
-      expect(within(row()).getByLabelText("Medication")).toHaveFocus(),
+      expect(within(row()).getByLabelText(/^Medication( \*)?$/)).toHaveFocus(),
     );
     expect(issued()).toBe(false);
   });
@@ -707,7 +724,9 @@ describe("END-013 and END-017 leaving, locking and checking before sending", () 
     await waitFor(() =>
       expect(screen.queryByRole("alertdialog")).not.toBeInTheDocument(),
     );
-    expect(within(row()).getByLabelText("Medication")).toHaveValue("Metformin");
+    expect(within(row()).getByLabelText(/^Medication( \*)?$/)).toHaveValue(
+      "Metformin",
+    );
   });
 
   it("TC-END-013-04 with nothing typed the link just goes", async () => {

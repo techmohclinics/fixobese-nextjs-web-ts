@@ -85,6 +85,16 @@ const STOP_REASONS = [
   ["Other", "ENDO_PRESCRIBE_STOP_REASON_OTHER"],
 ] as const satisfies readonly (readonly [string, PlainUiLabelKey])[];
 
+/** FRD 6.2 marks these with `*`; the weekly day is mandatory for a weekly dosage (it shows only then). */
+const MANDATORY = new Set([
+  "medication",
+  "dosage",
+  "duration",
+  "whenToTake",
+  "weeklyDay",
+  "changeType",
+]);
+
 /** A row after a field changed: derives defaults and the suggested change (END-014/015). */
 export function applyRowChange(
   row: RowState,
@@ -180,6 +190,7 @@ export default function PrescribeRow({
     <div className="grid content-start gap-1">
       <label className="text-xs font-medium" htmlFor={id(name)}>
         {getUiLabel(labelKey)}
+        {MANDATORY.has(name) ? <span aria-hidden="true"> *</span> : null}
       </label>
       {control}
       {err(name) ? (
