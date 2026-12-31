@@ -1585,6 +1585,7 @@ describe("ADM-064/065 move, cancel and free-time routes", () => {
     for (const [code, expected] of [
       ["SLOT_TAKEN", "slot_taken"],
       ["NO_NUTRITIONIST", "no_nutritionist"],
+      ["NO_DIETITIAN", "no_dietitian"],
       ["VISIT_NOT_OPEN", "visit_not_open"],
       ["NO_VISITS_LEFT", "no_visits_left"],
       ["PACKAGE_COMPLETED", "package_completed"],
@@ -1892,6 +1893,7 @@ describe("ADM-072 / ADM-050 meeting-link and online-links routes", () => {
     for (const code of [
       "SLOT_TAKEN",
       "NO_NUTRITIONIST",
+      "NO_DIETITIAN",
       "VISIT_NOT_OPEN",
       "VISIT_NOT_STARTED",
       "OUTCOME_RECORDED",

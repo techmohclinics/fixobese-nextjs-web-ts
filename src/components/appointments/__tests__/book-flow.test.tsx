@@ -33,7 +33,7 @@ const tile = (service: string, over: object = {}) => ({
   enabled: true,
   reason: null,
   opensTrainers: false,
-  withDietitian: service === "endocrinologist_nutritionist",
+  withDietitian: service === "endocrinologist_dietitian",
   ...over,
 });
 const TILES = {
@@ -43,7 +43,7 @@ const TILES = {
     tile("endocrinologist"),
     tile("dietitian"),
     tile("gym_trainer", { opensTrainers: true }),
-    tile("endocrinologist_nutritionist", { left: 1, total: 1 }),
+    tile("endocrinologist_dietitian", { left: 1, total: 1 }),
   ],
   appointmentTypes: [
     { id: "FIRST", name: "First visit", minutes: 30, onlineAllowed: true },

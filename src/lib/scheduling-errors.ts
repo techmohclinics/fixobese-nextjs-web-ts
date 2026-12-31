@@ -5,7 +5,8 @@ import { isV1Error } from "@/lib/erp/v1-client";
 /** The ERP's domain refusals (409). The browser gets the lower-case code, never the ERP's sentence. */
 const DOMAIN = [
   "SLOT_TAKEN",
-  "NO_NUTRITIONIST",
+  "NO_NUTRITIONIST", // before step 2 of the rename
+  "NO_DIETITIAN",
   "VISIT_NOT_OPEN",
   "VISIT_NOT_STARTED",
   "OUTCOME_RECORDED",

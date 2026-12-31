@@ -463,6 +463,49 @@ describe("package completion routes (guide v6, decision 0135)", () => {
   });
 });
 
+describe("'Dietitian' step 2 (guide v7)", () => {
+  it("TC-ADM-058-13 the new answers (service dietitian, pair endocrinologist_dietitian) and the old ones (nutritionist, endocrinologist_nutritionist) read the same", async () => {
+    const tile = (service: string, over: object = {}) => ({
+      service,
+      label: service,
+      included: true,
+      left: 1,
+      total: 1,
+      trial: false,
+      subtitle: null,
+      enabled: true,
+      reason: null,
+      action: "book",
+      ...over,
+    });
+    const read = async (a: string, b: string) => {
+      server.use(
+        http.get(`${V1}portal.scheduling.package_tiles`, () =>
+          HttpResponse.json({
+            data: {
+              package: { name: "Gold", state: "running", ended: false },
+              tiles: [tile(a), tile(b)],
+            },
+          }),
+        ),
+      );
+      const { GET } =
+        await import("@/app/api/appointments/package-tiles/route");
+      return (
+        await (await GET(new Request("https://p.test/x?patient=FXO-1"))).json()
+      ).data.tiles.map((t: { service: string }) => t.service);
+    };
+    expect(await read("dietitian", "endocrinologist_dietitian")).toEqual([
+      "dietitian",
+      "endocrinologist_dietitian",
+    ]);
+    expect(await read("nutritionist", "endocrinologist_nutritionist")).toEqual([
+      "dietitian",
+      "endocrinologist_dietitian",
+    ]);
+  });
+});
+
 describe("ADM-058 package tiles route", () => {
   it("TC-ADM-058-10 the tiles are mapped without the ERP's texts, the reason becomes a code, and a missing patient is 422", async () => {
     let query = "";

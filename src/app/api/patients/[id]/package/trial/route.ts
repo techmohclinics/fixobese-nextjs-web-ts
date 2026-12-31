@@ -6,7 +6,7 @@ const body = z.object({ selected: z.boolean() });
 
 /**
  * POST /api/patients/<id>/package/trial (`portal.patient_packages.set_dietitian_trial`,
- * `package.nutritionist_trial`): select or take back the dietitian trial. The request carries
+ * `package.dietitian_trial`): select or take back the dietitian trial. The request carries
  * the wanted state, so a repeat is harmless.
  */
 export async function POST(

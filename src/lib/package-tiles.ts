@@ -5,7 +5,7 @@ export const TILE_SERVICES = [
   "endocrinologist",
   "dietitian",
   "gym_trainer",
-  "endocrinologist_nutritionist",
+  "endocrinologist_dietitian",
 ] as const;
 export type TileService = (typeof TILE_SERVICES)[number];
 

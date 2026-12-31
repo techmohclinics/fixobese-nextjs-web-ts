@@ -77,7 +77,12 @@ export function BookSummary({
       const text = refusalText(failure, t);
       // A definite refusal ends the attempt; a lost answer (network, timeout, server) keeps the key.
       if (!outcomeUnknown(failure)) attempt.reset();
-      if (text && (code === "slot_taken" || code === "no_nutritionist"))
+      if (
+        text &&
+        (code === "slot_taken" ||
+          code === "no_nutritionist" ||
+          code === "no_dietitian")
+      )
         onRefused(text);
       else setError(text ?? t(errorToLabelKey(failure)));
     } finally {

@@ -56,7 +56,7 @@ const TILE_NAME: Record<TileService, PlainUiLabelKey> = {
   endocrinologist: "ADMIN_BOOK_TILE_ENDOCRINOLOGIST",
   dietitian: "ADMIN_BOOK_TILE_NUTRITIONIST",
   gym_trainer: "ADMIN_BOOK_TILE_TRAINER",
-  endocrinologist_nutritionist: "ADMIN_BOOK_TILE_COMBINED",
+  endocrinologist_dietitian: "ADMIN_BOOK_TILE_COMBINED",
 };
 
 /**

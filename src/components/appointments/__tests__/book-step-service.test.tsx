@@ -36,7 +36,7 @@ const t = (service: string, over: object = {}) => ({
   enabled: true,
   reason: null,
   action: service === "gym_trainer" ? "open_gym_coaches" : "book",
-  with_nutritionist: service === "endocrinologist_nutritionist",
+  with_dietitian: service === "endocrinologist_dietitian",
   ...over,
 });
 const erp = (
@@ -55,7 +55,7 @@ const standard = () => [
   t("endocrinologist"),
   t("nutritionist", { left: 1, total: 1, trial: true }),
   t("gym_trainer", { left: 4, total: 6 }),
-  t("endocrinologist_nutritionist", { left: 1, total: 1 }),
+  t("endocrinologist_dietitian", { left: 1, total: 1 }),
 ];
 const serve = (answer: object | (() => never)) =>
   request.mockImplementation(async (path: string) => {
@@ -139,7 +139,7 @@ describe("ADM-058 Step 2 what would you like to book", () => {
           enabled: false,
           reason: "Not in this package",
         }),
-        t("endocrinologist_nutritionist"),
+        t("endocrinologist_dietitian"),
       ]),
     );
     const { dialog } = await open();
@@ -194,7 +194,7 @@ describe("ADM-058 Step 2 what would you like to book", () => {
 
   it("TC-ADM-058-06 from the after-counselling card the combined tile is chosen first", async () => {
     serve(erp(standard()));
-    const { dialog } = await open({ service: "endocrinologist_nutritionist" });
+    const { dialog } = await open({ service: "endocrinologist_dietitian" });
     expect(
       await within(dialog).findByRole("radio", { name: /Doctor & Dietitian/ }),
     ).toBeChecked();

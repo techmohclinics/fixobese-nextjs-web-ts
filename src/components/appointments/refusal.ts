@@ -30,6 +30,7 @@ export function refusalText(
     case "package_completed":
       return t("ADMIN_SCHED_ERROR_PACKAGE_COMPLETED");
     case "no_nutritionist":
+    case "no_dietitian":
       return t("ADMIN_SCHED_ERROR_NO_NUTRITIONIST");
     case "visit_not_open":
       return t("ADMIN_SCHED_ERROR_VISIT_NOT_OPEN");

@@ -135,13 +135,9 @@ describe("ADM-051 appointments list", () => {
       await screen.findByRole("combobox", { name: "Service" }),
       "Dietitian",
     );
+    await waitFor(() => expect(navigation.url).toContain("service=dietitian"));
     await waitFor(() =>
-      expect(navigation.url).toContain("service=dietitian"),
-    );
-    await waitFor(() =>
-      expect(request.mock.calls.at(-1)?.[1].params.service).toBe(
-        "dietitian",
-      ),
+      expect(request.mock.calls.at(-1)?.[1].params.service).toBe("dietitian"),
     );
   });
 

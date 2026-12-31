@@ -18,7 +18,7 @@ const NAME: Record<TileService, PlainUiLabelKey> = {
   endocrinologist: "ADMIN_BOOK_TILE_ENDOCRINOLOGIST",
   dietitian: "ADMIN_BOOK_TILE_NUTRITIONIST",
   gym_trainer: "ADMIN_BOOK_TILE_TRAINER",
-  endocrinologist_nutritionist: "ADMIN_BOOK_TILE_COMBINED",
+  endocrinologist_dietitian: "ADMIN_BOOK_TILE_COMBINED",
 };
 const REASON: Record<TileReason, PlainUiLabelKey> = {
   ended: "ADMIN_BOOK_PACKAGE_ENDED_HELPER",
@@ -86,7 +86,7 @@ export default function BookStepService({
   }, [load]);
 
   const subtitle = (x: PackageTile) => {
-    if (x.service === "endocrinologist_nutritionist")
+    if (x.service === "endocrinologist_dietitian")
       return t("ADMIN_BOOK_TILE_COMBINED_HELPER");
     if (x.left === null || x.total === null) return null;
     if (x.trial)
