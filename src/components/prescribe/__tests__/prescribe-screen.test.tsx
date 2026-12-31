@@ -304,10 +304,11 @@ describe("END-014 and END-015 rows", () => {
       "Any time",
     );
     expect(within(row()).getByLabelText("Weekly day")).toHaveValue("Monday");
-    expect(within(row()).getByLabelText("Strength")).toHaveValue("");
+    // FRD 6.2: the medication's defaults include the strength; the ERP's first is the default.
+    expect(within(row()).getByLabelText("Strength")).toHaveValue("0.25 mg");
   });
 
-  it("TC-END-014-03 a medication with one strength preselects it", async () => {
+  it("TC-END-014-03 choosing a medication preselects its first strength (the ERP default), one strength or several", async () => {
     serve();
     const u = userEvent.setup();
     show();
@@ -315,6 +316,8 @@ describe("END-014 and END-015 rows", () => {
     await pick(u, "Medication", "Metformin");
     expect(within(row()).getByLabelText("Strength")).toHaveValue("500 mg");
     expect(within(row()).queryByLabelText("Weekly day")).toBeNull();
+    await pick(u, "Medication", "Semaglutide");
+    expect(within(row()).getByLabelText("Strength")).toHaveValue("0.25 mg");
   });
 
   it("TC-END-014-08 add and remove rows; the last row cannot be removed; a used medicine is disabled on other rows", async () => {

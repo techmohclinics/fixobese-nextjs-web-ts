@@ -100,7 +100,7 @@ export function applyRowChange(
     next.dosage = med?.defaultDosage ?? "";
     next.duration = med?.defaultDuration ?? "";
     next.whenToTake = med?.whenToTake ?? "";
-    next.strength = med && med.strengths.length === 1 ? med.strengths[0] : "";
+    next.strength = med?.strengths[0] ?? "";
     next.weeklyDay = "";
     next.weeklyDayChosen = false;
     next.changeChosen = false;
