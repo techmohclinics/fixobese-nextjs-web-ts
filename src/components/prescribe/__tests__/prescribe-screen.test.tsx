@@ -203,6 +203,24 @@ describe("END-013 page and patient", () => {
     expect(call?.[1]).toMatchObject({ params: { pageSize: 20 } });
   });
 
+  it("TC-END-013-04 while the form data loads a loader shows and the form is not there; it appears once the data is in", async () => {
+    let release: () => void = () => {};
+    const gate = new Promise<void>((resolve) => (release = resolve));
+    serve();
+    const base = request.getMockImplementation()!;
+    request.mockImplementation(async (path: string, options?: unknown) => {
+      if (path === "/api/prescribe/masters") await gate;
+      return base(path, options);
+    });
+    show();
+    // Patient name is in, the master lists are not: loader, no picker, no form.
+    expect(await screen.findByText("Anita Shah (FXO-0012)")).toBeVisible();
+    expect(screen.getAllByRole("status").length).toBeGreaterThan(0);
+    expect(screen.queryByText("Drug prescription")).toBeNull();
+    release();
+    expect(await screen.findByText("Drug prescription")).toBeVisible();
+  });
+
   it("TC-END-013-02 no match says so", async () => {
     request.mockResolvedValue({ data: { rows: [], total: 0 } });
     const u = userEvent.setup();

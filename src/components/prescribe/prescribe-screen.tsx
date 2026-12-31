@@ -23,6 +23,7 @@ import { Card } from "@/components/ui/card";
 import Input from "@/components/ui/input";
 import LabelButton from "@/components/ui/label-button";
 import PdfViewer from "@/components/ui/pdf-viewer";
+import { SkeletonBlock, SkeletonCard } from "@/components/ui/skeleton-variants";
 import DoseHistory from "@/components/patient/dose-history";
 import PrescriptionsCard from "@/components/patient/prescriptions-card";
 import Textarea from "@/components/ui/textarea";
@@ -395,6 +396,10 @@ export default function PrescribeScreen({
   // "← Patient Details" and every other in-app link ask before throwing away typed rows (AC-4).
   const guard = useUnsavedGuard(dirty);
   const ready = patient && masters && card;
+  // Loaders: the patient from the URL, then the master lists and medicines. Without them the
+  // picker flashes before the name, and the form pops in after the page has settled.
+  const loadingPatient = !!patientId && !patient && !notFound && !loadError;
+  const loadingData = !!patient && !ready && !notFound && !loadError;
   const problems = Object.keys(errors).length;
   const open = search.trim() !== "";
   const formRef = useRef<HTMLDivElement>(null);
@@ -443,7 +448,9 @@ export default function PrescribeScreen({
             <label className="text-sm font-medium" htmlFor="prescribe-patient">
               {getUiLabel("ENDO_PRESCRIBE_PATIENT_LABEL")}
             </label>
-            {patient ? (
+            {loadingPatient ? (
+              <SkeletonBlock className="max-w-sm" lines={1} />
+            ) : patient ? (
               <div className="flex items-center gap-3">
                 <span id="prescribe-patient">
                   {patient.name} ({patient.id})
@@ -600,6 +607,8 @@ export default function PrescribeScreen({
           {patient && card && !card.canPrescribe ? (
             <Alert>{getUiLabel("ENDO_PRESCRIBE_CANNOT_PRESCRIBE")}</Alert>
           ) : null}
+
+          {loadingData ? <SkeletonCard lines={6} /> : null}
 
           {ready && card.canPrescribe ? (
             <div ref={formRef}>
@@ -786,6 +795,8 @@ export default function PrescribeScreen({
                   patientId={patient.id}
                 />
               </>
+            ) : loadingPatient ? (
+              <SkeletonCard lines={4} />
             ) : (
               <p className="text-sm text-muted-foreground">
                 {getUiLabel("ENDO_PRESCRIBE_HISTORY_PLACEHOLDER")}
